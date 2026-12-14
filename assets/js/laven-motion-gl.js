@@ -1,8 +1,9 @@
-// LAVEN Studio — WebGL2 GLSL ES 3.00 Cinema Compositor & Atmospheric VFX Engine
-// Hardware SRGB8_ALPHA8 single-texture pipeline, selective anamorphic specular bloom,
-// cursor-reactive volumetric light shaft, PCG-hashed bokeh dust motes,
-// Khronos PBR Neutral highlight compression, TPDF dithering, bounded 4G loader,
-// context-loss recovery, and safe Canvas2D fallback.
+// LAVEN Studio — Full-Screen 60FPS WebGL2 GLSL ES 3.00 Cinema Engine
+// Hardware SRGB8_ALPHA8 single-texture pipeline, edge-to-edge cinema framing,
+// scroll-velocity optical radial zoom blur & prism dispersion, live cursor-tracked
+// specular light blade & perspective tilt, 3-layer volumetric bokeh embers,
+// dive-through portal bloom, ARRI-style film grain, Khronos PBR Neutral rolloff,
+// TPDF dithering, bounded 4G loader, context-loss recovery, and Canvas2D fallback.
 
 const VERT_SRC = `#version 300 es
 precision highp float;
@@ -17,19 +18,22 @@ void main() {
 
 function buildFragSrc(mobileTier) {
   const streakTaps = mobileTier ? 2 : 5;
-  const dustLayers = mobileTier ? 1 : 3;
+  const blurTaps = mobileTier ? 2 : 4;
+  const dustLayers = mobileTier ? 2 : 3;
   return `#version 300 es
 precision highp float;
 
 in vec2 vUv;
 out vec4 fragColor;
 
-uniform sampler2D uFrame;     // Hardware SRGB8_ALPHA8 (free linear decode in sampler)
+uniform sampler2D uFrame;     // Hardware SRGB8_ALPHA8 (free GPU linear decode)
 uniform vec2 uResolution;
 uniform vec2 uTexSize;
-uniform vec2 uPointer;        // normalized [-1, 1]
+uniform vec2 uPointer;        // normalized [-1, 1] smoothed pointer
 uniform float uTime;
 uniform float uVelocity;      // scroll velocity impulse
+uniform float uProgress;      // 0..1 normalized scroll progress (for smart portrait pan)
+uniform float uPortal;        // 0..1 Act IV dive-through veil & bloom
 uniform int uFrameNum;
 
 // Verified Jarzynski & Olano PCG 3D integer hash (bit-exact across GPUs)
@@ -56,10 +60,10 @@ vec3 linearToSrgb(vec3 c) {
     return mix(lo, hi, step(vec3(0.0031308), c));
 }
 
-// Khronos PBR Neutral highlight compression (tames specular glare while preserving AgX midtones)
+// Khronos PBR Neutral highlight compression (preserves Cycles AgX midtones & gold luster)
 vec3 tonemapNeutral(vec3 c) {
-    const float startCompression = 0.72;
-    const float desaturation = 0.16;
+    const float startCompression = 0.76;
+    const float desaturation = 0.14;
     c = max(c, 0.0);
     float x = min(c.r, min(c.g, c.b));
     float offset = x < 0.08 ? x - 6.25 * x * x : 0.04;
@@ -80,21 +84,56 @@ vec3 ditherTPDF(vec2 fragCoord, int frame) {
     return (a - b) * (1.0 / 255.0);
 }
 
-// Aspect-preserving framing: crisp contain on desktop, bolder fill on narrow mobile viewports
-vec2 mapContainUv(vec2 uv, out float inBounds) {
+// Full-bleed edge-to-edge cinema UV mapping:
+// Landscape desktop: edge-to-edge fill with subtle header clearance;
+// Portrait mobile: uncropped wide-safe framing positioned cleanly below the header,
+// with dynamic horizontal centering on Act I so the LAVEN monolith sits dead-center.
+vec2 mapCinemaUv(vec2 uv, out float inBounds) {
     float canvasAspect = uResolution.x / max(uResolution.y, 1.0);
     float texAspect = uTexSize.x / max(uTexSize.y, 1.0);
-    vec2 scale = vec2(1.0);
+
+    vec2 coverScale = vec2(1.0);
     if (canvasAspect > texAspect) {
-        scale.x = canvasAspect / texAspect;
+        coverScale.y = texAspect / canvasAspect;
     } else {
-        scale.y = texAspect / canvasAspect;
+        coverScale.x = canvasAspect / texAspect;
     }
+
+    vec2 containScale = vec2(1.0);
+    if (canvasAspect > texAspect) {
+        containScale.x = canvasAspect / texAspect;
+    } else {
+        containScale.y = texAspect / canvasAspect;
+    }
+
+    float isLandscape = smoothstep(0.65, 1.15, canvasAspect);
+    // Desktop: edge-to-edge cover with 5% breathing margin so OLED top bezels clear the 68px header
+    // Mobile portrait: true full-width contain (0.96) so Act III shows all 3 deliverables uncropped,
+    // zooming gracefully on Act I where the single LAVEN monolith is centered
+    float mobileAct1Zoom = 1.0 - 0.30 * (1.0 - smoothstep(0.08, 0.26, uProgress));
+    vec2 mobileScale = containScale * 0.98 * mobileAct1Zoom;
+    vec2 desktopScale = coverScale * 1.05;
+    vec2 scale = mix(mobileScale, desktopScale, isLandscape);
+
     vec2 centered = (uv - 0.5) * scale;
-    float baseFill = mix(1.08, 0.96, smoothstep(0.75, 1.35, canvasAspect));
-    float zoom = (1.0 / baseFill) * (1.0 - clamp(abs(uVelocity) * 0.015, 0.0, 0.014));
-    centered *= zoom;
-    centered += vec2(-uPointer.x, uPointer.y) * 0.008;
+
+    // Gentle living cinema breathing + pointer 3D parallax + Act IV dive-through forward zoom
+    float breath = 1.0 - 0.005 * sin(uTime * 0.45);
+    float velZoom = 1.0 - clamp(abs(uVelocity) * 0.020, 0.0, 0.030);
+    float portalZoom = 1.0 - uPortal * 0.12;
+    centered *= breath * velZoom * portalZoom;
+
+    // Subtle pointer perspective keystone + parallax pan
+    float persp = 1.0 + centered.x * uPointer.x * 0.030 - centered.y * uPointer.y * 0.024;
+    centered *= persp;
+    centered += vec2(-uPointer.x * 0.012, uPointer.y * 0.009);
+
+    // Desktop subtle downward shift clears floating header; portrait mobile lifts artwork cleanly
+    // right under the 68px header and centers Act I's right-offset monolith horizontally!
+    float portraitAct1Pan = (1.0 - isLandscape) * (1.0 - smoothstep(0.08, 0.26, uProgress)) * 0.19;
+    float verticalOffset = mix(-0.18, 0.024, isLandscape);
+    centered.x += portraitAct1Pan;
+    centered.y += verticalOffset;
 
     vec2 mapped = centered + 0.5;
     mapped.y = 1.0 - mapped.y;
@@ -104,11 +143,11 @@ vec2 mapContainUv(vec2 uv, out float inBounds) {
     return clamp(mapped, 0.0, 1.0);
 }
 
-// Procedural atmospheric bokeh dust motes
-vec3 bokehDustLayer(vec2 aspectUv, float density, float speed, float layerSeed, float blurSize, vec2 parallaxShift) {
+// 3-layer volumetric floating bokeh embers (warm candlelight & champagne gold)
+vec3 bokehEmberLayer(vec2 aspectUv, float density, float speed, float layerSeed, float blurSize, vec2 parallaxShift) {
     vec2 p = aspectUv * density + parallaxShift;
     p.y -= uTime * speed;
-    p.x += sin(uTime * 0.25 + layerSeed) * 0.18;
+    p.x += sin(uTime * 0.24 + layerSeed) * 0.22;
 
     vec2 cell = floor(p);
     vec2 f = fract(p) - 0.5;
@@ -118,19 +157,19 @@ vec3 bokehDustLayer(vec2 aspectUv, float density, float speed, float layerSeed, 
         for (int ox = -1; ox <= 1; ox++) {
             vec2 nb = cell + vec2(float(ox), float(oy));
             vec3 h = hash33(vec3(nb, layerSeed));
-            if (h.z < 0.72) continue;
+            if (h.z < 0.70) continue;
 
-            vec2 jitter = (h.xy - 0.5) * 0.68;
-            jitter.x += sin(uTime * (0.45 + h.z * 0.5) + h.x * 6.2831) * 0.08;
-            jitter.y += cos(uTime * (0.35 + h.y * 0.4) + h.y * 6.2831) * 0.06;
+            vec2 jitter = (h.xy - 0.5) * 0.72;
+            jitter.x += sin(uTime * (0.42 + h.z * 0.55) + h.x * 6.2831) * 0.09;
+            jitter.y += cos(uTime * (0.34 + h.y * 0.45) + h.y * 6.2831) * 0.07;
 
             vec2 d = f - (vec2(float(ox), float(oy)) + jitter);
             float r = length(d);
-            float rad = mix(0.035, 0.095, h.x) * blurSize;
-            float disk = smoothstep(rad, rad * 0.15, r);
-            float twinkle = 0.55 + 0.45 * sin(uTime * (1.2 + h.y * 2.0) + h.x * 24.0);
-            vec3 tint = mix(vec3(1.0, 0.84, 0.56), vec3(1.0, 0.96, 0.88), h.y);
-            acc += tint * disk * twinkle * (0.042 / blurSize);
+            float rad = mix(0.032, 0.105, h.x) * blurSize;
+            float disk = smoothstep(rad, rad * 0.12, r);
+            float twinkle = 0.50 + 0.50 * sin(uTime * (1.1 + h.y * 2.2) + h.x * 24.0);
+            vec3 tint = mix(vec3(1.0, 0.78, 0.44), vec3(1.0, 0.95, 0.84), h.y);
+            acc += tint * disk * twinkle * (0.048 / blurSize);
         }
     }
     return acc;
@@ -139,74 +178,101 @@ vec3 bokehDustLayer(vec2 aspectUv, float density, float speed, float layerSeed, 
 void main() {
     vec2 aspectUv = (2.0 * gl_FragCoord.xy - uResolution) / max(uResolution.y, 1.0);
     float inBounds = 0.0;
-    vec2 sampleUv = mapContainUv(vUv, inBounds);
+    vec2 sampleUv = mapCinemaUv(vUv, inBounds);
 
-    // Warm Smoked Teak (#161412) linear studio surround (eliminates pitch-black void)
-    const vec3 teakSurround = vec3(0.0080, 0.0070, 0.0060);
-    vec3 col = teakSurround;
+    const vec3 obsidianVoid = vec3(0.0018, 0.0016, 0.0014);
+    vec3 col = obsidianVoid;
+
     if (inBounds > 0.5) {
-        vec3 base = texture(uFrame, sampleUv).rgb;
         vec2 fromCenter = sampleUv - 0.5;
-        float edgeFactor = smoothstep(0.36, 0.76, length(fromCenter));
+        float dist = length(fromCenter);
+        float velMag = clamp(abs(uVelocity), 0.0, 1.5);
 
-        if (edgeFactor > 0.001) {
-            vec2 caShift = fromCenter * edgeFactor * 0.0018;
+        // Scroll-velocity optical radial zoom blur + edge prism dispersion
+        if (velMag > 0.035) {
+            vec3 acc = texture(uFrame, sampleUv).rgb;
+            float wSum = 1.0;
+            float blurAmt = velMag * 0.018;
+            for (int i = 1; i <= ${blurTaps}; i++) {
+                float fi = float(i) / float(${blurTaps});
+                float w = 1.0 - fi * 0.55;
+                vec2 stepUv = fromCenter * fi * blurAmt;
+                acc += texture(uFrame, clamp(sampleUv - stepUv, 0.0, 1.0)).rgb * w;
+                wSum += w;
+            }
+            col = acc / wSum;
+
+            // Velocity-amplified RGB optical dispersion near lens periphery
+            vec2 caShift = fromCenter * (0.0022 + velMag * 0.0055) * smoothstep(0.18, 0.72, dist);
             float rCh = texture(uFrame, clamp(sampleUv + caShift, 0.0, 1.0)).r;
             float bCh = texture(uFrame, clamp(sampleUv - caShift, 0.0, 1.0)).b;
-            col = vec3(mix(base.r, rCh, 0.55), base.g, mix(base.b, bCh, 0.55));
+            col = vec3(mix(col.r, rCh, 0.65), col.g, mix(col.b, bCh, 0.65));
         } else {
-            col = base;
+            vec3 base = texture(uFrame, sampleUv).rgb;
+            float edgeFactor = smoothstep(0.38, 0.76, dist);
+            if (edgeFactor > 0.001) {
+                vec2 caShift = fromCenter * edgeFactor * 0.0016;
+                float rCh = texture(uFrame, clamp(sampleUv + caShift, 0.0, 1.0)).r;
+                float bCh = texture(uFrame, clamp(sampleUv - caShift, 0.0, 1.0)).b;
+                col = vec3(mix(base.r, rCh, 0.5), base.g, mix(base.b, bCh, 0.5));
+            } else {
+                col = base;
+            }
         }
 
-        // Ultra-restrained specular bloom (0.90 threshold prevents glare streaks over plaque text)
+        // Selective horizontal anamorphic champagne-gold flare on metallic highlights
         vec3 streak = vec3(0.0);
         const float weights[5] = float[5](0.26, 0.21, 0.14, 0.08, 0.04);
         for (int i = 1; i <= ${streakTaps}; i++) {
-            float off = float(i) * (5.0 / max(uTexSize.x, 1.0));
+            float off = float(i) * (5.5 / max(uTexSize.x, 1.0));
             vec3 sL = texture(uFrame, clamp(sampleUv - vec2(off, 0.0), 0.0, 1.0)).rgb;
             vec3 sR = texture(uFrame, clamp(sampleUv + vec2(off, 0.0), 0.0, 1.0)).rgb;
-            streak += (max(sL - vec3(0.90), 0.0) + max(sR - vec3(0.90), 0.0)) * weights[i - 1];
+            streak += (max(sL - vec3(0.86), 0.0) + max(sR - vec3(0.86), 0.0)) * weights[i - 1];
         }
-        col += streak * vec3(1.04, 0.88, 0.64) * 0.08;
-        // Soft shoulder compression on intense grazing reflections before rim light
-        float luma = dot(col, vec3(0.2126, 0.7152, 0.0722));
-        if (luma > 0.74) {
-            float compressed = 0.74 + (luma - 0.74) / (1.0 + (luma - 0.74) * 1.4);
-            col *= compressed / max(luma, 1e-4);
-        }
-        // Lift deepest Cycles black shadows subtly into Smoked Teak plinth floor
-        col = max(col, teakSurround * 0.82);
+        col += streak * vec3(1.10, 0.90, 0.60) * (0.14 + uPortal * 0.18);
     }
 
-    // Feathered transition into Smoked Teak architectural surround
+    // Feathered boundary melt into pure midnight obsidian (seamless on portrait viewports)
     vec2 uvDist = min(sampleUv, 1.0 - sampleUv);
-    float frameFeather = smoothstep(0.0, 0.03, uvDist.x) * smoothstep(0.0, 0.025, uvDist.y) * inBounds;
-    col = mix(teakSurround, col, frameFeather);
+    float frameFeather = smoothstep(0.0, 0.024, uvDist.x) * smoothstep(0.0, 0.032, uvDist.y) * inBounds;
+    col = mix(obsidianVoid, col, frameFeather);
 
-    // Subtle warm studio rim light (never washes out bright card text)
-    vec2 lightPos = vec2(0.18 + uPointer.x * 0.28, 0.54 - uPointer.y * 0.14);
-    float lightDist = length((aspectUv - lightPos) * vec2(0.74, 1.15));
-    float shaft = exp(-lightDist * 2.4) * 0.018;
-    float beamAngle = dot(aspectUv - vec2(0.0, 0.8), normalize(vec2(0.45, -0.89)));
-    float beamSpread = exp(-abs(dot(aspectUv - vec2(0.1 + uPointer.x * 0.14, 0.85), normalize(vec2(0.89, 0.45)))) * 2.6);
-    float volumetric = clamp(beamAngle, 0.0, 1.4) * beamSpread * 0.008;
-    col += vec3(0.94, 0.77, 0.52) * (shaft + volumetric);
+    // Real-time interactive cursor-tracked sanctuary god ray + grazing gold rim glow
+    vec2 lightPos = vec2(0.22 + uPointer.x * 0.36, 0.56 - uPointer.y * 0.18);
+    float lightDist = length((aspectUv - lightPos) * vec2(0.70, 1.15));
+    float halo = exp(-lightDist * 2.15) * 0.034;
 
-    // Floating atmospheric bokeh dust motes
+    float beamAxis = dot(aspectUv - vec2(-0.08, 0.92), normalize(vec2(0.42, -0.91)));
+    float beamPerp = abs(dot(aspectUv - vec2(0.12 + uPointer.x * 0.24, 0.92), normalize(vec2(0.91, 0.42))));
+    float godRay = clamp(beamAxis, 0.0, 1.6) * exp(-beamPerp * 2.4) * 0.020;
+
+    // Subtle secondary specular sheen reacting to pointer sweep across metallic elements
+    float sweepLine = exp(-abs(aspectUv.x - uPointer.x * 0.85 - aspectUv.y * 0.35) * 4.5);
+    float lum = dot(col, vec3(0.2126, 0.7152, 0.0722));
+    col += vec3(1.0, 0.84, 0.56) * (halo + godRay + sweepLine * smoothstep(0.10, 0.55, lum) * 0.035);
+
+    // 3-layer depth-sorted bokeh embers rising through the dark sanctuary light
     vec3 dust = vec3(0.0);
-    dust += bokehDustLayer(aspectUv, 3.2, 0.042, 29.0, 1.15, uPointer * 0.10);
+    dust += bokehEmberLayer(aspectUv, 3.0, 0.044, 29.0, 1.15, uPointer * 0.12);
+    dust += bokehEmberLayer(aspectUv, 1.6, 0.070, 53.0, 1.90, uPointer * 0.24);
     ${dustLayers >= 3 ? `
-    dust += bokehDustLayer(aspectUv, 4.4, 0.028, 11.0, 0.82, uPointer * 0.05);
-    dust += bokehDustLayer(aspectUv, 1.7, 0.068, 53.0, 1.85, uPointer * 0.18);
+    dust += bokehEmberLayer(aspectUv, 4.6, 0.028, 11.0, 0.80, uPointer * 0.06);
     ` : ''}
-    col += dust * (0.35 + 2.1 * (shaft + volumetric));
+    col += dust * (0.40 + 2.8 * (halo + godRay));
 
-    // Gentle perimeter vignette preserving warm Smoked Teak tone
-    float vig = 1.0 - 0.16 * smoothstep(0.62, 1.70, length(aspectUv * vec2(0.75, 1.0)));
+    // Restrained cinema lens vignette + bottom velvet melt into dark atelier
+    float vig = 1.0 - 0.22 * smoothstep(0.58, 1.65, length(aspectUv * vec2(0.76, 1.0)));
     col *= vig;
+
+    // Act IV dive-through velvet obsidian veil (ensures razor-sharp contrast behind centered CTA)
+    col *= mix(1.0, 0.18, smoothstep(0.0, 0.72, uPortal));
 
     col = tonemapNeutral(col);
     col = linearToSrgb(col);
+
+    // Subtle ARRI-style 35mm cinema micro-grain (tactile luxury texture in dark shadows)
+    vec3 grain = (hash33(vec3(gl_FragCoord.xy, float(uFrameNum & 511))) - 0.5) * 0.012;
+    col += grain * (1.0 - 0.5 * smoothstep(0.4, 0.9, dot(col, vec3(0.333))));
     col += ditherTPDF(gl_FragCoord.xy, uFrameNum);
 
     fragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
@@ -228,12 +294,11 @@ function isMobileGpuTier() {
   return coarse || lowCores || window.innerWidth <= 900;
 }
 
-// Shared bounded-concurrency frame loader (max 4 concurrent fetches, Lao 4G safe)
+// Bounded-concurrency priority frame loader (Frame 0 -> quarter milestones -> full 72 sequence)
 function createFrameLoader({ totalFrames, frameUrl, onFrameLoaded, onProgress, onAllSettled }) {
   const images = new Array(totalFrames).fill(null);
-  const stride = isLowBandwidthOrReduced() ? Math.max(1, Math.floor(totalFrames / 16)) : 1;
+  const stride = isLowBandwidthOrReduced() ? Math.max(1, Math.floor(totalFrames / 18)) : 1;
 
-  // Build priority-ordered load queue: Frame 0 -> 4 quarter milestones -> remaining strided frames
   const scheduled = new Set();
   const queue = [];
   const enqueue = (idx) => {
@@ -245,7 +310,7 @@ function createFrameLoader({ totalFrames, frameUrl, onFrameLoaded, onProgress, o
   };
 
   enqueue(0);
-  [0.5, 1.0, 0.25, 0.75].forEach((f) => enqueue(Math.round(f * (totalFrames - 1))));
+  [0.25, 0.5, 0.75, 1.0, 0.125, 0.375, 0.625, 0.875].forEach((f) => enqueue(Math.round(f * (totalFrames - 1))));
   for (let i = 0; i < totalFrames; i += stride) enqueue(i);
   enqueue(totalFrames - 1);
 
@@ -255,7 +320,7 @@ function createFrameLoader({ totalFrames, frameUrl, onFrameLoaded, onProgress, o
   let active = 0;
   let destroyed = false;
   let readyNotified = false;
-  const MAX_CONCURRENCY = 4;
+  const MAX_CONCURRENCY = 6;
 
   function checkSettled() {
     if (!readyNotified && settledCount >= expectedCount) {
@@ -346,9 +411,9 @@ function observeStageSize(stageEl, canvas, maxDpr, onResize) {
   return () => ro.disconnect();
 }
 
-export function createCyclesWebGLStage(canvas, stageEl, { totalFrames = 64, frameUrl, onLoadProgress, onReadyCount, onFrameAvailable }) {
+export function createCyclesWebGLStage(canvas, stageEl, { totalFrames = 72, frameUrl, onLoadProgress, onReadyCount, onFrameAvailable }) {
   const mobileTier = isMobileGpuTier();
-  const maxDpr = mobileTier ? 1.5 : 2;
+  const maxDpr = mobileTier ? 1.75 : 2;
   const fragSrc = buildFragSrc(mobileTier);
 
   const gl = canvas.getContext('webgl2', {
@@ -356,7 +421,7 @@ export function createCyclesWebGLStage(canvas, stageEl, { totalFrames = 64, fram
     alpha: false,
     depth: false,
     stencil: false,
-    powerPreference: 'default',
+    powerPreference: 'high-performance',
   });
 
   if (!gl) {
@@ -369,8 +434,8 @@ export function createCyclesWebGLStage(canvas, stageEl, { totalFrames = 64, fram
   let texAllocatedH = 0;
   let uLoc = null;
   let uploadedIdx = -1;
-  let texW = 1280;
-  let texH = 720;
+  let texW = 1344;
+  let texH = 756;
   let contextLost = false;
   let active = true;
 
@@ -387,6 +452,13 @@ export function createCyclesWebGLStage(canvas, stageEl, { totalFrames = 64, fram
     return sh;
   }
 
+  function applyTexParams() {
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  }
+
   function initPipeline() {
     const vs = compile(gl.VERTEX_SHADER, VERT_SRC);
     const fs = compile(gl.FRAGMENT_SHADER, fragSrc);
@@ -399,7 +471,6 @@ export function createCyclesWebGLStage(canvas, stageEl, { totalFrames = 64, fram
     gl.attachShader(p, vs);
     gl.attachShader(p, fs);
     gl.linkProgram(p);
-    // Shaders can be deleted immediately after link
     gl.deleteShader(vs);
     gl.deleteShader(fs);
 
@@ -418,17 +489,16 @@ export function createCyclesWebGLStage(canvas, stageEl, { totalFrames = 64, fram
       pointer: gl.getUniformLocation(prog, 'uPointer'),
       time: gl.getUniformLocation(prog, 'uTime'),
       velocity: gl.getUniformLocation(prog, 'uVelocity'),
+      progress: gl.getUniformLocation(prog, 'uProgress'),
+      portal: gl.getUniformLocation(prog, 'uPortal'),
       frameNum: gl.getUniformLocation(prog, 'uFrameNum'),
     };
 
     tex = gl.createTexture();
     gl.activeTexture(gl.TEXTURE0);
     gl.bindTexture(gl.TEXTURE_2D, tex);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.SRGB8_ALPHA8, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([22, 20, 18, 255]));
+    applyTexParams();
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.SRGB8_ALPHA8, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([5, 5, 5, 255]));
     texAllocatedW = 0;
     texAllocatedH = 0;
     uploadedIdx = -1;
@@ -441,7 +511,6 @@ export function createCyclesWebGLStage(canvas, stageEl, { totalFrames = 64, fram
   }
 
   if (!initPipeline()) {
-    // Canvas is permanently locked to webgl2 — replace node cleanly before creating 2D context
     const fresh = canvas.cloneNode(false);
     canvas.replaceWith(fresh);
     return createCanvas2DFallback(fresh, stageEl, { totalFrames, frameUrl, maxDpr, onLoadProgress, onReadyCount, onFrameAvailable });
@@ -456,14 +525,10 @@ export function createCyclesWebGLStage(canvas, stageEl, { totalFrames = 64, fram
     gl.activeTexture(gl.TEXTURE0);
     gl.bindTexture(gl.TEXTURE_2D, tex);
     if (texAllocatedW !== iw || texAllocatedH !== ih) {
-      // Re-create texture with immutable SRGB8_ALPHA8 storage once dimensions are known
       gl.deleteTexture(tex);
       tex = gl.createTexture();
       gl.bindTexture(gl.TEXTURE_2D, tex);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      applyTexParams();
       gl.texStorage2D(gl.TEXTURE_2D, 1, gl.SRGB8_ALPHA8, iw, ih);
       texAllocatedW = iw;
       texAllocatedH = ih;
@@ -529,12 +594,12 @@ export function createCyclesWebGLStage(canvas, stageEl, { totalFrames = 64, fram
     setActive(flag) {
       active = !!flag;
     },
-    render(progress, velocity, reducedMotion) {
+    render(progress, velocity, reducedMotion, portal = 0) {
       if (contextLost || !prog) return;
       if (!reducedMotion) {
         frameNum++;
-        pointer.x += (pointer.tx - pointer.x) * 0.06;
-        pointer.y += (pointer.ty - pointer.y) * 0.06;
+        pointer.x += (pointer.tx - pointer.x) * 0.055;
+        pointer.y += (pointer.ty - pointer.y) * 0.055;
       }
 
       const targetIdx = Math.round(Math.max(0, Math.min(totalFrames - 1, progress * (totalFrames - 1))));
@@ -547,6 +612,8 @@ export function createCyclesWebGLStage(canvas, stageEl, { totalFrames = 64, fram
       gl.uniform2f(uLoc.pointer, reducedMotion ? 0 : pointer.x, reducedMotion ? 0 : pointer.y);
       gl.uniform1f(uLoc.time, elapsed);
       gl.uniform1f(uLoc.velocity, reducedMotion ? 0 : velocity);
+      gl.uniform1f(uLoc.progress, progress);
+      gl.uniform1f(uLoc.portal, portal);
       gl.uniform1i(uLoc.frameNum, reducedMotion ? 0 : frameNum);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     },
@@ -605,10 +672,11 @@ function createCanvas2DFallback(canvas, stageEl, { totalFrames, frameUrl, maxDpr
       const ch = canvas.height;
       const iw = res.img.naturalWidth;
       const ih = res.img.naturalHeight;
-      const s = Math.min(cw / iw, ch / ih) * 0.95;
+      const cover = cw / ch > 1.1;
+      const s = cover ? Math.max(cw / iw, ch / ih) : Math.min(cw / iw, ch / ih);
       const dw = iw * s;
       const dh = ih * s;
-      ctx.fillStyle = '#161412';
+      ctx.fillStyle = '#050505';
       ctx.fillRect(0, 0, cw, ch);
       ctx.drawImage(res.img, (cw - dw) * 0.5, (ch - dh) * 0.5, dw, dh);
     },
