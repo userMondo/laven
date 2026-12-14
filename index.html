@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Laven — Fast Websites &amp; Multilingual QR Menus in Vientiane</title>
+  <meta name="description" content="Fast, mobile-friendly multilingual websites, QR menus, direct WhatsApp booking pages, and business automation in Vientiane, Laos. Built by Laven in 48 hours." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Noto+Sans+Lao:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FAF8F5;
+      --surface: #FFFFFF;
+      --ink: #171513;
+      --muted: #5C554D;
+      --border: #E6DFD5;
+      --accent: #1B4D3E;
+      --accent-hover: #133A2E;
+      --accent-soft: #EAF3EF;
+      --warm: #B85D1F;
+      --radius: 18px;
+      --shadow: 0 14px 36px rgba(23, 21, 19, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Lao', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a:focus-visible, button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    .serif {
+      font-family: 'Fraunces', 'Noto Sans Lao', serif;
+      letter-spacing: -0.02em;
+    }
+    .ic { width: 17px; height: 17px; flex-shrink: 0; }
+
+    .container {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Nav */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(250, 248, 245, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: var(--accent);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+    .brand-text strong {
+      font-size: 1.06rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .brand-text span {
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .lang-switch {
+      display: inline-flex;
+      background: #EFECE6;
+      border-radius: 999px;
+      padding: 3px;
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      min-height: 36px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+    .lang-btn.active {
+      background: #fff;
+      color: var(--ink);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 11px 22px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.94rem;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background 0.18s ease, transform 0.18s ease, border-color 0.18s ease;
+      font-family: inherit;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+    .btn-outline {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--border);
+    }
+    .btn-outline:hover {
+      border-color: var(--ink);
+    }
+    .btn-sm {
+      min-height: 40px;
+      padding: 8px 14px;
+      font-size: 0.84rem;
+      white-space: nowrap;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 60px 0 44px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #1EA66E;
+      flex-shrink: 0;
+    }
+    .hero h1 {
+      font-size: clamp(2.1rem, 5vw, 3.55rem);
+      line-height: 1.1;
+      max-width: 800px;
+      margin-bottom: 18px;
+    }
+    .hero p.lead {
+      font-size: clamp(1rem, 2vw, 1.15rem);
+      color: var(--muted);
+      max-width: 670px;
+      margin-bottom: 28px;
+    }
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 36px;
+    }
+    .trust-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 22px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .trust-item strong { color: var(--ink); }
+
+    /* Section */
+    section { padding: 48px 0; }
+    .section-head { margin-bottom: 28px; }
+    .eyebrow {
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--warm);
+      margin-bottom: 6px;
+    }
+    .section-head h2 {
+      font-size: clamp(1.65rem, 3.2vw, 2.35rem);
+      line-height: 1.18;
+      margin-bottom: 8px;
+    }
+    .section-head p {
+      color: var(--muted);
+      max-width: 640px;
+    }
+
+    /* Demo Cards */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+    .demo-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .demo-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 42px rgba(23, 21, 19, 0.1);
+    }
+    .demo-preview {
+      padding: 24px;
+      color: #fff;
+      position: relative;
+      min-height: 220px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      background: #221B16;
+    }
+    .demo-preview img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+      transition: transform 0.4s ease;
+    }
+    .demo-card:hover .demo-preview img { transform: scale(1.04); }
+    .demo-preview::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(16, 14, 12, 0.45) 0%, rgba(16, 14, 12, 0.25) 40%, rgba(14, 12, 10, 0.88) 100%);
+      z-index: 1;
+    }
+    .demo-preview > * { position: relative; z-index: 2; }
+    .demo-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .demo-tag {
+      background: rgba(18, 16, 14, 0.68);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .demo-preview h3 {
+      font-size: 1.6rem;
+      margin-top: 32px;
+      text-shadow: 0 2px 12px rgba(0,0,0,0.35);
+    }
+    .demo-preview small {
+      opacity: 0.9;
+      font-size: 0.88rem;
+    }
+    .demo-body {
+      padding: 22px 24px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      flex: 1;
+    }
+    .demo-body p {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+    .demo-bullets {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      font-size: 0.89rem;
+      color: var(--ink);
+    }
+    .demo-bullets li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .demo-bullets li svg {
+      color: var(--accent);
+      margin-top: 3px;
+      flex-shrink: 0;
+    }
+    .demo-actions {
+      margin-top: auto;
+      padding-top: 8px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* 3-Step Process */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+    }
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+    .step-num {
+      display: inline-grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.88rem;
+      margin-bottom: 12px;
+    }
+    .step-card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+    }
+    .step-card p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* Pricing */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 20px;
+    }
+    .price-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .price-card.featured {
+      border: 2px solid var(--accent);
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+    .pill-pop {
+      position: absolute;
+      top: -12px;
+      right: 20px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+    .price-amount {
+      font-size: 1.85rem;
+      font-weight: 700;
+      line-height: 1.15;
+      margin-top: 4px;
+    }
+    .price-sub {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    .price-list {
+      list-style: none;
+      display: grid;
+      gap: 9px;
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin: 6px 0 12px;
+      flex: 1;
+    }
+    .price-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .price-list li::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--warm);
+      margin-top: 9px;
+      flex-shrink: 0;
+    }
+
+    /* Contact Banner */
+    .banner {
+      background: #171513;
+      color: #FAF8F5;
+      border-radius: 22px;
+      padding: 36px 28px;
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+    .banner h2 { font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.2; }
+    .banner p {
+      color: #CFC8BF;
+      margin-top: 10px;
+      font-size: 0.95rem;
+    }
+    .banner-box {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 16px;
+      padding: 20px;
+      display: grid;
+      gap: 11px;
+      font-size: 0.91rem;
+    }
+    .banner-box strong { color: #fff; }
+    .banner-box span, .banner-box a { color: #DDD6CD; text-decoration: none; }
+    .banner-box a:hover { color: #fff; text-decoration: underline; }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 44px;
+      color: var(--muted);
+      font-size: 0.88rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    @media (max-width: 760px) {
+      .banner { grid-template-columns: 1fr; padding: 26px 20px; }
+      .hero { padding: 42px 0 32px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M6 4v14a2 2 0 002 2h10" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="16.5" cy="7.5" r="2.5" fill="#9FE0C2"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong data-brand-name>Laven</strong>
+          <span data-brand-tagline>Digital Studio</span>
+        </span>
+      </a>
+      <div class="nav-actions">
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn active" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="lo">ລາວ</button>
+        </div>
+        <a id="nav-wa" href="#" target="_blank" rel="noopener" class="btn btn-primary btn-sm">
+          <span data-i18n="navCta">Free Preview</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <div class="badge">
+          <span class="dot"></span>
+          <span data-i18n="badge">Based in Vientiane • 48-Hour Delivery • Zero Monthly Hosting Fees</span>
+        </div>
+        <h1 class="serif" data-i18n="heroTitle">
+          Turn tourists &amp; Google Maps visitors into paying customers.
+        </h1>
+        <p class="lead" data-i18n="heroLead">
+          Fast, mobile-friendly multilingual websites (English, Lao, Thai, Chinese), QR digital menus, and direct WhatsApp booking pages built for Vientiane cafes, restaurants, hotels, clinics, and local businesses.
+        </p>
+        <div class="hero-cta">
+          <a id="hero-wa" href="#" target="_blank" rel="noopener" class="btn btn-primary">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
+            <span data-i18n="ctaPrimary">Request a Free Demo for Your Business</span>
+          </a>
+          <a href="#demos" class="btn btn-outline" data-i18n="ctaSecondary">
+            Try Live Demos
+          </a>
+        </div>
+        <div class="trust-row">
+          <div class="trust-item"><strong data-i18n="trust1a">Preview First:</strong> <span data-i18n="trust1b">See a live demo before you pay</span></div>
+          <div class="trust-item"><strong data-i18n="trust2a">No Monthly Fees:</strong> <span data-i18n="trust2b">One-time payment, free cloud hosting</span></div>
+          <div class="trust-item"><strong data-i18n="trust3a">Easy Payment:</strong> <span data-i18n="trust3b">BCEL One (LAK/USD) or USDT</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="demos">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow" data-i18n="demoEyebrow">Live Interactive Demos</div>
+          <h2 class="serif" data-i18n="demoTitle">Tap to test on your phone</h2>
+          <p data-i18n="demoSubtitle">Every site loads fast on mobile data, switches languages instantly, and sends customers straight to your WhatsApp or Google Maps pin.</p>
+        </div>
+
+        <div class="grid-2">
+          <!-- Demo 1 -->
+          <article class="demo-card">
+            <div class="demo-preview">
+              <img src="assets/cafe/cafe-hero.webp" width="1200" height="675" alt="Mekong Roast Cafe interior preview" />
+              <div class="demo-tags">
+                <span class="demo-tag">EN / ລາວ / ไทย / 中文</span>
+                <span class="demo-tag">QR Menu</span>
+              </div>
+              <div>
+                <h3 class="serif">Mekong Roast Cafe</h3>
+                <small data-i18n="demo1Sub">For cafes, restaurants, bars &amp; bakeries</small>
+              </div>
+            </div>
+            <div class="demo-body">
+              <p data-i18n="demo1Desc">Replace blurry photo menus with an instant 4-language QR menu. Tourists tap to switch languages, build their order, copy Wi-Fi, or order via WhatsApp.</p>
+              <ul class="demo-bullets">
+                <li>
+                  <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span data-i18n="demo1B1">Instant EN / Lao / Thai / Chinese language switch</span>
+                </li>
+                <li>
+                  <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span data-i18n="demo1B2">Built-in order tray ("Show to Staff" or WhatsApp)</span>
+                </li>
+                <li>
+                  <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span data-i18n="demo1B3">One-tap Wi-Fi copy &amp; printable table QR code</span>
+                </li>
+              </ul>
+              <div class="demo-actions">
+                <a href="demos/cafe-menu.html" class="btn btn-primary btn-sm">
+                  <span data-i18n="openDemo">Open Live Demo</span>
+                  <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Demo 2 -->
+          <article class="demo-card">
+            <div class="demo-preview">
+              <img src="assets/stay/villa-hero.webp" width="1200" height="675" alt="Chanthabouly Garden Villa teak courtyard preview" />
+              <div class="demo-tags">
+                <span class="demo-tag">EN / ລາວ / 中文</span>
+                <span class="demo-tag">Direct WhatsApp Booking</span>
+              </div>
+              <div>
+                <h3 class="serif">Chanthabouly Garden Villa</h3>
+                <small data-i18n="demo2Sub">For guesthouses, hotels, clinics, spas &amp; tours</small>
+              </div>
+            </div>
+            <div class="demo-body">
+              <p data-i18n="demo2Desc">Convert Google Maps visitors into direct WhatsApp bookings—saving 15–20% in booking platform commissions while looking clean and trustworthy.</p>
+              <ul class="demo-bullets">
+                <li>
+                  <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span data-i18n="demo2B1">Interactive date, room &amp; transfer selector</span>
+                </li>
+                <li>
+                  <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span data-i18n="demo2B2">Auto-fills a ready-to-send WhatsApp booking message</span>
+                </li>
+                <li>
+                  <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span data-i18n="demo2B3">Live LAK &amp; USD price calculator + airport pickup</span>
+                </li>
+              </ul>
+              <div class="demo-actions">
+                <a href="demos/boutique-stay.html" class="btn btn-primary btn-sm">
+                  <span data-i18n="openDemo">Open Live Demo</span>
+                  <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="process">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow" data-i18n="procEyebrow">Zero-Risk Process</div>
+          <h2 class="serif" data-i18n="procTitle">How we launch your site in 48 hours</h2>
+        </div>
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-num">01</div>
+            <h3 data-i18n="s1Title">Free Clickable Preview</h3>
+            <p data-i18n="s1Desc">Send your business name or menu photo on WhatsApp. I build a working preview link within 24 hours so you can test it on your phone first.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">02</div>
+            <h3 data-i18n="s2Title">Approve &amp; 50% Deposit</h3>
+            <p data-i18n="s2Desc">Only pay if you love the preview — 50% via BCEL One (or USDT). If it's not right for your shop, you owe nothing.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">03</div>
+            <h3 data-i18n="s3Title">Go Live + Printable QR</h3>
+            <p data-i18n="s3Desc">We add your full menu, photos, Google Maps &amp; WhatsApp links, deliver print-ready QR cards, and publish with zero monthly fees.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow" data-i18n="priceEyebrow">Simple One-Time Pricing</div>
+          <h2 class="serif" data-i18n="priceTitle">Pay once. No hidden monthly subscriptions.</h2>
+          <p data-i18n="priceSubtitle">50% deposit via BCEL One only after you approve your free live preview, 50% when your finished site goes live.</p>
+        </div>
+
+        <div class="grid-3">
+          <div class="price-card">
+            <div>
+              <strong data-i18n="p1Name">QR Digital Menu / Bio Page</strong>
+              <div class="price-amount">1,200,000 LAK</div>
+              <div class="price-sub">≈ $55 USD • <span data-i18n="p1Time">Ready in 24 hours</span></div>
+            </div>
+            <ul class="price-list">
+              <li data-i18n="p1L1">Mobile-first bilingual menu (EN + Lao)</li>
+              <li data-i18n="p1L2">One-tap WhatsApp, Call &amp; Google Maps</li>
+              <li data-i18n="p1L3">Printable QR table card (PNG + PDF)</li>
+              <li data-i18n="p1L4">Free cloud hosting included</li>
+            </ul>
+            <a class="btn btn-outline btn-sm pkg-wa" data-pkg-en="QR Digital Menu (1.2M LAK / $55)" data-pkg-lo="ແພັກເກັດເມນູ QR (1,200,000 LAK)" href="#" target="_blank" rel="noopener" data-i18n="pCta">Get Free Preview</a>
+          </div>
+
+          <div class="price-card featured">
+            <span class="pill-pop" data-i18n="mostPopular">Most Popular</span>
+            <div>
+              <strong data-i18n="p2Name">Full Multilingual Business Site</strong>
+              <div class="price-amount">2,000,000 LAK</div>
+              <div class="price-sub">≈ $90 USD • <span data-i18n="p2Time">Ready in 48 hours</span></div>
+            </div>
+            <ul class="price-list">
+              <li data-i18n="p2L1">Up to 4 languages (EN / Lao / Thai / Chinese)</li>
+              <li data-i18n="p2L2">Interactive order tray or WhatsApp booking form</li>
+              <li data-i18n="p2L3">Google Maps &amp; Business Profile optimization</li>
+              <li data-i18n="p2L4">Printable QR cards + 30 days of free menu updates</li>
+            </ul>
+            <a class="btn btn-primary btn-sm pkg-wa" data-pkg-en="Full Multilingual Business Site (2.0M LAK / $90)" data-pkg-lo="ແພັກເກັດເວັບໄຊຫຼາຍພາສາຄົບວົງຈອນ (2,000,000 LAK)" href="#" target="_blank" rel="noopener" data-i18n="pCta">Get Free Preview</a>
+          </div>
+
+          <div class="price-card">
+            <div>
+              <strong data-i18n="p3Name">Custom Automation &amp; Tech Help</strong>
+              <div class="price-amount" data-i18n="p3Price">From 800,000 LAK</div>
+              <div class="price-sub">≈ $35+ USD • <span data-i18n="p3Time">Fast turnaround</span></div>
+            </div>
+            <ul class="price-list">
+              <li data-i18n="p3L1">Google Sheets / Excel invoicing &amp; inventory tools</li>
+              <li data-i18n="p3L2">Fixing existing websites, landing pages, or speed</li>
+              <li data-i18n="p3L3">Bilingual menus, slide decks &amp; promo graphics</li>
+              <li data-i18n="p3L4">Remote &amp; international clients welcome (USDT)</li>
+            </ul>
+            <a class="btn btn-outline btn-sm pkg-wa" data-pkg-en="Custom Website / Automation / Tech Help" data-pkg-lo="ງານລະບົບ Excel / ແກ້ໄຂເວັບ / ອອກແບບ" href="#" target="_blank" rel="noopener" data-i18n="pCtaCustom">Discuss Your Project</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="banner">
+          <div>
+            <h2 class="serif" data-i18n="bannerTitle">Want to see how your business would look online?</h2>
+            <p data-i18n="bannerText">Send your business name or menu photo on WhatsApp. I will build a real, clickable preview within 24 hours—zero obligation if you don't love it.</p>
+            <div style="margin-top:22px; display:flex; gap:10px; flex-wrap:wrap;">
+              <a id="footer-wa" href="#" target="_blank" rel="noopener" class="btn btn-primary">
+                <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
+                <span data-i18n="bannerCta">Message on WhatsApp</span>
+              </a>
+              <a id="footer-fb" href="#" target="_blank" rel="noopener" class="btn btn-outline" style="background:transparent;color:#fff;border-color:rgba(255,255,255,0.28);display:none;" data-i18n="bannerFb">Facebook Message</a>
+            </div>
+          </div>
+          <div class="banner-box">
+            <div><strong data-i18n="infoOwnerLabel">Founder:</strong> <span data-owner>Phetmeexay</span></div>
+            <div><strong data-i18n="infoLocLabel">Location:</strong> <span data-city>Vientiane, Laos</span></div>
+            <div><strong data-i18n="infoPayLabel">Payment:</strong> <span>BCEL One QR (LAK / USD) • Cash • USDT</span></div>
+            <div><strong data-i18n="infoPhoneLabel">WhatsApp / Call:</strong> <a id="phoneLink" href="#"><span data-phone>+856 20 5628 0572</span></a></div>
+            <div id="emailRow" style="display:none;"><strong data-i18n="infoEmailLabel">Email:</strong> <a id="emailLink" href="#"><span data-email></span></a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <div>© <span id="yr"></span> <span data-brand-name>Laven</span> — <span data-city>Vientiane, Laos</span></div>
+    <div data-i18n="footerNote">Fast websites, QR menus &amp; digital tools for local and global businesses.</div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script>
+    const I18N = {
+      en: {
+        navCta: "Free Preview",
+        badge: "Based in Vientiane • 48-Hour Delivery • Zero Monthly Hosting Fees",
+        heroTitle: "Turn tourists & Google Maps visitors into paying customers.",
+        heroLead: "Fast, mobile-friendly multilingual websites (English, Lao, Thai, Chinese), QR digital menus, and direct WhatsApp booking pages built for Vientiane cafes, restaurants, hotels, clinics, and local businesses.",
+        ctaPrimary: "Request a Free Demo for Your Business",
+        ctaSecondary: "Try Live Demos",
+        trust1a: "Preview First:", trust1b: "See a live demo before you pay",
+        trust2a: "No Monthly Fees:", trust2b: "One-time payment, free cloud hosting",
+        trust3a: "Easy Payment:", trust3b: "BCEL One (LAK/USD) or USDT",
+        demoEyebrow: "Live Interactive Demos",
+        demoTitle: "Tap to test on your phone",
+        demoSubtitle: "Every site loads fast on mobile data, switches languages instantly, and sends customers straight to your WhatsApp or Google Maps pin.",
+        demo1Sub: "For cafes, restaurants, bars & bakeries",
+        demo1Desc: "Replace blurry photo menus with an instant 4-language QR menu. Tourists tap to switch languages, build their order, copy Wi-Fi, or order via WhatsApp.",
+        demo1B1: "Instant EN / Lao / Thai / Chinese language switch",
+        demo1B2: "Built-in order tray ('Show to Staff' or WhatsApp)",
+        demo1B3: "One-tap Wi-Fi copy & printable table QR code",
+        demo2Sub: "For guesthouses, hotels, clinics, spas & tours",
+        demo2Desc: "Convert Google Maps visitors into direct WhatsApp bookings—saving 15–20% in booking platform commissions while looking clean and trustworthy.",
+        demo2B1: "Interactive date, room & transfer selector",
+        demo2B2: "Auto-fills a ready-to-send WhatsApp booking message",
+        demo2B3: "Live LAK & USD price calculator + airport pickup",
+        openDemo: "Open Live Demo",
+        procEyebrow: "Zero-Risk Process",
+        procTitle: "How we launch your site in 48 hours",
+        s1Title: "Free Clickable Preview",
+        s1Desc: "Send your business name or menu photo on WhatsApp. I build a working preview link within 24 hours so you can test it on your phone first.",
+        s2Title: "Approve & 50% Deposit",
+        s2Desc: "Only pay if you love the preview — 50% via BCEL One (or USDT). If it's not right for your shop, you owe nothing.",
+        s3Title: "Go Live + Printable QR",
+        s3Desc: "We add your full menu, photos, Google Maps & WhatsApp links, deliver print-ready QR cards, and publish with zero monthly fees.",
+        priceEyebrow: "Simple One-Time Pricing",
+        priceTitle: "Pay once. No hidden monthly subscriptions.",
+        priceSubtitle: "50% deposit via BCEL One only after you approve your free live preview, 50% when your finished site goes live.",
+        mostPopular: "Most Popular",
+        p1Name: "QR Digital Menu / Bio Page",
+        p1Time: "Ready in 24 hours",
+        p1L1: "Mobile-first bilingual menu (EN + Lao)",
+        p1L2: "One-tap WhatsApp, Call & Google Maps",
+        p1L3: "Printable QR table card (PNG + PDF)",
+        p1L4: "Free cloud hosting included",
+        p2Name: "Full Multilingual Business Site",
+        p2Time: "Ready in 48 hours",
+        p2L1: "Up to 4 languages (EN / Lao / Thai / Chinese)",
+        p2L2: "Interactive order tray or WhatsApp booking form",
+        p2L3: "Google Maps & Business Profile optimization",
+        p2L4: "Printable QR cards + 30 days of free menu updates",
+        p3Name: "Custom Automation & Tech Help",
+        p3Price: "From 800,000 LAK",
+        p3Time: "Fast turnaround",
+        p3L1: "Google Sheets / Excel invoicing & inventory tools",
+        p3L2: "Fixing existing websites, landing pages, or speed",
+        p3L3: "Bilingual menus, slide decks & promo graphics",
+        p3L4: "Remote & international clients welcome (USDT)",
+        pCta: "Get Free Preview",
+        pCtaCustom: "Discuss Your Project",
+        bannerTitle: "Want to see how your business would look online?",
+        bannerText: "Send your business name or menu photo on WhatsApp. I will build a real, clickable preview within 24 hours—zero obligation if you don't love it.",
+        bannerCta: "Message on WhatsApp",
+        bannerFb: "Facebook Message",
+        infoOwnerLabel: "Founder:",
+        infoLocLabel: "Location:",
+        infoPayLabel: "Payment:",
+        infoPhoneLabel: "WhatsApp / Call:",
+        infoEmailLabel: "Email:",
+        footerNote: "Fast websites, QR menus & digital tools for local and global businesses.",
+        waDefault: "Hi Laven! I'd like to request a free website / QR menu preview for my business in Vientiane.",
+        waPkgPrefix: "Hi Laven! I'm interested in: "
+      },
+      lo: {
+        navCta: "ຕົວຢ່າງຟຣີ",
+        badge: "ຢູ່ນະຄອນຫຼວງວຽງຈັນ • ສົ່ງງານພາຍໃນ 48 ຊົ່ວໂມງ • ບໍ່ມີຄ່າລາຍເດືອນ",
+        heroTitle: "ປ່ຽນນັກທ່ອງທ່ຽວ ແລະ ລູກຄ້າຈາກ Google Maps ໃຫ້ກາຍເປັນຍອດຂາຍ.",
+        heroLead: "ຮັບສ້າງເວັບໄຊມືຖືຫຼາຍພາສາ (ລາວ, ອັງກິດ, ໄທ, ຈີນ), ເມນູ QR ດິຈິຕອນ ແລະ ໜ້າຈອງຜ່ານ WhatsApp ໂດຍກົງ ສຳລັບຮ້ານກາເຟ, ຮ້ານອາຫານ, ໂຮງແຮມ, ຄລີນິກ ແລະ ທຸລະກິດໃນວຽງຈັນ.",
+        ctaPrimary: "ຂໍຕົວຢ່າງເວັບໄຊຟຣີສຳລັບຮ້ານຂອງທ່ານ",
+        ctaSecondary: "ລອງເບິ່ງເວັບຕົວຢ່າງ",
+        trust1a: "ເບິ່ງຕົວຢ່າງກ່ອນ:", trust1b: "ຖືກໃຈຈຶ່ງຈ່າຍເງິນ",
+        trust2a: "ບໍ່ມີຄ່າເຊົ່າລາຍເດືອນ:", trust2b: "ຈ່າຍຄັ້ງດຽວ ໃຊ້ງານໄດ້ຕະຫຼອດ",
+        trust3a: "ຊຳລະສະດວກ:", trust3b: "BCEL One (LAK/USD) ຫຼື USDT",
+        demoEyebrow: "ເວັບໄຊຕົວຢ່າງທີ່ໃຊ້ງານໄດ້ຈິງ",
+        demoTitle: "ກົດທົດລອງໃຊ້ເທິງມືຖືໄດ້ເລີຍ",
+        demoSubtitle: "ໂຫຼດໄວແມ້ເນັດຊ້າ, ປ່ຽນພາສາໄດ້ທັນທີ ແລະ ກົດສັ່ງ ຫຼື ຈອງຜ່ານ WhatsApp ແລະ ເປີດ Google Maps ໄດ້ໃນຄລິກດຽວ.",
+        demo1Sub: "ສຳລັບຮ້ານກາເຟ, ຮ້ານອາຫານ, ບາ ແລະ ຮ້ານເບເກີຣີ",
+        demo1Desc: "ປ່ຽນຈາກຮູບເມນູທີ່ອ່ານຍາກ ເປັນເມນູ QR 4 ພາສາທີ່ສວຍງາມ. ນັກທ່ອງທ່ຽວປ່ຽນພາສາໄດ້ເອງ, ເລືອກເມນູ, ກ໋ອບປີ້ Wi-Fi ຫຼື ສັ່ງຜ່ານ WhatsApp ໄດ້ທັນທີ.",
+        demo1B1: "ປ່ຽນໄດ້ 4 ພາສາທັນທີ (ລາວ / ອັງກິດ / ໄທ / ຈີນ)",
+        demo1B2: "ມີກະຕ່າເລືອກເມນູ (ສະແດງໃຫ້ພະນັກງານ ຫຼື ສົ່ງ WhatsApp)",
+        demo1B3: "ປຸ່ມກ໋ອບປີ້ Wi-Fi ແລະ ໄຟລ໌ QR ພ້ອມປິ້ນວາງເທິງໂຕະ",
+        demo2Sub: "ສຳລັບເຮືອນພັກ, ໂຮງແຮມ, ຄລີນິກ, ສະປາ ແລະ ບໍລິສັດທົວ",
+        demo2Desc: "ຊ່ວຍໃຫ້ລູກຄ້າຈາກ Google Maps ກົດຈອງຜ່ານ WhatsApp ໂດຍກົງ—ປະຢັດຄ່າຄອມມິດຊັນແອັບຈອງ 15–20% ແລະ ເພີ່ມຄວາມໜ້າເຊື່ອຖື.",
+        demo2B1: "ເລືອກວັນເຂົ້າພັກ-ອອກ, ຫ້ອງພັກ ແລະ ລົດຮັບ-ສົ່ງໄດ້ເລີຍ",
+        demo2B2: "ສ້າງຂໍ້ຄວາມຈອງອັດຕະໂນມັດສົ່ງເຂົ້າ WhatsApp ຂອງຮ້ານ",
+        demo2B3: "ຄຳນວນລາຄາອັດຕະໂນມັດທັງກີບ (LAK) ແລະ ໂດລາ (USD)",
+        openDemo: "ເປີດເບິ່ງຕົວຢ່າງ",
+        procEyebrow: "ຂັ້ນຕອນງ່າຍໆ ບໍ່ມີຄວາມສ່ຽງ",
+        procTitle: "ວິທີເປີດໃຊ້ງານເວັບໄຊພາຍໃນ 48 ຊົ່ວໂມງ",
+        s1Title: "ເຮັດຕົວຢ່າງໃຫ້ເບິ່ງຟຣີ",
+        s1Desc: "ສົ່ງຊື່ຮ້ານ ຫຼື ຮູບເມນູມາທາງ WhatsApp. ຂ້ອຍຈະເຮັດລິ້ງຕົວຢ່າງໃຫ້ລອງກົດເບິ່ງໃນມືຖືພາຍໃນ 24 ຊົ່ວໂມງ.",
+        s2Title: "ຖືກໃຈຈຶ່ງມັດຈຳ 50%",
+        s2Desc: "ຈ່າຍມັດຈຳ 50% ຜ່ານ BCEL One ຫຼື USDT ເມື່ອທ່ານພໍໃຈກັບຕົວຢ່າງເທົ່ານັ້ນ. ຖ້າບໍ່ຖືກໃຈບໍ່ມີຄ່າໃຊ້ຈ່າຍ.",
+        s3Title: "ເປີດໃຊ້ງານ + ປ້າຍ QR",
+        s3Desc: "ໃສ່ເມນູຄົບທຸກລາຍການ, ເຊື່ອມ WhatsApp/Google Maps, ສົ່ງໄຟລ໌ QR ພ້ອມປິ້ນ ແລະ ອອນໄລນ໌ທັນທີໂດຍບໍ່ມີຄ່າລາຍເດືອນ.",
+        priceEyebrow: "ລາຄາຊັດເຈນ ຈ່າຍຄັ້ງດຽວ",
+        priceTitle: "ຈ່າຍຄັ້ງດຽວຈົບ ບໍ່ມີຄ່າລາຍເດືອນ.",
+        priceSubtitle: "ມັດຈຳ 50% ຜ່ານ BCEL One ຫຼັງຈາກທ່ານເຫັນຕົວຢ່າງແລ້ວຖືກໃຈ, ຈ່າຍອີກ 50% ເມື່ອສົ່ງງານສົມບູນ.",
+        mostPopular: "ນິຍົມທີ່ສຸດ",
+        p1Name: "ເມນູ QR ດິຈິຕອນ / ໜ້າແນະນຳຮ້ານ",
+        p1Time: "ແລ້ວພາຍໃນ 24 ຊົ່ວໂມງ",
+        p1L1: "ເມນູມືຖື 2 ພາສາ (ລາວ + ອັງກິດ)",
+        p1L2: "ປຸ່ມ WhatsApp, ໂທ ແລະ Google Maps",
+        p1L3: "ໄຟລ໌ປ້າຍ QR ພ້ອມປິ້ນ (PNG + PDF)",
+        p1L4: "ໂຮສຕິ້ງຟຣີ ບໍ່ມີຄ່າລາຍເດືອນ",
+        p2Name: "ເວັບໄຊທຸລະກິດຫຼາຍພາສາຄົບວົງຈອນ",
+        p2Time: "ແລ້ວພາຍໃນ 48 ຊົ່ວໂມງ",
+        p2L1: "ສູງສຸດ 4 ພາສາ (ລາວ / ອັງກິດ / ໄທ / ຈີນ)",
+        p2L2: "ລະບົບເລືອກເມນູ ຫຼື ຟອມຈອງຜ່ານ WhatsApp",
+        p2L3: "ຊ່ວຍປັບແຕ່ງໜ້າ Google Maps ໃຫ້ຄົ້ນຫາງ່າຍ",
+        p2L4: "ໄຟລ໌ QR ພ້ອມປິ້ນ + ແກ້ໄຂລາຄາ/ເມນູຟຣີ 30 ວັນ",
+        p3Name: "ງານລະບົບ Excel / ແກ້ໄຂເວັບ / ອອກແບບ",
+        p3Price: "ເລີ່ມຕົ້ນ 800,000 LAK",
+        p3Time: "ສົ່ງງານໄວ",
+        p3L1: "ສ້າງຟອມບັນຊີ, ໃບບິນ ແລະ ສະຕັອກໃນ Excel/Sheets",
+        p3L2: "ແກ້ໄຂເວັບໄຊເກົ່າ, ໜ້າໂຄສະນາ ຫຼື ເພີ່ມຄວາມໄວ",
+        p3L3: "ອອກແບບເມນູ 2 ພາສາ, ສະໄລ້ ແລະ ຮູບໂປຣໂມດ",
+        p3L4: "ຮັບງານທັງໃນລາວ ແລະ ຕ່າງປະເທດ (BCEL One / USDT)",
+        pCta: "ຂໍເບິ່ງຕົວຢ່າງຟຣີ",
+        pCtaCustom: "ສອບຖາມລາຍລະອຽດ",
+        bannerTitle: "ຢາກເຫັນວ່າຮ້ານຂອງທ່ານຈະເປັນແນວໃດເມື່ອມີເວັບໄຊ?",
+        bannerText: "ສົ່ງຊື່ຮ້ານ ຫຼື ຮູບເມນູມາທາງ WhatsApp ໄດ້ເລີຍ. ຂ້ອຍຈະເຮັດຕົວຢ່າງທີ່ກົດໃຊ້ໄດ້ຈິງໃຫ້ເບິ່ງພາຍໃນ 24 ຊົ່ວໂມງ ໂດຍບໍ່ມີຄ່າໃຊ້ຈ່າຍ.",
+        bannerCta: "ແຊັດຜ່ານ WhatsApp",
+        bannerFb: "ສົ່ງຂໍ້ຄວາມ Facebook",
+        infoOwnerLabel: "ຜູ້ດູແລ:",
+        infoLocLabel: "ສະຖານທີ່:",
+        infoPayLabel: "ການຊຳລະ:",
+        infoPhoneLabel: "WhatsApp / ໂທ:",
+        infoEmailLabel: "ອີເມວ:",
+        footerNote: "ບໍລິການສ້າງເວັບໄຊ, ເມນູ QR ແລະ ເຄື່ອງມືດິຈິຕອນສຳລັບທຸລະກິດ.",
+        waDefault: "ສະບາຍດີ Laven! ຂ້ອຍສົນໃຈຂໍຕົວຢ່າງເວັບໄຊ / ເມນູ QR ຟຣີສຳລັບຮ້ານຂອງຂ້ອຍ.",
+        waPkgPrefix: "ສະບາຍດີ Laven! ຂ້ອຍສົນໃຈ: "
+      }
+    };
+
+    const cfg = window.STUDIO_CONFIG || {};
+    const brand = cfg.brandName || "Laven";
+    document.title = `${brand} — Fast Websites & Multilingual QR Menus in Vientiane`;
+    document.querySelectorAll("[data-brand-name]").forEach(el => el.textContent = brand);
+    document.querySelectorAll("[data-brand-tagline]").forEach(el => el.textContent = cfg.brandTagline || "Digital Studio");
+    document.querySelectorAll("[data-owner]").forEach(el => el.textContent = cfg.ownerName || "Phetmeexay");
+    document.querySelectorAll("[data-city]").forEach(el => el.textContent = cfg.city || "Vientiane, Laos");
+    document.querySelectorAll("[data-phone]").forEach(el => el.textContent = cfg.phoneDisplay || "");
+    document.getElementById("phoneLink").href = `tel:+${(cfg.whatsappNumber || "").replace(/[^0-9]/g, "")}`;
+    document.getElementById("yr").textContent = new Date().getFullYear();
+
+    // Only show Email / Facebook when configured (never render broken placeholders)
+    if (cfg.email && cfg.email.trim()) {
+      document.querySelectorAll("[data-email]").forEach(el => el.textContent = cfg.email.trim());
+      document.getElementById("emailLink").href = `mailto:${cfg.email.trim()}`;
+      document.getElementById("emailRow").style.display = "block";
+    }
+    if (cfg.facebookUrl && cfg.facebookUrl.trim() && cfg.facebookUrl.trim() !== "https://facebook.com/") {
+      const fb = document.getElementById("footer-fb");
+      fb.href = cfg.facebookUrl.trim();
+      fb.style.display = "inline-flex";
+    }
+
+    function updateWhatsAppLinks(lang) {
+      const t = I18N[lang] || I18N.en;
+      const defaultWa = window.buildWhatsAppLink(t.waDefault);
+      ["nav-wa", "hero-wa", "footer-wa"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.href = defaultWa;
+      });
+      document.querySelectorAll(".pkg-wa").forEach(btn => {
+        const pkg = lang === "lo" ? btn.getAttribute("data-pkg-lo") : btn.getAttribute("data-pkg-en");
+        btn.href = window.buildWhatsAppLink(`${t.waPkgPrefix}${pkg}`);
+      });
+    }
+
+    function setLang(lang) {
+      document.documentElement.lang = lang;
+      document.querySelectorAll(".lang-btn").forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (I18N[lang] && I18N[lang][key]) el.textContent = I18N[lang][key];
+      });
+      updateWhatsAppLinks(lang);
+    }
+
+    document.querySelectorAll(".lang-btn").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
+    updateWhatsAppLinks("en");
+  </script>
+</body>
+</html>

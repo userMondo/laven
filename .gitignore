@@ -1,0 +1,6 @@
+# Keep internal strategy, leads, and scratch files private (never publish to GitHub Pages)
+PLAYBOOK.md
+LEADS.md
+tools/
+.DS_Store
+Thumbs.db
