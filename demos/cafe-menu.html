@@ -3,22 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';" />
   <title>Mekong Roast — Editorial QR Menu | LAVEN</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Sans+Lao:wght@400;500;600&family=Noto+Sans+SC:wght@400;500&family=Noto+Sans+Thai:wght@400;500;600&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Noto+Sans+Lao:wght@400;500;600&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #F5F2EB;
-      --surface: #FAF8F4;
-      --obsidian: #12100E;
-      --ink: #161311;
-      --muted: #615850;
-      --line: #DBD4C8;
-      --bronze: #8E6942;
+      --bg: #F4F1EA;
+      --paper: #FAF8F4;
+      --obsidian: #080706;
+      --ink: #121110;
+      --muted: #615A51;
+      --line: #D9D2C7;
+      --bronze: #8E6E47;
       --ease: cubic-bezier(0.19, 1, 0.22, 1);
     }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; border-radius: 0; }
+    [hidden] { display: none !important; }
     body {
       font-family: 'Space Grotesk', 'Noto Sans Lao', 'Noto Sans Thai', 'Noto Sans SC', sans-serif;
       background: var(--bg);
@@ -27,11 +30,11 @@
       -webkit-font-smoothing: antialiased;
     }
     .serif { font-family: 'Cormorant Garamond', 'Noto Sans Lao', 'Noto Sans Thai', 'Noto Sans SC', Georgia, serif; letter-spacing: -0.02em; }
-    a:focus-visible, button:focus-visible, input:focus-visible { outline: 1px solid var(--obsidian); outline-offset: 2px; }
+    a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--obsidian); outline-offset: 2px; }
 
     .demo-bar {
       background: var(--obsidian);
-      color: rgba(245, 242, 235, 0.78);
+      color: rgba(244, 241, 234, 0.78);
       font-size: 0.7rem;
       letter-spacing: 0.16em;
       text-transform: uppercase;
@@ -42,8 +45,8 @@
       gap: 12px;
       flex-wrap: wrap;
     }
-    .demo-bar a { color: #FAF8F4; text-decoration: none; border-bottom: 1px solid rgba(250,248,244,0.4); padding-bottom: 1px; }
-    .demo-bar a:hover { border-color: #FAF8F4; }
+    .demo-bar a { color: var(--paper); text-decoration: none; border-bottom: 1px solid rgba(250,248,244,0.4); padding-bottom: 1px; }
+    .demo-bar a:hover { border-color: var(--paper); }
 
     .app {
       width: 100%;
@@ -56,67 +59,49 @@
       overflow-x: hidden;
     }
 
-    /* Editorial Top Utility Strip */
     .utility {
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 10px;
-      padding: 12px 20px;
+      padding: 10px 20px;
       border-bottom: 1px solid var(--line);
-      background: var(--surface);
+      background: var(--paper);
     }
-    .lang-pills {
-      display: inline-flex;
-      gap: 4px;
-    }
-    .lang-pill {
+    .lang-group { display: inline-flex; gap: 4px; flex-shrink: 0; }
+    .lang-btn {
       border: 1px solid transparent;
       background: transparent;
       color: var(--muted);
-      min-height: 36px;
+      min-height: 40px;
+      min-width: 40px;
       padding: 4px 10px;
       font-family: inherit;
       font-size: 0.74rem;
       letter-spacing: 0.12em;
       text-transform: uppercase;
+      white-space: nowrap;
+      flex-shrink: 0;
       cursor: pointer;
       transition: color 0.18s ease, border-color 0.18s ease;
     }
-    .lang-pill.active {
-      color: var(--ink);
-      border-color: var(--ink);
-      font-weight: 600;
-    }
-    .hours {
-      font-size: 0.72rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
+    .lang-btn.active { color: var(--ink); border-color: var(--ink); font-weight: 600; }
+    .hours { font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
 
-    /* Full-bleed Sharp Hero */
     .hero {
       position: relative;
       width: 100%;
       height: clamp(230px, 42vw, 380px);
       overflow: hidden;
       background: var(--obsidian);
-      color: #FAF8F4;
+      color: var(--paper);
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
       padding: 22px 18px;
     }
-    .hero-bg {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      z-index: 0;
-    }
+    .hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
     .hero::after {
       content: "";
       position: absolute;
@@ -126,15 +111,14 @@
     }
     .hero > * { position: relative; z-index: 2; }
     .hero h1 { font-size: clamp(2.2rem, 6vw, 3.2rem); font-weight: 400; line-height: 0.98; margin-bottom: 6px; }
-    .hero p { font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(250,248,244,0.78); }
+    .hero p { font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(250,248,244,0.8); }
 
-    /* Sharp 3-Cell Action Strip */
     .quick-actions {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       border-top: 1px solid var(--line);
       border-bottom: 1px solid var(--line);
-      background: var(--surface);
+      background: var(--paper);
     }
     .qbtn {
       border: none;
@@ -155,11 +139,10 @@
       transition: background 0.2s ease, color 0.2s ease;
     }
     .qbtn:last-child { border-right: none; }
-    .qbtn:hover { background: var(--obsidian); color: #FAF8F4; }
+    .qbtn:hover { background: var(--obsidian); color: var(--paper); }
     .qbtn strong { font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; }
-    .qbtn span.sub { font-size: 0.72rem; opacity: 0.68; }
+    .qbtn span.sub { font-size: 0.72rem; opacity: 0.72; }
 
-    /* Category Filter Ledger */
     .tabs {
       display: flex;
       flex-wrap: wrap;
@@ -182,13 +165,8 @@
       white-space: nowrap;
       transition: color 0.18s ease, border-color 0.18s ease;
     }
-    .tab.active {
-      color: var(--ink);
-      border-bottom-color: var(--ink);
-      font-weight: 600;
-    }
+    .tab.active { color: var(--ink); border-bottom-color: var(--ink); font-weight: 600; }
 
-    /* Hairline Editorial Mosaic Menu Grid */
     .menu-list {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -204,37 +182,20 @@
       justify-content: space-between;
       gap: 14px;
     }
-    .item-photo {
-      aspect-ratio: 1 / 1;
-      overflow: hidden;
-      background: #E2DBD0;
-    }
+    .item[hidden] { display: none; }
+    .item-photo { aspect-ratio: 1 / 1; overflow: hidden; background: #E2DBD0; }
     .item-photo img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
+      width: 100%; height: 100%; object-fit: cover; display: block;
       transition: transform 0.75s var(--ease);
     }
     .item:hover .item-photo img { transform: scale(1.05); }
-    .item-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 8px;
-    }
     .item-name {
       font-family: 'Cormorant Garamond', 'Noto Sans Lao', 'Noto Sans Thai', 'Noto Sans SC', serif;
       font-size: 1.32rem;
       font-weight: 500;
       line-height: 1.1;
     }
-    .item-desc {
-      font-size: 0.82rem;
-      color: var(--muted);
-      margin-top: 6px;
-      line-height: 1.45;
-    }
+    .item-desc { font-size: 0.82rem; color: var(--muted); margin-top: 6px; line-height: 1.45; }
     .item-bottom {
       display: flex;
       justify-content: space-between;
@@ -248,8 +209,7 @@
 
     .qty-ctrl { display: inline-flex; align-items: center; gap: 6px; }
     .qty-btn {
-      width: 40px;
-      height: 40px;
+      width: 40px; height: 40px;
       border: 1px solid var(--ink);
       background: transparent;
       color: var(--ink);
@@ -259,11 +219,11 @@
       place-items: center;
       transition: background 0.16s ease, color 0.16s ease;
     }
-    .qty-btn.add { background: var(--obsidian); color: #FAF8F4; }
+    .qty-btn[hidden], .qty-num[hidden] { display: none; }
+    .qty-btn.add { background: var(--obsidian); color: var(--paper); }
     .qty-btn:hover { background: var(--bronze); border-color: var(--bronze); color: #fff; }
     .qty-num { font-weight: 600; font-size: 0.88rem; min-width: 18px; text-align: center; }
 
-    /* Sticky Sharp Obsidian Order Bar */
     .tray {
       position: fixed;
       left: 50%;
@@ -272,7 +232,7 @@
       width: 100%;
       max-width: 720px;
       background: var(--obsidian);
-      color: #FAF8F4;
+      color: var(--paper);
       border-top: 1px solid #2A2724;
       padding: 14px 20px;
       display: none;
@@ -282,7 +242,7 @@
       z-index: 40;
     }
     .tray.show { display: flex; }
-    .tray-meta { font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.7; }
+    .tray-meta { font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.74; }
     .tray-total { font-weight: 600; font-size: 1rem; margin-top: 2px; }
     .tray-actions { display: flex; gap: 8px; }
     .tray-btn {
@@ -296,11 +256,10 @@
       cursor: pointer;
       border: 1px solid rgba(250,248,244,0.35);
       background: transparent;
-      color: #FAF8F4;
+      color: var(--paper);
     }
-    .tray-btn.wa { background: #FAF8F4; color: var(--obsidian); border-color: #FAF8F4; }
+    .tray-btn.wa { background: var(--paper); color: var(--obsidian); border-color: var(--paper); }
 
-    /* Sharp Modal */
     .modal-bg {
       position: fixed;
       inset: 0;
@@ -312,7 +271,7 @@
     }
     .modal-bg.open { display: grid; }
     .modal {
-      background: var(--surface);
+      background: var(--paper);
       border: 1px solid var(--obsidian);
       width: 100%;
       max-width: 440px;
@@ -320,7 +279,7 @@
       max-height: 86vh;
       overflow-y: auto;
     }
-    .modal h3 { font-size: 1.65rem; font-weight: 400; margin-bottom: 4px; }
+    .modal h2 { font-size: 1.65rem; font-weight: 400; margin-bottom: 4px; }
     .modal-sub { font-size: 0.82rem; color: var(--muted); margin-bottom: 16px; }
     .summary-row {
       display: flex;
@@ -330,6 +289,8 @@
       border-top: 1px solid var(--line);
       font-size: 0.9rem;
     }
+    .summary-lo { color: var(--muted); }
+    .summary-price { white-space: nowrap; }
     .summary-total {
       display: flex;
       justify-content: space-between;
@@ -363,7 +324,7 @@
       display: grid;
       place-items: center;
     }
-    .mbtn.primary { background: var(--obsidian); color: #FAF8F4; }
+    .mbtn.primary { background: var(--obsidian); color: var(--paper); }
     .mbtn.ghost { background: transparent; color: var(--obsidian); }
 
     .toast {
@@ -372,7 +333,7 @@
       left: 50%;
       transform: translateX(-50%);
       background: var(--obsidian);
-      color: #FAF8F4;
+      color: var(--paper);
       padding: 10px 18px;
       font-size: 0.74rem;
       letter-spacing: 0.12em;
@@ -409,54 +370,56 @@
   </style>
 </head>
 <body>
-  <div class="demo-bar">
-    <a href="../index.html" id="ui-back">← Portfolio</a>
-    <span id="ui-demoTag">01 / CAFE QR MENU STUDY</span>
-  </div>
+  <header class="demo-bar">
+    <a href="../index.html" data-i18n="back">← Portfolio</a>
+    <span data-i18n="demoTag">01 / CAFE QR MENU STUDY</span>
+  </header>
 
   <div class="app">
-    <div class="utility">
-      <div class="lang-pills" id="langPills" role="group" aria-label="Language switcher">
-        <button type="button" class="lang-pill active" data-lang="en">EN</button>
-        <button type="button" class="lang-pill" data-lang="lo">ລາວ</button>
-        <button type="button" class="lang-pill" data-lang="th">ไทย</button>
-        <button type="button" class="lang-pill" data-lang="zh">中文</button>
+    <main>
+      <div class="utility">
+        <div class="lang-group" id="langPills" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn active" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="lo" aria-pressed="false">ລາວ</button>
+          <button type="button" class="lang-btn" data-lang="th" aria-pressed="false">ไทย</button>
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+        </div>
+        <span class="hours" id="ui-open">DAILY · 07:30–19:00</span>
       </div>
-      <span class="hours" id="ui-open">DAILY · 07:30–19:00</span>
-    </div>
 
-    <section class="hero">
-      <img class="hero-bg" src="../assets/cafe/cafe-hero.webp" width="1200" height="675" alt="Mekong Roast Cafe teak coffee bar in Vientiane" />
-      <h1 class="serif">Mekong Roast</h1>
-      <p id="ui-addr">SETTHATHIRATH RD, CHANTHABOULY · VIENTIANE</p>
-    </section>
+      <section class="hero">
+        <img class="hero-bg" src="../assets/cafe/cafe-hero.webp" width="1200" height="675" fetchpriority="high" decoding="async" alt="Mekong Roast Cafe teak coffee bar in Vientiane" />
+        <h1 class="serif" id="venueTitle">Mekong Roast</h1>
+        <p id="ui-addr">SETTHATHIRATH RD, CHANTHABOULY · VIENTIANE</p>
+      </section>
 
-    <div class="quick-actions">
-      <button class="qbtn" id="copyWifiBtn" type="button">
-        <strong id="ui-wifi">WI-FI</strong>
-        <span class="sub">Mekong2026</span>
-      </button>
-      <a class="qbtn" href="https://maps.google.com/?q=Nam+Phou+Vientiane+Laos" target="_blank" rel="noopener">
-        <strong id="ui-map">MAPS</strong>
-        <span class="sub" id="ui-mapSub">Directions</span>
-      </a>
-      <a class="qbtn" id="directWaBtn" href="#" target="_blank" rel="noopener">
-        <strong>WHATSAPP</strong>
-        <span class="sub" id="ui-waSub">Order / Chat</span>
-      </a>
-    </div>
+      <nav class="quick-actions" id="quickActionsNav" aria-label="Quick venue actions">
+        <button class="qbtn" id="copyWifiBtn" type="button">
+          <strong data-i18n="wifi">WI-FI</strong>
+          <span class="sub" id="wifiDisplay">Mekong2026</span>
+        </button>
+        <a class="qbtn" id="mapsLink" href="https://maps.google.com/?q=Nam+Phou+Vientiane+Laos" target="_blank" rel="noopener noreferrer">
+          <strong data-i18n="map">MAPS</strong>
+          <span class="sub" data-i18n="mapSub">Directions</span>
+        </a>
+        <a class="qbtn" id="directWaBtn" href="#" target="_blank" rel="noopener noreferrer">
+          <strong>WHATSAPP</strong>
+          <span class="sub" data-i18n="waSub">Order / Chat</span>
+        </a>
+      </nav>
 
-    <div class="tabs" id="catTabs"></div>
-    <div class="menu-list" id="menuList"></div>
+      <div class="tabs" id="catTabs" role="group" aria-label="Menu categories"></div>
+      <div class="menu-list" id="menuList"></div>
+    </main>
 
-    <div class="studio-foot">
-      <span id="ui-credit">BUILT BY</span>
+    <footer class="studio-foot">
+      <span data-i18n="credit">BUILT BY</span>
       <a href="../index.html" id="creditLink">LAVEN</a> ·
-      <a id="wantThisWa" href="#" target="_blank" rel="noopener">COMMISSION THIS FOR YOUR CAFE</a>
-    </div>
+      <a id="wantThisWa" href="#" target="_blank" rel="noopener noreferrer" data-i18n="wantThis">COMMISSION THIS FOR YOUR CAFE</a>
+    </footer>
   </div>
 
-  <div class="tray" id="orderTray">
+  <div class="tray" id="orderTray" role="region" aria-label="Order summary bar">
     <div>
       <div class="tray-meta" id="trayCount">0 ITEMS</div>
       <div class="tray-total" id="trayTotal">0 LAK</div>
@@ -469,381 +432,24 @@
 
   <div class="modal-bg" id="staffModal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
     <div class="modal">
-      <h3 class="serif" id="mTitle">Order Summary</h3>
-      <p class="modal-sub" id="mSub">Show this screen to staff or send via WhatsApp.</p>
+      <h2 class="serif" id="mTitle" data-i18n="mTitle">Order Summary</h2>
+      <p class="modal-sub" data-i18n="mSub">Show this screen to staff or send via WhatsApp.</p>
       <div id="summaryRows"></div>
       <div class="summary-total">
-        <span id="mTotalLabel">Total</span>
+        <span data-i18n="mTotal">Total</span>
         <span id="modalTotal">0 LAK</span>
       </div>
-      <input type="text" class="note-input" id="orderNote" placeholder="Optional: Table # or note (e.g. less sweet)" />
+      <input type="text" class="note-input" id="orderNote" maxlength="120" placeholder="Optional: Table # or note (e.g. less sweet)" />
       <div class="modal-btns">
-        <a class="mbtn primary" id="modalWaLink" href="#" target="_blank" rel="noopener">Send via WhatsApp</a>
-        <button class="mbtn ghost" id="closeModalBtn" type="button">Close</button>
+        <a class="mbtn primary" id="modalWaLink" href="#" target="_blank" rel="noopener noreferrer" data-i18n="mSend">Send via WhatsApp</a>
+        <button class="mbtn ghost" id="closeModalBtn" type="button" data-i18n="mClose">Close</button>
       </div>
     </div>
   </div>
 
-  <div class="toast" id="toast" role="status" aria-live="polite">Wi-Fi password copied</div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="../config.js"></script>
-  <script>
-    const UI = {
-      en: {
-        back: "← Portfolio",
-        demoTag: "01 / CAFE QR MENU STUDY",
-        open: "DAILY · 07:30–19:00",
-        addr: "SETTHATHIRATH RD, CHANTHABOULY · VIENTIANE",
-        wifi: "WI-FI",
-        map: "MAPS",
-        mapSub: "Directions",
-        waSub: "Order / Chat",
-        showStaff: "Show Staff",
-        waBtn: "WhatsApp",
-        itemsLabel: "ITEMS",
-        copied: "WI-FI COPIED: MEKONG2026",
-        credit: "BUILT BY",
-        wantThis: "COMMISSION THIS FOR YOUR CAFE",
-        mTitle: "Order Summary",
-        mSub: "Show this screen to staff or send via WhatsApp.",
-        mTotal: "Total",
-        notePh: "Optional: Table # or note (e.g. less sweet)",
-        mSend: "Send via WhatsApp",
-        mClose: "Close",
-        cats: { all: "All", signature: "Signature", noncoffee: "Tea & Matcha", bakery: "Bakery" }
-      },
-      lo: {
-        back: "← ໜ້າຫຼັກ",
-        demoTag: "01 / ຕົວຢ່າງເມນູ QR ຮ້ານກາເຟ",
-        open: "ເປີດທຸກວັນ · 07:30–19:00",
-        addr: "ຖະໜົນເສດຖາທິລາດ, ຈັນທະບູລີ · ວຽງຈັນ",
-        wifi: "WI-FI",
-        map: "ແຜນທີ່",
-        mapSub: "ນຳທາງ",
-        waSub: "ສັ່ງ / ແຊັດ",
-        showStaff: "ໃຫ້ພະນັກງານ",
-        waBtn: "WHATSAPP",
-        itemsLabel: "ລາຍການ",
-        copied: "ຄັດລອກ WI-FI ແລ້ວ: MEKONG2026",
-        credit: "ສ້າງໂດຍ",
-        wantThis: "ຕ້ອງການເມນູແບບນີ້ໃຫ້ຮ້ານຂອງທ່ານ",
-        mTitle: "ລາຍການສັ່ງ",
-        mSub: "ສະແດງໜ້າຈໍນີ້ໃຫ້ພະນັກງານ ຫຼື ສົ່ງຜ່ານ WhatsApp.",
-        mTotal: "ລວມທັງໝົດ",
-        notePh: "ໝາຍເຫດ (ເຊັ່ນ: ໂຕະ 4, ຫວານໜ້ອຍ)",
-        mSend: "ສົ່ງຜ່ານ WhatsApp",
-        mClose: "ປິດ",
-        cats: { all: "ທັງໝົດ", signature: "ກາເຟແນະນຳ", noncoffee: "ຊາ & ມັດຊະ", bakery: "ເບເກີຣີ" }
-      },
-      th: {
-        back: "← หน้าหลัก",
-        demoTag: "01 / ตัวอย่างเมนู QR คาเฟ่",
-        open: "เปิดทุกวัน · 07:30–19:00",
-        addr: "ถนนเศรษฐาธิราช จันทบุรี · เวียงจันทน์",
-        wifi: "WI-FI",
-        map: "แผนที่",
-        mapSub: "นำทาง",
-        waSub: "สั่ง / แชต",
-        showStaff: "ให้พนักงาน",
-        waBtn: "WHATSAPP",
-        itemsLabel: "รายการ",
-        copied: "คัดลอก WI-FI แล้ว: MEKONG2026",
-        credit: "สร้างโดย",
-        wantThis: "สนใจเมนูแบบนี้สำหรับร้านของคุณ",
-        mTitle: "สรุปรายการสั่ง",
-        mSub: "แสดงหน้าจอนี้ให้พนักงาน หรือส่งผ่าน WhatsApp",
-        mTotal: "รวมทั้งหมด",
-        notePh: "หมายเหตุ (เช่น โต๊ะ 4, หวานน้อย)",
-        mSend: "ส่งผ่าน WhatsApp",
-        mClose: "ปิด",
-        cats: { all: "ทั้งหมด", signature: "ซิกเนเจอร์", noncoffee: "ชา & มัทฉะ", bakery: "เบเกอรี่" }
-      },
-      zh: {
-        back: "← 作品集",
-        demoTag: "01 / 咖啡馆多语言菜单演示",
-        open: "每日 · 07:30–19:00",
-        addr: "万象市 占塔布里区 赛塔提拉路",
-        wifi: "WI-FI",
-        map: "地图",
-        mapSub: "路线导航",
-        waSub: "在线点单",
-        showStaff: "出示店员",
-        waBtn: "WHATSAPP",
-        itemsLabel: "件商品",
-        copied: "已复制 WI-FI: MEKONG2026",
-        credit: "制作",
-        wantThis: "为您的店铺定制同款菜单",
-        mTitle: "点单明细",
-        mSub: "直接向店员出示，或通过 WhatsApp 发送。",
-        mTotal: "合计",
-        notePh: "备注（如：4号桌、少糖）",
-        mSend: "通过 WhatsApp 发送",
-        mClose: "关闭",
-        cats: { all: "全部", signature: "招牌咖啡", noncoffee: "茶与抹茶", bakery: "烘焙早午餐" }
-      }
-    };
-
-    const MENU = [
-      {
-        id: "bolaven-latte",
-        cat: "signature",
-        img: "../assets/cafe/bolaven-latte.webp",
-        price: 45000,
-        name: { en: "Bolaven Iced Latte", lo: "ລາເຕ້ເຢັນໂບລະເວນ", th: "ลาเต้เย็นโบลาเวน", zh: "波罗芬冰拿铁" },
-        desc: {
-          en: "Single-origin Bolaven Arabica double shot, cold milk.",
-          lo: "ກາເຟອາຣາບິກ້າໂບລະເວນ 2 ຊັອດ ປະສົມນົມສົດເຢັນ.",
-          th: "กาแฟอาราบิก้าโบลาเวน ดับเบิลช็อต นมสดเย็น",
-          zh: "老挝波罗芬高原单品浓缩配丝滑冰鲜奶。"
-        }
-      },
-      {
-        id: "coconut-espresso",
-        cat: "signature",
-        img: "../assets/cafe/coconut-espresso.webp",
-        price: 52000,
-        name: { en: "Coconut Espresso", lo: "ເອສເປຣສໂຊນ້ຳໝາກພ້າວ", th: "เอสเปรสโซมะพร้าวสด", zh: "万象椰青浓缩" },
-        desc: {
-          en: "Fresh young coconut water layered beneath dark Lao espresso.",
-          lo: "ນ້ຳໝາກພ້າວອ່ອນສົດ ທັອບດ້ວຍເອສເປຣສໂຊຄົ້ວເຂັ້ມ.",
-          th: "น้ำมะพร้าวอ่อนสด ท็อปด้วยเอสเปรสโซคั่วเข้ม",
-          zh: "新鲜嫩椰子水打底，淋上深烘浓缩咖啡。"
-        }
-      },
-      {
-        id: "lao-dirty",
-        cat: "signature",
-        img: "../assets/cafe/dirty-bolaven.webp",
-        price: 48000,
-        name: { en: "Dirty Bolaven", lo: "ເດີຕີ້ໂບລະເວນ", th: "เดอร์ตี้ โบลาเวน", zh: "波罗芬 Dirty" },
-        desc: {
-          en: "Chilled velvet milk under hot ristretto. Served without ice.",
-          lo: "ນົມເຢັນຈັດລາດດ້ວຍຊັອດກາເຟຮ້ອນເຂັ້ມຂຸ້ນ (ບໍ່ໃສ່ນ້ຳກ້ອນ).",
-          th: "นมเย็นจัด ราดด้วยช็อตเอสเปรสโซร้อน (ไม่ใส่น้ำแข็ง)",
-          zh: "冰镇鲜奶配热浓缩，不加冰。"
-        }
-      },
-      {
-        id: "uji-matcha",
-        cat: "noncoffee",
-        img: "../assets/cafe/uji-matcha.webp",
-        price: 55000,
-        name: { en: "Ceremonial Uji Matcha", lo: "ມັດຊະລາເຕ້ເຢັນ", th: "มัทฉะลาเต้เย็น", zh: "冰宇治抹茶拿铁" },
-        desc: {
-          en: "Stone-ground Japanese Uji matcha whisked with fresh or oat milk.",
-          lo: "ຜົງມັດຊະແທ້ຈາກຍີ່ປຸ່ນ ຕີສົດກັບນົມສົດ ຫຼື ນົມໂອ໊ດ.",
-          th: "มัทฉะแท้จากญี่ปุ่น ตีสดกับนมสดหรือนมโอ๊ต",
-          zh: "现刷日本宇治抹茶，可选鲜奶或燕麦奶。"
-        }
-      },
-      {
-        id: "passion-soda",
-        cat: "noncoffee",
-        img: "../assets/cafe/passion-soda.webp",
-        price: 38000,
-        name: { en: "Passionfruit Honey Fizz", lo: "ໝາກໜອດນ້ຳເຜິ້ງໂຊດາ", th: "เสาวรสน้ำผึ้งโซดา", zh: "百香果蜂蜜气泡水" },
-        desc: {
-          en: "Fresh passionfruit, forest honey, mint and sparkling soda.",
-          lo: "ໝາກໜອດສົດ, ນ້ຳເຜິ້ງປ່າ, ໃບສະລະແໜ່ ແລະ ໂຊດາ.",
-          th: "เสาวรสสด น้ำผึ้งป่า ใบสะระแหน่ และโซดา",
-          zh: "本地新鲜百香果配森林蜂蜜与气泡水。"
-        }
-      },
-      {
-        id: "butter-croissant",
-        cat: "bakery",
-        img: "../assets/cafe/butter-croissant.webp",
-        price: 42000,
-        name: { en: "French Butter Croissant", lo: "ຄຣົວຊອງເນີຍຝຣັ່ງ", th: "ครัวซองต์เนยฝรั่งเศส", zh: "法式黄油可颂" },
-        desc: {
-          en: "Baked every morning with French AOP butter.",
-          lo: "ອົບສົດໃໝ່ທຸກເຊົ້າ ຫອມເນີຍແທ້ຈາກຝຣັ່ງ.",
-          th: "อบสดใหม่ทุกเช้า หอมเนยแท้จากฝรั่งเศส",
-          zh: "每日清晨使用法国黄油现烤。"
-        }
-      },
-      {
-        id: "avo-sourdough",
-        cat: "bakery",
-        img: "../assets/cafe/avo-sourdough.webp",
-        price: 78000,
-        name: { en: "Avocado Sourdough", lo: "ເຂົ້າຈີ່ອາໂວກາໂດໄຂ່ດາວນ້ຳ", th: "ซาวโดว์อะโวคาโดไข่ลวก", zh: "牛油果水波蛋酸面包" },
-        desc: {
-          en: "Artisan sourdough, smashed Lao avocado, two poached eggs.",
-          lo: "ເຂົ້າຈີ່ຊາວໂດ, ອາໂວກາໂດສົດ ແລະ ໄຂ່ 2 ໜ່ວຍ.",
-          th: "ซาวโดว์โฮมเมด อะโวคาโดสด ไข่โพช 2 ฟอง",
-          zh: "手作酸面包配老挝牛油果与两颗水波蛋。"
-        }
-      }
-    ];
-
-    let lang = "en";
-    let activeCat = "all";
-    const cart = {};
-    const fmt = n => n.toLocaleString("en-US") + " LAK";
-
-    function renderTabs() {
-      const cats = UI[lang].cats;
-      const el = document.getElementById("catTabs");
-      el.innerHTML = Object.keys(cats).map(key =>
-        `<button type="button" class="tab ${activeCat === key ? "active" : ""}" data-cat="${key}">${cats[key]}</button>`
-      ).join("");
-      el.querySelectorAll(".tab").forEach(btn => {
-        btn.addEventListener("click", () => {
-          activeCat = btn.dataset.cat;
-          renderTabs();
-          renderMenu();
-        });
-      });
-    }
-
-    function renderMenu() {
-      const list = document.getElementById("menuList");
-      const items = activeCat === "all" ? MENU : MENU.filter(i => i.cat === activeCat);
-      const rate = (window.STUDIO_CONFIG && window.STUDIO_CONFIG.exchangeRateLakPerUsd) || 22500;
-      list.innerHTML = items.map(item => {
-        const q = cart[item.id] || 0;
-        const usd = (item.price / rate).toFixed(2);
-        return `
-          <article class="item">
-            <div class="item-photo">
-              <img src="${item.img}" width="420" height="420" loading="lazy" alt="${item.name.en}" />
-            </div>
-            <div class="item-content">
-              <div class="item-name">${item.name[lang]}</div>
-              <div class="item-desc">${item.desc[lang]}</div>
-              <div class="item-bottom">
-                <div class="price">${fmt(item.price)}<small>≈ $${usd}</small></div>
-                <div class="qty-ctrl">
-                  ${q > 0 ? `<button type="button" class="qty-btn" aria-label="Remove one ${item.name.en}" onclick="updateQty('${item.id}', -1)">−</button><span class="qty-num">${q}</span>` : ""}
-                  <button type="button" class="qty-btn add" aria-label="Add one ${item.name.en}" onclick="updateQty('${item.id}', 1)">+</button>
-                </div>
-              </div>
-            </div>
-          </article>`;
-      }).join("");
-    }
-
-    function updateQty(id, delta) {
-      cart[id] = Math.max(0, (cart[id] || 0) + delta);
-      if (cart[id] === 0) delete cart[id];
-      renderMenu();
-      renderTray();
-    }
-    window.updateQty = updateQty;
-
-    function buildOrderText() {
-      let total = 0;
-      const lines = ["Hello Mekong Roast! I'd like to order:"];
-      Object.entries(cart).forEach(([id, q]) => {
-        const item = MENU.find(m => m.id === id);
-        if (!item) return;
-        const sub = item.price * q;
-        total += sub;
-        lines.push(`- ${q}x ${item.name.en} (${item.name.lo}) — ${fmt(sub)}`);
-      });
-      const note = document.getElementById("orderNote").value.trim();
-      if (note) lines.push(`Note: ${note}`);
-      lines.push(`Total: ${fmt(total)}`);
-      return lines.join("\n");
-    }
-
-    function renderTray() {
-      const tray = document.getElementById("orderTray");
-      let count = 0, total = 0;
-      Object.entries(cart).forEach(([id, q]) => {
-        const item = MENU.find(m => m.id === id);
-        if (item) { count += q; total += item.price * q; }
-      });
-      tray.classList.toggle("show", count > 0);
-      document.getElementById("trayCount").textContent = `${count} ${UI[lang].itemsLabel}`;
-      document.getElementById("trayTotal").textContent = fmt(total);
-      document.getElementById("showStaffBtn").textContent = UI[lang].showStaff;
-      document.getElementById("waOrderBtn").textContent = UI[lang].waBtn;
-    }
-
-    function renderChrome() {
-      const u = UI[lang];
-      document.documentElement.lang = lang;
-      document.getElementById("ui-back").textContent = u.back;
-      document.getElementById("ui-demoTag").textContent = u.demoTag;
-      document.getElementById("ui-open").textContent = u.open;
-      document.getElementById("ui-addr").textContent = u.addr;
-      document.getElementById("ui-wifi").textContent = u.wifi;
-      document.getElementById("ui-map").textContent = u.map;
-      document.getElementById("ui-mapSub").textContent = u.mapSub;
-      document.getElementById("ui-waSub").textContent = u.waSub;
-      document.getElementById("ui-credit").textContent = u.credit;
-      document.getElementById("wantThisWa").textContent = u.wantThis;
-      document.getElementById("mTitle").textContent = u.mTitle;
-      document.getElementById("mSub").textContent = u.mSub;
-      document.getElementById("mTotalLabel").textContent = u.mTotal;
-      document.getElementById("orderNote").placeholder = u.notePh;
-      document.getElementById("modalWaLink").textContent = u.mSend;
-      document.getElementById("closeModalBtn").textContent = u.mClose;
-    }
-
-    document.querySelectorAll(".lang-pill").forEach(btn => {
-      btn.addEventListener("click", () => {
-        lang = btn.dataset.lang;
-        document.querySelectorAll(".lang-pill").forEach(b => b.classList.toggle("active", b === btn));
-        renderChrome();
-        renderTabs();
-        renderMenu();
-        renderTray();
-      });
-    });
-
-    function showToast(msg) {
-      const t = document.getElementById("toast");
-      t.textContent = msg;
-      t.classList.add("show");
-      setTimeout(() => t.classList.remove("show"), 2200);
-    }
-
-    document.getElementById("copyWifiBtn").addEventListener("click", () => {
-      if (navigator.clipboard) navigator.clipboard.writeText("Mekong2026").catch(() => {});
-      showToast(UI[lang].copied);
-    });
-
-    function refreshModalWa() {
-      document.getElementById("modalWaLink").href = window.buildWhatsAppLink(buildOrderText());
-    }
-    document.getElementById("orderNote").addEventListener("input", refreshModalWa);
-
-    document.getElementById("showStaffBtn").addEventListener("click", () => {
-      let total = 0;
-      const rows = Object.entries(cart).map(([id, q]) => {
-        const item = MENU.find(m => m.id === id);
-        const sub = item.price * q;
-        total += sub;
-        return `<div class="summary-row"><div><strong>${q}× ${item.name.en}</strong><br/><small style="color:#615850">${item.name.lo}</small></div><div style="white-space:nowrap">${fmt(sub)}</div></div>`;
-      }).join("");
-      document.getElementById("summaryRows").innerHTML = rows;
-      document.getElementById("modalTotal").textContent = fmt(total);
-      refreshModalWa();
-      document.getElementById("staffModal").classList.add("open");
-    });
-
-    document.getElementById("waOrderBtn").addEventListener("click", () => {
-      window.open(window.buildWhatsAppLink(buildOrderText()), "_blank", "noopener");
-    });
-    document.getElementById("closeModalBtn").addEventListener("click", () => {
-      document.getElementById("staffModal").classList.remove("open");
-    });
-    document.getElementById("staffModal").addEventListener("click", e => {
-      if (e.target.id === "staffModal") e.target.classList.remove("open");
-    });
-
-    const cfg = window.STUDIO_CONFIG || {};
-    document.getElementById("creditLink").textContent = (cfg.brandName || "Laven").toUpperCase();
-    document.getElementById("directWaBtn").href = window.buildWhatsAppLink("Hi Mekong Roast! I have a question about your menu.");
-    document.getElementById("wantThisWa").href = window.buildWhatsAppLink("Hi Laven! I saw your Mekong Roast QR Menu study and want one for my cafe.");
-
-    renderChrome();
-    renderTabs();
-    renderMenu();
-    renderTray();
-  </script>
+  <script type="module" src="../assets/js/cafe-menu-page.js"></script>
 </body>
 </html>

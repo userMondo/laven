@@ -3,18 +3,52 @@
 // ============================================================
 window.STUDIO_CONFIG = {
   brandName: "Laven",
-  brandTagline: "Digital Studio",
   ownerName: "Phetmeexay",
   city: "Vientiane, Laos",
   whatsappNumber: "8562056280572",
   phoneDisplay: "+856 20 5628 0572",
-  facebookUrl: "",       // Paste your Facebook Page URL once created (button auto-appears)
-  email: "",             // Paste your real email address (row auto-appears once set)
+  facebookUrl: "",       // Paste your https:// Facebook Page URL once created
+  email: "",             // Paste your real email address once ready
   exchangeRateLakPerUsd: 22500,
 };
 
-// Helper to build a pre-filled WhatsApp link
-window.buildWhatsAppLink = function (message) {
-  const num = (window.STUDIO_CONFIG.whatsappNumber || "").replace(/[^0-9]/g, "");
-  return `https://wa.me/${num}?text=${encodeURIComponent(message)}`;
+// Return a validated positive LAK/USD exchange rate
+window.getExchangeRate = function () {
+  const cfg = window.STUDIO_CONFIG || {};
+  const raw = Number(cfg.exchangeRateLakPerUsd);
+  return Number.isFinite(raw) && raw > 0 ? raw : 22500;
+};
+
+// Allow only safe http(s) URLs (prevents javascript: or data: injection)
+window.safeHttpUrl = function (rawUrl) {
+  if (typeof rawUrl !== "string" || !rawUrl.trim()) return "";
+  try {
+    const parsed = new URL(rawUrl.trim());
+    if (parsed.protocol === "https:" || parsed.protocol === "http:") {
+      return parsed.href;
+    }
+  } catch (_) {
+    return "";
+  }
+  return "";
+};
+
+// Build a pre-filled WhatsApp deep-link (optional client phoneNumber override)
+window.buildWhatsAppLink = function (message, phoneNumber) {
+  const cfg = window.STUDIO_CONFIG || {};
+  const overrideStr = (typeof phoneNumber === "string" || typeof phoneNumber === "number")
+    ? String(phoneNumber).trim()
+    : "";
+  const rawPhone = overrideStr || String(cfg.whatsappNumber || "");
+  const digits = rawPhone.replace(/[^0-9]/g, "");
+  if (!digits) return "#";
+  let text = Array.from(String(message == null ? "" : message)).slice(0, 1200).join("");
+  let encoded = encodeURIComponent(text);
+  while (encoded.length > 3500 && text.length > 0) {
+    const chars = Array.from(text);
+    const drop = Math.max(1, Math.ceil((encoded.length - 3500) / 9));
+    text = chars.slice(0, Math.max(0, chars.length - drop)).join("");
+    encoded = encodeURIComponent(text);
+  }
+  return `https://wa.me/${digits}?text=${encoded}`;
 };

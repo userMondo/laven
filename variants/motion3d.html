@@ -3,26 +3,34 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LAVEN — Scroll-Driven Cycles 3D Motion Graphics</title>
-  <meta name="description" content="Laven Digital Studio, Vientiane — Raytraced 3D motion graphics, 4-language QR menus, and direct WhatsApp booking websites built in 48 hours." />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';" />
+  <title>LAVEN — Digital Architecture &amp; Editorial Web Systems, Vientiane</title>
+  <meta name="description" content="Laven Digital Studio, Vientiane — Multilingual QR menus and direct WhatsApp booking websites built in 48 hours with zero monthly hosting fees." />
+  <link rel="preload" as="image" href="../assets/motion-seq/f01.webp" fetchpriority="high" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Lao:wght@400;500;600&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Lao:wght@400;500;600&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
+      --bar-h: 34px;
+      --header-h: 58px;
+      --chrome-h: calc(var(--bar-h) + var(--header-h));
       --obsidian: #080706;
-      --surface: #11100E;
       --alabaster: #F4F1EA;
+      --paper: #FAF8F4;
       --ink-dark: #121110;
       --muted: #938C82;
       --muted-light: #615A51;
       --brass: #D4B278;
+      --brass-dark: #8E6E47;
       --line: rgba(244, 241, 234, 0.14);
       --line-light: #D9D2C7;
       --ease: cubic-bezier(0.19, 1, 0.22, 1);
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; border-radius: 0; }
+    [hidden] { display: none !important; }
     html { scroll-behavior: smooth; background: var(--obsidian); }
     body {
       font-family: 'Space Grotesk', 'Noto Sans Lao', sans-serif;
@@ -36,9 +44,15 @@
     html[lang="lo"] .serif { font-family: 'Noto Sans Lao', sans-serif; font-weight: 500; letter-spacing: -0.01em; }
     html[lang="lo"] em { font-style: normal; color: var(--brass); }
 
-    /* Temporary Pitch Switcher Bar */
+    a:focus-visible, button:focus-visible {
+      outline: 2px solid var(--brass);
+      outline-offset: 2px;
+    }
+    .post-cinema a:focus-visible { outline-color: var(--ink-dark); }
+
+    /* Temporary Pitch Switcher Bar (remove & set --bar-h: 0px when promoting to root) */
     .pitch-bar {
-      position: fixed; top: 0; left: 0; right: 0; height: 34px; z-index: 95;
+      position: fixed; top: 0; left: 0; right: 0; height: var(--bar-h); z-index: 95;
       background: #000000; border-bottom: 1px solid #22201D;
       display: flex; align-items: center; justify-content: space-between; padding: 0 18px; gap: 14px;
     }
@@ -49,9 +63,9 @@
     .pitch-links a.active { border-bottom: 1px solid var(--brass); }
     .pitch-tag { color: #7C756C; white-space: nowrap; flex-shrink: 0; }
 
-    /* Main Solid Opaque Architectural Header */
+    /* Main Solid Architectural Header */
     header {
-      position: fixed; top: 34px; left: 0; right: 0; height: 58px; z-index: 80;
+      position: fixed; top: var(--bar-h); left: 0; right: 0; height: var(--header-h); z-index: 80;
       display: grid; grid-template-columns: 1fr auto; align-items: center;
       padding: 0 clamp(18px, 4vw, 56px);
       background: var(--obsidian);
@@ -62,12 +76,17 @@
       text-decoration: none; color: var(--alabaster);
     }
     .brand strong { font-size: 0.94rem; font-weight: 600; letter-spacing: 0.3em; }
-    .nav-r { display: flex; align-items: center; gap: 18px; }
+    .brand-loc { color: var(--muted); }
+    .nav-r { display: flex; align-items: center; gap: 16px; }
+    .lang-group { display: inline-flex; align-items: center; gap: 2px; flex-shrink: 0; }
     .lang-btn {
       background: none; border: none; color: var(--muted); cursor: pointer;
-      font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; letter-spacing: 0.14em; padding: 6px;
+      font-family: 'JetBrains Mono', 'Noto Sans Lao', monospace; font-size: 0.7rem; letter-spacing: 0.14em;
+      min-width: 40px; min-height: 40px; padding: 0 8px;
+      display: inline-grid; place-items: center;
+      white-space: nowrap; flex-shrink: 0;
     }
-    .lang-btn.active { color: var(--alabaster); border-bottom: 1px solid var(--brass); }
+    .lang-btn.active { color: var(--alabaster); text-decoration: underline; text-decoration-color: var(--brass); text-underline-offset: 6px; }
 
     .btn {
       display: inline-flex; align-items: center; justify-content: center;
@@ -81,31 +100,26 @@
     .btn:hover { background: var(--brass); border-color: var(--brass); color: #080706; }
     .btn.ghost { background: transparent; color: var(--alabaster); border-color: rgba(244,241,234,0.38); }
     .btn.ghost:hover { background: var(--alabaster); color: var(--obsidian); border-color: var(--alabaster); }
+    .btn.inv { background: transparent; color: var(--ink-dark); border-color: var(--ink-dark); }
+    .btn.inv:hover { background: var(--ink-dark); color: var(--alabaster); border-color: var(--ink-dark); }
     .btn.sm { min-height: 36px; padding: 0 14px; font-size: 0.68rem; }
 
-    /* ============================================================
-       APPLE-STYLE SPLIT ARCHITECTURAL STAGE:
-       TOP: 100% UNOBSTRUCTED, UNCROPPED RAYTRACED CYCLES 3D FILM
-       BOTTOM: SOLID OBSIDIAN KINETIC EDITORIAL MOTION CONSOLE
-       ============================================================ */
+    /* Split Architectural 3D Stage + Solid Kinetic Editorial Console */
     .cinema-track {
       position: relative;
       height: 500vh;
       background: var(--obsidian);
     }
-
     .cinema-sticky {
       position: sticky;
-      top: 92px;
-      height: calc(100svh - 92px);
+      top: var(--chrome-h);
+      height: calc(100svh - var(--chrome-h));
       width: 100%;
       display: grid;
       grid-template-rows: minmax(0, 1fr) auto;
       background: var(--obsidian);
       overflow: hidden;
     }
-
-    /* Upper Pure 3D Viewport — ZERO text overlays muddying the bright screens! */
     .stage-viewport {
       position: relative;
       width: 100%;
@@ -115,55 +129,37 @@
       display: grid;
       place-items: center;
     }
-    #cyclesCanvas {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
+    #cyclesCanvas { width: 100%; height: 100%; display: block; }
     .stage-corner-l, .stage-corner-r {
-      position: absolute;
-      top: 14px;
-      z-index: 4;
-      pointer-events: none;
-      background: rgba(8, 7, 6, 0.72);
-      padding: 4px 10px;
+      position: absolute; top: 14px; z-index: 4; pointer-events: none;
+      background: rgba(8, 7, 6, 0.72); padding: 4px 10px;
       border: 1px solid rgba(244, 241, 234, 0.14);
     }
     .stage-corner-l { left: clamp(18px, 4vw, 56px); color: var(--brass); }
     .stage-corner-r { right: clamp(18px, 4vw, 56px); color: rgba(244, 241, 234, 0.68); }
 
-    /* Lower Solid Obsidian Kinetic Motion Graphics Deck */
     .mg-deck {
       position: relative;
       background: var(--obsidian);
       border-top: 1px solid var(--line);
-      padding: clamp(18px, 2.6vh, 30px) clamp(18px, 4vw, 56px) clamp(16px, 2.2vh, 26px);
+      padding: clamp(16px, 2.4vh, 28px) clamp(18px, 4vw, 56px) clamp(16px, 2vh, 24px);
       display: grid;
       grid-template-columns: 1fr auto;
       gap: 24px;
       align-items: center;
     }
     .prog-line {
-      position: absolute;
-      top: -1px;
-      left: 0;
-      height: 2px;
-      width: 100%;
-      background: var(--brass);
-      transform-origin: left center;
-      transform: scaleX(0);
+      position: absolute; top: -1px; left: 0; height: 2px; width: 100%;
+      background: var(--brass); transform-origin: left center; transform: scaleX(0);
     }
 
+    /* CSS Grid stacking prevents absolute-positioning overflow across EN & Lao */
     .beats-wrap {
-      position: relative;
-      min-height: 152px;
-      display: flex;
+      display: grid;
       align-items: center;
     }
     .beat {
-      position: absolute;
-      left: 0;
-      right: 0;
+      grid-area: 1 / 1;
       opacity: 0;
       visibility: hidden;
       transform: translateY(14px);
@@ -179,7 +175,7 @@
     }
     .beat-kicker { color: var(--brass); margin-bottom: 6px; }
     .beat h1, .beat h2 {
-      font-size: clamp(1.9rem, 3.8vw, 3.4rem);
+      font-size: clamp(1.85rem, 3.6vw, 3.3rem);
       line-height: 0.98;
       color: var(--alabaster);
     }
@@ -188,85 +184,52 @@
       margin-top: 10px;
       max-width: 560px;
       font-size: 0.88rem;
-      color: rgba(244, 241, 234, 0.74);
+      color: rgba(244, 241, 234, 0.76);
       line-height: 1.5;
     }
 
     .deck-right {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 16px;
+      display: flex; flex-direction: column; align-items: flex-end; gap: 14px;
       border-left: 1px solid var(--line);
       padding-left: clamp(18px, 3vw, 36px);
     }
-    .timeline-steps {
-      display: flex;
-      gap: 10px;
-      align-items: center;
-    }
+    .timeline-steps { display: flex; gap: 6px; align-items: center; }
     .tl-step {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: none;
-      border: none;
-      border-bottom: 2px solid transparent;
-      color: rgba(244, 241, 234, 0.34);
-      padding: 4px 2px;
-      font-family: inherit;
-      font-size: inherit;
-      letter-spacing: inherit;
-      cursor: pointer;
-      transition: color 0.25s ease, border-color 0.25s ease;
+      display: inline-grid; place-items: center;
+      min-width: 36px; min-height: 36px; padding: 0 4px;
+      background: none; border: none; border-bottom: 2px solid transparent;
+      color: rgba(244, 241, 234, 0.38); font-family: inherit; font-size: inherit; letter-spacing: inherit;
+      cursor: pointer; transition: color 0.25s ease, border-color 0.25s ease;
     }
-    .tl-step:hover { color: rgba(244, 241, 234, 0.8); }
+    .tl-step:hover { color: rgba(244, 241, 234, 0.85); }
     .tl-step.active { color: var(--alabaster); border-bottom-color: var(--brass); }
-    .deck-actions {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      justify-content: flex-end;
-    }
-    .scroll-hint {
-      color: rgba(244, 241, 234, 0.48);
-    }
+    .deck-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+    .scroll-hint { color: rgba(244, 241, 234, 0.5); }
 
-    /* ============================================================
-       POST-CINEMA ARCHITECTURAL MOSAIC & FEE SCHEDULE
-       ============================================================ */
+    /* Post-Cinema Live Studies & Fee Schedule */
     .post-cinema {
-      position: relative;
-      z-index: 20;
-      background: var(--alabaster);
-      color: var(--ink-dark);
+      position: relative; z-index: 20;
+      background: var(--alabaster); color: var(--ink-dark);
       border-top: 1px solid var(--brass);
     }
     .sec {
       padding: clamp(64px, 9vw, 120px) clamp(18px, 4vw, 56px);
+      scroll-margin-top: var(--chrome-h);
     }
     .sec-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      flex-wrap: wrap;
-      gap: 20px;
-      margin-bottom: 44px;
+      display: flex; justify-content: space-between; align-items: flex-end;
+      flex-wrap: wrap; gap: 20px; margin-bottom: 44px;
     }
     .sec-head h2 { font-size: clamp(2.4rem, 5vw, 4.2rem); line-height: 0.96; margin-top: 8px; }
+    .muted-light { color: var(--muted-light); }
 
     .studies-grid {
-      display: grid;
-      grid-template-columns: repeat(12, 1fr);
-      border-top: 1px solid var(--ink-dark);
-      border-bottom: 1px solid var(--ink-dark);
+      display: grid; grid-template-columns: repeat(12, 1fr);
+      border-top: 1px solid var(--ink-dark); border-bottom: 1px solid var(--ink-dark);
     }
     .study {
-      text-decoration: none;
-      color: inherit;
-      display: flex;
-      flex-direction: column;
-      padding: clamp(22px, 3vw, 40px) 0;
+      text-decoration: none; color: inherit;
+      display: flex; flex-direction: column; padding: clamp(22px, 3vw, 40px) 0;
     }
     .study-1 { grid-column: 1 / span 7; border-right: 1px solid var(--line-light); padding-right: clamp(20px, 3vw, 40px); }
     .study-2 { grid-column: 8 / span 5; padding-left: clamp(20px, 3vw, 40px); }
@@ -279,70 +242,60 @@
     .study p { font-size: 0.9rem; color: var(--muted-light); margin-top: 8px; max-width: 420px; }
     .study-go {
       margin-top: 18px; width: fit-content;
-      border-bottom: 1px solid var(--ink-dark); padding-bottom: 3px;
-      color: var(--ink-dark);
+      border-bottom: 1px solid var(--ink-dark); padding-bottom: 3px; color: var(--ink-dark);
     }
 
     .fees-wrap {
       padding: 0 clamp(18px, 4vw, 56px) clamp(64px, 9vw, 112px);
+      scroll-margin-top: var(--chrome-h);
     }
     .fees-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      display: grid; grid-template-columns: repeat(3, 1fr);
       border: 1px solid var(--ink-dark);
     }
     .fee {
       padding: clamp(26px, 3.5vw, 44px);
       border-right: 1px solid var(--line-light);
-      background: #FAF8F4;
+      background: var(--paper);
       display: flex; flex-direction: column; justify-content: space-between; gap: 24px;
     }
     .fee:last-child { border-right: none; }
     .fee.dark { background: var(--obsidian); color: var(--alabaster); border-color: var(--obsidian); }
-    .fee.dark .fee-sub, .fee.dark .fee-ul li { color: rgba(244, 241, 234, 0.72); border-top-color: #262320; }
+    .fee.dark .fee-sub, .fee.dark .fee-ul li { color: rgba(244, 241, 234, 0.74); border-top-color: #262320; }
+    .fee-tier { color: var(--brass-dark); }
+    .fee.dark .fee-tier { color: var(--brass); }
     .fee h3 { font-size: clamp(1.7rem, 2.6vw, 2.2rem); line-height: 1.05; margin-top: 8px; }
     .fee-val { font-size: 1.55rem; font-weight: 600; margin-top: 18px; }
     .fee-sub { font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted-light); margin-top: 4px; }
     .fee-ul { list-style: none; margin-top: 14px; }
     .fee-ul li { padding: 11px 0; border-top: 1px solid var(--line-light); font-size: 0.86rem; color: var(--muted-light); }
-    .btn-inv {
-      display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 20px;
-      border: 1px solid var(--ink-dark); background: transparent; color: var(--ink-dark);
-      text-decoration: none; font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase;
-      transition: background 0.2s ease, color 0.2s ease;
-    }
-    .btn-inv:hover { background: var(--ink-dark); color: var(--alabaster); }
 
     footer {
-      background: var(--obsidian);
-      color: var(--alabaster);
+      background: var(--obsidian); color: var(--alabaster);
       padding: 56px clamp(18px, 4vw, 56px) 36px;
       display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 24px;
     }
+    .foot-kicker { color: var(--brass); margin-bottom: 10px; }
     footer h2 { font-size: clamp(2.2rem, 4.6vw, 3.8rem); line-height: 0.96; }
+    .foot-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 
     @media (max-width: 900px) {
       .pitch-tag, .brand-loc, .stage-corner-r { display: none; }
       .pitch-bar { padding: 0 12px; }
       .pitch-links { gap: 10px; font-size: 0.62rem; letter-spacing: 0.08em; }
       .pitch-links .full-lbl { display: none; }
-      .cinema-sticky { grid-template-rows: 54% 46%; }
+      .cinema-sticky { grid-template-rows: minmax(200px, 1fr) auto; }
       .mg-deck {
         grid-template-columns: 1fr;
         gap: 12px;
-        align-content: center;
-        padding: 16px 18px 14px;
+        padding: 14px 18px 14px;
       }
-      .beats-wrap { min-height: 126px; align-items: center; }
-      .beat h1, .beat h2 { font-size: clamp(1.55rem, 6.8vw, 2.15rem); }
-      .beat p { font-size: 0.82rem; margin-top: 8px; }
+      .beat h1, .beat h2 { font-size: clamp(1.5rem, 6.4vw, 2.1rem); }
+      .beat p { font-size: 0.82rem; margin-top: 6px; }
       .deck-right {
-        border-left: none;
-        border-top: 1px solid var(--line);
-        padding-left: 0;
-        padding-top: 12px;
-        align-items: stretch;
-        gap: 10px;
+        border-left: none; border-top: 1px solid var(--line);
+        padding-left: 0; padding-top: 10px;
+        align-items: stretch; gap: 10px;
       }
       .timeline-steps { justify-content: space-between; }
       .deck-actions { justify-content: stretch; }
@@ -355,10 +308,15 @@
       .fee { border-right: none; border-bottom: 1px solid var(--line-light); }
       .fee:last-child { border-bottom: none; }
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+    }
   </style>
 </head>
 <body>
-  <div class="pitch-bar mono">
+  <nav class="pitch-bar mono" aria-label="Design variant switcher">
     <div class="pitch-links">
       <a href="index.html">← ALL</a>
       <a href="monolith.html">A<span class="full-lbl"> · MONOLITH</span></a>
@@ -367,318 +325,175 @@
       <a href="atelier.html">D<span class="full-lbl"> · ATELIER</span></a>
       <a href="motion3d.html" class="active">E · 3D<span class="full-lbl"> MOTION</span></a>
     </div>
-    <span class="pitch-tag">CYCLES + GLSL</span>
-  </div>
+    <span class="pitch-tag">PREVIEW MODE</span>
+  </nav>
 
   <header>
     <a class="brand" href="#top">
-      <strong>LAVEN</strong>
-      <span class="mono brand-loc" style="color:var(--muted);">VIENTIANE · LAOS</span>
+      <strong data-brand-name>LAVEN</strong>
+      <span class="mono brand-loc" data-i18n="loc">VIENTIANE · LAOS</span>
     </a>
     <div class="nav-r">
-      <div>
-        <button type="button" class="lang-btn active" data-lang="en">EN</button>
-        <button type="button" class="lang-btn" data-lang="lo">ລາວ</button>
+      <div class="lang-group" id="langGroup" role="group" aria-label="Language switcher">
+        <button type="button" class="lang-btn active" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" class="lang-btn" data-lang="lo" aria-pressed="false">ລາວ</button>
       </div>
-      <a id="nav-wa" href="#" target="_blank" rel="noopener" class="btn sm" data-i18n="inquire">Inquire</a>
+      <a id="nav-wa" href="#" target="_blank" rel="noopener noreferrer" class="btn sm" data-i18n="inquire">Inquire</a>
     </div>
   </header>
 
-  <!-- SCROLL-DRIVEN RAYTRACED CYCLES 3D MOTION GRAPHICS STAGE -->
-  <section class="cinema-track" id="top">
-    <div class="cinema-sticky">
-      <!-- PURE UNOBSTRUCTED 3D STAGE (ZERO TEXT COLLISIONS!) -->
-      <div class="stage-viewport">
-        <canvas id="cyclesCanvas" width="1280" height="720"></canvas>
-        <span class="stage-corner-l mono" id="hudFrame">01 / 04 · MONOLITH</span>
-        <span class="stage-corner-r mono" id="hudLoad">CYCLES RAYTRACED · 64 FRAMES</span>
-      </div>
-
-      <!-- SOLID OBSIDIAN KINETIC EDITORIAL MOTION CONSOLE -->
-      <div class="mg-deck">
-        <div class="prog-line" id="progLine"></div>
-
-        <div class="beats-wrap">
-          <div class="beat active" data-beat="0">
-            <div class="mono beat-kicker" data-i18n="b1k">DIGITAL ARCHITECTURE · VIENTIANE</div>
-            <h1 class="serif" data-i18n-html="b1h">Websites crafted like <em>luxury</em> objects.</h1>
-            <p data-i18n="b1p">Multilingual QR menus and direct WhatsApp reservation platforms delivered in 48 hours. Zero monthly fees.</p>
-          </div>
-
-          <div class="beat" data-beat="1">
-            <div class="mono beat-kicker" data-i18n="b2k">02 / KINETIC SYSTEM ARCHITECTURE</div>
-            <h2 class="serif" data-i18n-html="b2h">Table QR plaque to <em>4-language</em> ordering.</h2>
-            <p data-i18n="b2p">Tourists scan once on your table, switch instantly between English, Lao, Thai, and Chinese, and order straight to your staff or WhatsApp.</p>
-          </div>
-
-          <div class="beat" data-beat="2">
-            <div class="mono beat-kicker" data-i18n="b3k">03 / DIRECT RESERVATIONS</div>
-            <h2 class="serif" data-i18n-html="b3h">Keep the <em>15–20%</em> booking commission.</h2>
-            <p data-i18n="b3p">Convert Google Maps visitors straight into pre-filled WhatsApp room, clinic, or spa bookings with instant LAK and USD pricing.</p>
-          </div>
-
-          <div class="beat" data-beat="3">
-            <div class="mono beat-kicker" data-i18n="b4k">04 / ZERO UPFRONT RISK</div>
-            <h2 class="serif" data-i18n-html="b4h">Test your live preview in <em>24 hours</em>.</h2>
-            <p data-i18n="b4p">Pay 50% via BCEL One or USDT only after you approve your working mobile preview. Scroll down to try both live studies.</p>
-          </div>
+  <main>
+    <section class="cinema-track" id="top">
+      <div class="cinema-sticky">
+        <div class="stage-viewport">
+          <canvas id="cyclesCanvas" width="1280" height="720" role="img" aria-label="Interactive 3D showcase of Laven QR menu plaque, cafe menu display, and boutique villa booking display"></canvas>
+          <span class="stage-corner-l mono" id="hudFrame">01 / 04 · MONOLITH</span>
+          <span class="stage-corner-r mono" data-i18n="stageBadge">VIENTIANE · 48H DELIVERY</span>
         </div>
 
-        <div class="deck-right">
-          <div class="timeline-steps mono" role="group" aria-label="Jump to sequence chapter">
-            <button type="button" class="tl-step active" data-jump="0.00">01</button>
-            <button type="button" class="tl-step" data-jump="0.34">02</button>
-            <button type="button" class="tl-step" data-jump="0.64">03</button>
-            <button type="button" class="tl-step" data-jump="0.92">04</button>
+        <div class="mg-deck">
+          <div class="prog-line" id="progLine" aria-hidden="true"></div>
+
+          <div class="beats-wrap">
+            <div class="beat active">
+              <div class="mono beat-kicker" data-i18n="b1k">DIGITAL ARCHITECTURE · VIENTIANE</div>
+              <h1 class="serif" data-i18n-em="b1h">Websites crafted like <em>luxury</em> objects.</h1>
+              <p data-i18n="b1p">Multilingual QR menus and direct WhatsApp reservation platforms delivered in 48 hours. Zero monthly fees.</p>
+            </div>
+
+            <div class="beat">
+              <div class="mono beat-kicker" data-i18n="b2k">02 / MULTILINGUAL MENU SYSTEM</div>
+              <h2 class="serif" data-i18n-em="b2h">Table QR plaque to <em>4-language</em> ordering.</h2>
+              <p data-i18n="b2p">Tourists scan once on your table, switch instantly between English, Lao, Thai, and Chinese, and order straight to your staff or WhatsApp.</p>
+            </div>
+
+            <div class="beat">
+              <div class="mono beat-kicker" data-i18n="b3k">03 / DIRECT RESERVATIONS</div>
+              <h2 class="serif" data-i18n-em="b3h">Keep the <em>15–20%</em> booking commission.</h2>
+              <p data-i18n="b3p">Convert Google Maps visitors straight into pre-filled WhatsApp room, clinic, or spa bookings with instant LAK and USD pricing.</p>
+            </div>
+
+            <div class="beat">
+              <div class="mono beat-kicker" data-i18n="b4k">04 / ZERO UPFRONT RISK</div>
+              <h2 class="serif" data-i18n-em="b4h">Test your live preview in <em>24 hours</em>.</h2>
+              <p data-i18n="b4p">Pay 50% via BCEL One or USDT only after you approve your working mobile preview. Scroll down to try both live studies.</p>
+            </div>
           </div>
-          <div class="deck-actions">
-            <a id="hero-wa" href="#" target="_blank" rel="noopener" class="btn" data-i18n="cta1">Request 24h Preview</a>
-            <a href="#studies" class="btn ghost" data-i18n="cta2">Live Studies ↓</a>
+
+          <div class="deck-right">
+            <div class="timeline-steps mono" id="chapterGroup" role="group" aria-label="Jump to showcase chapter">
+              <button type="button" class="tl-step active" aria-current="step">01</button>
+              <button type="button" class="tl-step" aria-current="false">02</button>
+              <button type="button" class="tl-step" aria-current="false">03</button>
+              <button type="button" class="tl-step" aria-current="false">04</button>
+            </div>
+            <div class="deck-actions">
+              <a id="hero-wa" href="#" target="_blank" rel="noopener noreferrer" class="btn" data-i18n="cta1">Request 24h Preview</a>
+              <a href="#studies" class="btn ghost" data-i18n="cta2">Live Studies ↓</a>
+            </div>
+            <div class="mono scroll-hint" data-i18n="scrollCue">SCROLL TO EXPLORE ↓</div>
           </div>
-          <div class="mono scroll-hint" data-i18n="scrollCue">SCROLL TO SCRUB 3D SEQUENCE ↓</div>
         </div>
       </div>
+    </section>
+
+    <div class="post-cinema">
+      <section class="sec" id="studies">
+        <div class="sec-head">
+          <div>
+            <div class="mono muted-light" data-i18n="stKicker">INTERACTIVE LIVE STUDIES</div>
+            <h2 class="serif" data-i18n="stTitle">Tap to test on your phone.</h2>
+          </div>
+          <span class="mono muted-light" data-i18n="zeroFees">ZERO MONTHLY HOSTING FEES</span>
+        </div>
+
+        <div class="studies-grid">
+          <a class="study study-1" href="../demos/cafe-menu.html">
+            <div class="study-img">
+              <img src="../assets/cafe/cafe-hero.webp" width="1200" height="675" loading="lazy" decoding="async" alt="Mekong Roast Cafe interior" />
+            </div>
+            <div class="study-meta mono"><span>01 · EN / ລາວ / ไทย / 中文</span><span data-i18n="s1Tag">QR MENU</span></div>
+            <h3 class="serif">Mekong Roast</h3>
+            <p data-i18n="s1p">Four-language specialty cafe menu with live order tray, staff-view summary modal, and one-tap Wi-Fi copy.</p>
+            <span class="study-go mono" data-i18n="openDemo">OPEN LIVE STUDY ↗</span>
+          </a>
+
+          <a class="study study-2" href="../demos/boutique-stay.html">
+            <div class="study-img">
+              <img src="../assets/stay/villa-hero.webp" width="1200" height="675" loading="lazy" decoding="async" alt="Chanthabouly Garden Villa" />
+            </div>
+            <div class="study-meta mono"><span>02 · EN / ລາວ / 中文</span><span data-i18n="s2Tag">DIRECT BOOKING</span></div>
+            <h3 class="serif">Chanthabouly Villa</h3>
+            <p data-i18n="s2p">Direct WhatsApp room &amp; transfer reservations with automatic night and airport transfer totals in USD + LAK.</p>
+            <span class="study-go mono" data-i18n="openDemo">OPEN LIVE STUDY ↗</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="fees-wrap" id="fees">
+        <div class="fees-grid">
+          <div class="fee">
+            <div>
+              <div class="mono fee-tier" data-i18n="ed1">EDITION I</div>
+              <h3 class="serif" data-i18n="f1">Digital QR Menu</h3>
+              <div class="fee-val">1,200,000 LAK</div>
+              <div class="fee-sub" data-i18n="f1Sub">≈ $55 USD · 24 HOURS</div>
+              <ul class="fee-ul">
+                <li data-i18n="f1a">Bilingual mobile menu (EN + Lao)</li>
+                <li data-i18n="f1b">WhatsApp, Call &amp; Google Maps links</li>
+                <li data-i18n="f1c">Print-ready A6 QR table cards</li>
+              </ul>
+            </div>
+            <a class="btn inv pkg-wa" data-pkg-en="Digital QR Menu (1.2M LAK)" data-pkg-lo="ເມນູ QR ດິຈິຕອນ (1,200,000 LAK)" href="#" target="_blank" rel="noopener noreferrer" data-i18n="fCta">Request Preview ↗</a>
+          </div>
+
+          <div class="fee dark">
+            <div>
+              <div class="mono fee-tier" data-i18n="ed2">EDITION II · SIGNATURE</div>
+              <h3 class="serif" data-i18n="f2">Full Multilingual Site</h3>
+              <div class="fee-val">2,000,000 LAK</div>
+              <div class="fee-sub" data-i18n="f2Sub">≈ $90 USD · 48 HOURS</div>
+              <ul class="fee-ul">
+                <li data-i18n="f2a">Up to 4 languages (EN · ລາວ · ไทย · 中文)</li>
+                <li data-i18n="f2b">Live order tray or WhatsApp reservations</li>
+                <li data-i18n="f2c">QR table kit + 30 days free updates</li>
+              </ul>
+            </div>
+            <a class="btn pkg-wa" data-pkg-en="Full Multilingual Site (2.0M LAK)" data-pkg-lo="ເວັບໄຊຫຼາຍພາສາ (2,000,000 LAK)" href="#" target="_blank" rel="noopener noreferrer" data-i18n="fCta">Request Preview ↗</a>
+          </div>
+
+          <div class="fee">
+            <div>
+              <div class="mono fee-tier" data-i18n="ed3">EDITION III</div>
+              <h3 class="serif" data-i18n="f3">Bespoke Systems</h3>
+              <div class="fee-val">800,000+ LAK</div>
+              <div class="fee-sub" data-i18n="f3Sub">≈ $35+ USD · FAST TURNAROUND</div>
+              <ul class="fee-ul">
+                <li data-i18n="f3a">Excel / Sheets invoicing &amp; inventory</li>
+                <li data-i18n="f3b">Existing site speed &amp; luxury redesigns</li>
+                <li data-i18n="f3c">Settled via BCEL One or USDT</li>
+              </ul>
+            </div>
+            <a class="btn inv pkg-wa" data-pkg-en="Bespoke System (800k+ LAK)" data-pkg-lo="ງານລະບົບພິເສດ (800,000+ LAK)" href="#" target="_blank" rel="noopener noreferrer" data-i18n="fCta2">Discuss Scope ↗</a>
+          </div>
+        </div>
+      </section>
     </div>
-  </section>
+  </main>
 
-  <!-- POST-CINEMA LIVE STUDIES & ONE-TIME FEES -->
-  <div class="post-cinema">
-    <section class="sec" id="studies">
-      <div class="sec-head">
-        <div>
-          <div class="mono" style="color:var(--muted-light);" data-i18n="stKicker">INTERACTIVE LIVE STUDIES</div>
-          <h2 class="serif" data-i18n="stTitle">Tap to test on your phone.</h2>
-        </div>
-        <span class="mono" style="color:var(--muted-light);">ZERO MONTHLY HOSTING FEES</span>
-      </div>
-
-      <div class="studies-grid">
-        <a class="study study-1" href="../demos/cafe-menu.html">
-          <div class="study-img"><img src="../assets/cafe/cafe-hero.webp" alt="Mekong Roast Cafe interior" /></div>
-          <div class="study-meta mono"><span>01 · EN / ລາວ / ไทย / 中文</span><span>QR MENU</span></div>
-          <h3 class="serif">Mekong Roast</h3>
-          <p data-i18n="s1p">Four-language specialty cafe menu with live order tray, staff-view summary modal, and one-tap Wi-Fi copy.</p>
-          <span class="study-go mono" data-i18n="openDemo">OPEN LIVE STUDY ↗</span>
-        </a>
-
-        <a class="study study-2" href="../demos/boutique-stay.html">
-          <div class="study-img"><img src="../assets/stay/villa-hero.webp" alt="Chanthabouly Garden Villa" /></div>
-          <div class="study-meta mono"><span>02 · EN / ລາວ / 中文</span><span>DIRECT BOOKING</span></div>
-          <h3 class="serif">Chanthabouly Villa</h3>
-          <p data-i18n="s2p">Direct WhatsApp room &amp; transfer reservations with automatic night and airport transfer totals in USD + LAK.</p>
-          <span class="study-go mono" data-i18n="openDemo">OPEN LIVE STUDY ↗</span>
-        </a>
-      </div>
-    </section>
-
-    <section class="fees-wrap" id="fees">
-      <div class="fees-grid">
-        <div class="fee">
-          <div>
-            <div class="mono" style="color:#8D6E48;">EDITION I</div>
-            <h3 class="serif" data-i18n="f1">Digital QR Menu</h3>
-            <div class="fee-val">1,200,000 LAK</div>
-            <div class="fee-sub">≈ $55 USD · 24 HOURS</div>
-            <ul class="fee-ul">
-              <li data-i18n="f1a">Bilingual mobile menu (EN + Lao)</li>
-              <li data-i18n="f1b">WhatsApp, Call &amp; Google Maps links</li>
-              <li data-i18n="f1c">Print-ready A6 QR table cards</li>
-            </ul>
-          </div>
-          <a class="btn-inv pkg-wa" data-pkg="Digital QR Menu (1.2M LAK)" href="#" target="_blank" rel="noopener" data-i18n="fCta">Request Preview ↗</a>
-        </div>
-
-        <div class="fee dark">
-          <div>
-            <div class="mono" style="color:var(--brass);">EDITION II · SIGNATURE</div>
-            <h3 class="serif" data-i18n="f2">Full Multilingual Site</h3>
-            <div class="fee-val">2,000,000 LAK</div>
-            <div class="fee-sub">≈ $90 USD · 48 HOURS</div>
-            <ul class="fee-ul">
-              <li data-i18n="f2a">Up to 4 languages (EN · ລາວ · ไทย · 中文)</li>
-              <li data-i18n="f2b">Live order tray or WhatsApp reservations</li>
-              <li data-i18n="f2c">QR table kit + 30 days free updates</li>
-            </ul>
-          </div>
-          <a class="btn pkg-wa" data-pkg="Full Multilingual Site (2.0M LAK)" href="#" target="_blank" rel="noopener" data-i18n="fCta">Request Preview ↗</a>
-        </div>
-
-        <div class="fee">
-          <div>
-            <div class="mono" style="color:#8D6E48;">EDITION III</div>
-            <h3 class="serif" data-i18n="f3">Bespoke Systems</h3>
-            <div class="fee-val">800,000+ LAK</div>
-            <div class="fee-sub">≈ $35+ USD · FAST TURNAROUND</div>
-            <ul class="fee-ul">
-              <li data-i18n="f3a">Excel / Sheets invoicing &amp; inventory</li>
-              <li data-i18n="f3b">Existing site speed &amp; luxury redesigns</li>
-              <li data-i18n="f3c">Settled via BCEL One or USDT</li>
-            </ul>
-          </div>
-          <a class="btn-inv pkg-wa" data-pkg="Bespoke System (800k+ LAK)" href="#" target="_blank" rel="noopener" data-i18n="fCta2">Discuss Scope ↗</a>
-        </div>
-      </div>
-    </section>
-
-    <footer>
-      <div>
-        <div class="mono" style="color:var(--brass);margin-bottom:10px;">LAVEN STUDIO · PHETMEEXAY · VIENTIANE</div>
-        <h2 class="serif" data-i18n="footH2">See your business live in 24 hours.</h2>
-      </div>
-      <a id="foot-wa" href="#" target="_blank" rel="noopener" class="btn">WhatsApp · +856 20 5628 0572 ↗</a>
-    </footer>
-  </div>
+  <footer>
+    <div>
+      <div class="mono foot-kicker" id="footerColophon">LAVEN STUDIO · PHETMEEXAY · VIENTIANE, LAOS</div>
+      <h2 class="serif" data-i18n="footH2">See your business live in 24 hours.</h2>
+    </div>
+    <div class="foot-actions">
+      <a id="foot-wa" href="#" target="_blank" rel="noopener noreferrer" class="btn">WhatsApp · +856 20 5628 0572 ↗</a>
+      <a id="foot-fb" href="#" target="_blank" rel="noopener noreferrer" class="btn ghost" hidden data-i18n="footFb">Facebook ↗</a>
+      <a id="foot-email" href="#" class="btn ghost" hidden></a>
+    </div>
+  </footer>
 
   <script src="../config.js"></script>
-  <script type="module">
-    import { createCyclesWebGLStage } from '../assets/js/laven-motion-gl.js';
-
-    const TOTAL_FRAMES = 64;
-    const canvas = document.getElementById('cyclesCanvas');
-    const stageEl = document.querySelector('.stage-viewport');
-    const track = document.querySelector('.cinema-track');
-    const progLine = document.getElementById('progLine');
-    const hudFrame = document.getElementById('hudFrame');
-    const hudLoad = document.getElementById('hudLoad');
-    const beats = Array.from(document.querySelectorAll('.beat'));
-    const tlSteps = Array.from(document.querySelectorAll('.tl-step'));
-
-    const BEAT_LABELS = [
-      '01 / 04 · MONOLITH',
-      '02 / 04 · KINETIC EXPLODE',
-      '03 / 04 · DIRECT BOOKING',
-      '04 / 04 · STUDIO LOCKUP'
-    ];
-
-    let targetProgress = 0;
-    let currentProgress = 0;
-    let prevProgress = 0;
-
-    const stage = createCyclesWebGLStage(canvas, stageEl, {
-      totalFrames: TOTAL_FRAMES,
-      frameUrl: (idx) => `../assets/motion-seq/f${String(idx + 1).padStart(2, '0')}.webp`,
-      onReadyCount: (loaded, total) => {
-        if (loaded === total) {
-          hudLoad.textContent = stage.backend === 'webgl2'
-            ? 'CYCLES + GLSL ES 3.00 · READY'
-            : 'CYCLES RAYTRACED · READY';
-        }
-      },
-    });
-
-    function updateScrollTarget() {
-      const rect = track.getBoundingClientRect();
-      const scrollable = Math.max(1, track.offsetHeight - window.innerHeight);
-      const scrolled = Math.max(0, Math.min(scrollable, -rect.top));
-      targetProgress = scrolled / scrollable;
-    }
-    window.addEventListener('scroll', updateScrollTarget, { passive: true });
-    updateScrollTarget();
-
-    let activeBeat = 0;
-    function setBeat(idx) {
-      if (idx === activeBeat) return;
-      activeBeat = idx;
-      beats.forEach((b, i) => b.classList.toggle('active', i === idx));
-      tlSteps.forEach((s, i) => s.classList.toggle('active', i === idx));
-      hudFrame.textContent = BEAT_LABELS[idx];
-    }
-
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    tlSteps.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const p = parseFloat(btn.dataset.jump) || 0;
-        const scrollable = Math.max(1, track.offsetHeight - window.innerHeight);
-        window.scrollTo({ top: Math.round(p * scrollable), behavior: reduced ? 'auto' : 'smooth' });
-      });
-    });
-
-    function tick() {
-      requestAnimationFrame(tick);
-      // Map final 10% of scroll track as a calm Beat 4 hold before unsticking into #studies
-      const animTarget = Math.min(1, targetProgress / 0.90);
-      currentProgress += (animTarget - currentProgress) * (reduced ? 1 : 0.14);
-      const vel = (currentProgress - prevProgress) * 45.0;
-      prevProgress = currentProgress;
-
-      progLine.style.transform = `scaleX(${currentProgress.toFixed(4)})`;
-      stage.render(currentProgress, vel, reduced);
-
-      const bIdx = currentProgress < 0.24 ? 0 : currentProgress < 0.56 ? 1 : currentProgress < 0.80 ? 2 : 3;
-      setBeat(bIdx);
-    }
-    tick();
-
-    const wa = window.buildWhatsAppLink("Hi Laven! I'd like a free 24-hour preview for my business.");
-    ['nav-wa', 'hero-wa', 'foot-wa'].forEach(id => { const el = document.getElementById(id); if (el) el.href = wa; });
-    document.querySelectorAll('.pkg-wa').forEach(a => {
-      a.href = window.buildWhatsAppLink(`Hi Laven! I'm interested in: ${a.dataset.pkg}`);
-    });
-
-    const I18N = {
-      en: {
-        inquire: "Inquire",
-        b1k: "DIGITAL ARCHITECTURE · VIENTIANE",
-        b1h: "Websites crafted like <em>luxury</em> objects.",
-        b1p: "Multilingual QR menus and direct WhatsApp reservation platforms delivered in 48 hours. Zero monthly fees.",
-        cta1: "Request 24h Preview", cta2: "Live Studies ↓",
-        b2k: "02 / KINETIC SYSTEM ARCHITECTURE",
-        b2h: "Table QR plaque to <em>4-language</em> ordering.",
-        b2p: "Tourists scan once on your table, switch instantly between English, Lao, Thai, and Chinese, and order straight to your staff or WhatsApp.",
-        b3k: "03 / DIRECT RESERVATIONS",
-        b3h: "Keep the <em>15–20%</em> booking commission.",
-        b3p: "Convert Google Maps visitors straight into pre-filled WhatsApp room, clinic, or spa bookings with instant LAK and USD pricing.",
-        b4k: "04 / ZERO UPFRONT RISK",
-        b4h: "Test your live preview in <em>24 hours</em>.",
-        b4p: "Pay 50% via BCEL One or USDT only after you approve your working mobile preview. Scroll down to try both live studies.",
-        scrollCue: "SCROLL TO SCRUB 3D SEQUENCE ↓",
-        stKicker: "INTERACTIVE LIVE STUDIES", stTitle: "Tap to test on your phone.",
-        s1p: "Four-language specialty cafe menu with live order tray, staff-view summary modal, and one-tap Wi-Fi copy.",
-        s2p: "Direct WhatsApp room & transfer reservations with automatic night and airport transfer totals in USD + LAK.",
-        openDemo: "OPEN LIVE STUDY ↗",
-        f1: "Digital QR Menu", f1a: "Bilingual mobile menu (EN + Lao)", f1b: "WhatsApp, Call & Google Maps links", f1c: "Print-ready A6 QR table cards",
-        f2: "Full Multilingual Site", f2a: "Up to 4 languages (EN · ລາວ · ไทย · 中文)", f2b: "Live order tray or WhatsApp reservations", f2c: "QR table kit + 30 days free updates",
-        f3: "Bespoke Systems", f3a: "Excel / Sheets invoicing & inventory", f3b: "Existing site speed & luxury redesigns", f3c: "Settled via BCEL One or USDT",
-        fCta: "Request Preview ↗", fCta2: "Discuss Scope ↗",
-        footH2: "See your business live in 24 hours."
-      },
-      lo: {
-        inquire: "ສອບຖາມ",
-        b1k: "ສະຕູດິໂອດິຈິຕອນ · ນະຄອນຫຼວງວຽງຈັນ",
-        b1h: "ເວັບໄຊລະດັບ<em>ພຣີມຽມ</em> ສ້າງເພື່ອປິດການຂາຍ",
-        b1p: "ເມນູ QR ຫຼາຍພາສາ ແລະ ລະບົບຈອງຜ່ານ WhatsApp ໂດຍກົງ ສົ່ງງານພາຍໃນ 48 ຊົ່ວໂມງ ບໍ່ມີຄ່າລາຍເດືອນ.",
-        cta1: "ຂໍຕົວຢ່າງຟຣີ 24 ຊມ.", cta2: "ເບິ່ງຜົນງານ ↓",
-        b2k: "02 / ລະບົບເມນູ QR 4 ພາສາ",
-        b2h: "ຈາກປ້າຍ QR ວາງໂຕະ ສູ່ການສັ່ງ <em>4 ພາສາ</em>",
-        b2p: "ນັກທ່ອງທ່ຽວສະແກນຄັ້ງດຽວ ປ່ຽນໄດ້ທັງລາວ, ອັງກິດ, ໄທ, ຈີນ ແລະ ສົ່ງລາຍການໃຫ້ພະນັກງານ ຫຼື WhatsApp ທັນທີ.",
-        b3k: "03 / ລະບົບຈອງໂດຍກົງ",
-        b3h: "ປະຢັດຄ່າຄອມມິດຊັນແອັບຈອງ <em>15–20%</em>",
-        b3p: "ປ່ຽນລູກຄ້າຈາກ Google Maps ໃຫ້ຈອງຫ້ອງພັກ, ຄລີນິກ ຫຼື ສະປາຜ່ານ WhatsApp ພ້ອມຄຳນວນລາຄາ LAK/USD ອັດຕະໂນມັດ.",
-        b4k: "04 / ບໍ່ມີຄວາມສ່ຽງ",
-        b4h: "ເຫັນຕົວຢ່າງຈິງພາຍໃນ <em>24 ຊົ່ວໂມງ</em>",
-        b4p: "ມັດຈຳ 50% ຜ່ານ BCEL One ຫຼື USDT ເມື່ອທ່ານພໍໃຈຕົວຢ່າງເທົ່ານັ້ນ. ເລື່ອນລົງເພື່ອທົດລອງເວັບຕົວຢ່າງ.",
-        scrollCue: "ເລື່ອນລົງເພື່ອຄວບຄຸມພາບເຄື່ອນໄຫວ 3D ↓",
-        stKicker: "ຜົນງານຕົວຢ່າງທີ່ໃຊ້ງານໄດ້ຈິງ", stTitle: "ກົດທົດລອງໃຊ້ເທິງມືຖື",
-        s1p: "ເມນູຮ້ານກາເຟ 4 ພາສາ ພ້ອມກະຕ່າເລືອກເມນູ, ໜ້າສະແດງໃຫ້ພະນັກງານ ແລະ ກ໋ອບປີ້ Wi-Fi.",
-        s2p: "ໜ້າຈອງຫ້ອງພັກ ແລະ ລົດຮັບ-ສົ່ງຜ່ານ WhatsApp ພ້ອມຄຳນວນລາຄາ LAK + USD ອັດຕະໂນມັດ.",
-        openDemo: "ເປີດທົດລອງໃຊ້ ↗",
-        f1: "ເມນູ QR ດິຈິຕອນ", f1a: "ເມນູມືຖື 2 ພາສາ (ລາວ + ອັງກິດ)", f1b: "ປຸ່ມ WhatsApp, ໂທ ແລະ ແຜນທີ່", f1c: "ໄຟລ໌ປ້າຍ QR ພ້ອມປິ້ນ A6",
-        f2: "ເວັບໄຊຫຼາຍພາສາ", f2a: "4 ພາສາ (EN · ລາວ · ไทย · 中文)", f2b: "ກະຕ່າສັ່ງເມນູ ຫຼື ຟອມຈອງ WhatsApp", f2c: "ປ້າຍ QR + ອັບເດດຟຣີ 30 ວັນ",
-        f3: "ງານລະບົບພິເສດ", f3a: "ລະບົບບັນຊີ/ສະຕັອກ Excel & Sheets", f3b: "ປັບປຸງເວັບໄຊເກົ່າໃຫ້ພຣີມຽມ", f3c: "ຊຳລະຜ່ານ BCEL One ຫຼື USDT",
-        fCta: "ຂໍຕົວຢ່າງຟຣີ ↗", fCta2: "ສອບຖາມລາຍລະອຽດ ↗",
-        footH2: "ເຫັນເວັບໄຊຮ້ານທ່ານພາຍໃນ 24 ຊົ່ວໂມງ"
-      }
-    };
-
-    document.querySelectorAll('.lang-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const l = btn.dataset.lang;
-        document.documentElement.lang = l;
-        document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b === btn));
-        document.querySelectorAll('[data-i18n]').forEach(el => { if (I18N[l][el.dataset.i18n]) el.textContent = I18N[l][el.dataset.i18n]; });
-        document.querySelectorAll('[data-i18n-html]').forEach(el => { if (I18N[l][el.dataset.i18nHtml]) el.innerHTML = I18N[l][el.dataset.i18nHtml]; });
-      });
-    });
-  </script>
+  <script type="module" src="../assets/js/motion3d-page.js"></script>
 </body>
 </html>
