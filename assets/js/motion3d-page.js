@@ -2,13 +2,77 @@
 import { createCyclesWebGLStage } from './laven-motion-gl.js';
 
 const TOTAL_FRAMES = 72;
-const PORTAL_START = 0.75;
+const FILM_DURATION_SEC = 4.8;
+const PORTAL_START = 0.85;
+
+// Monotonic cinema pacing knots [scrollProgress, blenderFilmU]:
+// Lets Act I breathe, expands Act II OLED ignition & Act III 3-layer wet-basalt orbit,
+// and glides gently into the Act IV portal lockup without ever feeling rushed.
+const FILM_KNOTS = [
+  [0.00, 0.00],
+  [0.14, 0.09],
+  [0.44, 0.37],
+  [0.80, 0.84],
+  [0.93, 0.98],
+  [1.00, 1.00],
+];
+
+// Fritsch-Carlson monotonic cubic Hermite tangents (C1 smooth, strictly non-decreasing)
+const FILM_TANGENTS = (() => {
+  const n = FILM_KNOTS.length;
+  const d = [];
+  for (let i = 0; i < n - 1; i++) {
+    d.push((FILM_KNOTS[i + 1][1] - FILM_KNOTS[i][1]) / (FILM_KNOTS[i + 1][0] - FILM_KNOTS[i][0]));
+  }
+  const m = new Array(n).fill(0);
+  m[0] = d[0];
+  m[n - 1] = d[n - 2];
+  for (let i = 1; i < n - 1; i++) {
+    m[i] = d[i - 1] * d[i] <= 0 ? 0 : (d[i - 1] + d[i]) * 0.5;
+  }
+  for (let i = 0; i < n - 1; i++) {
+    if (Math.abs(d[i]) < 1e-6) {
+      m[i] = 0;
+      m[i + 1] = 0;
+    } else {
+      const a = m[i] / d[i];
+      const b = m[i + 1] / d[i];
+      const h = Math.hypot(a, b);
+      if (h > 3) {
+        const s = 3 / h;
+        m[i] = s * a * d[i];
+        m[i + 1] = s * b * d[i];
+      }
+    }
+  }
+  return m;
+})();
+
+function scrollToFilmU(p) {
+  const x = Math.max(0, Math.min(1, p));
+  for (let i = 0; i < FILM_KNOTS.length - 1; i++) {
+    const [x0, y0] = FILM_KNOTS[i];
+    const [x1, y1] = FILM_KNOTS[i + 1];
+    if (x <= x1 || i === FILM_KNOTS.length - 2) {
+      const h = x1 - x0;
+      const t = Math.max(0, Math.min(1, (x - x0) / h));
+      const t2 = t * t;
+      const t3 = t2 * t;
+      const h00 = 2 * t3 - 3 * t2 + 1;
+      const h10 = t3 - 2 * t2 + t;
+      const h01 = -2 * t3 + 3 * t2;
+      const h11 = t3 - t2;
+      return Math.max(0, Math.min(1, h00 * y0 + h10 * h * FILM_TANGENTS[i] + h01 * y1 + h11 * h * FILM_TANGENTS[i + 1]));
+    }
+  }
+  return x;
+}
 
 const BEATS = [
-  { max: 0.22, jump: 0.00, en: '01 · ARRIVAL',       lo: '01 · ການເປີດຕົວ' },
-  { max: 0.50, jump: 0.30, en: '02 · IGNITION',      lo: '02 · ເມນູ QR 4 ພາສາ' },
-  { max: 0.76, jump: 0.56, en: '03 · ARCHITECTURE',  lo: '03 · ສະຖາປັດຕະຍະກຳ 3 ຊັ້ນ' },
-  { max: 1.01, jump: 0.88, en: '04 · 24H PREVIEW',   lo: '04 · ຕົວຢ່າງ 24 ຊມ.' },
+  { max: 0.20, jump: 0.00, in0: -0.05, in1: 0.00, out0: 0.11, out1: 0.19, en: '01 · ARRIVAL',       lo: '01 · ເປີດສາກ' },
+  { max: 0.47, jump: 0.32, in0: 0.19,  in1: 0.26, out0: 0.40, out1: 0.47, en: '02 · IGNITION',      lo: '02 · ເມນູ QR 4 ພາສາ' },
+  { max: 0.84, jump: 0.62, in0: 0.47,  in1: 0.54, out0: 0.76, out1: 0.83, en: '03 · ARCHITECTURE',  lo: '03 · ຄົບຊຸດທັງໂຕະ & ມືຖື' },
+  { max: 1.01, jump: 0.94, in0: 0.84,  in1: 0.91, out0: 1.05, out1: 1.10, en: '04 · 24H PREVIEW',   lo: '04 · ລອງເບິ່ງກ່ອນ 24 ຊມ.' },
 ];
 
 const I18N = {
@@ -91,82 +155,82 @@ const I18N = {
     canvasAria: 'Interactive full-screen 3D film showcasing Laven obsidian monolith, Mekong Roast 4-language cafe menu, gold-foil QR plaque, and Chanthabouly Villa booking system',
   },
   lo: {
-    pageTitle: 'LAVEN — ສະຕູດິໂອອອກແບບເວັບໄຊລະດັບພຣີມຽມ ວຽງຈັນ',
-    loc: 'ນະຄອນຫຼວງວຽງຈັນ',
+    pageTitle: 'LAVEN — ສະຕູດິໂອອອກແບບເວັບ & 3D, ວຽງຈັນ',
+    loc: 'ວຽງຈັນ · LAOS',
     navStudies: 'ຜົນງານ',
     navMethod: 'ຂັ້ນຕອນ',
     navFees: 'ລາຄາ',
     navMenu: 'ເມນູ',
     navClose: 'ປິດ',
-    inquire: 'ສອບຖາມ',
-    loadingFrames: 'ກຳລັງໂຫຼດພາບ 3D',
-    scrollCue: 'ເລື່ອນລົງ',
-    b1k: 'ສະຕູດິໂອດິຈິຕອນ · ນະຄອນຫຼວງວຽງຈັນ',
-    b1h: ['ເວັບໄຊລະດັບ', 'ພຣີມຽມ', ' ສ້າງເພື່ອປິດການຂາຍ'],
+    inquire: 'ທັກແຊັດ',
+    loadingFrames: 'ກຳລັງໂຫຼດ 3D',
+    scrollCue: 'ເລື່ອນເບິ່ງ',
+    b1k: 'LAVEN · ວຽງຈັນ',
+    b1h: ['ອອກແບບເວັບໃຫ້ ', 'ຫຼູ', ' ແບບບໍ່ຊ້ຳໃຜ.'],
     b2k: '02 / ເມນູ QR 4 ພາສາ',
-    b2h: ['4 ພາສາ. ', 'ບໍ່ຕ້ອງ', ' ໂຫຼດແອັບ.'],
-    b2p: 'ນັກທ່ອງທ່ຽວສະແກນຄັ້ງດຽວ ປ່ຽນໄດ້ທັງລາວ, ອັງກິດ, ໄທ, ຈີນ ແລະ ສັ່ງຜ່ານພະນັກງານ ຫຼື WhatsApp ທັນທີ.',
-    b3k: '03 / ປ້າຍ QR + ລະບົບຈອງໂດຍກົງ',
-    b3h: ['ປະຢັດຄ່າຄອມມິດຊັນ ', '15–20%', ''],
-    b3p: 'ປ້າຍ QR ວາງໂຕະລະດັບຫຼູ ຄູ່ກັບໜ້າຈອງຫ້ອງພັກ, ຄາເຟ່ ຫຼື ສະປາຜ່ານ WhatsApp ພ້ອມລາຄາ LAK + USD.',
-    b4k: '04 / ບໍ່ມີຄວາມສ່ຽງ',
-    b4h: ['ເຫັນເວັບຈິງພາຍໃນ ', '24 ຊົ່ວໂມງ', ''],
-    b4p: 'ມັດຈຳ 50% ຜ່ານ BCEL One, ເງິນສົດ ຫຼື USDT ເມື່ອທ່ານພໍໃຈຕົວຢ່າງຈິງເທົ່ານັ້ນ.',
-    cta1: 'ຂໍຕົວຢ່າງຟຣີ 24 ຊມ. ↗',
-    cta2: 'ເປີດເບິ່ງຜົນງານຈິງ ↓',
-    stKicker: 'ຜົນງານຕົວຢ່າງທີ່ໃຊ້ງານໄດ້ຈິງ',
-    stTitle: 'ກົດທົດລອງໃຊ້ເທິງມືຖື',
-    zeroFees: 'ບໍ່ມີຄ່າເຊົ່າໂຮສຕິ້ງລາຍເດືອນ',
+    b2h: ['4 ພາສາ. ', 'ສະແກນ', ' ແລ້ວສັ່ງເລີຍ.'],
+    b2p: 'ລູກຄ້າສະແກນ QR ເທິງໂຕະເທື່ອດຽວ ປ່ຽນພາສາລາວ, ອັງກິດ, ໄທ, ຈີນ ແລ້ວສັ່ງຜ່ານພະນັກງານ ຫຼື WhatsApp ໄດ້ເລີຍ.',
+    b3k: '03 / ປ້າຍ QR + ຈອງຕົງຜ່ານ WhatsApp',
+    b3h: ['ບໍ່ຕ້ອງເສຍຄ່າຄອມ ', '15–20%', '.'],
+    b3p: 'ປ້າຍ QR ຕັ້ງໂຕະແບບຄລີນໆ ຄູ່ກັບໜ້າຈອງຫ້ອງພັກ, ຄາເຟ່ ຫຼື ສະປາ ເຂົ້າ WhatsApp ຕົງ ຄິດໄລ່ LAK + USD ໃຫ້ອໍໂຕ້.',
+    b4k: '04 / ເບິ່ງກ່ອນ ຄ່ອຍຕັດສິນໃຈ',
+    b4h: ['ລອງຫຼິ້ນເວັບຈິງໃນ ', '24 ຊົ່ວໂມງ', '.'],
+    b4p: 'ຖືກໃຈຕົວຢ່າງຈິງແລ້ວຄ່ອຍມັດຈຳ 50% — ໂອນ BCEL One, ເງິນສົດ ຫຼື USDT ກໍໄດ້.',
+    cta1: 'ທັກຂໍຕົວຢ່າງຟຣີ (24 ຊມ.) ↗',
+    cta2: 'ລອງຫຼິ້ນຕົວຢ່າງຈິງ ↓',
+    stKicker: 'ຕົວຢ່າງຈິງ · ກົດຫຼິ້ນໄດ້ເລີຍ',
+    stTitle: 'ລອງກົດຫຼິ້ນເບິ່ງເທິງມືຖື.',
+    zeroFees: 'ຈ່າຍເທື່ອດຽວຈົບ · ບໍ່ມີຄ່າລາຍເດືອນ',
     s1Tag: 'ເມນູ QR',
-    s1p: 'ເມນູຮ້ານກາເຟ 4 ພາສາ ພ້ອມກະຕ່າເລືອກເມນູ, ໜ້າສະແດງໃຫ້ພະນັກງານ ແລະ ກ໋ອບປີ້ Wi-Fi.',
-    s2Tag: 'ລະບົບຈອງໂດຍກົງ',
-    s2p: 'ໜ້າຈອງຫ້ອງພັກ ແລະ ລົດຮັບ-ສົ່ງຜ່ານ WhatsApp ພ້ອມຄຳນວນລາຄາ LAK + USD ອັດຕະໂນມັດ.',
-    openDemo: 'ເປີດທົດລອງໃຊ້ ↗',
-    mKicker: 'ສົ່ງງານພາຍໃນ 48 ຊົ່ວໂມງ',
-    mTitle: 'ຈາກຂໍ້ຄວາມ WhatsApp ສູ່ເວັບໄຊຈິງ',
-    m1t: '01 · ສົ່ງຮູບ ແລະ ເມນູຮ້ານ',
-    m1p: 'ສົ່ງລິ້ງ Google Maps, ເພຈ Facebook ຫຼື ຮູບເມນູຜ່ານ WhatsApp ບໍ່ຕ້ອງກຽມຂໍ້ມູນຍາກ.',
-    m2t: '02 · ກວດຕົວຢ່າງຈິງຟຣີ',
-    m2p: 'ພາຍໃນ 24 ຊົ່ວໂມງ ທົດລອງເປີດເວັບໄຊຈິງເທິງມືຖືທ່ານກ່ອນຊຳລະເງິນ.',
-    m3t: '03 · ເປີດໃຊ້ງານ & ຮັບປ້າຍ QR',
-    m3p: 'ຊຳລະຜ່ານ BCEL One, ເງິນສົດ ຫຼື USDT. ຮັບລິ້ງຖາວອນບໍ່ມີຄ່າລາຍເດືອນ ແລະ ໄຟລ໌ປ້າຍ QR ພ້ອມປິ້ນ A6.',
-    feeKicker: 'ອັດຕາຄ່າບໍລິການ',
-    feeTitle: 'ຈ່າຍຄັ້ງດຽວ ໃຊ້ງານໄດ້ຕະຫຼອດ',
-    feeNote: 'ມັດຈຳ 50% ເມື່ອພໍໃຈຕົວຢ່າງ · BCEL ONE / ເງິນສົດ / USDT',
-    ed1: 'ແພັກເກັດ I',
-    f1: 'ເມນູ QR ດິຈິຕອນ',
-    f1Sub: '≈ $55 USD · ສົ່ງງານ 24 ຊມ.',
+    s1p: 'ເມນູຄາເຟ່ 4 ພາສາ ກົດເລືອກເຂົ້າກະຕ່າ, ຍື່ນໜ້າຈໍໃຫ້ພະນັກງານເບິ່ງ ຫຼື ກົດກັອບລະຫັດ Wi-Fi ໄດ້ໃນປຸ່ມດຽວ.',
+    s2Tag: 'ຈອງຕົງ WHATSAPP',
+    s2p: 'ໜ້າຈອງຫ້ອງພັກ ແລະ ລົດຮັບ-ສົ່ງສະໜາມບິນ ເຂົ້າ WhatsApp ຕົງ ຄິດໄລ່ລາຄາ LAK + USD ໃຫ້ອໍໂຕ້.',
+    openDemo: 'ລອງກົດເຂົ້າເບິ່ງ ↗',
+    mKicker: 'ເຮັດໄວ 48 ຊົ່ວໂມງ',
+    mTitle: 'ສົ່ງຮູບມາທາງ WhatsApp, ທີ່ເຫຼືອເຮົາຈັດການໃຫ້.',
+    m1t: '01 · ສົ່ງຮູບ & ເມນູມາເລີຍ',
+    m1p: 'ສົ່ງປັກໝຸດ Google Maps, ເພຈ Facebook ຫຼື ຖ່າຍຮູບເມນູສົ່ງມາທາງ WhatsApp — ບໍ່ຕ້ອງກຽມຫຍັງໃຫ້ຍຸ່ງຍາກ.',
+    m2t: '02 · ລອງຫຼິ້ນຕົວຢ່າງຟຣີ (24 ຊມ.)',
+    m2p: 'ພາຍໃນ 24 ຊົ່ວໂມງ ຈະສົ່ງລິ້ງໃຫ້ລອງເປີດເບິ່ງເທິງມືຖືໂຕເອງກ່ອນ ຍັງບໍ່ຕ້ອງຈ່າຍຈັກກີບ.',
+    m3t: '03 · ອອນລາຍ + ຮັບໄຟລ໌ປ້າຍ QR',
+    m3p: 'ໂອນ BCEL One, ເງິນສົດ ຫຼື USDT ແລ້ວຮັບລິ້ງຖາວອນ (ບໍ່ມີຄ່າລາຍເດືອນ) ພ້ອມໄຟລ໌ປ້າຍ QR A6 ເອົາໄປປິ້ນວາງໂຕະໄດ້ເລີຍ.',
+    feeKicker: 'ເຣດລາຄາ · ຊັດເຈນບໍ່ມີບວກເພີ່ມ',
+    feeTitle: 'ຈ່າຍເທື່ອດຽວຈົບ. ເປັນເຈົ້າຂອງເລີຍ.',
+    feeNote: 'ຖືກໃຈຕົວຢ່າງຄ່ອຍມັດຈຳ 50% · BCEL ONE / ເງິນສົດ / USDT',
+    ed1: 'ແພັກ 01',
+    f1: 'ເມນູ QR ມືຖື',
+    f1Sub: '≈ $55 USD · ໄດ້ງານໃນ 24 ຊມ.',
     f1a: 'ເມນູມືຖື 2 ພາສາ (ລາວ + ອັງກິດ)',
-    f1b: 'ປຸ່ມ WhatsApp, ໂທ ແລະ ແຜນທີ່',
-    f1c: 'ໄຟລ໌ປ້າຍ QR ພ້ອມປິ້ນ A6',
-    ed2: 'ແພັກເກັດ II · ນິຍົມສຸດ',
-    f2: 'ເວັບໄຊຫຼາຍພາສາ',
-    f2Sub: '≈ $90 USD · ສົ່ງງານ 48 ຊມ.',
-    f2a: '4 ພາສາ (EN · ລາວ · ไทย · 中文)',
-    f2b: 'ກະຕ່າສັ່ງເມນູ ຫຼື ຟອມຈອງ WhatsApp',
-    f2c: 'ປ້າຍ QR + ອັບເດດຟຣີ 30 ວັນ',
-    ed3: 'ແພັກເກັດ III',
-    f3: 'ງານລະບົບພິເສດ',
-    f3Sub: '≈ $35+ USD · ສົ່ງງານໄວ',
-    f3a: 'ລະບົບບັນຊີ/ສະຕັອກ Excel & Sheets',
-    f3b: 'ປັບປຸງເວັບໄຊເກົ່າໃຫ້ພຣີມຽມ',
-    f3c: 'ຊຳລະຜ່ານ BCEL One, ເງິນສົດ ຫຼື USDT',
+    f1b: 'ປຸ່ມທັກ WhatsApp, ໂທ ແລະ ນຳທາງ Google Maps',
+    f1c: 'ໄຟລ໌ປ້າຍ QR A6 ພ້ອມປິ້ນວາງໂຕະ',
+    ed2: 'ແພັກ 02 · ຄົນເລືອກຫຼາຍສຸດ',
+    f2: 'ເວັບໄຊຄົບຊຸດ 4 ພາສາ',
+    f2Sub: '≈ $90 USD · ໄດ້ງານໃນ 48 ຊມ.',
+    f2a: 'ຮອງຮັບເຖິງ 4 ພາສາ (EN · ລາວ · ไทย · 中文)',
+    f2b: 'ລະບົບກະຕ່າສັ່ງເມນູ ຫຼື ຈອງຫ້ອງເຂົ້າ WhatsApp',
+    f2c: 'ຊຸດປ້າຍ QR ພ້ອມປິ້ນ + ແກ້ໄຂຟຣີ 30 ມື້',
+    ed3: 'ແພັກ 03',
+    f3: 'ງານອອກແບບ & ລະບົບສະເພາະ',
+    f3Sub: '≈ $35+ USD · ປິດງານໄວ',
+    f3a: 'ລະບົບບິນ/ສະຕັອກ Excel & Google Sheets',
+    f3b: 'ຣີດີໄຊເວັບເກົ່າໃຫ້ໄວ ແລະ ຫຼູຂຶ້ນ',
+    f3c: 'ໂອນ BCEL One, ເງິນສົດ ຫຼື USDT ໄດ້ໝົດ',
     fCta: 'ຂໍຕົວຢ່າງຟຣີ ↗',
-    fCta2: 'ສອບຖາມລາຍລະອຽດ ↗',
-    footH2: 'ເຫັນເວັບໄຊຮ້ານທ່ານພາຍໃນ 24 ຊົ່ວໂມງ',
+    fCta2: 'ທັກລົມລາຍລະອຽດ ↗',
+    footH2: 'ລອງເບິ່ງເວັບຮ້ານໂຕເອງພາຍໃນ 24 ຊົ່ວໂມງ.',
     footFb: 'Facebook ↗',
-    metaFounder: 'ຜູ້ກໍ່ຕັ້ງ',
+    metaFounder: 'FOUNDER',
     metaStudio: 'ສະຕູດິໂອ',
     metaWhatsapp: 'WHATSAPP',
-    metaPay: 'ການຊຳລະເງິນ',
+    metaPay: 'ຊ່ອງທາງໂອນ',
     metaPayVal: 'BCEL One · ເງິນສົດ · USDT',
-    footTop: 'ກັບຂຶ້ນໄປຊົມ 3D ↑',
-    waDefault: 'ສະບາຍດີ Laven! ຂ້ອຍສົນໃຈຂໍຕົວຢ່າງເວັບໄຊ / ເມນູ QR ຟຣີພາຍໃນ 24 ຊົ່ວໂມງ.',
-    waPkgPrefix: 'ສະບາຍດີ Laven! ຂ້ອຍສົນໃຈ: ',
+    footTop: 'ກັບຂຶ້ນໄປເບິ່ງ 3D ອີກຮອບ ↑',
+    waDefault: 'ສະບາຍດີ Laven! ສົນໃຈຢາກຂໍເບິ່ງຕົວຢ່າງເວັບ / ເມນູ QR ຟຣີ 24 ຊມ. ໃຫ້ຮ້ານແດ່.',
+    waPkgPrefix: 'ສະບາຍດີ Laven! ສົນໃຈແພັກນີ້ແດ່: ',
     langAria: 'ເລືອກພາສາ',
-    chapterAria: 'ເລືອກບົດຮູບເງົາ 3D',
+    chapterAria: 'ເລືອກຊ່ວງພາບ 3D',
     navAria: 'ເມນູຫຼັກ',
-    canvasAria: 'ຮູບເງົາ 3D ເຕັມຈໍສະແດງປ້າຍ QR ຄຳແທ້, ເມນູຮ້ານກາເຟ 4 ພາສາ ແລະ ໜ້າຈອງໂຮງແຮມຂອງ Laven',
+    canvasAria: 'ພາບ 3D ເຕັມຈໍສະແດງໂລໂກ້ Laven, ເມນູຄາເຟ່ 4 ພາສາ, ປ້າຍ QR ແລະ ໜ້າຈອງຫ້ອງພັກ',
   },
 };
 
@@ -247,6 +311,7 @@ const mobileNav = document.getElementById('mobileNav');
 const stageEl = document.querySelector('.cinema-sticky');
 const track = document.querySelector('.cinema-track');
 const progRail = document.getElementById('progRail');
+const scrubberFill = document.getElementById('scrubberFill');
 const beats = Array.from(document.querySelectorAll('.overlay-beat'));
 const tlSteps = Array.from(document.querySelectorAll('.rail-step'));
 
@@ -316,7 +381,11 @@ function applyLang(lang) {
     const k = el.dataset.i18nEm;
     if (t[k] !== undefined) renderEmTuple(el, t[k]);
   });
-  if (hudChapter) hudChapter.textContent = BEATS[activeBeat][nextLang];
+  lastTimecodeText = '';
+  if (hudChapter) {
+    lastTimecodeText = formatChapterReadout(activeBeat, currentProgress);
+    hudChapter.textContent = lastTimecodeText;
+  }
   if (langGroup) langGroup.setAttribute('aria-label', t.langAria);
   if (chapterGroup) chapterGroup.setAttribute('aria-label', t.chapterAria);
   if (primaryNav) primaryNav.setAttribute('aria-label', t.navAria);
@@ -335,19 +404,33 @@ document.querySelectorAll('.lang-btn').forEach((btn) => {
   btn.addEventListener('click', () => applyLang(btn.dataset.lang));
 });
 
-// --- 60FPS Scroll-Driven Cinema Choreography ---
+// --- 60FPS Video-Driven Scroll Cinema Choreography ---
 let trackTop = 0;
 let scrollableDist = 1;
 let targetProgress = 0;
 let currentProgress = 0;
-let prevProgress = 0;
+let prevFilmU = 0;
 let lastRenderedProg = -1;
+let lastTimecodeText = '';
 let stageVisible = true;
 let rafId = null;
 let lastTs = 0;
 
 const reducedMq = window.matchMedia('(prefers-reduced-motion: reduce)');
 let reduced = reducedMq.matches;
+
+function smoothstep(e0, e1, x) {
+  const t = Math.max(0, Math.min(1, (x - e0) / Math.max(1e-5, e1 - e0)));
+  return t * t * (3 - 2 * t);
+}
+
+function formatChapterReadout(idx, progress) {
+  const sec = Math.max(0, Math.min(FILM_DURATION_SEC, progress * FILM_DURATION_SEC));
+  const whole = Math.floor(sec);
+  const tenths = Math.floor((sec - whole) * 10);
+  const tc = `00:0${whole}.${tenths}`;
+  return `${BEATS[idx][currentLang]} · ${tc}`;
+}
 
 function measureTrack() {
   const rect = track.getBoundingClientRect();
@@ -358,30 +441,77 @@ function measureTrack() {
 function updateScrollTarget() {
   const scrolled = Math.max(0, Math.min(scrollableDist, window.scrollY - trackTop));
   targetProgress = scrolled / scrollableDist;
-  if (siteHeader) siteHeader.classList.toggle('solid', window.scrollY > scrollableDist * 0.92);
-  if (scrollCueEl) scrollCueEl.classList.toggle('fade', targetProgress > 0.04);
+  if (siteHeader) siteHeader.classList.toggle('solid', window.scrollY > scrollableDist * 0.94);
+  if (scrollCueEl) scrollCueEl.classList.toggle('fade', targetProgress > 0.025);
   if (reduced && stageVisible && !document.hidden) renderOnce();
 }
 
 function setBeat(idx) {
   if (idx === activeBeat) return;
   activeBeat = idx;
-  beats.forEach((b, i) => b.classList.toggle('active', i === idx));
   tlSteps.forEach((s, i) => {
     const on = i === idx;
     s.classList.toggle('active', on);
     s.setAttribute('aria-current', on ? 'step' : 'false');
   });
-  if (hudChapter) hudChapter.textContent = BEATS[idx][currentLang];
 }
 
-function syncHud(progress) {
-  if (progRail && Math.abs(progress - lastRenderedProg) > 1e-4) {
-    progRail.style.transform = `scaleY(${progress.toFixed(4)})`;
+function updateKineticBeats(progress, isReduced) {
+  for (let i = 0; i < beats.length; i++) {
+    const el = beats[i];
+    const b = BEATS[i];
+    if (isReduced) {
+      const on = i === activeBeat;
+      el.classList.toggle('active', on);
+      el.classList.toggle('interactive', on);
+      el.style.opacity = on ? '1' : '0';
+      el.style.visibility = on ? 'visible' : 'hidden';
+      el.style.setProperty('--beat-y', '0px');
+      if (i === beats.length - 1) el.style.setProperty('--beat-scale', '1');
+      continue;
+    }
+
+    const fadeIn = b.in1 <= b.in0 ? 1 : smoothstep(b.in0, b.in1, progress);
+    const fadeOut = b.out1 <= b.out0 ? 1 : 1 - smoothstep(b.out0, b.out1, progress);
+    const op = Math.max(0, Math.min(1, fadeIn * fadeOut));
+    const visible = op > 0.01;
+
+    // Continuous scroll-linked rise-in (+28px -> 0) and drift-out (0 -> -28px)
+    const enterDrift = (1 - fadeIn) * 28;
+    const exitDrift = -(1 - fadeOut) * 30;
+    const dy = enterDrift + exitDrift;
+
+    el.classList.toggle('active', visible);
+    el.classList.toggle('interactive', op > 0.35);
+    el.style.opacity = op.toFixed(3);
+    el.style.visibility = visible ? 'visible' : 'hidden';
+    el.style.setProperty('--beat-y', `${dy.toFixed(1)}px`);
+    if (i === beats.length - 1) {
+      const sc = 0.96 + 0.04 * fadeIn;
+      el.style.setProperty('--beat-scale', sc.toFixed(4));
+    }
+  }
+}
+
+function syncHud(progress, isReduced) {
+  const bIdx = BEATS.findIndex((b) => progress < b.max);
+  const resolvedIdx = bIdx === -1 ? BEATS.length - 1 : bIdx;
+  setBeat(resolvedIdx);
+
+  if (Math.abs(progress - lastRenderedProg) > 1e-4) {
+    if (progRail) progRail.style.transform = `scaleY(${progress.toFixed(4)})`;
+    if (scrubberFill) scrubberFill.style.transform = `scaleX(${progress.toFixed(4)})`;
+    updateKineticBeats(progress, isReduced);
     lastRenderedProg = progress;
   }
-  const bIdx = BEATS.findIndex((b) => progress < b.max);
-  setBeat(bIdx === -1 ? BEATS.length - 1 : bIdx);
+
+  if (hudChapter) {
+    const label = formatChapterReadout(resolvedIdx, progress);
+    if (label !== lastTimecodeText) {
+      hudChapter.textContent = label;
+      lastTimecodeText = label;
+    }
+  }
 }
 
 stage = createCyclesWebGLStage(canvas, stageEl, {
@@ -406,10 +536,12 @@ stage = createCyclesWebGLStage(canvas, stageEl, {
 function renderOnce() {
   if (!stage) return;
   currentProgress = targetProgress;
-  prevProgress = currentProgress;
-  const portal = Math.max(0, Math.min(1, (currentProgress - PORTAL_START) / (1 - PORTAL_START)));
-  syncHud(currentProgress);
-  stage.render(currentProgress, 0, true, portal);
+  const filmU = scrollToFilmU(currentProgress);
+  prevFilmU = filmU;
+  const portal = smoothstep(PORTAL_START, 0.96, currentProgress);
+  lastRenderedProg = -1;
+  syncHud(currentProgress, true);
+  stage.render(filmU, 0, true, portal);
 }
 
 function loop(ts) {
@@ -419,15 +551,17 @@ function loop(ts) {
   const dt = lastTs ? Math.min(0.05, (ts - lastTs) * 0.001) : 1 / 60;
   lastTs = ts;
 
-  // Heavy liquid-mercury cinema damping (60fps smooth inertia)
-  const alpha = 1 - Math.exp(-7.8 * dt);
+  // Heavyweight 35mm cinema liquid inertia (deliberate, tactile video-driven scrub)
+  const alpha = 1 - Math.exp(-3.8 * dt);
   currentProgress += (targetProgress - currentProgress) * alpha;
-  const vel = (currentProgress - prevProgress) / Math.max(dt, 0.001) * 1.15;
-  prevProgress = currentProgress;
 
-  const portal = Math.max(0, Math.min(1, (currentProgress - PORTAL_START) / (1 - PORTAL_START)));
-  syncHud(currentProgress);
-  stage.render(currentProgress, vel, false, portal);
+  const filmU = scrollToFilmU(currentProgress);
+  const vel = ((filmU - prevFilmU) / Math.max(dt, 0.001)) * 1.45;
+  prevFilmU = filmU;
+
+  const portal = smoothstep(PORTAL_START, 0.96, currentProgress);
+  syncHud(currentProgress, false);
+  stage.render(filmU, vel, false, portal);
 
   rafId = requestAnimationFrame(loop);
 }
@@ -474,7 +608,6 @@ tlSteps.forEach((btn, i) => {
   btn.addEventListener('click', () => {
     measureTrack();
     const targetY = trackTop + Math.round(BEATS[i].jump * scrollableDist);
-    setBeat(i);
     window.scrollTo({ top: targetY, behavior: reduced ? 'auto' : 'smooth' });
   });
 });

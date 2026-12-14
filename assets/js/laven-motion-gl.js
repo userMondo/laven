@@ -1,9 +1,9 @@
 // LAVEN Studio — Full-Screen 60FPS WebGL2 GLSL ES 3.00 Cinema Engine
-// Hardware SRGB8_ALPHA8 single-texture pipeline, edge-to-edge cinema framing,
-// scroll-velocity optical radial zoom blur & prism dispersion, live cursor-tracked
-// specular light blade & perspective tilt, 3-layer volumetric bokeh embers,
-// dive-through portal bloom, ARRI-style film grain, Khronos PBR Neutral rolloff,
-// TPDF dithering, bounded 4G loader, context-loss recovery, and Canvas2D fallback.
+// Dual-texture hardware SRGB8_ALPHA8 ping-pong sub-frame linear interpolation,
+// edge-to-edge cinema framing, scroll-velocity optical radial zoom blur & prism
+// dispersion, cursor + scroll-synced specular light blade & perspective tilt,
+// 3-layer volumetric bokeh embers, dive-through portal veil, ARRI 35mm grain,
+// Khronos PBR Neutral rolloff, TPDF dithering, bounded loader & Canvas2D fallback.
 
 const VERT_SRC = `#version 300 es
 precision highp float;
@@ -26,15 +26,23 @@ precision highp float;
 in vec2 vUv;
 out vec4 fragColor;
 
-uniform sampler2D uFrame;     // Hardware SRGB8_ALPHA8 (free GPU linear decode)
+uniform sampler2D uFrameA;    // Hardware SRGB8_ALPHA8 slot 0 (free GPU linear decode)
+uniform sampler2D uFrameB;    // Hardware SRGB8_ALPHA8 slot 1 (ping-pong sub-frame blend)
+uniform float uBlend;         // 0..1 linear-light crossfade between uFrameA and uFrameB
 uniform vec2 uResolution;
 uniform vec2 uTexSize;
 uniform vec2 uPointer;        // normalized [-1, 1] smoothed pointer
 uniform float uTime;
 uniform float uVelocity;      // scroll velocity impulse
-uniform float uProgress;      // 0..1 normalized scroll progress (for smart portrait pan)
+uniform float uProgress;      // 0..1 normalized film progress (for smart portrait pan & light sweep)
 uniform float uPortal;        // 0..1 Act IV dive-through veil & bloom
 uniform int uFrameNum;
+
+vec3 sampleFilm(vec2 uv) {
+    if (uBlend <= 0.002) return texture(uFrameA, uv).rgb;
+    if (uBlend >= 0.998) return texture(uFrameB, uv).rgb;
+    return mix(texture(uFrameA, uv).rgb, texture(uFrameB, uv).rgb, uBlend);
+}
 
 // Verified Jarzynski & Olano PCG 3D integer hash (bit-exact across GPUs)
 uvec3 pcg3d(uvec3 v) {
@@ -117,10 +125,10 @@ vec2 mapCinemaUv(vec2 uv, out float inBounds) {
 
     vec2 centered = (uv - 0.5) * scale;
 
-    // Gentle living cinema breathing + pointer 3D parallax + Act IV dive-through forward zoom
+    // Gentle living cinema breathing + scroll-coupled dolly push + Act IV forward dive
     float breath = 1.0 - 0.005 * sin(uTime * 0.45);
-    float velZoom = 1.0 - clamp(abs(uVelocity) * 0.020, 0.0, 0.030);
-    float portalZoom = 1.0 - uPortal * 0.12;
+    float velZoom = 1.0 - clamp(abs(uVelocity) * 0.032, 0.0, 0.044);
+    float portalZoom = 1.0 - uPortal * 0.13;
     centered *= breath * velZoom * portalZoom;
 
     // Subtle pointer perspective keystone + parallax pan
@@ -189,31 +197,31 @@ void main() {
         float velMag = clamp(abs(uVelocity), 0.0, 1.5);
 
         // Scroll-velocity optical radial zoom blur + edge prism dispersion
-        if (velMag > 0.035) {
-            vec3 acc = texture(uFrame, sampleUv).rgb;
+        if (velMag > 0.025) {
+            vec3 acc = sampleFilm(sampleUv);
             float wSum = 1.0;
-            float blurAmt = velMag * 0.018;
+            float blurAmt = velMag * 0.022;
             for (int i = 1; i <= ${blurTaps}; i++) {
                 float fi = float(i) / float(${blurTaps});
                 float w = 1.0 - fi * 0.55;
                 vec2 stepUv = fromCenter * fi * blurAmt;
-                acc += texture(uFrame, clamp(sampleUv - stepUv, 0.0, 1.0)).rgb * w;
+                acc += sampleFilm(clamp(sampleUv - stepUv, 0.0, 1.0)) * w;
                 wSum += w;
             }
             col = acc / wSum;
 
             // Velocity-amplified RGB optical dispersion near lens periphery
-            vec2 caShift = fromCenter * (0.0022 + velMag * 0.0055) * smoothstep(0.18, 0.72, dist);
-            float rCh = texture(uFrame, clamp(sampleUv + caShift, 0.0, 1.0)).r;
-            float bCh = texture(uFrame, clamp(sampleUv - caShift, 0.0, 1.0)).b;
+            vec2 caShift = fromCenter * (0.0022 + velMag * 0.0062) * smoothstep(0.18, 0.72, dist);
+            float rCh = sampleFilm(clamp(sampleUv + caShift, 0.0, 1.0)).r;
+            float bCh = sampleFilm(clamp(sampleUv - caShift, 0.0, 1.0)).b;
             col = vec3(mix(col.r, rCh, 0.65), col.g, mix(col.b, bCh, 0.65));
         } else {
-            vec3 base = texture(uFrame, sampleUv).rgb;
+            vec3 base = sampleFilm(sampleUv);
             float edgeFactor = smoothstep(0.38, 0.76, dist);
             if (edgeFactor > 0.001) {
                 vec2 caShift = fromCenter * edgeFactor * 0.0016;
-                float rCh = texture(uFrame, clamp(sampleUv + caShift, 0.0, 1.0)).r;
-                float bCh = texture(uFrame, clamp(sampleUv - caShift, 0.0, 1.0)).b;
+                float rCh = sampleFilm(clamp(sampleUv + caShift, 0.0, 1.0)).r;
+                float bCh = sampleFilm(clamp(sampleUv - caShift, 0.0, 1.0)).b;
                 col = vec3(mix(base.r, rCh, 0.5), base.g, mix(base.b, bCh, 0.5));
             } else {
                 col = base;
@@ -225,8 +233,8 @@ void main() {
         const float weights[5] = float[5](0.26, 0.21, 0.14, 0.08, 0.04);
         for (int i = 1; i <= ${streakTaps}; i++) {
             float off = float(i) * (5.5 / max(uTexSize.x, 1.0));
-            vec3 sL = texture(uFrame, clamp(sampleUv - vec2(off, 0.0), 0.0, 1.0)).rgb;
-            vec3 sR = texture(uFrame, clamp(sampleUv + vec2(off, 0.0), 0.0, 1.0)).rgb;
+            vec3 sL = sampleFilm(clamp(sampleUv - vec2(off, 0.0), 0.0, 1.0));
+            vec3 sR = sampleFilm(clamp(sampleUv + vec2(off, 0.0), 0.0, 1.0));
             streak += (max(sL - vec3(0.86), 0.0) + max(sR - vec3(0.86), 0.0)) * weights[i - 1];
         }
         col += streak * vec3(1.10, 0.90, 0.60) * (0.14 + uPortal * 0.18);
@@ -237,19 +245,21 @@ void main() {
     float frameFeather = smoothstep(0.0, 0.024, uvDist.x) * smoothstep(0.0, 0.032, uvDist.y) * inBounds;
     col = mix(obsidianVoid, col, frameFeather);
 
-    // Real-time interactive cursor-tracked sanctuary god ray + grazing gold rim glow
-    vec2 lightPos = vec2(0.22 + uPointer.x * 0.36, 0.56 - uPointer.y * 0.18);
+    // Real-time cursor + scroll-coupled sanctuary god ray & grazing champagne sheen
+    float scrollSweep = sin(uProgress * 6.28318) * 0.26;
+    vec2 lightPos = vec2(0.22 + uPointer.x * 0.34 + scrollSweep * 0.65, 0.56 - uPointer.y * 0.18);
     float lightDist = length((aspectUv - lightPos) * vec2(0.70, 1.15));
-    float halo = exp(-lightDist * 2.15) * 0.034;
+    float halo = exp(-lightDist * 2.15) * 0.036;
 
     float beamAxis = dot(aspectUv - vec2(-0.08, 0.92), normalize(vec2(0.42, -0.91)));
-    float beamPerp = abs(dot(aspectUv - vec2(0.12 + uPointer.x * 0.24, 0.92), normalize(vec2(0.91, 0.42))));
-    float godRay = clamp(beamAxis, 0.0, 1.6) * exp(-beamPerp * 2.4) * 0.020;
+    float beamPerp = abs(dot(aspectUv - vec2(0.12 + uPointer.x * 0.22 + scrollSweep * 0.5, 0.92), normalize(vec2(0.91, 0.42))));
+    float godRay = clamp(beamAxis, 0.0, 1.6) * exp(-beamPerp * 2.4) * 0.022;
 
-    // Subtle secondary specular sheen reacting to pointer sweep across metallic elements
-    float sweepLine = exp(-abs(aspectUv.x - uPointer.x * 0.85 - aspectUv.y * 0.35) * 4.5);
+    // Secondary specular sheen reacting to both pointer movement and scroll scrub
+    float sweepAnchor = uPointer.x * 0.72 + scrollSweep * 1.15;
+    float sweepLine = exp(-abs(aspectUv.x - sweepAnchor - aspectUv.y * 0.35) * 4.5);
     float lum = dot(col, vec3(0.2126, 0.7152, 0.0722));
-    col += vec3(1.0, 0.84, 0.56) * (halo + godRay + sweepLine * smoothstep(0.10, 0.55, lum) * 0.035);
+    col += vec3(1.0, 0.84, 0.56) * (halo + godRay + sweepLine * smoothstep(0.10, 0.55, lum) * 0.038);
 
     // 3-layer depth-sorted bokeh embers rising through the dark sanctuary light
     vec3 dust = vec3(0.0);
@@ -265,7 +275,7 @@ void main() {
     col *= vig;
 
     // Act IV dive-through velvet obsidian veil (ensures razor-sharp contrast behind centered CTA)
-    col *= mix(1.0, 0.18, smoothstep(0.0, 0.72, uPortal));
+    col *= mix(1.0, 0.12, smoothstep(0.0, 0.72, uPortal));
 
     col = tonemapNeutral(col);
     col = linearToSrgb(col);
@@ -429,11 +439,11 @@ export function createCyclesWebGLStage(canvas, stageEl, { totalFrames = 72, fram
   }
 
   let prog = null;
-  let tex = null;
-  let texAllocatedW = 0;
-  let texAllocatedH = 0;
+  const slots = [
+    { unit: gl.TEXTURE0, tex: null, w: 0, h: 0, idx: -1 },
+    { unit: gl.TEXTURE1, tex: null, w: 0, h: 0, idx: -1 },
+  ];
   let uLoc = null;
-  let uploadedIdx = -1;
   let texW = 1344;
   let texH = 756;
   let contextLost = false;
@@ -483,7 +493,9 @@ export function createCyclesWebGLStage(canvas, stageEl, { totalFrames = 72, fram
     prog = p;
     gl.useProgram(prog);
     uLoc = {
-      frame: gl.getUniformLocation(prog, 'uFrame'),
+      frameA: gl.getUniformLocation(prog, 'uFrameA'),
+      frameB: gl.getUniformLocation(prog, 'uFrameB'),
+      blend: gl.getUniformLocation(prog, 'uBlend'),
       res: gl.getUniformLocation(prog, 'uResolution'),
       texSize: gl.getUniformLocation(prog, 'uTexSize'),
       pointer: gl.getUniformLocation(prog, 'uPointer'),
@@ -494,16 +506,22 @@ export function createCyclesWebGLStage(canvas, stageEl, { totalFrames = 72, fram
       frameNum: gl.getUniformLocation(prog, 'uFrameNum'),
     };
 
-    tex = gl.createTexture();
-    gl.activeTexture(gl.TEXTURE0);
-    gl.bindTexture(gl.TEXTURE_2D, tex);
-    applyTexParams();
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.SRGB8_ALPHA8, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([5, 5, 5, 255]));
-    texAllocatedW = 0;
-    texAllocatedH = 0;
-    uploadedIdx = -1;
+    const seedPixel = new Uint8Array([5, 5, 5, 255]);
+    for (let i = 0; i < slots.length; i++) {
+      const s = slots[i];
+      s.tex = gl.createTexture();
+      gl.activeTexture(s.unit);
+      gl.bindTexture(gl.TEXTURE_2D, s.tex);
+      applyTexParams();
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.SRGB8_ALPHA8, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, seedPixel);
+      s.w = 0;
+      s.h = 0;
+      s.idx = -1;
+    }
 
-    gl.uniform1i(uLoc.frame, 0);
+    gl.uniform1i(uLoc.frameA, 0);
+    gl.uniform1i(uLoc.frameB, 1);
+    gl.uniform1f(uLoc.blend, 0);
     gl.uniform2f(uLoc.res, canvas.width, canvas.height);
     gl.uniform2f(uLoc.texSize, texW, texH);
     gl.viewport(0, 0, canvas.width, canvas.height);
@@ -516,35 +534,94 @@ export function createCyclesWebGLStage(canvas, stageEl, { totalFrames = 72, fram
     return createCanvas2DFallback(fresh, stageEl, { totalFrames, frameUrl, maxDpr, onLoadProgress, onReadyCount, onFrameAvailable });
   }
 
-  function uploadFrame(idx, img) {
-    if (contextLost || !tex) return;
+  function uploadToSlot(slot, idx, img) {
+    if (contextLost || !slot.tex) return;
     const iw = img.naturalWidth;
     const ih = img.naturalHeight;
     if (iw <= 0 || ih <= 0) return;
 
-    gl.activeTexture(gl.TEXTURE0);
-    gl.bindTexture(gl.TEXTURE_2D, tex);
-    if (texAllocatedW !== iw || texAllocatedH !== ih) {
-      gl.deleteTexture(tex);
-      tex = gl.createTexture();
-      gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.activeTexture(slot.unit);
+    gl.bindTexture(gl.TEXTURE_2D, slot.tex);
+    if (slot.w !== iw || slot.h !== ih) {
+      gl.deleteTexture(slot.tex);
+      slot.tex = gl.createTexture();
+      gl.bindTexture(gl.TEXTURE_2D, slot.tex);
       applyTexParams();
       gl.texStorage2D(gl.TEXTURE_2D, 1, gl.SRGB8_ALPHA8, iw, ih);
-      texAllocatedW = iw;
-      texAllocatedH = ih;
-      texW = iw;
-      texH = ih;
-      gl.uniform2f(uLoc.texSize, texW, texH);
+      slot.w = iw;
+      slot.h = ih;
+      if (texW !== iw || texH !== ih) {
+        texW = iw;
+        texH = ih;
+        gl.uniform2f(uLoc.texSize, texW, texH);
+      }
     }
     gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, gl.RGBA, gl.UNSIGNED_BYTE, img);
-    uploadedIdx = idx;
+    slot.idx = idx;
+  }
+
+  let motionEnergy = 0;
+
+  function syncFilmPair(progress, velocity) {
+    const clampedP = Math.max(0, Math.min(1, progress));
+    const fPos = clampedP * (totalFrames - 1);
+    const idxA = Math.floor(fPos);
+    const idxB = Math.min(totalFrames - 1, idxA + 1);
+    const rawFrac = fPos - idxA;
+
+    // Velocity-gated sub-frame blending:
+    // Butter-smooth linear optical crossfade while scrolling; smoothly settles onto
+    // the exact nearest razor-sharp Cycles frame when paused (zero double-text ghosting!).
+    const targetMotion = Math.min(1, Math.abs(velocity) / 0.14);
+    motionEnergy += (targetMotion - motionEnergy) * (targetMotion > motionEnergy ? 0.35 : 0.10);
+    const halfWidth = 0.012 + 0.448 * motionEnergy;
+    const loEdge = 0.5 - halfWidth;
+    const t = Math.max(0, Math.min(1, (rawFrac - loEdge) / Math.max(0.001, halfWidth * 2)));
+    const smoothFrac = t * t * (3 - 2 * t);
+
+    const resA = loader.resolve(idxA);
+    if (!resA) return 0;
+    const resB = idxB !== idxA ? loader.resolve(idxB) : resA;
+
+    // Single-frame fast path (boundaries, settled crisp frame, or neighbor still streaming)
+    if (!resB || resB.idx === resA.idx || smoothFrac <= 0.002) {
+      if (slots[0].idx === resA.idx) return 0;
+      if (slots[1].idx === resA.idx) return 1;
+      uploadToSlot(slots[0], resA.idx, resA.img);
+      return 0;
+    }
+    if (smoothFrac >= 0.998) {
+      if (slots[0].idx === resB.idx) return 0;
+      if (slots[1].idx === resB.idx) return 1;
+      uploadToSlot(slots[0], resB.idx, resB.img);
+      return 0;
+    }
+
+    // Dual-texture ping-pong caching: avoids re-uploading the surviving frame across boundaries
+    if (slots[0].idx === resA.idx && slots[1].idx === resB.idx) {
+      return smoothFrac;
+    }
+    if (slots[1].idx === resA.idx && slots[0].idx === resB.idx) {
+      return 1 - smoothFrac;
+    }
+    if (slots[1].idx === resA.idx) {
+      uploadToSlot(slots[0], resB.idx, resB.img);
+      return 1 - smoothFrac;
+    }
+    if (slots[0].idx === resB.idx) {
+      uploadToSlot(slots[1], resA.idx, resA.img);
+      return 1 - smoothFrac;
+    }
+    if (slots[0].idx !== resA.idx) uploadToSlot(slots[0], resA.idx, resA.img);
+    if (slots[1].idx !== resB.idx) uploadToSlot(slots[1], resB.idx, resB.img);
+    return smoothFrac;
   }
 
   const loader = createFrameLoader({
     totalFrames,
     frameUrl,
     onFrameLoaded: (idx, img) => {
-      if (idx === 0 && uploadedIdx === -1) uploadFrame(0, img);
+      if (idx === 0 && slots[0].idx === -1) uploadToSlot(slots[0], 0, img);
       if (onFrameAvailable) onFrameAvailable(idx);
     },
     onProgress: (loaded, expected) => {
@@ -576,10 +653,10 @@ export function createCyclesWebGLStage(canvas, stageEl, { totalFrames = 72, fram
   };
   const onContextRestored = () => {
     contextLost = false;
-    const prevIdx = Math.max(0, uploadedIdx);
+    const prevIdx = Math.max(0, slots[0].idx);
     if (initPipeline()) {
       const res = loader.resolve(prevIdx);
-      if (res) uploadFrame(res.idx, res.img);
+      if (res) uploadToSlot(slots[0], res.idx, res.img);
       if (onFrameAvailable) onFrameAvailable(res ? res.idx : prevIdx);
     }
   };
@@ -602,13 +679,17 @@ export function createCyclesWebGLStage(canvas, stageEl, { totalFrames = 72, fram
         pointer.y += (pointer.ty - pointer.y) * 0.055;
       }
 
-      const targetIdx = Math.round(Math.max(0, Math.min(totalFrames - 1, progress * (totalFrames - 1))));
-      const res = loader.resolve(targetIdx);
-      if (res && res.idx !== uploadedIdx) {
-        uploadFrame(res.idx, res.img);
-      }
+      const blend = reducedMotion
+        ? (() => {
+            const idx = Math.round(Math.max(0, Math.min(totalFrames - 1, progress * (totalFrames - 1))));
+            const res = loader.resolve(idx);
+            if (res && slots[0].idx !== res.idx) uploadToSlot(slots[0], res.idx, res.img);
+            return 0;
+          })()
+        : syncFilmPair(progress, velocity);
 
       const elapsed = reducedMotion ? 0 : (performance.now() - startTime) * 0.001;
+      gl.uniform1f(uLoc.blend, blend);
       gl.uniform2f(uLoc.pointer, reducedMotion ? 0 : pointer.x, reducedMotion ? 0 : pointer.y);
       gl.uniform1f(uLoc.time, elapsed);
       gl.uniform1f(uLoc.velocity, reducedMotion ? 0 : velocity);
@@ -625,10 +706,13 @@ export function createCyclesWebGLStage(canvas, stageEl, { totalFrames = 72, fram
       canvas.removeEventListener('webglcontextlost', onContextLost);
       canvas.removeEventListener('webglcontextrestored', onContextRestored);
       if (!contextLost) {
-        if (tex) gl.deleteTexture(tex);
+        for (let i = 0; i < slots.length; i++) {
+          if (slots[i].tex) gl.deleteTexture(slots[i].tex);
+        }
         if (prog) gl.deleteProgram(prog);
       }
-      tex = null;
+      slots[0].tex = null;
+      slots[1].tex = null;
       prog = null;
     },
   };

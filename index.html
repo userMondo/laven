@@ -55,7 +55,17 @@
       font-weight: 400;
       letter-spacing: -0.01em;
     }
-    html[lang="lo"] em { font-style: normal; color: var(--brass); }
+    html[lang="lo"] .beat-entrance h1,
+    html[lang="lo"] .beat-caption h2,
+    html[lang="lo"] .beat-finale h2,
+    html[lang="lo"] .sec-head h2,
+    html[lang="lo"] footer h2 {
+      line-height: 1.24;
+    }
+    html[lang="lo"] em,
+    html[lang="lo"] h1 em,
+    html[lang="lo"] h2 em { font-style: normal; color: var(--brass); white-space: nowrap; }
+    .beat-caption h2 em, .beat-finale h2 em { white-space: nowrap; }
 
     a:focus-visible, button:focus-visible {
       outline: 2px solid var(--brass);
@@ -210,7 +220,7 @@
        ===================================================================== */
     .cinema-track {
       position: relative;
-      height: 520vh;
+      height: 1080vh;
       background: var(--obsidian);
     }
     .cinema-sticky {
@@ -240,7 +250,7 @@
         linear-gradient(180deg, rgba(5, 5, 5, 0.32) 0%, rgba(5, 5, 5, 0.0) 22%, rgba(5, 5, 5, 0.0) 68%, rgba(5, 5, 5, 0.86) 100%);
     }
 
-    /* Ultra-Minimal Floating Kinetic Typography Overlays (ZERO boxes, ZERO bottom bar!) */
+    /* Ultra-Minimal Scroll-Driven Kinetic Typography Overlays (ZERO boxes, continuous 60fps glide!) */
     .overlay-layer {
       position: absolute;
       inset: 0;
@@ -251,25 +261,21 @@
       position: absolute;
       opacity: 0;
       visibility: hidden;
-      transform: translateY(22px);
-      transition: opacity 0.42s var(--ease), transform 0.62s var(--ease), visibility 0s linear 0.42s;
+      will-change: opacity, transform;
     }
     .overlay-beat.active {
       opacity: 1;
       visibility: visible;
-      transform: translateY(0);
-      transition: opacity 0.68s var(--ease) 0.08s, transform 0.85s var(--ease) 0.08s, visibility 0s linear 0s;
     }
-    .overlay-beat.active a, .overlay-beat.active button { pointer-events: auto; }
+    .overlay-beat.interactive a, .overlay-beat.interactive button { pointer-events: auto; }
 
     /* Beat 1: Ultra-Minimal Left Negative Space Entrance (Monumental quiet luxury) */
     .beat-entrance {
       left: clamp(22px, 5vw, 76px);
       top: 50%;
-      transform: translateY(calc(-50% + 22px));
+      transform: translateY(calc(-50% + var(--beat-y, 0px)));
       max-width: min(560px, 46vw);
     }
-    .beat-entrance.active { transform: translateY(-50%); }
     .beat-kicker {
       color: var(--brass);
       margin-bottom: 16px;
@@ -287,8 +293,9 @@
     /* Beats 2 & 3: Architectural Frosted Obsidian Caption Card (14:1 contrast, never clashes with 3D screens) */
     .beat-caption {
       left: clamp(22px, 4.5vw, 64px);
-      bottom: clamp(26px, 4.5vh, 48px);
-      max-width: min(410px, 84vw);
+      bottom: clamp(32px, 5vh, 54px);
+      transform: translateY(var(--beat-y, 0px));
+      max-width: min(420px, 84vw);
       background: rgba(6, 5, 5, 0.78);
       backdrop-filter: blur(12px);
       border: 1px solid rgba(242, 237, 228, 0.10);
@@ -297,7 +304,7 @@
     }
     .beat-caption h2 {
       font-size: clamp(1.75rem, 3vw, 2.65rem);
-      line-height: 1.0;
+      line-height: 1.04;
       color: var(--alabaster);
     }
     .beat-caption h2 em { font-style: italic; color: var(--brass); }
@@ -314,9 +321,8 @@
       top: 52%;
       width: min(640px, 90vw);
       text-align: center;
-      transform: translate(-50%, calc(-50% + 20px));
+      transform: translate(-50%, calc(-50% + var(--beat-y, 0px))) scale(var(--beat-scale, 1));
     }
-    .beat-finale.active { transform: translate(-50%, -50%); }
     .beat-finale h2 {
       font-size: clamp(2.4rem, 5vw, 4.4rem);
       line-height: 0.96;
@@ -414,15 +420,34 @@
       100% { transform: scaleY(0.2); transform-origin: bottom; opacity: 0.15; }
     }
 
-    /* Subtle Bottom-Left Chapter Status & Non-Blocking Loader */
+    /* Subtle Bottom-Right Chapter & Live Film Timecode + Non-Blocking Loader + Razor 2px Timeline Scrubber */
     .hud-chapter {
       position: absolute;
       right: clamp(18px, 4.5vw, 64px);
       bottom: 24px;
       z-index: 8;
       pointer-events: none;
-      color: rgba(242, 237, 228, 0.46);
+      color: rgba(242, 237, 228, 0.56);
       font-size: 0.62rem;
+    }
+    .cinema-scrubber {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      z-index: 12;
+      pointer-events: none;
+      background: rgba(242, 237, 228, 0.08);
+    }
+    .cinema-scrubber-fill {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, rgba(216, 180, 116, 0.55) 0%, var(--brass) 100%);
+      box-shadow: 0 0 12px rgba(216, 180, 116, 0.45);
+      transform-origin: left center;
+      transform: scaleX(0);
+      will-change: transform;
     }
     .stage-load {
       position: absolute;
@@ -626,7 +651,7 @@
       .mobile-menu-btn { display: inline-grid; place-items: center; }
       .nav-r { gap: 4px; }
       .nav-r .btn { padding: 0 12px; }
-      .cinema-track { height: 420vh; }
+      .cinema-track { height: 820vh; }
 
       /* Mobile Ultra-Minimal Bottom-Anchored Entrance (zero rail/3D overlap!) */
       .beat-entrance {
@@ -635,9 +660,8 @@
         top: auto;
         bottom: 126px;
         max-width: none;
-        transform: translateY(20px);
+        transform: translateY(var(--beat-y, 0px));
       }
-      .beat-entrance.active { transform: translateY(0); }
       .beat-entrance h1 { font-size: clamp(2.2rem, 8.8vw, 3.0rem); }
 
       .beat-caption {
@@ -769,7 +793,11 @@
           <div class="scroll-line"></div>
         </div>
 
-        <span class="hud-chapter mono" id="hudChapter">01 · ARRIVAL</span>
+        <span class="hud-chapter mono" id="hudChapter">01 · ARRIVAL · 00:00.0</span>
+
+        <div class="cinema-scrubber" aria-hidden="true">
+          <div class="cinema-scrubber-fill" id="scrubberFill"></div>
+        </div>
 
         <div class="stage-load mono" id="stageLoad" role="status" aria-live="polite">
           <span id="stageLoadText">LOADING FILM 0/72</span>
@@ -858,7 +886,7 @@
               <li data-i18n="f1c">Print-ready A6 QR table cards</li>
             </ul>
             <div class="rate-action">
-              <a class="btn ghost pkg-wa" data-pkg-en="Digital QR Menu (1.2M LAK)" data-pkg-lo="ເມນູ QR ດິຈິຕອນ (1,200,000 LAK)" href="#" target="_blank" rel="noopener noreferrer" data-i18n="fCta">Request Preview ↗</a>
+              <a class="btn ghost pkg-wa" data-pkg-en="Digital QR Menu (1.2M LAK)" data-pkg-lo="ເມນູ QR ມືຖື (1,200,000 LAK)" href="#" target="_blank" rel="noopener noreferrer" data-i18n="fCta">Request Preview ↗</a>
             </div>
           </div>
 
@@ -875,7 +903,7 @@
               <li data-i18n="f2c">QR table kit + 30 days free updates</li>
             </ul>
             <div class="rate-action">
-              <a class="btn pkg-wa" data-pkg-en="Full Multilingual Site (2.0M LAK)" data-pkg-lo="ເວັບໄຊຫຼາຍພາສາ (2,000,000 LAK)" href="#" target="_blank" rel="noopener noreferrer" data-i18n="fCta">Request Preview ↗</a>
+              <a class="btn pkg-wa" data-pkg-en="Full Multilingual Site (2.0M LAK)" data-pkg-lo="ເວັບໄຊຄົບຊຸດ 4 ພາສາ (2,000,000 LAK)" href="#" target="_blank" rel="noopener noreferrer" data-i18n="fCta">Request Preview ↗</a>
             </div>
           </div>
 
@@ -892,7 +920,7 @@
               <li data-i18n="f3c">Settled via BCEL One, Cash or USDT</li>
             </ul>
             <div class="rate-action">
-              <a class="btn ghost pkg-wa" data-pkg-en="Bespoke System (800k+ LAK)" data-pkg-lo="ງານລະບົບພິເສດ (800,000+ LAK)" href="#" target="_blank" rel="noopener noreferrer" data-i18n="fCta2">Discuss Scope ↗</a>
+              <a class="btn ghost pkg-wa" data-pkg-en="Bespoke System (800k+ LAK)" data-pkg-lo="ງານອອກແບບ & ລະບົບສະເພາະ (800,000+ LAK)" href="#" target="_blank" rel="noopener noreferrer" data-i18n="fCta2">Discuss Scope ↗</a>
             </div>
           </div>
         </div>
