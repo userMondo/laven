@@ -3,66 +3,92 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Chanthabouly Garden Villa — Direct Booking Demo | Laven</title>
+  <title>Chanthabouly Garden Villa — Direct Reservations | LAVEN</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Noto+Sans+Lao:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Sans+Lao:wght@400;500;600&family=Noto+Sans+SC:wght@400;500&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #F6F5F1;
-      --card: #FFFFFF;
-      --ink: #17211D;
-      --muted: #516059;
-      --border: #DEE4E0;
-      --forest: #174436;
-      --forest-dark: #0F3126;
-      --gold: #C29149;
-      --soft: #EAF4EF;
-      --radius: 18px;
+      --bg: #F4F1EA;
+      --surface: #FAF8F4;
+      --obsidian: #131210;
+      --ink: #161412;
+      --muted: #5F5850;
+      --line: #D8D1C6;
+      --bronze: #8E6E47;
+      --ease: cubic-bezier(0.19, 1, 0.22, 1);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; border-radius: 0; }
     body {
-      font-family: 'Plus Jakarta Sans', 'Noto Sans Lao', 'Noto Sans SC', sans-serif;
+      font-family: 'Space Grotesk', 'Noto Sans Lao', 'Noto Sans SC', sans-serif;
       background: var(--bg);
       color: var(--ink);
       line-height: 1.55;
       -webkit-font-smoothing: antialiased;
     }
-    .serif { font-family: 'Fraunces', 'Noto Sans Lao', 'Noto Sans SC', serif; letter-spacing: -0.015em; }
+    .serif { font-family: 'Cormorant Garamond', 'Noto Sans Lao', 'Noto Sans SC', Georgia, serif; letter-spacing: -0.02em; }
     a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
-      outline: 2px solid var(--forest);
+      outline: 1px solid var(--obsidian);
       outline-offset: 2px;
     }
 
     .demo-bar {
-      background: #141917;
-      color: #ECEEEB;
-      font-size: 0.8rem;
-      padding: 10px 16px;
+      background: var(--obsidian);
+      color: rgba(244, 241, 234, 0.78);
+      font-size: 0.7rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      padding: 11px clamp(20px, 4vw, 48px);
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
       flex-wrap: wrap;
     }
-    .demo-bar a { color: #8DE0B9; text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; }
-    .demo-bar a:hover { text-decoration: underline; }
+    .demo-bar a { color: #FAF8F4; text-decoration: none; border-bottom: 1px solid rgba(250,248,244,0.4); padding-bottom: 1px; }
 
-    .wrap { max-width: 980px; margin: 0 auto; padding: 0 18px 56px; }
+    /* Top Property Bar */
+    .prop-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px clamp(20px, 4vw, 48px);
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+      gap: 12px;
+    }
+    .prop-kicker {
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--bronze);
+    }
+    .langs { display: inline-flex; gap: 4px; }
+    .lbtn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      min-height: 36px;
+      padding: 4px 10px;
+      font-family: inherit;
+      font-size: 0.74rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .lbtn.active { color: var(--ink); border-color: var(--ink); font-weight: 600; }
 
+    /* Full-bleed Architectural Hero */
     .hero {
-      margin-top: 18px;
       position: relative;
-      border-radius: 24px;
-      overflow: hidden;
-      min-height: 330px;
+      height: clamp(320px, 50vh, 460px);
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      padding: 26px 26px 30px;
-      color: #F7FAF8;
-      background: #102F26;
-      box-shadow: 0 18px 40px rgba(16, 47, 38, 0.16);
+      justify-content: flex-end;
+      padding: clamp(24px, 4vw, 48px) clamp(20px, 4vw, 48px);
+      color: #FAF8F4;
+      background: var(--obsidian);
+      overflow: hidden;
     }
     .hero-bg {
       position: absolute;
@@ -76,230 +102,189 @@
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(12, 28, 22, 0.56) 0%, rgba(12, 28, 22, 0.42) 40%, rgba(10, 26, 20, 0.88) 100%);
+      background: linear-gradient(180deg, rgba(16, 14, 12, 0.18) 0%, rgba(16, 14, 12, 0.84) 100%);
       z-index: 1;
     }
     .hero > * { position: relative; z-index: 2; }
+    .hero h1 { font-size: clamp(2.5rem, 6vw, 4.4rem); font-weight: 400; line-height: 0.96; margin-bottom: 12px; }
+    .hero p { color: rgba(250, 248, 244, 0.84); max-width: 560px; font-size: 0.96rem; }
 
-    .top-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 42px;
+    .facts-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
     }
-    .perk {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: rgba(20, 32, 27, 0.72);
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(236, 200, 140, 0.45);
-      color: #FCE6BD;
-      font-size: 0.78rem;
-      font-weight: 600;
-      padding: 6px 13px;
-      border-radius: 999px;
+    .fact {
+      padding: 16px clamp(20px, 4vw, 48px);
+      border-right: 1px solid var(--line);
+      font-size: 0.74rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
     }
-    .langs {
-      display: inline-flex;
-      background: rgba(15, 25, 21, 0.65);
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(255,255,255,0.18);
-      padding: 3px;
-      border-radius: 999px;
-      gap: 2px;
-    }
-    .lbtn {
-      border: none;
-      background: transparent;
-      color: rgba(255,255,255,0.88);
-      min-height: 36px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      cursor: pointer;
-      font-family: inherit;
-      transition: background 0.16s ease, color 0.16s ease;
-    }
-    .lbtn.active { background: #fff; color: var(--forest-dark); }
-    .hero h1 { font-size: clamp(1.85rem, 4.2vw, 2.75rem); line-height: 1.12; margin-bottom: 10px; text-shadow: 0 2px 16px rgba(0,0,0,0.28); }
-    .hero p { color: rgba(247,250,248,0.9); max-width: 620px; font-size: 0.96rem; }
-    .highlights {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 18px;
-      font-size: 0.82rem;
-    }
-    .hl {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: rgba(15, 25, 21, 0.58);
-      backdrop-filter: blur(6px);
-      border: 1px solid rgba(255,255,255,0.16);
-      padding: 7px 12px;
-      border-radius: 999px;
-    }
-    .ic { width: 15px; height: 15px; flex-shrink: 0; }
+    .fact:last-child { border-right: none; }
 
+    /* Asymmetric Room + Reservation Ledger */
     .layout {
       display: grid;
-      grid-template-columns: 1.28fr 0.92fr;
-      gap: 22px;
-      margin-top: 24px;
-      align-items: start;
+      grid-template-columns: 1.35fr 0.85fr;
+      border-bottom: 1px solid var(--line);
     }
-    .rooms { display: grid; gap: 16px; }
+    .rooms {
+      border-right: 1px solid var(--line);
+    }
     .room-card {
-      background: var(--card);
-      border: 2px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-      cursor: pointer;
-      transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
-      text-align: left;
+      display: block;
       width: 100%;
+      text-align: left;
       font-family: inherit;
       color: inherit;
-      padding: 0;
+      background: var(--bg);
+      border: none;
+      border-bottom: 1px solid var(--line);
+      padding: clamp(22px, 3vw, 36px) clamp(20px, 4vw, 48px);
+      cursor: pointer;
+      transition: background 0.25s ease;
     }
-    .room-card:hover { border-color: #9CB9AC; }
+    .room-card:last-child { border-bottom: none; }
+    .room-card:hover { background: var(--surface); }
     .room-card.selected {
-      border-color: var(--forest);
-      box-shadow: 0 12px 28px rgba(23, 68, 54, 0.13);
+      background: var(--surface);
+      box-shadow: inset 4px 0 0 var(--obsidian);
     }
     .room-media {
       position: relative;
       aspect-ratio: 16 / 9;
-      background: #E2E7E4;
+      background: #E2DBD0;
       overflow: hidden;
+      margin-bottom: 18px;
     }
     .room-media img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
-      transition: transform 0.35s ease;
+      transition: transform 0.85s var(--ease);
     }
-    .room-card:hover .room-media img { transform: scale(1.03); }
-    .selected-pill {
+    .room-card:hover .room-media img { transform: scale(1.04); }
+    .selected-flag {
       position: absolute;
-      top: 12px;
-      right: 12px;
-      background: var(--forest);
-      color: #fff;
-      font-size: 0.74rem;
-      font-weight: 700;
-      padding: 5px 11px;
-      border-radius: 999px;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      top: 0;
+      right: 0;
+      background: var(--obsidian);
+      color: #FAF8F4;
+      font-size: 0.68rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      padding: 7px 14px;
     }
-    .room-body { padding: 16px 18px 18px; }
     .room-top {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
+      align-items: baseline;
+      gap: 16px;
     }
-    .room-name { font-weight: 700; font-size: 1.08rem; color: var(--ink); }
-    .room-meta { font-size: 0.84rem; color: var(--muted); margin: 4px 0 11px; }
+    .room-name {
+      font-family: 'Cormorant Garamond', 'Noto Sans Lao', 'Noto Sans SC', serif;
+      font-size: clamp(1.6rem, 2.5vw, 2.05rem);
+      font-weight: 500;
+      line-height: 1.05;
+    }
     .room-price { text-align: right; flex-shrink: 0; }
-    .room-price strong { display: block; font-size: 1.15rem; color: var(--forest); }
-    .room-price small { font-size: 0.76rem; color: var(--muted); }
-    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
-    .tag {
-      font-size: 0.75rem;
-      background: var(--soft);
-      color: var(--forest);
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-weight: 600;
+    .room-price strong { display: block; font-size: 1.15rem; font-weight: 600; }
+    .room-price small { font-size: 0.74rem; color: var(--muted); }
+    .room-meta {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-top: 8px;
     }
 
+    /* Architectural Reservation Panel */
     .book-box {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 22px;
+      padding: clamp(26px, 3.6vw, 44px) clamp(20px, 3.4vw, 42px);
+      background: var(--surface);
       position: sticky;
-      top: 18px;
-      box-shadow: 0 12px 32px rgba(23, 33, 29, 0.07);
+      top: 0;
+      align-self: start;
     }
-    .book-box h2 { font-size: 1.32rem; margin-bottom: 4px; }
-    .book-sub { font-size: 0.84rem; color: var(--muted); margin-bottom: 16px; }
-    .field { margin-bottom: 12px; }
-    .field label { display: block; font-size: 0.8rem; font-weight: 600; color: var(--muted); margin-bottom: 5px; }
+    .book-box h2 { font-size: 1.95rem; font-weight: 400; line-height: 1.05; margin-bottom: 6px; }
+    .book-sub { font-size: 0.84rem; color: var(--muted); margin-bottom: 24px; }
+
+    .field { margin-bottom: 16px; }
+    .field label {
+      display: block;
+      font-size: 0.69rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
     .field input, .field select {
       width: 100%;
       min-height: 44px;
       padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      font-family: inherit;
-      font-size: 0.92rem;
-      background: #FAFBF9;
+      border: 1px solid var(--line);
+      background: var(--bg);
       color: var(--ink);
+      font-family: inherit;
+      font-size: 0.9rem;
     }
-    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
     .estimate {
-      background: var(--soft);
-      border: 1px solid #CBE3D7;
-      border-radius: 12px;
-      padding: 13px 14px;
-      margin: 14px 0 16px;
+      border-top: 1px solid var(--ink);
+      border-bottom: 1px solid var(--ink);
+      padding: 16px 0;
+      margin: 20px 0 22px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
-      font-size: 0.88rem;
+      gap: 12px;
     }
-    .estimate strong { font-size: 1.16rem; color: var(--forest); }
-    .est-sub { font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
+    .estimate strong { font-size: 1.4rem; font-weight: 600; }
+    .est-sub { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+
     .cta-wa {
       width: 100%;
-      min-height: 48px;
-      border: none;
-      border-radius: 12px;
-      padding: 13px 16px;
-      background: var(--forest);
-      color: #fff;
-      font-weight: 700;
-      font-size: 0.96rem;
-      cursor: pointer;
+      min-height: 50px;
+      border: 1px solid var(--obsidian);
+      background: var(--obsidian);
+      color: #FAF8F4;
       font-family: inherit;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      transition: background 0.16s ease, transform 0.16s ease;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.22s ease, color 0.22s ease;
     }
-    .cta-wa:hover { background: var(--forest-dark); transform: translateY(-1px); }
+    .cta-wa:hover { background: var(--bronze); border-color: var(--bronze); }
     .micro {
-      text-align: center;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: var(--muted);
-      margin-top: 10px;
+      margin-top: 12px;
     }
+
     .foot {
       text-align: center;
-      font-size: 0.82rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
       color: var(--muted);
-      margin-top: 32px;
+      padding: 28px 20px;
     }
-    .foot a { color: var(--forest); font-weight: 700; text-decoration: none; }
-    .foot a:hover { text-decoration: underline; }
+    .foot a { color: var(--ink); font-weight: 600; text-decoration: none; border-bottom: 1px solid var(--ink); }
 
-    @media (max-width: 780px) {
+    @media (max-width: 860px) {
+      .facts-bar { grid-template-columns: 1fr; }
+      .fact { border-right: none; border-bottom: 1px solid var(--line); padding: 12px 20px; }
+      .fact:last-child { border-bottom: none; }
       .layout { grid-template-columns: 1fr; }
+      .rooms { border-right: none; border-bottom: 1px solid var(--line); }
       .book-box { position: static; }
-      .hero { min-height: 290px; padding: 20px; }
+      .hero { min-height: 360px; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { transition: none !important; }
@@ -308,161 +293,134 @@
 </head>
 <body>
   <div class="demo-bar">
-    <a href="../index.html" id="ui-back">
-      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-      <span>Back to Portfolio</span>
-    </a>
-    <span id="ui-demoTag">Live Direct-Booking Demo (Hotels / Clinics / Spas)</span>
+    <a href="../index.html" id="ui-back">← Portfolio</a>
+    <span id="ui-demoTag">02 / DIRECT RESERVATION STUDY</span>
   </div>
 
-  <div class="wrap">
-    <section class="hero">
-      <img class="hero-bg" src="../assets/stay/villa-hero.webp" width="1280" height="720" alt="Chanthabouly Garden Villa teak courtyard in Vientiane at sunset" />
-      <div class="top-row">
-        <span class="perk">
-          <svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
-          <span id="ui-perk">Book Direct via WhatsApp — Save 15% + Free Breakfast</span>
-        </span>
-        <div class="langs" role="group" aria-label="Language switcher">
-          <button class="lbtn active" data-lang="en">EN</button>
-          <button class="lbtn" data-lang="lo">ລາວ</button>
-          <button class="lbtn" data-lang="zh">中文</button>
-        </div>
-      </div>
-      <div>
-        <h1 class="serif">Chanthabouly Garden Villa</h1>
-        <p id="ui-sub">Quiet teak boutique rooms 3 minutes from Mekong Riverfront &amp; Night Market, Vientiane. Airport &amp; Lao-China Railway transfer available.</p>
-        <div class="highlights">
-          <span class="hl">
-            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
-            <span id="ui-h1">3 min to Mekong Riverfront</span>
-          </span>
-          <span class="hl">
-            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="11" width="18" height="7" rx="2"/><path d="M5 11l2-5h10l2 5M7 18v2M17 18v2"/></svg>
-            <span id="ui-h2">Railway &amp; Airport Transfer</span>
-          </span>
-          <span class="hl">
-            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
-            <span id="ui-h3">Pay on Arrival or BCEL One</span>
-          </span>
-        </div>
-      </div>
-    </section>
+  <div class="prop-bar">
+    <span class="prop-kicker" id="ui-perk">DIRECT RATE · SAVE 15% + BREAKFAST</span>
+    <div class="langs" role="group" aria-label="Language switcher">
+      <button type="button" class="lbtn active" data-lang="en">EN</button>
+      <button type="button" class="lbtn" data-lang="lo">ລາວ</button>
+      <button type="button" class="lbtn" data-lang="zh">中文</button>
+    </div>
+  </div>
 
-    <div class="layout">
-      <div class="rooms" id="roomList"></div>
+  <section class="hero">
+    <img class="hero-bg" src="../assets/stay/villa-hero.webp" width="1200" height="675" alt="Chanthabouly Garden Villa teak courtyard in Vientiane" />
+    <h1 class="serif">Chanthabouly Garden Villa</h1>
+    <p id="ui-sub">Quiet teak boutique sanctuary three minutes from the Mekong Riverfront. Airport and Lao-China Railway transfers arranged directly.</p>
+  </section>
 
-      <aside class="book-box">
-        <h2 class="serif" id="ui-bookTitle">Direct WhatsApp Inquiry</h2>
-        <p class="book-sub" id="ui-bookSub">No credit card needed. Instant confirmation from reception.</p>
+  <div class="facts-bar">
+    <div class="fact" id="ui-h1">3 MIN · MEKONG RIVERFRONT</div>
+    <div class="fact" id="ui-h2">TRANSFERS · AIRPORT &amp; RAILWAY</div>
+    <div class="fact" id="ui-h3">PAYMENT · ARRIVAL OR BCEL ONE</div>
+  </div>
 
-        <div class="row-2">
-          <div class="field">
-            <label for="checkin" id="ui-ciLabel">Check-in</label>
-            <input type="date" id="checkin" />
-          </div>
-          <div class="field">
-            <label for="checkout" id="ui-coLabel">Check-out</label>
-            <input type="date" id="checkout" />
-          </div>
-        </div>
+  <div class="layout">
+    <div class="rooms" id="roomList"></div>
 
-        <div class="row-2">
-          <div class="field">
-            <label for="guests" id="ui-gLabel">Guests</label>
-            <select id="guests">
-              <option value="1">1</option>
-              <option value="2" selected>2</option>
-              <option value="3">3</option>
-              <option value="4">4</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="transfer" id="ui-tLabel">Pickup</label>
-            <select id="transfer">
-              <option value="none" data-fee="0">None</option>
-              <option value="airport" data-fee="10">Airport (+$10)</option>
-              <option value="railway" data-fee="15">Railway (+$15)</option>
-            </select>
-          </div>
-        </div>
+    <aside class="book-box">
+      <h2 class="serif" id="ui-bookTitle">Direct Reservation</h2>
+      <p class="book-sub" id="ui-bookSub">No credit card required. Instant confirmation from reception.</p>
 
+      <div class="row-2">
         <div class="field">
-          <label for="guestName" id="ui-nameLabel">Your Name</label>
-          <input type="text" id="guestName" placeholder="e.g. Alex / Somchai" />
+          <label for="checkin" id="ui-ciLabel">Check-in</label>
+          <input type="date" id="checkin" />
         </div>
-
-        <div class="estimate">
-          <div>
-            <div id="estLabel" style="font-weight:700;">2 night(s)</div>
-            <div class="est-sub" id="estRoom">Garden Deluxe King</div>
-            <div class="est-sub" id="estPickup" style="display:none;"></div>
-          </div>
-          <div style="text-align:right">
-            <strong id="estUsd">$84</strong>
-            <div id="estLak" class="est-sub">≈ 1,890,000 LAK</div>
-          </div>
+        <div class="field">
+          <label for="checkout" id="ui-coLabel">Check-out</label>
+          <input type="date" id="checkout" />
         </div>
+      </div>
 
-        <button class="cta-wa" id="bookBtn" type="button">
-          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
-          <span id="ui-bookBtn">Book Direct on WhatsApp</span>
-        </button>
-        <div class="micro" id="ui-micro">Replies usually within 10 minutes • English, Lao &amp; Thai</div>
-      </aside>
-    </div>
+      <div class="row-2">
+        <div class="field">
+          <label for="guests" id="ui-gLabel">Guests</label>
+          <select id="guests">
+            <option value="1">1</option>
+            <option value="2" selected>2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="transfer" id="ui-tLabel">Transfer</label>
+          <select id="transfer">
+            <option value="none">None</option>
+            <option value="airport">Airport (+$10)</option>
+            <option value="railway">Railway (+$15)</option>
+          </select>
+        </div>
+      </div>
 
-    <div class="foot">
-      <span id="ui-builtBy">Demo built by</span> <a href="../index.html" id="creditName">Laven</a> •
-      <a id="wantSite" href="#" target="_blank" rel="noopener">Want a direct-booking site for your hotel, clinic, or spa?</a>
-    </div>
+      <div class="field">
+        <label for="guestName" id="ui-nameLabel">Guest Name</label>
+        <input type="text" id="guestName" placeholder="e.g. Alex / Somchai" />
+      </div>
+
+      <div class="estimate">
+        <div>
+          <div id="estLabel" style="font-weight:600;font-size:0.86rem;letter-spacing:0.06em;text-transform:uppercase;">2 night(s)</div>
+          <div class="est-sub" id="estRoom">Garden Deluxe King</div>
+          <div class="est-sub" id="estPickup" style="display:none;"></div>
+        </div>
+        <div style="text-align:right">
+          <strong id="estUsd">$84</strong>
+          <div id="estLak" class="est-sub">≈ 1,890,000 LAK</div>
+        </div>
+      </div>
+
+      <button class="cta-wa" id="bookBtn" type="button">Reserve via WhatsApp</button>
+      <div class="micro" id="ui-micro">Average reply under 10 minutes · English, Lao &amp; Thai</div>
+    </aside>
+  </div>
+
+  <div class="foot">
+    <span id="ui-builtBy">BUILT BY</span> <a href="../index.html" id="creditName">LAVEN</a> ·
+    <a id="wantSite" href="#" target="_blank" rel="noopener">COMMISSION FOR YOUR HOTEL, CLINIC OR SPA</a>
   </div>
 
   <script src="../config.js"></script>
   <script>
     const TEXT = {
       en: {
-        back: "Back to Portfolio",
-        demoTag: "Live Direct-Booking Demo (Hotels / Clinics / Spas)",
-        perk: "Book Direct via WhatsApp — Save 15% + Free Breakfast",
-        sub: "Quiet teak boutique rooms 3 minutes from Mekong Riverfront & Night Market, Vientiane. Airport & Lao-China Railway transfer available.",
-        h1: "3 min to Mekong Riverfront",
-        h2: "Railway & Airport Transfer",
-        h3: "Pay on Arrival or BCEL One",
-        bookTitle: "Direct WhatsApp Inquiry",
-        bookSub: "No credit card needed. Instant confirmation from reception.",
+        back: "← Portfolio",
+        demoTag: "02 / DIRECT RESERVATION STUDY",
+        perk: "DIRECT RATE · SAVE 15% + BREAKFAST",
+        sub: "Quiet teak boutique sanctuary three minutes from the Mekong Riverfront. Airport and Lao-China Railway transfers arranged directly.",
+        h1: "3 MIN · MEKONG RIVERFRONT",
+        h2: "TRANSFERS · AIRPORT & RAILWAY",
+        h3: "PAYMENT · ARRIVAL OR BCEL ONE",
+        bookTitle: "Direct Reservation",
+        bookSub: "No credit card required. Instant confirmation from reception.",
         ciLabel: "Check-in",
         coLabel: "Check-out",
         gLabel: "Guests",
-        tLabel: "Pickup",
-        nameLabel: "Your Name",
+        tLabel: "Transfer",
+        nameLabel: "Guest Name",
         namePh: "e.g. Alex / Somchai",
-        bookBtn: "Book Direct on WhatsApp",
-        micro: "Replies usually within 10 minutes • English, Lao & Thai",
+        bookBtn: "Reserve via WhatsApp",
+        micro: "Average reply under 10 minutes · English, Lao & Thai",
         perNight: "/ night",
         nightsWord: "night(s)",
-        selected: "Selected",
-        builtBy: "Demo built by",
-        wantSite: "Want a direct-booking site for your hotel, clinic, or spa?",
-        pickups: {
-          none: "None",
-          airport: "Airport (+$10)",
-          railway: "Railway (+$15)"
-        },
-        pickupNotes: {
-          airport: "+ Airport Pickup ($10)",
-          railway: "+ Railway Station Pickup ($15)"
-        }
+        selected: "SELECTED",
+        builtBy: "BUILT BY",
+        wantSite: "COMMISSION FOR YOUR HOTEL, CLINIC OR SPA",
+        pickups: { none: "None", airport: "Airport (+$10)", railway: "Railway (+$15)" },
+        pickupNotes: { airport: "+ Airport Transfer ($10)", railway: "+ Railway Transfer ($15)" }
       },
       lo: {
-        back: "ກັບໄປໜ້າຫຼັກ",
-        demoTag: "ຕົວຢ່າງໜ້າຈອງໂດຍກົງ (ໂຮງແຮມ / ຄລີນິກ / ສະປາ)",
-        perk: "ຈອງໂດຍກົງຜ່ານ WhatsApp — ປະຢັດ 15% + ຟຣີອາຫານເຊົ້າ",
-        sub: "ຫ້ອງພັກບູຕິກໄມ້ສັກງຽບສະຫງົບ ຫ່າງຈາກແຄມຂອງ ແລະ ຕະຫຼາດກາງຄືນພຽງ 3 ນາທີ. ມີບໍລິການຮັບ-ສົ່ງສະໜາມບິນ ແລະ ສະຖານີລົດໄຟລາວ-ຈີນ.",
-        h1: "3 ນາທີເຖິງແຄມຂອງ",
-        h2: "ມີລົດຮັບ-ສົ່ງສະໜາມບິນ/ລົດໄຟ",
-        h3: "ຊຳລະຕອນເຊັກອິນ ຫຼື BCEL One",
-        bookTitle: "ຈອງຫ້ອງພັກຜ່ານ WhatsApp ໂດຍກົງ",
+        back: "← ໜ້າຫຼັກ",
+        demoTag: "02 / ຕົວຢ່າງລະບົບຈອງໂດຍກົງ",
+        perk: "ຈອງໂດຍກົງ · ປະຢັດ 15% + ອາຫານເຊົ້າ",
+        sub: "ຫ້ອງພັກບູຕິກໄມ້ສັກງຽບສະຫງົບ ຫ່າງຈາກແຄມຂອງພຽງ 3 ນາທີ. ມີລົດຮັບ-ສົ່ງສະໜາມບິນ ແລະ ສະຖານີລົດໄຟລາວ-ຈີນ.",
+        h1: "3 ນາທີ · ແຄມຂອງ",
+        h2: "ລົດຮັບ-ສົ່ງ · ສະໜາມບິນ & ລົດໄຟ",
+        h3: "ຊຳລະ · ເຊັກອິນ ຫຼື BCEL ONE",
+        bookTitle: "ຈອງຫ້ອງພັກໂດຍກົງ",
         bookSub: "ບໍ່ຕ້ອງໃຊ້ບັດເຄຣດິດ ຢືນຢັນຫ້ອງວ່າງທັນທີ.",
         ciLabel: "ວັນເຂົ້າພັກ",
         coLabel: "ວັນອອກ",
@@ -470,32 +428,25 @@
         tLabel: "ລົດຮັບ-ສົ່ງ",
         nameLabel: "ຊື່ຂອງທ່ານ",
         namePh: "ເຊັ່ນ: ສົມຊາຍ / Alex",
-        bookBtn: "ກົດຈອງຜ່ານ WhatsApp",
-        micro: "ຕອບກັບພາຍໃນ 10 ນາທີ • ລາວ, ອັງກິດ ແລະ ໄທ",
+        bookBtn: "ຈອງຜ່ານ WHATSAPP",
+        micro: "ຕອບກັບພາຍໃນ 10 ນາທີ · ລາວ, ອັງກິດ & ໄທ",
         perNight: "/ ຄືນ",
         nightsWord: "ຄືນ",
         selected: "ເລືອກແລ້ວ",
-        builtBy: "ຕົວຢ່າງສ້າງໂດຍ",
-        wantSite: "ຕ້ອງການໜ້າຈອງແບບນີ້ສຳລັບໂຮງແຮມ, ຄລີນິກ ຫຼື ສະປາຂອງທ່ານບໍ?",
-        pickups: {
-          none: "ບໍ່ຮັບ",
-          airport: "ສະໜາມບິນ (+$10)",
-          railway: "ສະຖານີລົດໄຟ (+$15)"
-        },
-        pickupNotes: {
-          airport: "+ ລົດຮັບສະໜາມບິນ ($10)",
-          railway: "+ ລົດຮັບສະຖານີລົດໄຟ ($15)"
-        }
+        builtBy: "ສ້າງໂດຍ",
+        wantSite: "ຕ້ອງການລະບົບຈອງແບບນີ້ສຳລັບທຸລະກິດຂອງທ່ານ",
+        pickups: { none: "ບໍ່ຮັບ", airport: "ສະໜາມບິນ (+$10)", railway: "ສະຖານີລົດໄຟ (+$15)" },
+        pickupNotes: { airport: "+ ລົດຮັບສະໜາມບິນ ($10)", railway: "+ ລົດຮັບສະຖານີລົດໄຟ ($15)" }
       },
       zh: {
-        back: "返回作品集",
-        demoTag: "酒店 / 诊所 / 水疗 直订演示页面",
-        perk: "WhatsApp 直订立省 15% + 赠送双人早餐",
-        sub: "万象湄公河畔静谧柚木精品别墅，步行 3 分钟即达夜市。提供机场及中老铁路万象站接送服务。",
-        h1: "步行 3 分钟至湄公河夜市",
-        h2: "机场/中老铁路接送",
-        h3: "到店付款 / BCEL One",
-        bookTitle: "WhatsApp 一键直订",
+        back: "← 作品集",
+        demoTag: "02 / 酒店直订演示",
+        perk: "官网直订 · 立省 15% 含双人早餐",
+        sub: "万象湄公河畔静谧柚木精品别墅，步行 3 分钟即达夜市。提供机场及中老铁路万象站专车接送。",
+        h1: "步行 3 分钟 · 湄公河夜市",
+        h2: "专车接送 · 机场及中老铁路",
+        h3: "付款方式 · 到店或 BCEL ONE",
+        bookTitle: "WhatsApp 直订",
         bookSub: "无需信用卡，前台快速确认房态。",
         ciLabel: "入住日期",
         coLabel: "退房日期",
@@ -503,22 +454,15 @@
         tLabel: "接送服务",
         nameLabel: "您的姓名",
         namePh: "例如：张伟 / Alex",
-        bookBtn: "通过 WhatsApp 预订",
+        bookBtn: "通过 WHATSAPP 预订",
         micro: "通常 10 分钟内回复",
         perNight: "/ 晚",
         nightsWord: "晚",
         selected: "已选择",
-        builtBy: "演示制作",
-        wantSite: "想为您的酒店、诊所或水疗中心定制同款直订页面吗？",
-        pickups: {
-          none: "不需要",
-          airport: "机场接机 (+$10)",
-          railway: "中老铁路接站 (+$15)"
-        },
-        pickupNotes: {
-          airport: "+ 机场接机 ($10)",
-          railway: "+ 铁路站接站 ($15)"
-        }
+        builtBy: "制作",
+        wantSite: "为您的酒店、诊所或水疗定制直订页",
+        pickups: { none: "不需要", airport: "机场接机 (+$10)", railway: "铁路站接站 (+$15)" },
+        pickupNotes: { airport: "+ 机场接机 ($10)", railway: "+ 铁路站接站 ($15)" }
       }
     };
 
@@ -527,39 +471,35 @@
         id: "deluxe",
         usd: 42,
         img: "../assets/stay/room-deluxe.webp",
-        alt: "Garden Deluxe King room with dark Lao teak furniture and balcony",
-        name: { en: "Garden Deluxe King", lo: "ຫ້ອງດີລັກ ວິວສວນ (ຕຽງໃຫຍ່)", zh: "花园豪华大床房" },
-        meta: { en: "28 m² • King Bed • Courtyard Balcony • Breakfast included", lo: "28 ຕາແມັດ • ຕຽງໃຫຍ່ • ລະບຽງວິວສວນ • ລວມອາຫານເຊົ້າ", zh: "28㎡ • 大床 • 庭院阳台 • 含早餐" },
-        tags: { en: ["Fast Wi-Fi", "Rain Shower", "Free Breakfast"], lo: ["Wi-Fi ແຮງ", "ອາຫານເຊົ້າຟຣີ", "ລະບຽງສ່ວນຕົວ"], zh: ["高速 Wi-Fi", "含早餐", "独立阳台"] }
+        alt: "Garden Deluxe King room with dark Lao teak furniture",
+        name: { en: "Garden Deluxe King", lo: "ຫ້ອງດີລັກ ວິວສວນ", zh: "花园豪华大床房" },
+        meta: { en: "28 m² · King Bed · Courtyard Balcony · Breakfast included", lo: "28 ຕາແມັດ · ຕຽງໃຫຍ່ · ລະບຽງວິວສວນ · ລວມອາຫານເຊົ້າ", zh: "28㎡ · 大床 · 庭院阳台 · 含早餐" }
       },
       {
         id: "twin",
         usd: 46,
         img: "../assets/stay/room-twin.webp",
-        alt: "Teak Twin Suite with two queen beds and sunlit work desk",
+        alt: "Teak Twin Suite with two queen beds and writing desk",
         name: { en: "Teak Twin Suite", lo: "ຫ້ອງຕຽງຄູ່ ໄມ້ສັກ", zh: "柚木双床套房" },
-        meta: { en: "32 m² • 2 Queen Beds • Work Desk • Breakfast included", lo: "32 ຕາແມັດ • 2 ຕຽງ • ໂຕະເຮັດວຽກ • ລວມອາຫານເຊົ້າ", zh: "32㎡ • 两张双人床 • 办公桌 • 含早餐" },
-        tags: { en: ["2–3 Guests", "Work Desk", "Quiet Wing"], lo: ["ພັກໄດ້ 2–3 ຄົນ", "ໂຕະເຮັດວຽກ", "ງຽບສະຫງົບ"], zh: ["适合好友/家庭", "办公桌", "安静区域"] }
+        meta: { en: "32 m² · Two Queen Beds · Teak Writing Desk · Breakfast included", lo: "32 ຕາແມັດ · 2 ຕຽງ · ໂຕະເຮັດວຽກ · ລວມອາຫານເຊົ້າ", zh: "32㎡ · 两张双人床 · 办公桌 · 含早餐" }
       },
       {
         id: "family",
         usd: 68,
         img: "../assets/stay/room-family.webp",
-        alt: "Two-level Mekong Family Loft with teak wood beams and lounge area",
+        alt: "Two-level Mekong Family Loft with teak wood beams",
         name: { en: "Mekong Family Loft", lo: "ຫ້ອງຄອບຄົວ 2 ຊັ້ນ", zh: "湄公河家庭复式房" },
-        meta: { en: "48 m² • Up to 4 Guests • Lounge Area • Free Late Checkout", lo: "48 ຕາແມັດ • ສູງສຸດ 4 ຄົນ • ຫ້ອງນັ່ງຫຼິ້ນ • ເຊັກເອົາຊ້າຟຣີ", zh: "48㎡ • 最多4人 • 客厅区 • 免费延迟退房" },
-        tags: { en: ["Up to 4 Guests", "Living Area", "Best Value"], lo: ["ສູງສຸດ 4 ຄົນ", "ຫ້ອງນັ່ງຫຼິ້ນ", "ຄຸ້ມຄ່າທີ່ສຸດ"], zh: ["可住4人", "宽敞客厅", "超高性价比"] }
+        meta: { en: "48 m² · Up to 4 Guests · Private Lounge · Late Checkout", lo: "48 ຕາແມັດ · ສູງສຸດ 4 ຄົນ · ຫ້ອງນັ່ງຫຼິ້ນ · ເຊັກເອົາຊ້າຟຣີ", zh: "48㎡ · 最多4人 · 宽敞客厅 · 免费延迟退房" }
       }
     ];
 
     const PICKUP_FEES = { none: 0, airport: 10, railway: 15 };
-    const PICKUP_EN = { none: "None", airport: "Airport Pickup (+$10)", railway: "Railway Station Pickup (+$15)" };
+    const PICKUP_EN = { none: "None", airport: "Airport Transfer (+$10)", railway: "Railway Station Transfer (+$15)" };
 
     let lang = "en";
     let selectedId = "deluxe";
     const rate = (window.STUDIO_CONFIG && window.STUDIO_CONFIG.exchangeRateLakPerUsd) || 22500;
 
-    // Default dates: tomorrow & +2 nights
     const today = new Date();
     const d1 = new Date(today); d1.setDate(d1.getDate() + 1);
     const d2 = new Date(today); d2.setDate(d2.getDate() + 3);
@@ -577,9 +517,7 @@
       const nextDay = new Date(a.getTime() + 86400000);
       coInput.min = iso(nextDay);
       const b = new Date(coInput.value + "T00:00:00");
-      if (isNaN(b.getTime()) || b <= a) {
-        coInput.value = iso(nextDay);
-      }
+      if (isNaN(b.getTime()) || b <= a) coInput.value = iso(nextDay);
     }
 
     function getNights() {
@@ -598,21 +536,16 @@
           <button type="button" class="room-card ${isSel ? "selected" : ""}" data-id="${r.id}" aria-pressed="${isSel}">
             <div class="room-media">
               <img src="${r.img}" width="720" height="405" loading="lazy" alt="${r.alt}" />
-              ${isSel ? `<span class="selected-pill"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>${TEXT[lang].selected}</span>` : ""}
+              ${isSel ? `<span class="selected-flag">${TEXT[lang].selected}</span>` : ""}
             </div>
-            <div class="room-body">
-              <div class="room-top">
-                <div>
-                  <div class="room-name">${r.name[lang]}</div>
-                  <div class="room-meta">${r.meta[lang]}</div>
-                </div>
-                <div class="room-price">
-                  <strong>$${r.usd} <small>${TEXT[lang].perNight}</small></strong>
-                  <small>≈ ${lak} LAK</small>
-                </div>
+            <div class="room-top">
+              <div class="room-name">${r.name[lang]}</div>
+              <div class="room-price">
+                <strong>$${r.usd} <small>${TEXT[lang].perNight}</small></strong>
+                <small>≈ ${lak} LAK</small>
               </div>
-              <div class="tags">${r.tags[lang].map(t => `<span class="tag">${t}</span>`).join("")}</div>
             </div>
+            <div class="room-meta">${r.meta[lang]}</div>
           </button>`;
       }).join("");
       el.querySelectorAll(".room-card").forEach(card => {
@@ -646,17 +579,14 @@
     function applyLang() {
       const t = TEXT[lang];
       document.documentElement.lang = lang;
-      document.querySelector("#ui-back span").textContent = t.back;
-      document.getElementById("ui-demoTag").textContent = t.demoTag;
-      ["perk","sub","h1","h2","h3","bookTitle","bookSub","ciLabel","coLabel","gLabel","tLabel","nameLabel","bookBtn","micro","builtBy"].forEach(k => {
+      ["back","demoTag","perk","sub","h1","h2","h3","bookTitle","bookSub","ciLabel","coLabel","gLabel","tLabel","nameLabel","micro","builtBy"].forEach(k => {
         document.getElementById("ui-" + k).textContent = t[k];
       });
+      document.getElementById("bookBtn").textContent = t.bookBtn;
       document.getElementById("wantSite").textContent = t.wantSite;
       document.getElementById("guestName").placeholder = t.namePh;
       const sel = document.getElementById("transfer");
-      Array.from(sel.options).forEach(opt => {
-        opt.textContent = t.pickups[opt.value];
-      });
+      Array.from(sel.options).forEach(opt => { opt.textContent = t.pickups[opt.value]; });
       renderRooms();
       updateEstimate();
     }
@@ -684,12 +614,12 @@
       const nights = getNights();
       const totalUsd = room.usd * nights + pickupFee;
       const msg = [
-        `Hello Chanthabouly Garden Villa! Direct booking inquiry:`,
+        `Hello Chanthabouly Garden Villa! Direct reservation inquiry:`,
         `Name: ${name}`,
         `Room: ${room.name.en} ($${room.usd}/night)`,
         `Dates: ${ci} to ${co} (${nights} nights)`,
         `Guests: ${guests}`,
-        `Pickup: ${PICKUP_EN[pickupKey]}`,
+        `Transfer: ${PICKUP_EN[pickupKey]}`,
         `Estimated Total: $${totalUsd} (≈ ${(totalUsd * rate).toLocaleString("en-US")} LAK)`,
         `Is this room available?`
       ].join("\n");
@@ -697,8 +627,8 @@
     });
 
     const cfg = window.STUDIO_CONFIG || {};
-    document.getElementById("creditName").textContent = cfg.brandName || "Laven";
-    document.getElementById("wantSite").href = window.buildWhatsAppLink("Hi Laven! I saw your Boutique Villa direct-booking demo and want one for my business.");
+    document.getElementById("creditName").textContent = (cfg.brandName || "Laven").toUpperCase();
+    document.getElementById("wantSite").href = window.buildWhatsAppLink("Hi Laven! I saw your Chanthabouly Villa reservation study and want one for my business.");
 
     applyLang();
   </script>
