@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LAVEN — Variant C: Cinema (3D Scroll Fly-Through)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=DM+Sans:wght@400;500;600&family=Italiana&family=Noto+Sans+Lao:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --obsidian: #13110F;
+      --stone: #EAE4D9;
+      --ink: #FAF7F2;
+      --ink-dark: #151311;
+      --muted: rgba(250, 247, 242, 0.7);
+      --brass: #C9A975;
+      --line: rgba(250, 247, 242, 0.18);
+      --ease: cubic-bezier(0.19, 1, 0.22, 1);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; border-radius: 0; }
+    html { scroll-behavior: smooth; background: var(--obsidian); }
+    body {
+      font-family: 'DM Sans', 'Noto Sans Lao', sans-serif;
+      background: var(--obsidian);
+      color: var(--ink);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    .display { font-family: 'Italiana', 'Noto Sans Lao', serif; font-weight: 400; letter-spacing: -0.01em; }
+    .serif { font-family: 'Cormorant Garamond', 'Noto Sans Lao', serif; font-weight: 400; }
+    html[lang="lo"] .display, html[lang="lo"] .serif { font-family: 'Noto Sans Lao', sans-serif; font-weight: 500; }
+
+    /* Fixed Full-Viewport 3D Camera Fly-Through Canvas */
+    .stage-3d {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .stage-3d canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .stage-vignette {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 50% 42%, rgba(19, 17, 15, 0.05) 0%, rgba(19, 17, 15, 0.65) 100%),
+        linear-gradient(180deg, rgba(19, 17, 15, 0.25) 0%, rgba(19, 17, 15, 0.1) 45%, rgba(19, 17, 15, 0.82) 100%);
+    }
+
+    .pitch-bar {
+      position: fixed; top: 0; left: 0; right: 0; height: 36px; z-index: 90;
+      background: #0A0908; border-bottom: 1px solid #262320;
+      display: flex; align-items: center; justify-content: space-between; padding: 0 18px;
+      font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase;
+    }
+    .pitch-links { display: flex; gap: 14px; overflow-x: auto; scrollbar-width: none; }
+    .pitch-links a { color: #8A837A; text-decoration: none; white-space: nowrap; }
+    .pitch-links a.active, .pitch-links a:hover { color: #FAF7F2; }
+    .pitch-links a.active { border-bottom: 1px solid var(--brass); }
+
+    header {
+      position: fixed; top: 36px; left: 0; right: 0; height: 60px; z-index: 70;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 clamp(20px, 4vw, 56px);
+      background: rgba(19, 17, 15, 0.72);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .brand { font-family: 'Italiana', serif; font-size: 1.35rem; letter-spacing: 0.28em; text-decoration: none; color: var(--ink); }
+    .nav-r { display: flex; align-items: center; gap: 20px; }
+    .lang-btn { background: none; border: none; color: var(--muted); cursor: pointer; font-family: inherit; font-size: 0.72rem; letter-spacing: 0.14em; padding: 4px 6px; }
+    .lang-btn.active { color: var(--ink); border-bottom: 1px solid var(--brass); }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 46px; padding: 0 26px;
+      font-family: inherit; font-size: 0.72rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase;
+      text-decoration: none; border: 1px solid var(--ink); background: var(--ink); color: var(--obsidian);
+      transition: background 0.25s var(--ease), color 0.25s var(--ease); white-space: nowrap;
+    }
+    .btn:hover { background: var(--brass); border-color: var(--brass); color: #0B0A09; }
+    .btn.ghost { background: transparent; color: var(--ink); border-color: rgba(250,247,242,0.45); }
+    .btn.ghost:hover { background: var(--ink); color: var(--obsidian); }
+    .btn.sm { min-height: 36px; padding: 0 16px; }
+
+    /* Scroll Chapters Layered Over Live 3D Fly-Through */
+    main { position: relative; z-index: 10; }
+
+    .chapter {
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 120px clamp(20px, 5vw, 72px) clamp(44px, 7vh, 84px);
+    }
+    .ch-kicker {
+      font-size: 0.7rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--brass);
+      margin-bottom: 16px;
+    }
+    .ch-hero-title {
+      font-size: clamp(3.1rem, 8vw, 7.2rem);
+      line-height: 0.92;
+      max-width: 900px;
+      margin-bottom: 24px;
+    }
+    .ch-sub {
+      max-width: 460px;
+      font-size: 0.98rem;
+      color: var(--muted);
+      line-height: 1.65;
+      margin-bottom: 32px;
+    }
+    .scroll-cue {
+      margin-top: 40px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px 24px;
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* Chapter 2 — Translucent Architectural Split Floating Over 3D Corridor */
+    .split-chapter {
+      min-height: 100svh;
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      align-items: center;
+      gap: 28px;
+      padding: 120px clamp(20px, 5vw, 72px);
+    }
+    .glass-card {
+      background: rgba(19, 17, 15, 0.78);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--line);
+      padding: clamp(24px, 3vw, 40px);
+    }
+    .sc-left { grid-column: 1 / span 5; }
+    .sc-right { grid-column: 7 / span 6; display: grid; gap: 20px; }
+
+    .plate-link {
+      display: grid;
+      grid-template-columns: 160px 1fr auto;
+      gap: 18px;
+      align-items: center;
+      text-decoration: none;
+      color: inherit;
+      background: rgba(19, 17, 15, 0.84);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--line);
+      padding: 14px;
+      transition: border-color 0.25s ease, transform 0.3s var(--ease);
+    }
+    .plate-link:hover { border-color: var(--brass); transform: translateX(6px); }
+    .plate-link img { width: 160px; height: 110px; object-fit: cover; display: block; }
+    .plate-link h3 { font-size: 1.85rem; line-height: 1; margin-top: 4px; }
+    .plate-link p { font-size: 0.82rem; color: var(--muted); margin-top: 6px; }
+
+    /* Chapter 3 — Solid Travertine Commission Finale */
+    .finale {
+      background: var(--stone);
+      color: var(--ink-dark);
+      padding: clamp(64px, 9vw, 120px) clamp(20px, 5vw, 72px) 48px;
+      border-top: 1px solid rgba(19, 17, 15, 0.15);
+    }
+    .finale-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid #151311;
+      border-bottom: 1px solid #151311;
+      margin: 40px 0;
+    }
+    .f-col {
+      padding: clamp(24px, 3.2vw, 42px) clamp(16px, 2.5vw, 32px);
+      border-right: 1px solid rgba(21, 19, 17, 0.2);
+      display: flex; flex-direction: column; justify-content: space-between; gap: 20px;
+    }
+    .f-col:first-child { padding-left: 0; }
+    .f-col:last-child { border-right: none; padding-right: 0; }
+    .f-col h3 { font-size: 2rem; line-height: 1.05; margin-top: 8px; }
+    .f-price { font-size: 1.4rem; font-weight: 600; margin-top: 12px; }
+    .f-copy { font-size: 0.88rem; color: #544D46; line-height: 1.55; }
+    .btn-dark {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 44px; padding: 0 22px;
+      border: 1px solid #151311; background: #151311; color: #FAF7F2;
+      text-decoration: none; font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase;
+    }
+    .btn-dark:hover { background: transparent; color: #151311; }
+
+    .foot-line {
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px;
+      font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: #544D46;
+    }
+    .foot-line a { color: #151311; text-decoration: none; border-bottom: 1px solid #151311; }
+
+    @media (max-width: 900px) {
+      .split-chapter { display: flex; flex-direction: column; align-items: stretch; }
+      .plate-link { grid-template-columns: 100px 1fr auto; }
+      .plate-link img { width: 100px; height: 84px; }
+      .finale-grid { grid-template-columns: 1fr; }
+      .f-col { border-right: none; border-bottom: 1px solid rgba(21, 19, 17, 0.2); padding: 24px 0; }
+      .f-col:last-child { border-bottom: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="stage-3d" aria-hidden="true"><canvas id="canvas3d"></canvas></div>
+  <div class="stage-vignette" aria-hidden="true"></div>
+
+  <div class="pitch-bar">
+    <div class="pitch-links">
+      <a href="index.html">← ALL 4</a>
+      <a href="monolith.html">A · MONOLITH</a>
+      <a href="gallery.html">B · GALLERY</a>
+      <a href="cinema.html" class="active">C · CINEMA</a>
+      <a href="atelier.html">D · ATELIER</a>
+    </div>
+    <span style="color:#8A837A;">PREVIEW MODE</span>
+  </div>
+
+  <header>
+    <a class="brand" href="#ch1">LAVEN</a>
+    <div class="nav-r">
+      <div>
+        <button type="button" class="lang-btn active" data-lang="en">EN</button>
+        <button type="button" class="lang-btn" data-lang="lo">ລາວ</button>
+      </div>
+      <a id="nav-wa" href="#" target="_blank" rel="noopener" class="btn sm" data-i18n="inquire">Inquire</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Chapter 1: Enter the 3D Travertine Archway -->
+    <section class="chapter" id="ch1">
+      <div class="ch-kicker" data-i18n="k1">CHAPTER I · ARCHITECTURAL DIGITAL STUDIO · VIENTIANE</div>
+      <h1 class="display ch-hero-title" data-i18n="h1">Enter a quieter standard of digital craft.</h1>
+      <p class="ch-sub" data-i18n="sub1">Multilingual QR menus and direct WhatsApp reservation platforms sculpted for Vientiane's best cafes, boutique villas, and sanctuaries. Delivered in 48 hours.</p>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;">
+        <a id="hero-wa" href="#" target="_blank" rel="noopener" class="btn" data-i18n="cta1">Request 24h Preview</a>
+        <a href="#ch2" class="btn ghost" data-i18n="cta2">Explore Studies</a>
+      </div>
+      <div class="scroll-cue">
+        <span data-i18n="cueL">SCROLL TO FLY THROUGH 3D PAVILION</span>
+        <span>BLENDER 4.5 · THREE.JS</span>
+      </div>
+    </section>
+
+    <!-- Chapter 2: Gliding Through the Center Portal + Live Studies -->
+    <section class="split-chapter" id="ch2">
+      <div class="glass-card sc-left">
+        <div class="ch-kicker" data-i18n="k2">CHAPTER II · LIVE STUDIES</div>
+        <h2 class="serif" style="font-size:clamp(2.2rem,4vw,3.4rem);line-height:0.98;" data-i18n="h2">See your business live before spending a kip.</h2>
+        <p style="font-size:0.92rem;color:var(--muted);margin-top:16px;line-height:1.65;" data-i18n="sub2">Send your name or menu photo on WhatsApp. Test a working mobile preview in 24 hours. Pay 50% via BCEL One only when approved.</p>
+      </div>
+
+      <div class="sc-right">
+        <a class="plate-link" href="../demos/cafe-menu.html">
+          <img src="../assets/cafe/cafe-hero.webp" alt="Mekong Roast Cafe" />
+          <div>
+            <div class="ch-kicker" style="margin-bottom:4px;">01 · EN / ລາວ / ไทย / 中文</div>
+            <h3 class="serif">Mekong Roast</h3>
+            <p data-i18n="p1">4-language QR menu with live order tray &amp; WhatsApp ordering.</p>
+          </div>
+          <span style="color:var(--brass);font-size:1.3rem;">↗</span>
+        </a>
+
+        <a class="plate-link" href="../demos/boutique-stay.html">
+          <img src="../assets/stay/villa-hero.webp" alt="Chanthabouly Garden Villa" />
+          <div>
+            <div class="ch-kicker" style="margin-bottom:4px;">02 · EN / ລາວ / 中文</div>
+            <h3 class="serif">Chanthabouly Villa</h3>
+            <p data-i18n="p2">Direct WhatsApp room &amp; transfer reservations saving 15–20% OTA fees.</p>
+          </div>
+          <span style="color:var(--brass);font-size:1.3rem;">↗</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Chapter 3: Travertine Finale & Commissions -->
+    <section class="finale" id="ch3">
+      <div class="ch-kicker" style="color:#7C613E;" data-i18n="k3">CHAPTER III · ONE-TIME COMMISSIONS</div>
+      <h2 class="display" style="font-size:clamp(2.5rem,5.5vw,4.6rem);line-height:0.95;" data-i18n="h3">Pay once. Zero monthly subscriptions.</h2>
+
+      <div class="finale-grid">
+        <div class="f-col">
+          <div>
+            <div class="ch-kicker" style="color:#7C613E;">I · 24 HOURS</div>
+            <h3 class="serif" data-i18n="f1">Digital QR Menu</h3>
+            <div class="f-price">1,200,000 LAK</div>
+            <p class="f-copy" style="margin-top:10px;" data-i18n="f1d">Bilingual EN + Lao menu, WhatsApp &amp; Maps links, print-ready A6 table QR cards.</p>
+          </div>
+          <a class="btn-dark pkg-wa" data-pkg="Digital QR Menu (1.2M LAK)" href="#" target="_blank" rel="noopener" data-i18n="fCta">Request Preview</a>
+        </div>
+
+        <div class="f-col">
+          <div>
+            <div class="ch-kicker" style="color:#7C613E;">II · 48 HOURS</div>
+            <h3 class="serif" data-i18n="f2">Full Multilingual Site</h3>
+            <div class="f-price">2,000,000 LAK</div>
+            <p class="f-copy" style="margin-top:10px;" data-i18n="f2d">Up to 4 languages (EN/ລາວ/ไทย/中文), live order tray or booking calculator, 30-day updates.</p>
+          </div>
+          <a class="btn-dark pkg-wa" data-pkg="Full Multilingual Site (2.0M LAK)" href="#" target="_blank" rel="noopener" data-i18n="fCta">Request Preview</a>
+        </div>
+
+        <div class="f-col">
+          <div>
+            <div class="ch-kicker" style="color:#7C613E;">III · CUSTOM</div>
+            <h3 class="serif" data-i18n="f3">Bespoke Systems</h3>
+            <div class="f-price">800,000+ LAK</div>
+            <p class="f-copy" style="margin-top:10px;" data-i18n="f3d">Invoicing &amp; inventory sheets, luxury redesigns, remote USDT builds.</p>
+          </div>
+          <a class="btn-dark pkg-wa" data-pkg="Bespoke System (800k+ LAK)" href="#" target="_blank" rel="noopener" data-i18n="fCta2">Discuss Scope</a>
+        </div>
+      </div>
+
+      <div class="foot-line">
+        <div>LAVEN · PHETMEEXAY · VIENTIANE · BCEL ONE &amp; USDT</div>
+        <div><a id="foot-wa" href="#" target="_blank" rel="noopener">+856 20 5628 0572 · WHATSAPP ↗</a></div>
+      </div>
+    </section>
+  </main>
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }
+  }
+  </script>
+  <script src="../config.js"></script>
+  <script type="module">
+    import { mountLaven3D } from '../assets/js/laven-3d.js';
+
+    mountLaven3D(document.getElementById('canvas3d'), {
+      modelUrl: '../assets/models/pavilion-arch.glb',
+      mode: 'flythrough',
+      bgColor: 0x13110f,
+      exposure: 1.28,
+      cameraPos: [0, 0.28, 4.4],
+      fov: 42,
+    });
+
+    const wa = window.buildWhatsAppLink("Hi Laven! I'd like a free 24-hour preview for my business.");
+    ["nav-wa", "hero-wa", "foot-wa"].forEach(id => { const el = document.getElementById(id); if (el) el.href = wa; });
+    document.querySelectorAll('.pkg-wa').forEach(a => {
+      a.href = window.buildWhatsAppLink(`Hi Laven! I'm interested in: ${a.dataset.pkg}`);
+    });
+
+    const I18N = {
+      en: {
+        inquire: "Inquire",
+        k1: "CHAPTER I · ARCHITECTURAL DIGITAL STUDIO · VIENTIANE",
+        h1: "Enter a quieter standard of digital craft.",
+        sub1: "Multilingual QR menus and direct WhatsApp reservation platforms sculpted for Vientiane's best cafes, boutique villas, and sanctuaries. Delivered in 48 hours.",
+        cta1: "Request 24h Preview", cta2: "Explore Studies",
+        cueL: "SCROLL TO FLY THROUGH 3D PAVILION",
+        k2: "CHAPTER II · LIVE STUDIES",
+        h2: "See your business live before spending a kip.",
+        sub2: "Send your name or menu photo on WhatsApp. Test a working mobile preview in 24 hours. Pay 50% via BCEL One only when approved.",
+        p1: "4-language QR menu with live order tray & WhatsApp ordering.",
+        p2: "Direct WhatsApp room & transfer reservations saving 15–20% OTA fees.",
+        k3: "CHAPTER III · ONE-TIME COMMISSIONS",
+        h3: "Pay once. Zero monthly subscriptions.",
+        f1: "Digital QR Menu", f1d: "Bilingual EN + Lao menu, WhatsApp & Maps links, print-ready A6 table QR cards.",
+        f2: "Full Multilingual Site", f2d: "Up to 4 languages (EN/ລາວ/ไทย/中文), live order tray or booking calculator, 30-day updates.",
+        f3: "Bespoke Systems", f3d: "Invoicing & inventory sheets, luxury redesigns, remote USDT builds.",
+        fCta: "Request Preview", fCta2: "Discuss Scope"
+      },
+      lo: {
+        inquire: "ສອບຖາມ",
+        k1: "ບົດທີ I · ສະຕູດິໂອດິຈິຕອນ · ນະຄອນຫຼວງວຽງຈັນ",
+        h1: "ມາດຕະຖານໃໝ່ຂອງເວັບໄຊລະດັບພຣີມຽມ",
+        sub1: "ເມນູ QR ຫຼາຍພາສາ ແລະ ລະບົບຈອງຜ່ານ WhatsApp ໂດຍກົງ ສຳລັບຮ້ານກາເຟ, ໂຮງແຮມ ແລະ ສະປາໃນວຽງຈັນ ແລ້ວພາຍໃນ 48 ຊົ່ວໂມງ.",
+        cta1: "ຂໍຕົວຢ່າງຟຣີ 24 ຊມ.", cta2: "ເບິ່ງຜົນງານ",
+        cueL: "ເລື່ອນລົງເພື່ອເຂົ້າຊົມສາກ 3D",
+        k2: "ບົດທີ II · ຜົນງານຕົວຢ່າງ",
+        h2: "ເຫັນເວັບຈິງກ່ອນຈ່າຍເງິນແມ້ແຕ່ກີບດຽວ",
+        sub2: "ສົ່ງຊື່ຮ້ານ ຫຼື ຮູບເມນູທາງ WhatsApp ຮັບຕົວຢ່າງໃນ 24 ຊົ່ວໂມງ. ມັດຈຳ 50% ຜ່ານ BCEL One ເມື່ອຖືກໃຈເທົ່ານັ້ນ.",
+        p1: "ເມນູ QR 4 ພາສາ ພ້ອມກະຕ່າເລືອກເມນູ ແລະ ສັ່ງຜ່ານ WhatsApp.",
+        p2: "ໜ້າຈອງຫ້ອງພັກ ແລະ ລົດຮັບ-ສົ່ງຜ່ານ WhatsApp ປະຢັດຄ່າຄອມມິດຊັນ 15–20%.",
+        k3: "ບົດທີ III · ອັດຕາຄ່າບໍລິການ",
+        h3: "ຈ່າຍຄັ້ງດຽວ ບໍ່ມີຄ່າລາຍເດືອນ",
+        f1: "ເມນູ QR ດິຈິຕອນ", f1d: "ເມນູ 2 ພາສາ (ລາວ + ອັງກິດ), ປຸ່ມ WhatsApp & ແຜນທີ່, ປ້າຍ QR ພ້ອມປິ້ນ A6.",
+        f2: "ເວັບໄຊຫຼາຍພາສາ", f2d: "4 ພາສາ (EN/ລາວ/ไทย/中文), ກະຕ່າສັ່ງເມນູ ຫຼື ຟອມຈອງ WhatsApp, ອັບເດດຟຣີ 30 ວັນ.",
+        f3: "ງານລະບົບພິເສດ", f3d: "ລະບົບໃບບິນ/ສະຕັອກ Excel, ປັບປຸງເວັບໄຊເກົ່າ, ຮັບ BCEL One & USDT.",
+        fCta: "ຂໍຕົວຢ່າງຟຣີ", fCta2: "ສອບຖາມລາຍລະອຽດ"
+      }
+    };
+
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const l = btn.dataset.lang;
+        document.documentElement.lang = l;
+        document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b === btn));
+        document.querySelectorAll('[data-i18n]').forEach(el => { if (I18N[l][el.dataset.i18n]) el.textContent = I18N[l][el.dataset.i18n]; });
+      });
+    });
+  </script>
+</body>
+</html>

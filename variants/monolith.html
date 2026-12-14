@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LAVEN — Variant A: Monolith (Obsidian 3D Bento)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Noto+Sans+Lao:wght@400;500;600&family=Syne:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #080807;
+      --panel: #0F0E0D;
+      --line: #23211E;
+      --ink: #F4F1EA;
+      --muted: #8E877E;
+      --brass: #C5A572;
+      --ease: cubic-bezier(0.19, 1, 0.22, 1);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; border-radius: 0; }
+    html { scroll-behavior: smooth; background: var(--bg); }
+    body {
+      font-family: 'Syne', 'Noto Sans Lao', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    .serif { font-family: 'Instrument Serif', 'Noto Sans Lao', serif; font-weight: 400; letter-spacing: -0.02em; }
+    html[lang="lo"] .serif { font-family: 'Noto Sans Lao', sans-serif; font-weight: 500; }
+    html[lang="lo"] em { font-style: normal; color: var(--brass); }
+
+    /* Temporary Pitch Switcher Bar */
+    .pitch-bar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 36px;
+      z-index: 90;
+      background: #000000;
+      border-bottom: 1px solid #262320;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 18px;
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+    .pitch-links { display: flex; gap: 14px; overflow-x: auto; scrollbar-width: none; }
+    .pitch-links a { color: #8A837A; text-decoration: none; white-space: nowrap; }
+    .pitch-links a.active, .pitch-links a:hover { color: #F4F1EA; }
+    .pitch-links a.active { border-bottom: 1px solid var(--brass); }
+
+    /* Main Header */
+    header {
+      position: sticky;
+      top: 36px;
+      z-index: 60;
+      height: 58px;
+      background: var(--bg);
+      border-bottom: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      padding: 0 clamp(18px, 3vw, 44px);
+    }
+    .brand { font-size: 0.9rem; font-weight: 700; letter-spacing: 0.28em; text-decoration: none; color: var(--ink); }
+    .nav-r { display: flex; align-items: center; gap: 20px; }
+    .lang-sw { display: inline-flex; gap: 6px; }
+    .lang-btn {
+      background: none; border: none; color: var(--muted); font-family: inherit;
+      font-size: 0.72rem; letter-spacing: 0.14em; cursor: pointer; min-height: 34px; padding: 0 6px;
+    }
+    .lang-btn.active { color: var(--ink); border-bottom: 1px solid var(--brass); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 44px; padding: 0 22px;
+      font-family: inherit; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase;
+      text-decoration: none; border: 1px solid var(--ink); background: var(--ink); color: var(--bg);
+      transition: background 0.25s var(--ease), color 0.25s var(--ease), border-color 0.25s var(--ease);
+      white-space: nowrap;
+    }
+    .btn:hover { background: var(--brass); border-color: var(--brass); color: #080807; }
+    .btn.outline { background: transparent; color: var(--ink); border-color: #3B3732; }
+    .btn.outline:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+    .btn.sm { min-height: 36px; padding: 0 16px; }
+
+    /* Monumental Wordmark Masthead */
+    .masthead {
+      padding: 48px clamp(18px, 3vw, 44px) 18px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .giant-mark {
+      font-size: clamp(4.2rem, 13vw, 11.5rem);
+      line-height: 0.82;
+      letter-spacing: -0.04em;
+      color: var(--ink);
+    }
+    .mast-note {
+      max-width: 300px;
+      font-size: 0.76rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-align: right;
+      line-height: 1.7;
+    }
+
+    /* 3-Panel Above-the-Fold 3D Bento Mosaic */
+    .hero-bento {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      min-height: 76vh;
+      border-bottom: 1px solid var(--line);
+    }
+    .bento-3d {
+      grid-column: 1 / span 7;
+      border-right: 1px solid var(--line);
+      position: relative;
+      min-height: 520px;
+      background: radial-gradient(circle at 50% 48%, #1C1915 0%, #090908 72%);
+      overflow: hidden;
+    }
+    .bento-3d canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .canvas-caption {
+      position: absolute;
+      left: 22px;
+      bottom: 18px;
+      font-size: 0.68rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(244, 241, 234, 0.52);
+      pointer-events: none;
+    }
+
+    .bento-right {
+      grid-column: 8 / span 5;
+      display: grid;
+      grid-template-rows: 1fr auto;
+    }
+    .bento-manifesto {
+      padding: clamp(28px, 4vw, 52px);
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 28px;
+    }
+    .kicker {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--brass);
+    }
+    .bento-manifesto h1 {
+      font-size: clamp(2.4rem, 4.4vw, 4.1rem);
+      line-height: 0.96;
+    }
+    .bento-manifesto h1 em { font-style: italic; color: var(--brass); }
+    .bento-manifesto p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.6;
+      max-width: 390px;
+    }
+    .bento-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .stat {
+      padding: 24px clamp(20px, 3vw, 36px);
+      border-right: 1px solid var(--line);
+    }
+    .stat:last-child { border-right: none; }
+    .stat-n { font-family: 'Instrument Serif', serif; font-size: 2.5rem; line-height: 1; color: var(--ink); }
+    .stat-l { font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); margin-top: 6px; }
+
+    /* Kinetic Marquee Band */
+    .marquee {
+      overflow: hidden;
+      border-bottom: 1px solid var(--line);
+      background: var(--panel);
+      padding: 16px 0;
+    }
+    .marquee-track {
+      display: flex;
+      gap: 48px;
+      width: max-content;
+      animation: ticker 26s linear infinite;
+      font-size: 0.74rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .marquee-track span { color: var(--brass); }
+    @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    /* Interactive Hover-Reveal Work Stage */
+    .stage-sec {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      border-bottom: 1px solid var(--line);
+    }
+    .stage-list {
+      grid-column: 1 / span 6;
+      border-right: 1px solid var(--line);
+    }
+    .stage-head {
+      padding: 28px clamp(18px, 3vw, 44px);
+      border-bottom: 1px solid var(--line);
+    }
+    .work-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: clamp(24px, 3.2vw, 40px) clamp(18px, 3vw, 44px);
+      border-bottom: 1px solid var(--line);
+      text-decoration: none;
+      color: inherit;
+      transition: background 0.28s var(--ease), padding-left 0.35s var(--ease);
+    }
+    .work-row:last-child { border-bottom: none; }
+    .work-row:hover, .work-row.active {
+      background: var(--panel);
+      padding-left: clamp(28px, 4vw, 58px);
+    }
+    .work-row h3 { font-size: clamp(2rem, 3.4vw, 3.1rem); line-height: 1; margin-top: 6px; }
+    .work-row small { font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+    .work-arrow { font-size: 1.4rem; color: var(--brass); }
+
+    .stage-preview {
+      grid-column: 7 / span 6;
+      position: relative;
+      min-height: 460px;
+      overflow: hidden;
+      background: #121110;
+    }
+    .stage-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transform: scale(1.06);
+      transition: opacity 0.65s var(--ease), transform 0.9s var(--ease);
+    }
+    .stage-img.active { opacity: 1; transform: scale(1); }
+
+    /* Minimal Fee Strip */
+    .fees {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-bottom: 1px solid var(--line);
+    }
+    .fee {
+      padding: clamp(28px, 4vw, 52px);
+      border-right: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 28px;
+    }
+    .fee:last-child { border-right: none; }
+    .fee.accent { background: #141210; }
+    .fee h3 { font-size: clamp(1.9rem, 3vw, 2.5rem); margin-top: 8px; }
+    .fee-val { font-size: 1.5rem; font-weight: 600; color: var(--brass); margin-top: 16px; }
+    .fee-sub { font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-top: 4px; }
+    .fee-ul { list-style: none; margin-top: 18px; }
+    .fee-ul li { padding: 11px 0; border-top: 1px solid var(--line); font-size: 0.84rem; color: #B5AEA5; }
+
+    footer {
+      padding: 44px clamp(18px, 3vw, 44px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      font-size: 0.74rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    footer a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--brass); }
+
+    @media (max-width: 920px) {
+      .hero-bento, .stage-sec, .fees { display: block; }
+      .bento-3d { min-height: 380px; border-right: none; border-bottom: 1px solid var(--line); }
+      .stage-list { border-right: none; border-bottom: 1px solid var(--line); }
+      .stage-preview { min-height: 300px; }
+      .fee { border-right: none; border-bottom: 1px solid var(--line); }
+      .mast-note { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+  <div class="pitch-bar">
+    <div class="pitch-links">
+      <a href="index.html">← ALL 4</a>
+      <a href="monolith.html" class="active">A · MONOLITH</a>
+      <a href="gallery.html">B · GALLERY</a>
+      <a href="cinema.html">C · CINEMA</a>
+      <a href="atelier.html">D · ATELIER</a>
+    </div>
+    <span style="color:#6F685F;">PREVIEW MODE</span>
+  </div>
+
+  <header>
+    <a class="brand" href="#top">LAVEN</a>
+    <div class="nav-r">
+      <div class="lang-sw">
+        <button type="button" class="lang-btn active" data-lang="en">EN</button>
+        <button type="button" class="lang-btn" data-lang="lo">ລາວ</button>
+      </div>
+      <a id="nav-wa" href="#" target="_blank" rel="noopener" class="btn sm" data-i18n="inquire">Inquire</a>
+    </div>
+  </header>
+
+  <section class="masthead" id="top">
+    <div class="serif giant-mark">LAVEN</div>
+    <div class="mast-note" data-i18n="mastNote">
+      VIENTIANE DIGITAL ARCHITECTURE<br />
+      MULTILINGUAL MENUS · DIRECT BOOKINGS
+    </div>
+  </section>
+
+  <section class="hero-bento">
+    <div class="bento-3d">
+      <canvas id="canvas3d"></canvas>
+      <div class="canvas-caption">BLENDER 4.5 SCULPTURE · MOVE CURSOR TO ORBIT</div>
+    </div>
+
+    <div class="bento-right">
+      <div class="bento-manifesto">
+        <div>
+          <div class="kicker" data-i18n="kicker">FOUNDED BY PHETMEEXAY · VIENTIANE</div>
+          <h1 class="serif" style="margin-top:16px;" data-i18n-html="heroH1">
+            Spaces built for <em>presence</em>, websites built to sell.
+          </h1>
+          <p style="margin-top:20px;" data-i18n="heroSub">
+            4-language QR menus and direct WhatsApp reservation systems delivered in 48 hours. One-time fee, zero monthly hosting.
+          </p>
+        </div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+          <a id="hero-wa" href="#" target="_blank" rel="noopener" class="btn" data-i18n="cta">Request 24h Preview</a>
+          <a href="#stage" class="btn outline" data-i18n="studies">Live Studies</a>
+        </div>
+      </div>
+
+      <div class="bento-stats">
+        <div class="stat">
+          <div class="stat-n">48H</div>
+          <div class="stat-l" data-i18n="st1">DELIVERY</div>
+        </div>
+        <div class="stat">
+          <div class="stat-n">0 LAK</div>
+          <div class="stat-l" data-i18n="st2">MONTHLY FEES</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>●</span> VIENTIANE, LAOS <span>●</span> 24H FREE CLICKABLE PREVIEW <span>●</span> EN / ລາວ / ไทย / 中文 <span>●</span> BCEL ONE &amp; USDT <span>●</span> DIRECT WHATSAPP ROUTING <span>●</span> ZERO MONTHLY FEES
+      <span>●</span> VIENTIANE, LAOS <span>●</span> 24H FREE CLICKABLE PREVIEW <span>●</span> EN / ລາວ / ไทย / 中文 <span>●</span> BCEL ONE &amp; USDT <span>●</span> DIRECT WHATSAPP ROUTING <span>●</span> ZERO MONTHLY FEES
+    </div>
+  </div>
+
+  <section class="stage-sec" id="stage">
+    <div class="stage-list">
+      <div class="stage-head"><div class="kicker" data-i18n="secWorks">01 / SELECTED LIVE STUDIES</div></div>
+
+      <a class="work-row active" href="../demos/cafe-menu.html" data-preview="0">
+        <div>
+          <small>01 · EN / ລາວ / ไทย / 中文 · QR MENU</small>
+          <h3 class="serif">Mekong Roast</h3>
+        </div>
+        <span class="work-arrow">↗</span>
+      </a>
+
+      <a class="work-row" href="../demos/boutique-stay.html" data-preview="1">
+        <div>
+          <small>02 · EN / ລາວ / 中文 · DIRECT BOOKING</small>
+          <h3 class="serif">Chanthabouly Villa</h3>
+        </div>
+        <span class="work-arrow">↗</span>
+      </a>
+
+      <a class="work-row" id="row-custom" href="#" target="_blank" rel="noopener" data-preview="2">
+        <div>
+          <small data-i18n="w3Meta">03 · 24-HOUR SPEC BUILD</small>
+          <h3 class="serif" data-i18n="w3Title">Your Business Next</h3>
+        </div>
+        <span class="work-arrow">↗</span>
+      </a>
+    </div>
+
+    <div class="stage-preview">
+      <img class="stage-img active" src="../assets/cafe/cafe-hero.webp" alt="Mekong Roast specialty coffee bar" />
+      <img class="stage-img" src="../assets/stay/villa-hero.webp" alt="Chanthabouly Garden Villa teak courtyard" />
+      <img class="stage-img" src="../assets/hero-editorial.webp" alt="Vientiane architectural hospitality interior" />
+    </div>
+  </section>
+
+  <section class="fees">
+    <div class="fee">
+      <div>
+        <div class="kicker">TIER I</div>
+        <h3 class="serif" data-i18n="f1">Digital QR Menu</h3>
+        <div class="fee-val">1,200,000 LAK</div>
+        <div class="fee-sub">≈ $55 USD · 24 HOURS</div>
+        <ul class="fee-ul">
+          <li data-i18n="f1a">Bilingual mobile menu (EN + Lao)</li>
+          <li data-i18n="f1b">Direct WhatsApp &amp; Google Maps</li>
+          <li data-i18n="f1c">Print-ready A6 QR table cards</li>
+        </ul>
+      </div>
+      <a class="btn outline pkg-wa" data-pkg="Digital QR Menu (1.2M LAK)" href="#" target="_blank" rel="noopener" data-i18n="fCta">Request Preview</a>
+    </div>
+
+    <div class="fee accent">
+      <div>
+        <div class="kicker">TIER II · SIGNATURE</div>
+        <h3 class="serif" data-i18n="f2">Multilingual Business Site</h3>
+        <div class="fee-val">2,000,000 LAK</div>
+        <div class="fee-sub">≈ $90 USD · 48 HOURS</div>
+        <ul class="fee-ul">
+          <li data-i18n="f2a">4 languages (EN · ລາວ · ไทย · 中文)</li>
+          <li data-i18n="f2b">Order tray or WhatsApp reservations</li>
+          <li data-i18n="f2c">QR table kit + 30 days free updates</li>
+        </ul>
+      </div>
+      <a class="btn pkg-wa" data-pkg="Multilingual Business Site (2.0M LAK)" href="#" target="_blank" rel="noopener" data-i18n="fCta">Request Preview</a>
+    </div>
+
+    <div class="fee">
+      <div>
+        <div class="kicker">TIER III</div>
+        <h3 class="serif" data-i18n="f3">Bespoke Systems</h3>
+        <div class="fee-val">800,000+ LAK</div>
+        <div class="fee-sub">≈ $35+ USD · FAST TURNAROUND</div>
+        <ul class="fee-ul">
+          <li data-i18n="f3a">Excel / Sheets invoicing &amp; inventory</li>
+          <li data-i18n="f3b">Existing site speed &amp; luxury redesigns</li>
+          <li data-i18n="f3c">BCEL One (LAK/USD) or USDT</li>
+        </ul>
+      </div>
+      <a class="btn outline pkg-wa" data-pkg="Bespoke System (800k+ LAK)" href="#" target="_blank" rel="noopener" data-i18n="fCta2">Discuss Scope</a>
+    </div>
+  </section>
+
+  <footer>
+    <div>LAVEN · PHETMEEXAY · VIENTIANE</div>
+    <div><a id="foot-wa" href="#" target="_blank" rel="noopener">+856 20 5628 0572 · WHATSAPP ↗</a></div>
+  </footer>
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }
+  }
+  </script>
+  <script src="../config.js"></script>
+  <script type="module">
+    import { mountLaven3D } from '../assets/js/laven-3d.js';
+
+    mountLaven3D(document.getElementById('canvas3d'), {
+      modelUrl: '../assets/models/laven-monolith.glb',
+      mode: 'monolith',
+      bgColor: null,
+      exposure: 1.25,
+      cameraPos: [0, 0.15, 4.4],
+      fov: 34,
+    });
+
+    // Hover-reveal stage switcher
+    const rows = document.querySelectorAll('.work-row');
+    const imgs = document.querySelectorAll('.stage-img');
+    rows.forEach((row) => {
+      row.addEventListener('mouseenter', () => {
+        const i = Number(row.dataset.preview);
+        rows.forEach(r => r.classList.remove('active'));
+        imgs.forEach(im => im.classList.remove('active'));
+        row.classList.add('active');
+        if (imgs[i]) imgs[i].classList.add('active');
+      });
+    });
+
+    // Wire WhatsApp + EN/LO toggle
+    const I18N = {
+      en: {
+        inquire: "Inquire",
+        mastNote: "VIENTIANE DIGITAL ARCHITECTURE<br />MULTILINGUAL MENUS · DIRECT BOOKINGS",
+        kicker: "FOUNDED BY PHETMEEXAY · VIENTIANE",
+        heroH1: "Spaces built for <em>presence</em>, websites built to sell.",
+        heroSub: "4-language QR menus and direct WhatsApp reservation systems delivered in 48 hours. One-time fee, zero monthly hosting.",
+        cta: "Request 24h Preview",
+        studies: "Live Studies",
+        st1: "DELIVERY", st2: "MONTHLY FEES",
+        secWorks: "01 / SELECTED LIVE STUDIES",
+        w3Meta: "03 · 24-HOUR SPEC BUILD",
+        w3Title: "Your Business Next",
+        f1: "Digital QR Menu", f1a: "Bilingual mobile menu (EN + Lao)", f1b: "Direct WhatsApp & Google Maps", f1c: "Print-ready A6 QR table cards",
+        f2: "Multilingual Business Site", f2a: "4 languages (EN · ລາວ · ไทย · 中文)", f2b: "Order tray or WhatsApp reservations", f2c: "QR table kit + 30 days free updates",
+        f3: "Bespoke Systems", f3a: "Excel / Sheets invoicing & inventory", f3b: "Existing site speed & luxury redesigns", f3c: "BCEL One (LAK/USD) or USDT",
+        fCta: "Request Preview", fCta2: "Discuss Scope",
+      },
+      lo: {
+        inquire: "ສອບຖາມ",
+        mastNote: "ສະຕູດິໂອດິຈິຕອນ ວຽງຈັນ<br />ເມນູ QR ຫຼາຍພາສາ · ລະບົບຈອງໂດຍກົງ",
+        kicker: "ໂດຍ PHETMEEXAY · ນະຄອນຫຼວງວຽງຈັນ",
+        heroH1: "ຍົກລະດັບຮ້ານໃຫ້<em>ພຣີມຽມ</em> ດ້ວຍເວັບໄຊທີ່ປິດການຂາຍ",
+        heroSub: "ເມນູ QR 4 ພາສາ ແລະ ລະບົບຈອງຜ່ານ WhatsApp ໂດຍກົງ ສົ່ງງານພາຍໃນ 48 ຊົ່ວໂມງ ຈ່າຍຄັ້ງດຽວບໍ່ມີຄ່າລາຍເດືອນ.",
+        cta: "ຂໍຕົວຢ່າງຟຣີ 24 ຊມ.",
+        studies: "ເບິ່ງຕົວຢ່າງ",
+        st1: "ສົ່ງງານໄວ", st2: "ຄ່າລາຍເດືອນ",
+        secWorks: "01 / ຜົນງານຕົວຢ່າງທີ່ໃຊ້ງານໄດ້ຈິງ",
+        w3Meta: "03 · ຕົວຢ່າງພາຍໃນ 24 ຊົ່ວໂມງ",
+        w3Title: "ຮ້ານຂອງທ່ານເປັນລາຍຕໍ່ໄປ",
+        f1: "ເມນູ QR ດິຈິຕອນ", f1a: "ເມນູມືຖື 2 ພາສາ (ລາວ + ອັງກິດ)", f1b: "ປຸ່ມ WhatsApp & Google Maps", f1c: "ໄຟລ໌ປ້າຍ QR ພ້ອມປິ້ນ A6",
+        f2: "ເວັບໄຊທຸລະກິດຫຼາຍພາສາ", f2a: "4 ພາສາ (EN · ລາວ · ไทย · 中文)", f2b: "ກະຕ່າສັ່ງເມນູ ຫຼື ຟອມຈອງ WhatsApp", f2c: "ປ້າຍ QR + ອັບເດດຟຣີ 30 ວັນ",
+        f3: "ງານລະບົບພິເສດ", f3a: "ລະບົບບັນຊີ/ສະຕັອກ Excel & Sheets", f3b: "ປັບປຸງເວັບໄຊເກົ່າໃຫ້ພຣີມຽມ", f3c: "ຊຳລະຜ່ານ BCEL One ຫຼື USDT",
+        fCta: "ຂໍຕົວຢ່າງຟຣີ", fCta2: "ສອບຖາມລາຍລະອຽດ",
+      }
+    };
+
+    const wa = window.buildWhatsAppLink("Hi Laven! I'd like a free 24-hour preview for my business.");
+    ["nav-wa", "hero-wa", "row-custom", "foot-wa"].forEach(id => { const el = document.getElementById(id); if (el) el.href = wa; });
+    document.querySelectorAll('.pkg-wa').forEach(a => {
+      a.href = window.buildWhatsAppLink(`Hi Laven! I'm interested in: ${a.dataset.pkg}`);
+    });
+
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const l = btn.dataset.lang;
+        document.documentElement.lang = l;
+        document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b === btn));
+        document.querySelectorAll('[data-i18n]').forEach(el => { if (I18N[l][el.dataset.i18n]) el.innerHTML = I18N[l][el.dataset.i18n]; });
+        document.querySelectorAll('[data-i18n-html]').forEach(el => { if (I18N[l][el.dataset.i18nHtml]) el.innerHTML = I18N[l][el.dataset.i18nHtml]; });
+      });
+    });
+  </script>
+</body>
+</html>

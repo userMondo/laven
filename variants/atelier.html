@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LAVEN — Variant D: Atelier (Swiss Poster Grid + 3D Inspector)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Lao:wght@400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #EFECE4;
+      --ink: #0A0A0A;
+      --muted: #58544D;
+      --vermilion: #C2410C;
+      --ease: cubic-bezier(0.19, 1, 0.22, 1);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; border-radius: 0; }
+    html { scroll-behavior: smooth; background: var(--bg); }
+    body {
+      font-family: 'Syne', 'Noto Sans Lao', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    .serif { font-family: 'Instrument Serif', 'Noto Sans Lao', serif; font-weight: 400; }
+    .mono { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; }
+    html[lang="lo"] .serif { font-family: 'Noto Sans Lao', sans-serif; font-weight: 600; }
+    html[lang="lo"] em { font-style: normal; color: var(--vermilion); }
+
+    .pitch-bar {
+      position: fixed; top: 0; left: 0; right: 0; height: 36px; z-index: 90;
+      background: var(--ink); color: var(--bg);
+      display: flex; align-items: center; justify-content: space-between; padding: 0 16px;
+      font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase;
+    }
+    .pitch-links { display: flex; gap: 14px; overflow-x: auto; scrollbar-width: none; }
+    .pitch-links a { color: #8A857C; text-decoration: none; white-space: nowrap; }
+    .pitch-links a.active, .pitch-links a:hover { color: #EFECE4; }
+    .pitch-links a.active { border-bottom: 1px solid var(--vermilion); }
+
+    /* Edge-to-Edge Visible 1px Black Swiss Grid Header */
+    header {
+      position: sticky; top: 36px; z-index: 60;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr auto auto;
+      border-bottom: 1px solid var(--ink);
+      background: var(--bg);
+    }
+    .h-cell {
+      height: 56px;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      border-right: 1px solid var(--ink);
+    }
+    .h-cell:last-child { border-right: none; padding: 0; }
+    .brand { font-size: 1rem; font-weight: 800; letter-spacing: 0.24em; text-decoration: none; color: var(--ink); }
+    .lang-btn {
+      background: none; border: none; color: var(--muted); cursor: pointer;
+      font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; padding: 6px 8px;
+    }
+    .lang-btn.active { color: var(--ink); font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+    .start-cell {
+      height: 100%;
+      padding: 0 24px;
+      display: inline-flex; align-items: center; justify-content: center;
+      background: var(--vermilion);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
+      transition: background 0.18s ease;
+      white-space: nowrap;
+    }
+    .start-cell:hover { background: var(--ink); }
+
+    /* Edge-to-Edge Poster Hero Mosaic (2x2 Asymmetric Grid) */
+    .poster-hero {
+      padding-top: 36px;
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      grid-template-rows: auto auto;
+      border-bottom: 1px solid var(--ink);
+    }
+    .ph-title {
+      padding: clamp(28px, 4vw, 56px);
+      border-right: 1px solid var(--ink);
+      border-bottom: 1px solid var(--ink);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .ph-title h1 {
+      font-size: clamp(2.8rem, 6vw, 5.4rem);
+      line-height: 0.9;
+      letter-spacing: -0.04em;
+      font-weight: 700;
+    }
+    .ph-title h1 em {
+      font-family: 'Instrument Serif', serif;
+      font-weight: 400;
+      font-style: italic;
+      color: var(--vermilion);
+      letter-spacing: -0.01em;
+    }
+    .ph-sub {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      line-height: 1.65;
+      color: var(--muted);
+      max-width: 440px;
+    }
+
+    /* Interactive Blender 3D Inspector Cell spanning 2 rows on right */
+    .ph-3d {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      background: #141312;
+      color: #EFECE4;
+      min-height: 540px;
+    }
+    .insp-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 18px;
+      border-bottom: 1px solid #2A2825;
+      gap: 10px;
+    }
+    .wire-btn {
+      background: transparent;
+      border: 1px solid #4A4640;
+      color: #EFECE4;
+      padding: 6px 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .wire-btn.on { background: var(--vermilion); border-color: var(--vermilion); color: #fff; }
+    .insp-stage { position: relative; min-height: 380px; overflow: hidden; }
+    .insp-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    .insp-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid #2A2825;
+    }
+    .m-tab {
+      background: transparent;
+      border: none;
+      border-right: 1px solid #2A2825;
+      color: #9A948C;
+      padding: 14px 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.16s ease, color 0.16s ease;
+    }
+    .m-tab:last-child { border-right: none; }
+    .m-tab.active, .m-tab:hover { background: #EFECE4; color: #0A0A0A; font-weight: 600; }
+
+    /* Bottom-Left Action & Data Split */
+    .ph-bottom {
+      grid-column: 1;
+      grid-row: 2;
+      border-right: 1px solid var(--ink);
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .ph-box {
+      padding: 24px clamp(20px, 3vw, 36px);
+      border-right: 1px solid var(--ink);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      text-decoration: none;
+      color: inherit;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .ph-box:last-child { border-right: none; }
+    .ph-box:hover { background: var(--ink); color: var(--bg); }
+    .ph-box:hover .mono { color: var(--vermilion); }
+    .ph-big { font-size: 2rem; font-weight: 700; line-height: 1; }
+
+    /* Interactive Invert-on-Hover Works Mosaic */
+    .grid-works {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      border-bottom: 1px solid var(--ink);
+    }
+    .gw-cell {
+      border-right: 1px solid var(--ink);
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .gw-cell:last-child { border-right: none; }
+    .gw-1 { grid-column: 1 / span 7; }
+    .gw-2 { grid-column: 8 / span 5; }
+    .gw-img { aspect-ratio: 16 / 10; overflow: hidden; border-bottom: 1px solid var(--ink); background: #D9D4C9; }
+    .gw-2 .gw-img { aspect-ratio: 4 / 3; }
+    .gw-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.7s var(--ease); }
+    .gw-cell:hover .gw-img img { transform: scale(1.06); }
+    .gw-body { padding: 24px 28px; display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex: 1; }
+    .gw-cell:hover { background: var(--ink); color: var(--bg); }
+    .gw-cell:hover .mono { color: #C5BFB5; }
+    .gw-body h2 { font-size: clamp(1.8rem, 3vw, 2.7rem); line-height: 0.98; margin-top: 6px; }
+
+    /* Swiss Poster Fee Grid */
+    .poster-fees {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-bottom: 1px solid var(--ink);
+    }
+    .pf-col {
+      padding: clamp(24px, 3.2vw, 40px);
+      border-right: 1px solid var(--ink);
+      display: flex; flex-direction: column; justify-content: space-between; gap: 22px;
+      text-decoration: none; color: inherit;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .pf-col:last-child { border-right: none; }
+    .pf-col:hover { background: var(--ink); color: var(--bg); }
+    .pf-col.hot { background: var(--ink); color: var(--bg); }
+    .pf-col.hot:hover { background: var(--vermilion); color: #fff; }
+    .pf-price { font-size: clamp(1.6rem, 2.6vw, 2.2rem); font-weight: 700; margin-top: 12px; }
+    .pf-desc { font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; line-height: 1.65; opacity: 0.8; margin-top: 12px; }
+
+    footer {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      padding: 28px 24px;
+      gap: 20px;
+    }
+    footer a {
+      background: var(--ink); color: var(--bg);
+      padding: 14px 24px; text-decoration: none;
+      font-family: 'JetBrains Mono', monospace; font-size: 0.74rem; letter-spacing: 0.14em; text-transform: uppercase;
+    }
+    footer a:hover { background: var(--vermilion); }
+
+    @media (max-width: 920px) {
+      header { grid-template-columns: 1fr auto auto; }
+      .h-loc { display: none; }
+      .poster-hero, .grid-works, .poster-fees { display: block; }
+      .ph-title, .ph-bottom, .gw-cell, .pf-col { border-right: none; }
+      .ph-bottom { border-bottom: 1px solid var(--ink); }
+      .gw-cell, .pf-col { border-bottom: 1px solid var(--ink); }
+      .gw-cell:last-child, .pf-col:last-child { border-bottom: none; }
+      .ph-3d { min-height: 420px; }
+      footer { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="pitch-bar">
+    <div class="pitch-links">
+      <a href="index.html">← ALL 4</a>
+      <a href="monolith.html">A · MONOLITH</a>
+      <a href="gallery.html">B · GALLERY</a>
+      <a href="cinema.html">C · CINEMA</a>
+      <a href="atelier.html" class="active">D · ATELIER</a>
+    </div>
+    <span style="color:#8A857C;">PREVIEW MODE</span>
+  </div>
+
+  <header>
+    <div class="h-cell"><a class="brand" href="#top">LAVEN</a></div>
+    <div class="h-cell h-loc mono" style="color:var(--muted);">VIENTIANE · 17.97°N · 48H</div>
+    <div class="h-cell">
+      <button type="button" class="lang-btn active" data-lang="en">EN</button>
+      <button type="button" class="lang-btn" data-lang="lo">ລາວ</button>
+    </div>
+    <div class="h-cell">
+      <a id="nav-wa" href="#" target="_blank" rel="noopener" class="start-cell" data-i18n="start">START ↗</a>
+    </div>
+  </header>
+
+  <section class="poster-hero" id="top">
+    <div class="ph-title">
+      <div class="mono" style="color:var(--vermilion);" data-i18n="kicker">DIGITAL ARCHITECTURE · PHETMEEXAY</div>
+      <h1 data-i18n-html="h1">SHARP WEB.<br /><em>ZERO</em> FLUFF.</h1>
+      <p class="ph-sub" data-i18n="sub">4-language QR menus and direct WhatsApp booking platforms for Vientiane's standout cafes, hotels, and clinics. Live preview in 24h. Zero monthly fees.</p>
+    </div>
+
+    <div class="ph-3d">
+      <div class="insp-top">
+        <span class="mono" style="color:#9A948C;">BLENDER 4.5 VIEWPORT · DRAG 360°</span>
+        <button type="button" class="wire-btn" id="wireBtn">WIREFRAME: OFF</button>
+      </div>
+      <div class="insp-stage"><canvas id="canvas3d"></canvas></div>
+      <div class="insp-tabs">
+        <button type="button" class="m-tab active" data-model="../assets/models/qr-stand-3d.glb">01 QR STAND</button>
+        <button type="button" class="m-tab" data-model="../assets/models/laven-monolith.glb">02 MONOLITH</button>
+        <button type="button" class="m-tab" data-model="../assets/models/pavilion-arch.glb">03 PAVILION</button>
+      </div>
+    </div>
+
+    <div class="ph-bottom">
+      <a class="ph-box" id="hero-wa" href="#" target="_blank" rel="noopener">
+        <span class="mono">01 / FREE SPEC</span>
+        <div class="ph-big" data-i18n="b1">24H PREVIEW ↗</div>
+      </a>
+      <a class="ph-box" href="#works">
+        <span class="mono">02 / LIVE DEMOS</span>
+        <div class="ph-big" data-i18n="b2">TEST WORK ↓</div>
+      </a>
+    </div>
+  </section>
+
+  <section class="grid-works" id="works">
+    <a class="gw-cell gw-1" href="../demos/cafe-menu.html">
+      <div class="gw-img"><img src="../assets/cafe/cafe-hero.webp" alt="Mekong Roast Cafe" /></div>
+      <div class="gw-body">
+        <div>
+          <div class="mono">01 · EN / ລາວ / ไทย / 中文 · QR MENU</div>
+          <h2>MEKONG ROAST</h2>
+        </div>
+        <span class="mono">OPEN ↗</span>
+      </div>
+    </a>
+
+    <a class="gw-cell gw-2" href="../demos/boutique-stay.html">
+      <div class="gw-img"><img src="../assets/stay/villa-hero.webp" alt="Chanthabouly Villa" /></div>
+      <div class="gw-body">
+        <div>
+          <div class="mono">02 · DIRECT BOOKING</div>
+          <h2>CHANTHABOULY VILLA</h2>
+        </div>
+        <span class="mono">OPEN ↗</span>
+      </div>
+    </a>
+  </section>
+
+  <section class="poster-fees">
+    <a class="pf-col pkg-wa" data-pkg="Digital QR Menu (1.2M LAK)" href="#" target="_blank" rel="noopener">
+      <div>
+        <div class="mono">I · 24 HOURS</div>
+        <div class="pf-price">1,200,000 LAK</div>
+        <div class="pf-desc" data-i18n="f1">Bilingual EN + Lao QR menu · Direct WhatsApp &amp; Maps · Print-ready A6 QR cards · Free hosting.</div>
+      </div>
+      <span class="mono">COMMISSION ↗</span>
+    </a>
+
+    <a class="pf-col hot pkg-wa" data-pkg="Full Multilingual Site (2.0M LAK)" href="#" target="_blank" rel="noopener">
+      <div>
+        <div class="mono">II · SIGNATURE · 48 HOURS</div>
+        <div class="pf-price">2,000,000 LAK</div>
+        <div class="pf-desc" data-i18n="f2">4 languages (EN/ລາວ/ไทย/中文) · Live order tray or WhatsApp booking calculator · QR kit + 30-day updates.</div>
+      </div>
+      <span class="mono">COMMISSION ↗</span>
+    </a>
+
+    <a class="pf-col pkg-wa" data-pkg="Bespoke System / Redesign (800k+ LAK)" href="#" target="_blank" rel="noopener">
+      <div>
+        <div class="mono">III · CUSTOM</div>
+        <div class="pf-price">800,000+ LAK</div>
+        <div class="pf-desc" data-i18n="f3">Sheets/Excel invoicing &amp; stock · Existing website redesigns · Settled via BCEL One or USDT.</div>
+      </div>
+      <span class="mono">INQUIRE ↗</span>
+    </a>
+  </section>
+
+  <footer>
+    <div class="mono">LAVEN STUDIO · PHETMEEXAY · VIENTIANE · 50% ONLY AFTER PREVIEW</div>
+    <a id="foot-wa" href="#" target="_blank" rel="noopener">WHATSAPP +856 20 5628 0572 ↗</a>
+  </footer>
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }
+  }
+  </script>
+  <script src="../config.js"></script>
+  <script type="module">
+    import { mountLaven3D } from '../assets/js/laven-3d.js';
+
+    const viewer = mountLaven3D(document.getElementById('canvas3d'), {
+      modelUrl: '../assets/models/qr-stand-3d.glb',
+      mode: 'inspector',
+      bgColor: 0x141312,
+      exposure: 1.2,
+      cameraPos: [0.05, 0.15, 3.85],
+      fov: 34,
+      interactiveDrag: true,
+    });
+
+    let wire = false;
+    const wireBtn = document.getElementById('wireBtn');
+    wireBtn.addEventListener('click', () => {
+      wire = !wire;
+      viewer.setWireframe(wire);
+      wireBtn.classList.toggle('on', wire);
+      wireBtn.textContent = wire ? 'WIREFRAME: ON' : 'WIREFRAME: OFF';
+    });
+
+    document.querySelectorAll('.m-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.m-tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        viewer.resetRotation();
+        viewer.loadModel(tab.dataset.model);
+      });
+    });
+
+    const wa = window.buildWhatsAppLink("Hi Laven! I'd like a free 24-hour preview for my business.");
+    ["nav-wa", "hero-wa", "foot-wa"].forEach(id => { const el = document.getElementById(id); if (el) el.href = wa; });
+    document.querySelectorAll('.pkg-wa').forEach(a => {
+      a.href = window.buildWhatsAppLink(`Hi Laven! I'm interested in: ${a.dataset.pkg}`);
+    });
+
+    const I18N = {
+      en: {
+        start: "START ↗",
+        kicker: "DIGITAL ARCHITECTURE · PHETMEEXAY",
+        h1: "SHARP WEB.<br /><em>ZERO</em> FLUFF.",
+        sub: "4-language QR menus and direct WhatsApp booking platforms for Vientiane's standout cafes, hotels, and clinics. Live preview in 24h. Zero monthly fees.",
+        b1: "24H PREVIEW ↗", b2: "TEST WORK ↓",
+        f1: "Bilingual EN + Lao QR menu · Direct WhatsApp & Maps · Print-ready A6 QR cards · Free hosting.",
+        f2: "4 languages (EN/ລາວ/ไทย/中文) · Live order tray or WhatsApp booking calculator · QR kit + 30-day updates.",
+        f3: "Sheets/Excel invoicing & stock · Existing website redesigns · Settled via BCEL One or USDT."
+      },
+      lo: {
+        start: "ເລີ່ມຕົ້ນ ↗",
+        kicker: "ສະຕູດິໂອດິຈິຕອນ · PHETMEEXAY",
+        h1: "ເວັບໄຊຄົມຊັດ<br /><em>ປິດການຂາຍ</em>ຈິງ",
+        sub: "ເມນູ QR 4 ພາສາ ແລະ ລະບົບຈອງຜ່ານ WhatsApp ສຳລັບຮ້ານກາເຟ, ໂຮງແຮມ ແລະ ຄລີນິກໃນວຽງຈັນ. ຕົວຢ່າງພາຍໃນ 24 ຊມ. ບໍ່ມີຄ່າລາຍເດືອນ.",
+        b1: "ຕົວຢ່າງ 24 ຊມ. ↗", b2: "ເບິ່ງຜົນງານ ↓",
+        f1: "ເມນູ QR 2 ພາສາ (ລາວ+ອັງກິດ) · ປຸ່ມ WhatsApp & ແຜນທີ່ · ປ້າຍ QR ພ້ອມປິ້ນ A6.",
+        f2: "4 ພາສາ (EN/ລາວ/ไทย/中文) · ກະຕ່າເລືອກເມນູ ຫຼື ຟອມຈອງ WhatsApp · ອັບເດດຟຣີ 30 ວັນ.",
+        f3: "ລະບົບບັນຊີ/ສະຕັອກ Excel · ປັບປຸງເວັບໄຊເກົ່າ · ຮັບ BCEL One ແລະ USDT."
+      }
+    };
+
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const l = btn.dataset.lang;
+        document.documentElement.lang = l;
+        document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b === btn));
+        document.querySelectorAll('[data-i18n]').forEach(el => { if (I18N[l][el.dataset.i18n]) el.textContent = I18N[l][el.dataset.i18n]; });
+        document.querySelectorAll('[data-i18n-html]').forEach(el => { if (I18N[l][el.dataset.i18nHtml]) el.innerHTML = I18N[l][el.dataset.i18nHtml]; });
+      });
+    });
+  </script>
+</body>
+</html>
