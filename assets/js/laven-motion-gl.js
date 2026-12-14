@@ -56,10 +56,10 @@ vec3 linearToSrgb(vec3 c) {
     return mix(lo, hi, step(vec3(0.0031308), c));
 }
 
-// Khronos PBR Neutral highlight compression (preserves Cycles AgX midtones)
+// Khronos PBR Neutral highlight compression (tames specular glare while preserving AgX midtones)
 vec3 tonemapNeutral(vec3 c) {
-    const float startCompression = 0.78;
-    const float desaturation = 0.14;
+    const float startCompression = 0.72;
+    const float desaturation = 0.16;
     c = max(c, 0.0);
     float x = min(c.r, min(c.g, c.b));
     float offset = x < 0.08 ? x - 6.25 * x * x : 0.04;
@@ -80,7 +80,7 @@ vec3 ditherTPDF(vec2 fragCoord, int frame) {
     return (a - b) * (1.0 / 255.0);
 }
 
-// Aspect-preserving contain UV with 0.95 safe framing inset + subtle pointer parallax
+// Aspect-preserving framing: crisp contain on desktop, bolder fill on narrow mobile viewports
 vec2 mapContainUv(vec2 uv, out float inBounds) {
     float canvasAspect = uResolution.x / max(uResolution.y, 1.0);
     float texAspect = uTexSize.x / max(uTexSize.y, 1.0);
@@ -91,9 +91,10 @@ vec2 mapContainUv(vec2 uv, out float inBounds) {
         scale.y = texAspect / canvasAspect;
     }
     vec2 centered = (uv - 0.5) * scale;
-    float zoom = (1.0 / 0.95) * (1.0 - clamp(abs(uVelocity) * 0.018, 0.0, 0.016));
+    float baseFill = mix(1.08, 0.96, smoothstep(0.75, 1.35, canvasAspect));
+    float zoom = (1.0 / baseFill) * (1.0 - clamp(abs(uVelocity) * 0.015, 0.0, 0.014));
     centered *= zoom;
-    centered += vec2(-uPointer.x, uPointer.y) * 0.009;
+    centered += vec2(-uPointer.x, uPointer.y) * 0.008;
 
     vec2 mapped = centered + 0.5;
     mapped.y = 1.0 - mapped.y;
@@ -140,58 +141,68 @@ void main() {
     float inBounds = 0.0;
     vec2 sampleUv = mapContainUv(vUv, inBounds);
 
-    vec3 col = vec3(0.0026, 0.0022, 0.0019);
+    // Warm Smoked Teak (#161412) linear studio surround (eliminates pitch-black void)
+    const vec3 teakSurround = vec3(0.0080, 0.0070, 0.0060);
+    vec3 col = teakSurround;
     if (inBounds > 0.5) {
         vec3 base = texture(uFrame, sampleUv).rgb;
         vec2 fromCenter = sampleUv - 0.5;
-        float edgeFactor = smoothstep(0.32, 0.72, length(fromCenter));
+        float edgeFactor = smoothstep(0.36, 0.76, length(fromCenter));
 
         if (edgeFactor > 0.001) {
-            vec2 caShift = fromCenter * edgeFactor * 0.0022;
+            vec2 caShift = fromCenter * edgeFactor * 0.0018;
             float rCh = texture(uFrame, clamp(sampleUv + caShift, 0.0, 1.0)).r;
             float bCh = texture(uFrame, clamp(sampleUv - caShift, 0.0, 1.0)).b;
-            col = vec3(mix(base.r, rCh, 0.65), base.g, mix(base.b, bCh, 0.65));
+            col = vec3(mix(base.r, rCh, 0.55), base.g, mix(base.b, bCh, 0.55));
         } else {
             col = base;
         }
 
-        // Selective horizontal anamorphic specular bloom on bright gold & glass highlights
+        // Ultra-restrained specular bloom (0.90 threshold prevents glare streaks over plaque text)
         vec3 streak = vec3(0.0);
         const float weights[5] = float[5](0.26, 0.21, 0.14, 0.08, 0.04);
         for (int i = 1; i <= ${streakTaps}; i++) {
-            float off = float(i) * (6.0 / max(uTexSize.x, 1.0));
+            float off = float(i) * (5.0 / max(uTexSize.x, 1.0));
             vec3 sL = texture(uFrame, clamp(sampleUv - vec2(off, 0.0), 0.0, 1.0)).rgb;
             vec3 sR = texture(uFrame, clamp(sampleUv + vec2(off, 0.0), 0.0, 1.0)).rgb;
-            streak += (max(sL - vec3(0.76), 0.0) + max(sR - vec3(0.76), 0.0)) * weights[i - 1];
+            streak += (max(sL - vec3(0.90), 0.0) + max(sR - vec3(0.90), 0.0)) * weights[i - 1];
         }
-        col += streak * vec3(1.12, 0.92, 0.62) * 0.24;
+        col += streak * vec3(1.04, 0.88, 0.64) * 0.08;
+        // Soft shoulder compression on intense grazing reflections before rim light
+        float luma = dot(col, vec3(0.2126, 0.7152, 0.0722));
+        if (luma > 0.74) {
+            float compressed = 0.74 + (luma - 0.74) / (1.0 + (luma - 0.74) * 1.4);
+            col *= compressed / max(luma, 1e-4);
+        }
+        // Lift deepest Cycles black shadows subtly into Smoked Teak plinth floor
+        col = max(col, teakSurround * 0.82);
     }
 
-    // Feathered transition into pure dark obsidian surround
+    // Feathered transition into Smoked Teak architectural surround
     vec2 uvDist = min(sampleUv, 1.0 - sampleUv);
-    float frameFeather = smoothstep(0.0, 0.025, uvDist.x) * smoothstep(0.0, 0.02, uvDist.y) * inBounds;
-    col = mix(vec3(0.0024, 0.0020, 0.0018), col, frameFeather);
+    float frameFeather = smoothstep(0.0, 0.03, uvDist.x) * smoothstep(0.0, 0.025, uvDist.y) * inBounds;
+    col = mix(teakSurround, col, frameFeather);
 
-    // Motivated warm volumetric studio rim shaft
-    vec2 lightPos = vec2(0.18 + uPointer.x * 0.35, 0.52 - uPointer.y * 0.18);
-    float lightDist = length((aspectUv - lightPos) * vec2(0.68, 1.15));
-    float shaft = exp(-lightDist * 2.1) * 0.052;
+    // Subtle warm studio rim light (never washes out bright card text)
+    vec2 lightPos = vec2(0.18 + uPointer.x * 0.28, 0.54 - uPointer.y * 0.14);
+    float lightDist = length((aspectUv - lightPos) * vec2(0.74, 1.15));
+    float shaft = exp(-lightDist * 2.4) * 0.018;
     float beamAngle = dot(aspectUv - vec2(0.0, 0.8), normalize(vec2(0.45, -0.89)));
-    float beamSpread = exp(-abs(dot(aspectUv - vec2(0.1 + uPointer.x * 0.18, 0.85), normalize(vec2(0.89, 0.45)))) * 2.4);
-    float volumetric = clamp(beamAngle, 0.0, 1.4) * beamSpread * 0.022;
-    col += vec3(0.95, 0.76, 0.48) * (shaft + volumetric);
+    float beamSpread = exp(-abs(dot(aspectUv - vec2(0.1 + uPointer.x * 0.14, 0.85), normalize(vec2(0.89, 0.45)))) * 2.6);
+    float volumetric = clamp(beamAngle, 0.0, 1.4) * beamSpread * 0.008;
+    col += vec3(0.94, 0.77, 0.52) * (shaft + volumetric);
 
     // Floating atmospheric bokeh dust motes
     vec3 dust = vec3(0.0);
-    dust += bokehDustLayer(aspectUv, 3.2, 0.045, 29.0, 1.15, uPointer * 0.12);
+    dust += bokehDustLayer(aspectUv, 3.2, 0.042, 29.0, 1.15, uPointer * 0.10);
     ${dustLayers >= 3 ? `
-    dust += bokehDustLayer(aspectUv, 4.4, 0.030, 11.0, 0.82, uPointer * 0.06);
-    dust += bokehDustLayer(aspectUv, 1.7, 0.074, 53.0, 1.85, uPointer * 0.22);
+    dust += bokehDustLayer(aspectUv, 4.4, 0.028, 11.0, 0.82, uPointer * 0.05);
+    dust += bokehDustLayer(aspectUv, 1.7, 0.068, 53.0, 1.85, uPointer * 0.18);
     ` : ''}
-    col += dust * (0.45 + 2.6 * (shaft + volumetric));
+    col += dust * (0.35 + 2.1 * (shaft + volumetric));
 
-    // Restrained cinema lens vignette
-    float vig = 1.0 - 0.24 * smoothstep(0.55, 1.65, length(aspectUv * vec2(0.75, 1.0)));
+    // Gentle perimeter vignette preserving warm Smoked Teak tone
+    float vig = 1.0 - 0.16 * smoothstep(0.62, 1.70, length(aspectUv * vec2(0.75, 1.0)));
     col *= vig;
 
     col = tonemapNeutral(col);
@@ -218,7 +229,7 @@ function isMobileGpuTier() {
 }
 
 // Shared bounded-concurrency frame loader (max 4 concurrent fetches, Lao 4G safe)
-function createFrameLoader({ totalFrames, frameUrl, onFrameLoaded, onAllSettled }) {
+function createFrameLoader({ totalFrames, frameUrl, onFrameLoaded, onProgress, onAllSettled }) {
   const images = new Array(totalFrames).fill(null);
   const stride = isLowBandwidthOrReduced() ? Math.max(1, Math.floor(totalFrames / 16)) : 1;
 
@@ -264,6 +275,7 @@ function createFrameLoader({ totalFrames, frameUrl, onFrameLoaded, onAllSettled 
         loadedCount++;
         settledCount++;
         if (!destroyed && onFrameLoaded) onFrameLoaded(idx, img);
+        if (!destroyed && onProgress) onProgress(loadedCount, expectedCount);
         checkSettled();
         pump();
       };
@@ -271,6 +283,7 @@ function createFrameLoader({ totalFrames, frameUrl, onFrameLoaded, onAllSettled 
         active--;
         settledCount++;
         images[idx] = null;
+        if (!destroyed && onProgress) onProgress(loadedCount, expectedCount);
         checkSettled();
         pump();
       };
@@ -333,7 +346,7 @@ function observeStageSize(stageEl, canvas, maxDpr, onResize) {
   return () => ro.disconnect();
 }
 
-export function createCyclesWebGLStage(canvas, stageEl, { totalFrames = 64, frameUrl, onReadyCount, onFrameAvailable }) {
+export function createCyclesWebGLStage(canvas, stageEl, { totalFrames = 64, frameUrl, onLoadProgress, onReadyCount, onFrameAvailable }) {
   const mobileTier = isMobileGpuTier();
   const maxDpr = mobileTier ? 1.5 : 2;
   const fragSrc = buildFragSrc(mobileTier);
@@ -347,7 +360,7 @@ export function createCyclesWebGLStage(canvas, stageEl, { totalFrames = 64, fram
   });
 
   if (!gl) {
-    return createCanvas2DFallback(canvas, stageEl, { totalFrames, frameUrl, maxDpr, onReadyCount, onFrameAvailable });
+    return createCanvas2DFallback(canvas, stageEl, { totalFrames, frameUrl, maxDpr, onLoadProgress, onReadyCount, onFrameAvailable });
   }
 
   let prog = null;
@@ -415,7 +428,7 @@ export function createCyclesWebGLStage(canvas, stageEl, { totalFrames = 64, fram
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.SRGB8_ALPHA8, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([8, 7, 6, 255]));
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.SRGB8_ALPHA8, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([22, 20, 18, 255]));
     texAllocatedW = 0;
     texAllocatedH = 0;
     uploadedIdx = -1;
@@ -431,7 +444,7 @@ export function createCyclesWebGLStage(canvas, stageEl, { totalFrames = 64, fram
     // Canvas is permanently locked to webgl2 — replace node cleanly before creating 2D context
     const fresh = canvas.cloneNode(false);
     canvas.replaceWith(fresh);
-    return createCanvas2DFallback(fresh, stageEl, { totalFrames, frameUrl, maxDpr, onReadyCount, onFrameAvailable });
+    return createCanvas2DFallback(fresh, stageEl, { totalFrames, frameUrl, maxDpr, onLoadProgress, onReadyCount, onFrameAvailable });
   }
 
   function uploadFrame(idx, img) {
@@ -468,6 +481,9 @@ export function createCyclesWebGLStage(canvas, stageEl, { totalFrames = 64, fram
     onFrameLoaded: (idx, img) => {
       if (idx === 0 && uploadedIdx === -1) uploadFrame(0, img);
       if (onFrameAvailable) onFrameAvailable(idx);
+    },
+    onProgress: (loaded, expected) => {
+      if (onLoadProgress) onLoadProgress(loaded, expected);
     },
     onAllSettled: (loaded, expected) => {
       if (onReadyCount) onReadyCount(loaded, expected);
@@ -551,7 +567,7 @@ export function createCyclesWebGLStage(canvas, stageEl, { totalFrames = 64, fram
   };
 }
 
-function createCanvas2DFallback(canvas, stageEl, { totalFrames, frameUrl, maxDpr, onReadyCount, onFrameAvailable }) {
+function createCanvas2DFallback(canvas, stageEl, { totalFrames, frameUrl, maxDpr, onLoadProgress, onReadyCount, onFrameAvailable }) {
   const ctx = canvas.getContext('2d');
   let lastActualIdx = -1;
 
@@ -561,6 +577,9 @@ function createCanvas2DFallback(canvas, stageEl, { totalFrames, frameUrl, maxDpr
     onFrameLoaded: (idx) => {
       if (idx === 0) lastActualIdx = -1;
       if (onFrameAvailable) onFrameAvailable(idx);
+    },
+    onProgress: (loaded, expected) => {
+      if (onLoadProgress) onLoadProgress(loaded, expected);
     },
     onAllSettled: (loaded, expected) => {
       if (onReadyCount) onReadyCount(loaded, expected);
@@ -589,7 +608,7 @@ function createCanvas2DFallback(canvas, stageEl, { totalFrames, frameUrl, maxDpr
       const s = Math.min(cw / iw, ch / ih) * 0.95;
       const dw = iw * s;
       const dh = ih * s;
-      ctx.fillStyle = '#050404';
+      ctx.fillStyle = '#161412';
       ctx.fillRect(0, 0, cw, ch);
       ctx.drawImage(res.img, (cw - dw) * 0.5, (ch - dh) * 0.5, dw, dh);
     },

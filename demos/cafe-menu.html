@@ -8,125 +8,153 @@
   <title>Mekong Roast — Editorial QR Menu | LAVEN</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Noto+Sans+Lao:wght@400;500;600&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+Lao:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
+    /* VIENTIANE TRAVERTINE & SMOKED TEAK — CAFE QR MENU STUDY */
     :root {
-      --bg: #F4F1EA;
-      --paper: #FAF8F4;
-      --obsidian: #080706;
-      --ink: #121110;
-      --muted: #615A51;
-      --line: #D9D2C7;
-      --bronze: #8E6E47;
+      --travertine: #F4F0E8;
+      --linen: #FAF8F3;
+      --teak: #161412;
+      --ink: #161412;
+      --stone: #595248;
+      --clay: #DFD8CA;
+      --brass: #926F3E;
+      --brass-hi: #D1B17E;
       --ease: cubic-bezier(0.19, 1, 0.22, 1);
     }
+
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; border-radius: 0; }
     [hidden] { display: none !important; }
     body {
-      font-family: 'Space Grotesk', 'Noto Sans Lao', 'Noto Sans Thai', 'Noto Sans SC', sans-serif;
-      background: var(--bg);
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Lao', 'Noto Sans Thai', 'Noto Sans SC', sans-serif;
+      background: var(--travertine);
       color: var(--ink);
-      padding-bottom: 100px;
+      line-height: 1.5;
       -webkit-font-smoothing: antialiased;
     }
-    .serif { font-family: 'Cormorant Garamond', 'Noto Sans Lao', 'Noto Sans Thai', 'Noto Sans SC', Georgia, serif; letter-spacing: -0.02em; }
-    a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--obsidian); outline-offset: 2px; }
-
-    .demo-bar {
-      background: var(--obsidian);
-      color: rgba(244, 241, 234, 0.78);
-      font-size: 0.7rem;
-      letter-spacing: 0.16em;
+    .serif {
+      font-family: 'Cormorant Garamond', 'Noto Sans Lao', 'Noto Sans Thai', 'Noto Sans SC', Georgia, serif;
+      letter-spacing: -0.02em;
+    }
+    .mono {
+      font-family: 'IBM Plex Mono', 'Noto Sans Lao', 'Noto Sans Thai', 'Noto Sans SC', monospace;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
-      padding: 11px 20px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
     }
-    .demo-bar a { color: var(--paper); text-decoration: none; border-bottom: 1px solid rgba(250,248,244,0.4); padding-bottom: 1px; }
-    .demo-bar a:hover { border-color: var(--paper); }
+    a:focus-visible, button:focus-visible, input:focus-visible {
+      outline: 2px solid var(--brass);
+      outline-offset: 2px;
+    }
 
-    .app {
-      width: 100%;
-      max-width: 720px;
+    /* Unified Single-Row Top Bar aligned to 1200px page grid (single row on desktop & 390px mobile) */
+    .top-bar {
+      background: var(--teak);
+      color: rgba(250, 248, 243, 0.8);
+      border-bottom: 1px solid #2A2622;
+    }
+    .top-bar-inner {
+      max-width: 1200px;
       margin: 0 auto;
-      border-left: 1px solid var(--line);
-      border-right: 1px solid var(--line);
-      background: var(--bg);
-      min-height: 100vh;
-      overflow-x: hidden;
-    }
-
-    .utility {
+      padding: 6px clamp(12px, 3vw, 32px);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      flex-wrap: wrap;
       gap: 10px;
-      padding: 10px 20px;
-      border-bottom: 1px solid var(--line);
-      background: var(--paper);
     }
-    .lang-group { display: inline-flex; gap: 4px; flex-shrink: 0; }
+    .top-left { display: inline-flex; align-items: center; gap: 16px; }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      color: var(--linen);
+      font-size: 0.7rem;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(250, 248, 243, 0.36);
+      white-space: nowrap;
+    }
+    .back-link:hover { color: var(--brass-hi); border-color: var(--brass-hi); }
+    .study-tag { font-size: 0.68rem; color: rgba(250, 248, 243, 0.56); white-space: nowrap; }
+
+    .top-right { display: inline-flex; align-items: center; gap: 14px; }
+    .lang-group { display: inline-flex; gap: 2px; flex-shrink: 0; }
     .lang-btn {
       border: 1px solid transparent;
       background: transparent;
-      color: var(--muted);
-      min-height: 40px;
-      min-width: 40px;
-      padding: 4px 10px;
-      font-family: inherit;
-      font-size: 0.74rem;
-      letter-spacing: 0.12em;
+      color: rgba(250, 248, 243, 0.66);
+      min-height: 44px;
+      min-width: 44px;
+      padding: 0 9px;
+      font-family: 'IBM Plex Mono', 'Noto Sans Lao', 'Noto Sans Thai', 'Noto Sans SC', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
       white-space: nowrap;
       flex-shrink: 0;
       cursor: pointer;
       transition: color 0.18s ease, border-color 0.18s ease;
     }
-    .lang-btn.active { color: var(--ink); border-color: var(--ink); font-weight: 600; }
-    .hours { font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+    .lang-btn:hover { color: var(--linen); }
+    .lang-btn.active { color: var(--linen); border-color: var(--brass-hi); font-weight: 500; }
+    .hours { font-size: 0.68rem; color: var(--brass-hi); white-space: nowrap; }
 
+    .app {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      border-left: 1px solid var(--clay);
+      border-right: 1px solid var(--clay);
+      background: var(--travertine);
+      min-height: calc(100vh - 58px);
+    }
+
+    /* True Full-Bleed Architectural Hero */
     .hero {
       position: relative;
       width: 100%;
-      height: clamp(230px, 42vw, 380px);
+      height: clamp(200px, 27vh, 275px);
       overflow: hidden;
-      background: var(--obsidian);
-      color: var(--paper);
+      background: var(--teak);
+      color: var(--linen);
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
-      padding: 22px 18px;
+      padding: clamp(20px, 3vw, 34px) clamp(16px, 3vw, 32px);
     }
-    .hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 42%;
+      z-index: 0;
+    }
     .hero::after {
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(16, 13, 10, 0.15) 0%, rgba(16, 13, 10, 0.84) 100%);
+      background: linear-gradient(180deg, rgba(22, 20, 18, 0.16) 0%, rgba(22, 20, 18, 0.56) 58%, rgba(22, 20, 18, 0.86) 100%);
       z-index: 1;
     }
-    .hero > * { position: relative; z-index: 2; }
-    .hero h1 { font-size: clamp(2.2rem, 6vw, 3.2rem); font-weight: 400; line-height: 0.98; margin-bottom: 6px; }
-    .hero p { font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(250,248,244,0.8); }
+    .hero > :not(.hero-bg) { position: relative; z-index: 2; }
+    .hero h1 { font-size: clamp(2.2rem, 5vw, 3.35rem); font-weight: 400; line-height: 0.98; margin-bottom: 6px; }
+    .hero p { font-size: 0.74rem; color: rgba(250, 248, 243, 0.88); }
 
     .quick-actions {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-      background: var(--paper);
+      border-top: 1px solid var(--clay);
+      border-bottom: 1px solid var(--clay);
+      background: var(--linen);
     }
     .qbtn {
       border: none;
-      border-right: 1px solid var(--line);
+      border-right: 1px solid var(--clay);
       background: transparent;
       color: var(--ink);
       min-height: 58px;
-      padding: 12px 10px;
+      padding: 10px 8px;
       text-align: center;
       text-decoration: none;
       cursor: pointer;
@@ -139,205 +167,341 @@
       transition: background 0.2s ease, color 0.2s ease;
     }
     .qbtn:last-child { border-right: none; }
-    .qbtn:hover { background: var(--obsidian); color: var(--paper); }
-    .qbtn strong { font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; }
-    .qbtn span.sub { font-size: 0.72rem; opacity: 0.72; }
+    .qbtn:hover { background: var(--teak); color: var(--linen); }
+    .qbtn strong { font-size: 0.7rem; font-weight: 500; }
+    .qbtn span.sub { font-size: 0.72rem; color: var(--stone); }
+    .qbtn:hover span.sub { color: rgba(250, 248, 243, 0.78); }
+
+    /* Desktop 2-Column Editorial Workspace: Menu + Full-Height Sticky Order Folio */
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.48fr) minmax(310px, 0.68fr);
+      align-items: stretch;
+      border-bottom: 1px solid var(--clay);
+    }
+    .menu-col { border-right: 1px solid var(--clay); }
 
     .tabs {
       display: flex;
       flex-wrap: wrap;
-      border-bottom: 1px solid var(--line);
-      background: var(--bg);
+      border-bottom: 1px solid var(--clay);
+      background: var(--travertine);
     }
     .tab {
       flex: 1 1 auto;
-      min-height: 44px;
+      min-height: 46px;
       border: none;
       border-bottom: 2px solid transparent;
       background: transparent;
-      color: var(--muted);
-      padding: 10px 10px;
-      font-family: inherit;
-      font-size: 0.71rem;
-      letter-spacing: 0.1em;
+      color: var(--stone);
+      padding: 10px 12px;
+      font-family: 'IBM Plex Mono', 'Noto Sans Lao', 'Noto Sans Thai', 'Noto Sans SC', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
       cursor: pointer;
       white-space: nowrap;
       transition: color 0.18s ease, border-color 0.18s ease;
     }
-    .tab.active { color: var(--ink); border-bottom-color: var(--ink); font-weight: 600; }
+    .tab:hover { color: var(--ink); }
+    .tab.active { color: var(--ink); border-bottom-color: var(--brass); font-weight: 500; }
 
     .menu-list {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 1px;
-      background: var(--line);
-      border-bottom: 1px solid var(--line);
+      background: var(--clay);
     }
     .item {
-      background: var(--bg);
+      background: var(--travertine);
       padding: 18px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 14px;
+      gap: 12px;
+      transition: background 0.2s ease;
     }
-    .item[hidden] { display: none; }
-    .item-photo { aspect-ratio: 1 / 1; overflow: hidden; background: #E2DBD0; }
+    .item:hover { background: var(--linen); }
+    .item-photo { aspect-ratio: 4 / 3; overflow: hidden; background: #E3DDD1; border: 1px solid var(--clay); }
     .item-photo img {
       width: 100%; height: 100%; object-fit: cover; display: block;
       transition: transform 0.75s var(--ease);
     }
-    .item:hover .item-photo img { transform: scale(1.05); }
+    .item:hover .item-photo img { transform: scale(1.04); }
+    .item-cat { font-size: 0.64rem; color: var(--brass); margin-bottom: 4px; }
     .item-name {
       font-family: 'Cormorant Garamond', 'Noto Sans Lao', 'Noto Sans Thai', 'Noto Sans SC', serif;
-      font-size: 1.32rem;
+      font-size: 1.38rem;
       font-weight: 500;
       line-height: 1.1;
     }
-    .item-desc { font-size: 0.82rem; color: var(--muted); margin-top: 6px; line-height: 1.45; }
+    .item-desc { font-size: 0.84rem; color: var(--stone); margin-top: 6px; line-height: 1.45; }
     .item-bottom {
       display: flex;
       justify-content: space-between;
       align-items: center;
       padding-top: 12px;
-      border-top: 1px solid var(--line);
+      border-top: 1px solid var(--clay);
       gap: 8px;
     }
-    .price { font-weight: 600; font-size: 0.88rem; letter-spacing: 0.02em; }
-    .price small { display: block; font-weight: 400; color: var(--muted); font-size: 0.72rem; }
+    .price {
+      font-family: 'IBM Plex Mono', monospace;
+      font-variant-numeric: tabular-nums;
+      font-weight: 500;
+      font-size: 0.88rem;
+    }
+    .price small { display: block; font-weight: 400; color: var(--stone); font-size: 0.7rem; }
 
-    .qty-ctrl { display: inline-flex; align-items: center; gap: 6px; }
+    .qty-ctrl { display: inline-flex; align-items: center; gap: 4px; }
     .qty-btn {
-      width: 40px; height: 40px;
+      width: 44px;
+      height: 44px;
       border: 1px solid var(--ink);
       background: transparent;
       color: var(--ink);
-      font-size: 1.05rem;
+      font-size: 1.1rem;
       cursor: pointer;
       display: grid;
       place-items: center;
-      transition: background 0.16s ease, color 0.16s ease;
+      transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
     }
-    .qty-btn[hidden], .qty-num[hidden] { display: none; }
-    .qty-btn.add { background: var(--obsidian); color: var(--paper); }
-    .qty-btn:hover { background: var(--bronze); border-color: var(--bronze); color: #fff; }
-    .qty-num { font-weight: 600; font-size: 0.88rem; min-width: 18px; text-align: center; }
+    .qty-btn.add { background: var(--teak); color: var(--linen); }
+    .qty-btn:hover { background: var(--brass); border-color: var(--brass); color: var(--linen); }
+    .qty-num {
+      font-family: 'IBM Plex Mono', monospace;
+      font-variant-numeric: tabular-nums;
+      font-weight: 500;
+      font-size: 0.88rem;
+      min-width: 22px;
+      text-align: center;
+    }
 
-    .tray {
-      position: fixed;
-      left: 50%;
-      bottom: 0;
-      transform: translateX(-50%);
-      width: 100%;
-      max-width: 720px;
-      background: var(--obsidian);
-      color: var(--paper);
-      border-top: 1px solid #2A2724;
-      padding: 14px 20px;
-      display: none;
-      align-items: center;
+    /* Desktop Full-Column Editorial Order Folio (Zero awkward empty void) */
+    .folio-col {
+      background: var(--linen);
+      padding: 24px 22px;
+    }
+    .folio-sticky {
+      position: sticky;
+      top: 18px;
+    }
+    .folio-head {
+      display: flex;
       justify-content: space-between;
-      gap: 12px;
-      z-index: 40;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--ink);
     }
-    .tray.show { display: flex; }
-    .tray-meta { font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.74; }
-    .tray-total { font-weight: 600; font-size: 1rem; margin-top: 2px; }
-    .tray-actions { display: flex; gap: 8px; }
-    .tray-btn {
-      min-height: 42px;
-      padding: 0 16px;
-      font-family: inherit;
-      font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      cursor: pointer;
-      border: 1px solid rgba(250,248,244,0.35);
+    .folio-head h2 { font-size: 1.65rem; font-weight: 400; line-height: 1.05; }
+    .clear-btn {
+      border: none;
       background: transparent;
-      color: var(--paper);
+      color: var(--stone);
+      min-height: 44px;
+      padding: 0 8px;
+      font-size: 0.68rem;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 4px;
     }
-    .tray-btn.wa { background: var(--paper); color: var(--obsidian); border-color: var(--paper); }
+    .clear-btn:hover { color: var(--ink); }
+    .folio-empty {
+      padding: 22px 0;
+      font-size: 0.86rem;
+      color: var(--stone);
+      border-bottom: 1px solid var(--clay);
+    }
+    .folio-rows { margin-top: 4px; }
+    .folio-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 14px 0;
+      border-top: 1px solid var(--ink);
+      margin-top: 6px;
+    }
+    .folio-total strong {
+      font-family: 'IBM Plex Mono', monospace;
+      font-variant-numeric: tabular-nums;
+      font-size: 1.05rem;
+    }
+    .folio-usd { font-size: 0.74rem; color: var(--stone); text-align: right; margin-bottom: 14px; }
 
-    .modal-bg {
-      position: fixed;
-      inset: 0;
-      background: rgba(14, 12, 10, 0.72);
-      display: none;
-      place-items: center;
-      padding: 20px;
-      z-index: 60;
+    .folio-meta {
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid var(--clay);
+      display: grid;
+      gap: 12px;
     }
-    .modal-bg.open { display: grid; }
-    .modal {
-      background: var(--paper);
-      border: 1px solid var(--obsidian);
-      width: 100%;
-      max-width: 440px;
-      padding: 26px;
-      max-height: 86vh;
-      overflow-y: auto;
+    .folio-meta-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.72rem;
     }
-    .modal h2 { font-size: 1.65rem; font-weight: 400; margin-bottom: 4px; }
-    .modal-sub { font-size: 0.82rem; color: var(--muted); margin-bottom: 16px; }
+    .folio-meta-row span:first-child { color: var(--brass); }
+    .folio-meta-row span:last-child { color: var(--stone); text-align: right; }
+
+    /* Shared Order Row (Desktop Folio & Staff Modal with inline 44px +/-) */
     .summary-row {
       display: flex;
       justify-content: space-between;
-      gap: 12px;
-      padding: 11px 0;
-      border-top: 1px solid var(--line);
-      font-size: 0.9rem;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 0;
+      border-top: 1px solid var(--clay);
+      font-size: 0.88rem;
     }
-    .summary-lo { color: var(--muted); }
-    .summary-price { white-space: nowrap; }
-    .summary-total {
-      display: flex;
-      justify-content: space-between;
-      font-weight: 600;
+    .summary-row:first-child { border-top: none; }
+    .summary-info { min-width: 0; flex: 1; }
+    .summary-lo { color: var(--stone); font-size: 0.78rem; }
+    .summary-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .summary-price {
+      font-family: 'IBM Plex Mono', monospace;
+      font-variant-numeric: tabular-nums;
+      font-size: 0.8rem;
+      white-space: nowrap;
+      margin-right: 4px;
+    }
+    .mini-qty {
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--clay);
+      background: var(--travertine);
+      color: var(--ink);
       font-size: 1rem;
-      padding: 14px 0 16px;
-      border-top: 1px solid var(--ink);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
     }
+    .mini-qty:hover { border-color: var(--ink); background: var(--teak); color: var(--linen); }
+
     .note-input {
       width: 100%;
       min-height: 44px;
       padding: 10px 12px;
-      border: 1px solid var(--line);
-      background: var(--bg);
+      border: 1px solid var(--clay);
+      background: var(--travertine);
       color: var(--ink);
       font-family: inherit;
       font-size: 0.86rem;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
+    .note-input:focus { border-color: var(--brass); outline: none; }
+
     .modal-btns { display: grid; gap: 8px; }
     .mbtn {
       min-height: 46px;
-      border: 1px solid var(--obsidian);
-      font-family: inherit;
-      font-size: 0.74rem;
-      font-weight: 600;
-      letter-spacing: 0.14em;
+      border: 1px solid var(--teak);
+      font-family: 'IBM Plex Mono', 'Noto Sans Lao', 'Noto Sans Thai', 'Noto Sans SC', monospace;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
       cursor: pointer;
       text-decoration: none;
       display: grid;
       place-items: center;
+      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
     }
-    .mbtn.primary { background: var(--obsidian); color: var(--paper); }
-    .mbtn.ghost { background: transparent; color: var(--obsidian); }
+    .mbtn.primary { background: var(--teak); color: var(--linen); }
+    .mbtn.primary:hover { background: var(--brass); border-color: var(--brass); }
+    .mbtn.ghost { background: transparent; color: var(--teak); }
+    .mbtn.ghost:hover { background: var(--travertine); }
+
+    /* Mobile Sticky Order Bar (Hidden on desktop; single-line non-wrapping on 390px) */
+    .tray {
+      display: none;
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      background: var(--teak);
+      color: var(--linen);
+      border-top: 1px solid #2C2824;
+      padding: 10px 14px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      z-index: 40;
+    }
+    .tray-summary { min-width: 0; }
+    .tray-meta { font-size: 0.64rem; color: rgba(250, 248, 243, 0.72); white-space: nowrap; }
+    .tray-total {
+      font-family: 'IBM Plex Mono', monospace;
+      font-variant-numeric: tabular-nums;
+      font-weight: 500;
+      font-size: 0.92rem;
+      margin-top: 1px;
+      white-space: nowrap;
+    }
+    .tray-hint { font-size: 0.76rem; color: rgba(250, 248, 243, 0.82); white-space: nowrap; }
+    .tray-actions { display: flex; gap: 6px; flex-shrink: 0; }
+    .tray-btn {
+      min-height: 44px;
+      padding: 0 11px;
+      font-family: 'IBM Plex Mono', 'Noto Sans Lao', 'Noto Sans Thai', 'Noto Sans SC', monospace;
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      cursor: pointer;
+      border: 1px solid rgba(250, 248, 243, 0.36);
+      background: transparent;
+      color: var(--linen);
+    }
+    .tray-btn.wa { background: var(--linen); color: var(--teak); border-color: var(--linen); }
+
+    /* Show Staff Modal */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(22, 20, 18, 0.74);
+      display: none;
+      place-items: center;
+      padding: 16px;
+      z-index: 60;
+    }
+    .modal-bg.open { display: grid; }
+    .modal {
+      background: var(--linen);
+      border: 1px solid var(--teak);
+      width: 100%;
+      max-width: 460px;
+      padding: 22px 20px;
+      max-height: 88vh;
+      overflow-y: auto;
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 4px;
+    }
+    .modal h2 { font-size: 1.65rem; font-weight: 400; }
+    .modal-sub { font-size: 0.82rem; color: var(--stone); margin-bottom: 12px; }
+    .summary-total {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 600;
+      font-size: 1rem;
+      padding: 14px 0;
+      border-top: 1px solid var(--ink);
+    }
+    .summary-total .mono { font-size: 1rem; }
 
     .toast {
       position: fixed;
-      top: 56px;
+      top: 64px;
       left: 50%;
       transform: translateX(-50%);
-      background: var(--obsidian);
-      color: var(--paper);
+      background: var(--teak);
+      color: var(--linen);
+      border: 1px solid var(--brass-hi);
       padding: 10px 18px;
-      font-size: 0.74rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
+      font-size: 0.72rem;
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.2s;
@@ -349,18 +513,41 @@
     .studio-foot {
       text-align: center;
       font-size: 0.72rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--muted);
-      padding: 26px 16px;
+      color: var(--stone);
+      padding: 18px 16px;
+      background: var(--linen);
     }
-    .studio-foot a { color: var(--ink); font-weight: 600; text-decoration: none; border-bottom: 1px solid var(--ink); }
+    .studio-foot a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0 4px;
+      color: var(--ink);
+      font-weight: 600;
+      text-decoration: none;
+      border-bottom: 1px solid var(--ink);
+    }
+    .studio-foot a:hover { color: var(--brass); border-color: var(--brass); }
 
-    @media (max-width: 560px) {
+    @media (max-width: 960px) {
+      body { padding-bottom: 76px; }
       .app { border-left: none; border-right: none; }
+      .study-tag { display: none; }
+      .workspace { grid-template-columns: 1fr; }
+      .menu-col { border-right: none; }
+      .folio-col { display: none; }
+      .tray { display: flex; }
+    }
+    @media (max-width: 580px) {
+      .top-bar-inner { padding: 4px 10px; gap: 6px; }
+      .hours { display: none; }
+      .lang-btn { padding: 0 6px; font-size: 0.68rem; }
+      .hero { height: 205px; padding: 18px 16px; }
       .menu-list { grid-template-columns: 1fr; }
-      .item { flex-direction: row; align-items: center; padding: 14px 16px; }
-      .item-photo { width: 96px; height: 96px; flex-shrink: 0; }
+      .item { flex-direction: row; align-items: center; padding: 14px 14px; gap: 12px; }
+      .item-photo { width: 92px; height: 92px; aspect-ratio: 1 / 1; flex-shrink: 0; }
       .item-content { flex: 1; min-width: 0; }
       .item-bottom { padding-top: 8px; margin-top: 8px; }
     }
@@ -370,61 +557,109 @@
   </style>
 </head>
 <body>
-  <header class="demo-bar">
-    <a href="../index.html" data-i18n="back">← Portfolio</a>
-    <span data-i18n="demoTag">01 / CAFE QR MENU STUDY</span>
-  </header>
-
-  <div class="app">
-    <main>
-      <div class="utility">
+  <header class="top-bar mono">
+    <div class="top-bar-inner">
+      <div class="top-left">
+        <a class="back-link" href="../" data-i18n="back">← Portfolio</a>
+        <span class="study-tag" data-i18n="demoTag">01 / CAFE QR MENU STUDY</span>
+      </div>
+      <div class="top-right">
         <div class="lang-group" id="langPills" role="group" aria-label="Language switcher">
           <button type="button" class="lang-btn active" data-lang="en" aria-pressed="true">EN</button>
           <button type="button" class="lang-btn" data-lang="lo" aria-pressed="false">ລາວ</button>
           <button type="button" class="lang-btn" data-lang="th" aria-pressed="false">ไทย</button>
           <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
         </div>
-        <span class="hours" id="ui-open">DAILY · 07:30–19:00</span>
+        <span class="hours" id="ui-open"><span class="hours-prefix">DAILY · </span>07:30–19:00</span>
       </div>
+    </div>
+  </header>
 
+  <div class="app">
+    <main>
       <section class="hero">
         <img class="hero-bg" src="../assets/cafe/cafe-hero.webp" width="1200" height="675" fetchpriority="high" decoding="async" alt="Mekong Roast Cafe teak coffee bar in Vientiane" />
         <h1 class="serif" id="venueTitle">Mekong Roast</h1>
-        <p id="ui-addr">SETTHATHIRATH RD, CHANTHABOULY · VIENTIANE</p>
+        <p class="mono" id="ui-addr">SETTHATHIRATH RD, CHANTHABOULY · VIENTIANE</p>
       </section>
 
       <nav class="quick-actions" id="quickActionsNav" aria-label="Quick venue actions">
         <button class="qbtn" id="copyWifiBtn" type="button">
-          <strong data-i18n="wifi">WI-FI</strong>
+          <strong class="mono" data-i18n="wifi">WI-FI</strong>
           <span class="sub" id="wifiDisplay">Mekong2026</span>
         </button>
         <a class="qbtn" id="mapsLink" href="https://maps.google.com/?q=Nam+Phou+Vientiane+Laos" target="_blank" rel="noopener noreferrer">
-          <strong data-i18n="map">MAPS</strong>
+          <strong class="mono" data-i18n="map">MAPS</strong>
           <span class="sub" data-i18n="mapSub">Directions</span>
         </a>
         <a class="qbtn" id="directWaBtn" href="#" target="_blank" rel="noopener noreferrer">
-          <strong>WHATSAPP</strong>
+          <strong class="mono">WHATSAPP</strong>
           <span class="sub" data-i18n="waSub">Order / Chat</span>
         </a>
       </nav>
 
-      <div class="tabs" id="catTabs" role="group" aria-label="Menu categories"></div>
-      <div class="menu-list" id="menuList"></div>
+      <div class="workspace">
+        <div class="menu-col">
+          <div class="tabs" id="catTabs" role="group" aria-label="Menu categories"></div>
+          <div class="menu-list" id="menuList"></div>
+        </div>
+
+        <aside class="folio-col" id="folioPanel" aria-label="Order summary">
+          <div class="folio-sticky">
+            <div class="folio-head">
+              <h2 class="serif" data-i18n="mTitle">Order Summary</h2>
+              <button type="button" class="clear-btn mono" id="folioClearBtn" hidden data-i18n="clear">Clear</button>
+            </div>
+            <p class="folio-empty" id="folioEmpty" data-i18n="emptyHint">Tap + on any item to build your table order.</p>
+            <div id="folioActive" hidden>
+              <div class="folio-rows" id="folioRows"></div>
+              <div class="folio-total">
+                <span data-i18n="mTotal">Total</span>
+                <strong id="folioTotal">0 LAK</strong>
+              </div>
+              <div class="folio-usd mono" id="folioUsd">≈ $0.00 USD</div>
+              <input type="text" class="note-input" id="folioNote" maxlength="120" placeholder="Table # or note (e.g. less sweet)" />
+              <div class="modal-btns">
+                <button type="button" class="mbtn primary" id="folioWaBtn" data-i18n="mSend">Send via WhatsApp</button>
+                <button type="button" class="mbtn ghost" id="folioStaffBtn" data-i18n="showStaff">Show Staff</button>
+              </div>
+            </div>
+
+            <div class="folio-meta mono">
+              <div class="folio-meta-row">
+                <span data-i18n="metaServiceK">TABLE SERVICE</span>
+                <span data-i18n="metaServiceV">Show Staff or WhatsApp</span>
+              </div>
+              <div class="folio-meta-row">
+                <span data-i18n="metaPayK">PAYMENT</span>
+                <span data-i18n="metaPayV">BCEL One · Cash</span>
+              </div>
+              <div class="folio-meta-row">
+                <span data-i18n="metaHoursK">HOURS</span>
+                <span>07:30–19:00</span>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
     </main>
 
-    <footer class="studio-foot">
+    <footer class="studio-foot mono">
       <span data-i18n="credit">BUILT BY</span>
-      <a href="../index.html" id="creditLink">LAVEN</a> ·
+      <a href="../" id="creditLink">LAVEN</a> ·
       <a id="wantThisWa" href="#" target="_blank" rel="noopener noreferrer" data-i18n="wantThis">COMMISSION THIS FOR YOUR CAFE</a>
     </footer>
   </div>
 
   <div class="tray" id="orderTray" role="region" aria-label="Order summary bar">
-    <div>
-      <div class="tray-meta" id="trayCount">0 ITEMS</div>
+    <div class="tray-summary" id="trayEmptyHint">
+      <div class="tray-hint" id="trayEmptyText" data-i18n="emptyShort">Tap + on menu items to build your order</div>
+    </div>
+    <div class="tray-summary" id="trayFilled" hidden>
+      <div class="tray-meta mono" id="trayCount">0 ITEMS</div>
       <div class="tray-total" id="trayTotal">0 LAK</div>
     </div>
-    <div class="tray-actions">
+    <div class="tray-actions" id="trayActions" hidden>
       <button class="tray-btn" id="showStaffBtn" type="button">Show Staff</button>
       <button class="tray-btn wa" id="waOrderBtn" type="button">WhatsApp</button>
     </div>
@@ -432,14 +667,17 @@
 
   <div class="modal-bg" id="staffModal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
     <div class="modal">
-      <h2 class="serif" id="mTitle" data-i18n="mTitle">Order Summary</h2>
+      <div class="modal-head">
+        <h2 class="serif" id="mTitle" data-i18n="mTitle">Order Summary</h2>
+        <button type="button" class="clear-btn mono" id="modalClearBtn" data-i18n="clear">Clear</button>
+      </div>
       <p class="modal-sub" data-i18n="mSub">Show this screen to staff or send via WhatsApp.</p>
       <div id="summaryRows"></div>
       <div class="summary-total">
         <span data-i18n="mTotal">Total</span>
-        <span id="modalTotal">0 LAK</span>
+        <span class="mono" id="modalTotal">0 LAK</span>
       </div>
-      <input type="text" class="note-input" id="orderNote" maxlength="120" placeholder="Optional: Table # or note (e.g. less sweet)" />
+      <input type="text" class="note-input" id="orderNote" maxlength="120" placeholder="Table # or note (e.g. less sweet)" />
       <div class="modal-btns">
         <a class="mbtn primary" id="modalWaLink" href="#" target="_blank" rel="noopener noreferrer" data-i18n="mSend">Send via WhatsApp</a>
         <button class="mbtn ghost" id="closeModalBtn" type="button" data-i18n="mClose">Close</button>
@@ -447,7 +685,7 @@
     </div>
   </div>
 
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="toast mono" id="toast" role="status" aria-live="polite"></div>
 
   <script src="../config.js"></script>
   <script type="module" src="../assets/js/cafe-menu-page.js"></script>

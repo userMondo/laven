@@ -8,12 +8,13 @@ const VENUE = {
   whatsappNumber: '', // Put client's WhatsApp digits here (e.g. '8562055303355'); blank uses STUDIO_CONFIG
   wifiPassword: 'Mekong2026',
   mapsUrl: 'https://maps.google.com/?q=Nam+Phou+Vientiane+Laos',
-  hours: {
-    en: 'DAILY · 07:30–19:00',
-    lo: 'ເປີດທຸກວັນ · 07:30–19:00',
-    th: 'เปิดทุกวัน · 07:30–19:00',
-    zh: '每日 · 07:30–19:00',
+  hoursPrefix: {
+    en: 'DAILY · ',
+    lo: 'ເປີດທຸກວັນ · ',
+    th: 'เปิดทุกวัน · ',
+    zh: '每日 · ',
   },
+  hoursTime: '07:30–19:00',
   address: {
     en: 'SETTHATHIRATH RD, CHANTHABOULY · VIENTIANE',
     lo: 'ຖະໜົນເສດຖາທິລາດ, ຈັນທະບູລີ · ວຽງຈັນ',
@@ -126,6 +127,15 @@ const UI = {
     waSub: 'Order / Chat',
     showStaff: 'Show Staff',
     waBtn: 'WhatsApp',
+    clear: 'Clear',
+    orderCleared: 'ORDER CLEARED',
+    metaServiceK: 'TABLE SERVICE',
+    metaServiceV: 'Show Staff or WhatsApp',
+    metaPayK: 'PAYMENT',
+    metaPayV: 'BCEL One · Cash',
+    metaHoursK: 'HOURS',
+    emptyHint: 'Tap + on any item to build your table order.',
+    emptyShort: 'Tap + on menu items to build your order',
     itemOne: 'ITEM',
     itemMany: 'ITEMS',
     copiedPrefix: 'WI-FI COPIED: ',
@@ -135,7 +145,7 @@ const UI = {
     mTitle: 'Order Summary',
     mSub: 'Show this screen to staff or send via WhatsApp.',
     mTotal: 'Total',
-    notePh: 'Optional: Table # or note (e.g. less sweet)',
+    notePh: 'Table # or note (e.g. less sweet)',
     mSend: 'Send via WhatsApp',
     mClose: 'Close',
     addAria: 'Add',
@@ -161,6 +171,15 @@ const UI = {
     waSub: 'ສັ່ງ / ແຊັດ',
     showStaff: 'ໃຫ້ພະນັກງານ',
     waBtn: 'WHATSAPP',
+    clear: 'ລ້າງລາຍການ',
+    orderCleared: 'ລ້າງລາຍການສັ່ງແລ້ວ',
+    metaServiceK: 'ບໍລິການໂຕະ',
+    metaServiceV: 'ໃຫ້ພະນັກງານ ຫຼື WhatsApp',
+    metaPayK: 'ການຊຳລະ',
+    metaPayV: 'BCEL One · ເງິນສົດ',
+    metaHoursK: 'ເວລາເປີດ',
+    emptyHint: 'ກົດປຸ່ມ + ເທິງເມນູເພື່ອເພີ່ມລາຍການສັ່ງຂອງທ່ານ.',
+    emptyShort: 'ກົດ + ເພື່ອເພີ່ມເມນູໃສ່ກະຕ່າ',
     itemOne: 'ລາຍການ',
     itemMany: 'ລາຍການ',
     copiedPrefix: 'ຄັດລອກ WI-FI ແລ້ວ: ',
@@ -170,7 +189,7 @@ const UI = {
     mTitle: 'ລາຍການສັ່ງ',
     mSub: 'ສະແດງໜ້າຈໍນີ້ໃຫ້ພະນັກງານ ຫຼື ສົ່ງຜ່ານ WhatsApp.',
     mTotal: 'ລວມທັງໝົດ',
-    notePh: 'ໝາຍເຫດ (ເຊັ່ນ: ໂຕະ 4, ຫວານໜ້ອຍ)',
+    notePh: 'ໂຕະ ຫຼື ໝາຍເຫດ (ເຊັ່ນ: ຫວານໜ້ອຍ)',
     mSend: 'ສົ່ງຜ່ານ WhatsApp',
     mClose: 'ປິດ',
     addAria: 'ເພີ່ມ',
@@ -196,6 +215,15 @@ const UI = {
     waSub: 'สั่ง / แชต',
     showStaff: 'ให้พนักงาน',
     waBtn: 'WHATSAPP',
+    clear: 'ล้างรายการ',
+    orderCleared: 'ล้างรายการสั่งแล้ว',
+    metaServiceK: 'บริการที่โต๊ะ',
+    metaServiceV: 'แสดงพนักงาน หรือ WhatsApp',
+    metaPayK: 'การชำระเงิน',
+    metaPayV: 'BCEL One · เงินสด',
+    metaHoursK: 'เวลาเปิด',
+    emptyHint: 'แตะ + ที่เมนูเพื่อสร้างรายการสั่งของคุณ',
+    emptyShort: 'แตะ + ที่เมนูเพื่อเริ่มสั่ง',
     itemOne: 'รายการ',
     itemMany: 'รายการ',
     copiedPrefix: 'คัดลอก WI-FI แล้ว: ',
@@ -205,7 +233,7 @@ const UI = {
     mTitle: 'สรุปรายการสั่ง',
     mSub: 'แสดงหน้าจอนี้ให้พนักงาน หรือส่งผ่าน WhatsApp',
     mTotal: 'รวมทั้งหมด',
-    notePh: 'หมายเหตุ (เช่น โต๊ะ 4, หวานน้อย)',
+    notePh: 'เลขโต๊ะ หรือหมายเหตุ (เช่น หวานน้อย)',
     mSend: 'ส่งผ่าน WhatsApp',
     mClose: 'ปิด',
     addAria: 'เพิ่ม',
@@ -231,6 +259,15 @@ const UI = {
     waSub: '在线点单',
     showStaff: '出示店员',
     waBtn: 'WHATSAPP',
+    clear: '清空',
+    orderCleared: '已清空点单',
+    metaServiceK: '点单方式',
+    metaServiceV: '出示店员或 WhatsApp',
+    metaPayK: '支付方式',
+    metaPayV: 'BCEL One · 现金',
+    metaHoursK: '营业时间',
+    emptyHint: '点击任意餐品旁的 + 即可开始点单。',
+    emptyShort: '点击 + 添加餐品到点单栏',
     itemOne: '件商品',
     itemMany: '件商品',
     copiedPrefix: '已复制 WI-FI: ',
@@ -240,7 +277,7 @@ const UI = {
     mTitle: '点单明细',
     mSub: '直接向店员出示，或通过 WhatsApp 发送。',
     mTotal: '合计',
-    notePh: '备注（如：4号桌、少糖）',
+    notePh: '桌号或备注（如：4号桌、少糖）',
     mSend: '通过 WhatsApp 发送',
     mClose: '关闭',
     addAria: '增加',
@@ -309,8 +346,17 @@ const cardRefs = new Map();
 const menuListEl = document.getElementById('menuList');
 const catTabsEl = document.getElementById('catTabs');
 const orderTrayEl = document.getElementById('orderTray');
+const trayEmptyHint = document.getElementById('trayEmptyHint');
+const trayFilled = document.getElementById('trayFilled');
+const trayActions = document.getElementById('trayActions');
 const staffModalEl = document.getElementById('staffModal');
+const summaryRowsEl = document.getElementById('summaryRows');
 const orderNoteEl = document.getElementById('orderNote');
+const folioRowsEl = document.getElementById('folioRows');
+const folioEmptyEl = document.getElementById('folioEmpty');
+const folioActiveEl = document.getElementById('folioActive');
+const folioClearBtn = document.getElementById('folioClearBtn');
+const folioNoteEl = document.getElementById('folioNote');
 const showStaffBtn = document.getElementById('showStaffBtn');
 const closeModalBtn = document.getElementById('closeModalBtn');
 
@@ -350,6 +396,8 @@ function buildMenuDomOnce() {
     const content = document.createElement('div');
     content.className = 'item-content';
 
+    const catTag = document.createElement('div');
+    catTag.className = 'item-cat mono';
     const titleEl = document.createElement('h2');
     titleEl.className = 'item-name';
     const descEl = document.createElement('p');
@@ -389,11 +437,11 @@ function buildMenuDomOnce() {
 
     qtyCtrl.append(minusBtn, numSpan, plusBtn);
     bottom.append(priceEl, qtyCtrl);
-    content.append(titleEl, descEl, bottom);
+    content.append(catTag, titleEl, descEl, bottom);
     article.append(photoWrap, content);
     frag.appendChild(article);
 
-    cardRefs.set(item.id, { article, img, titleEl, descEl, minusBtn, numSpan, plusBtn });
+    cardRefs.set(item.id, { article, img, catTag, titleEl, descEl, minusBtn, numSpan, plusBtn });
   });
   menuListEl.appendChild(frag);
 }
@@ -404,6 +452,7 @@ function syncCardTextsAndVisibility() {
     const ref = cardRefs.get(item.id);
     if (!ref) return;
     const nameStr = item.name[lang] || item.name.en;
+    ref.catTag.textContent = u.cats[item.cat] || item.cat;
     ref.titleEl.textContent = nameStr;
     ref.descEl.textContent = item.desc[lang] || item.desc.en;
     ref.img.alt = nameStr;
@@ -448,13 +497,55 @@ function syncCategoryTabs() {
   });
 }
 
-function updateQty(id, delta) {
-  if (!MENU_BY_ID.has(id) || !Number.isInteger(delta)) return;
-  const next = Math.max(0, Math.min(99, (cart.get(id) || 0) + delta));
-  if (next === 0) cart.delete(id);
-  else cart.set(id, next);
-  syncCardQty(id);
-  renderTray();
+function buildSummaryRowsFragment(entries) {
+  const u = UI[lang];
+  const frag = document.createDocumentFragment();
+  entries.forEach(({ item, qty, sub }) => {
+    const row = document.createElement('div');
+    row.className = 'summary-row';
+
+    const info = document.createElement('div');
+    info.className = 'summary-info';
+    const nameStr = item.name[lang] || item.name.en;
+    const strong = document.createElement('strong');
+    strong.textContent = `${qty}× ${nameStr}`;
+    info.appendChild(strong);
+    if (lang !== 'lo') {
+      info.appendChild(document.createElement('br'));
+      const subLo = document.createElement('small');
+      subLo.className = 'summary-lo';
+      subLo.textContent = item.name.lo;
+      info.appendChild(subLo);
+    }
+
+    const right = document.createElement('div');
+    right.className = 'summary-right';
+
+    const price = document.createElement('span');
+    price.className = 'summary-price';
+    price.textContent = fmtLak(sub);
+
+    const dec = document.createElement('button');
+    dec.type = 'button';
+    dec.className = 'mini-qty';
+    dec.dataset.id = item.id;
+    dec.dataset.delta = '-1';
+    dec.textContent = '−';
+    dec.setAttribute('aria-label', `${u.removeAria} ${nameStr}`);
+
+    const inc = document.createElement('button');
+    inc.type = 'button';
+    inc.className = 'mini-qty';
+    inc.dataset.id = item.id;
+    inc.dataset.delta = '1';
+    inc.textContent = '+';
+    inc.setAttribute('aria-label', `${u.addAria} ${nameStr}`);
+
+    right.append(price, dec, inc);
+    row.append(info, right);
+    frag.appendChild(row);
+  });
+  return frag;
 }
 
 function buildOrderText() {
@@ -472,15 +563,66 @@ function buildOrderText() {
   return lines.join('\n');
 }
 
-function renderTray() {
+function refreshModalWa() {
+  document.getElementById('modalWaLink').href = waLink(buildOrderText(), VENUE.whatsappNumber);
+}
+
+function renderOrderViews() {
   const u = UI[lang];
-  const { count, total } = getCartEntries();
-  orderTrayEl.classList.toggle('show', count > 0);
+  const rate = getRate();
+  const { entries, count, total } = getCartEntries();
+
+  // Mobile sticky bar (compact empty prompt OR single-line active summary)
+  const hasItems = count > 0;
+  trayEmptyHint.hidden = hasItems;
+  trayFilled.hidden = !hasItems;
+  trayActions.hidden = !hasItems;
   const unit = count === 1 ? u.itemOne : u.itemMany;
   document.getElementById('trayCount').textContent = `${count} ${unit}`;
   document.getElementById('trayTotal').textContent = fmtLak(total);
   showStaffBtn.textContent = u.showStaff;
   document.getElementById('waOrderBtn').textContent = u.waBtn;
+
+  // Desktop persistent folio
+  folioEmptyEl.hidden = hasItems;
+  folioActiveEl.hidden = !hasItems;
+  folioClearBtn.hidden = !hasItems;
+  if (hasItems) {
+    folioRowsEl.textContent = '';
+    folioRowsEl.appendChild(buildSummaryRowsFragment(entries));
+    document.getElementById('folioTotal').textContent = fmtLak(total);
+    document.getElementById('folioUsd').textContent = `≈ $${(total / rate).toFixed(2)} USD`;
+  }
+
+  // Keep Staff Modal live if currently open
+  if (staffModalEl.classList.contains('open')) {
+    if (!hasItems) {
+      closeStaffModal();
+    } else {
+      summaryRowsEl.textContent = '';
+      summaryRowsEl.appendChild(buildSummaryRowsFragment(entries));
+      document.getElementById('modalTotal').textContent = fmtLak(total);
+      refreshModalWa();
+    }
+  }
+}
+
+function updateQty(id, delta) {
+  if (!MENU_BY_ID.has(id) || !Number.isInteger(delta)) return;
+  const next = Math.max(0, Math.min(99, (cart.get(id) || 0) + delta));
+  if (next === 0) cart.delete(id);
+  else cart.set(id, next);
+  syncCardQty(id);
+  renderOrderViews();
+}
+
+function clearCart() {
+  const hadItems = cart.size > 0;
+  const ids = Array.from(cart.keys());
+  cart.clear();
+  ids.forEach((id) => syncCardQty(id));
+  renderOrderViews();
+  if (hadItems) showToast(UI[lang].orderCleared);
 }
 
 function applyLang(nextLang) {
@@ -500,10 +642,19 @@ function applyLang(nextLang) {
     const k = el.dataset.i18n;
     if (u[k] !== undefined) el.textContent = u[k];
   });
-  document.getElementById('ui-open').textContent = VENUE.hours[lang] || VENUE.hours.en;
+
+  const openEl = document.getElementById('ui-open');
+  openEl.textContent = '';
+  const prefixSpan = document.createElement('span');
+  prefixSpan.className = 'hours-prefix';
+  prefixSpan.textContent = VENUE.hoursPrefix[lang] || VENUE.hoursPrefix.en;
+  openEl.append(prefixSpan, document.createTextNode(VENUE.hoursTime));
+
   document.getElementById('ui-addr').textContent = VENUE.address[lang] || VENUE.address.en;
   orderNoteEl.placeholder = u.notePh;
   orderNoteEl.setAttribute('aria-label', u.notePh);
+  folioNoteEl.placeholder = u.notePh;
+  folioNoteEl.setAttribute('aria-label', u.notePh);
 
   document.getElementById('langPills').setAttribute('aria-label', u.langAria);
   document.getElementById('quickActionsNav').setAttribute('aria-label', u.quickAria);
@@ -514,7 +665,7 @@ function applyLang(nextLang) {
 
   syncCategoryTabs();
   syncCardTextsAndVisibility();
-  renderTray();
+  renderOrderViews();
 }
 
 function showToast(msg) {
@@ -557,43 +708,12 @@ async function copyWifiPassword() {
   showToast((copied ? u.copiedPrefix : u.copyFallbackPrefix) + pw);
 }
 
-function refreshModalWa() {
-  document.getElementById('modalWaLink').href = waLink(buildOrderText(), VENUE.whatsappNumber);
-}
-
 function openStaffModal() {
   const { entries, count, total } = getCartEntries();
   if (count <= 0) return;
 
-  const container = document.getElementById('summaryRows');
-  container.textContent = '';
-  const frag = document.createDocumentFragment();
-
-  entries.forEach(({ item, qty, sub }) => {
-    const row = document.createElement('div');
-    row.className = 'summary-row';
-
-    const left = document.createElement('div');
-    const strong = document.createElement('strong');
-    strong.textContent = `${qty}× ${item.name[lang] || item.name.en}`;
-    left.appendChild(strong);
-    if (lang !== 'lo') {
-      left.appendChild(document.createElement('br'));
-      const subLo = document.createElement('small');
-      subLo.className = 'summary-lo';
-      subLo.textContent = item.name.lo;
-      left.appendChild(subLo);
-    }
-
-    const right = document.createElement('div');
-    right.className = 'summary-price';
-    right.textContent = fmtLak(sub);
-
-    row.append(left, right);
-    frag.appendChild(row);
-  });
-
-  container.appendChild(frag);
+  summaryRowsEl.textContent = '';
+  summaryRowsEl.appendChild(buildSummaryRowsFragment(entries));
   document.getElementById('modalTotal').textContent = fmtLak(total);
   refreshModalWa();
   lastFocusedBeforeModal = document.activeElement;
@@ -604,8 +724,19 @@ function openStaffModal() {
 function closeStaffModal() {
   if (!staffModalEl.classList.contains('open')) return;
   staffModalEl.classList.remove('open');
-  if (lastFocusedBeforeModal && typeof lastFocusedBeforeModal.focus === 'function') {
+  const canRestore = Boolean(
+    lastFocusedBeforeModal &&
+    typeof lastFocusedBeforeModal.focus === 'function' &&
+    lastFocusedBeforeModal.offsetParent !== null &&
+    !lastFocusedBeforeModal.closest('[hidden]')
+  );
+  if (canRestore) {
     lastFocusedBeforeModal.focus();
+    return;
+  }
+  const fallbackTarget = menuListEl.querySelector('.item:not([hidden]) .qty-btn.add') || catTabsEl.querySelector('.tab.active');
+  if (fallbackTarget && typeof fallbackTarget.focus === 'function') {
+    fallbackTarget.focus();
   }
 }
 
@@ -624,15 +755,40 @@ menuListEl.addEventListener('click', (e) => {
   updateQty(btn.dataset.id, parseInt(btn.dataset.delta, 10));
 });
 
+folioRowsEl.addEventListener('click', (e) => {
+  const btn = e.target.closest('.mini-qty');
+  if (!btn) return;
+  updateQty(btn.dataset.id, parseInt(btn.dataset.delta, 10));
+});
+
+summaryRowsEl.addEventListener('click', (e) => {
+  const btn = e.target.closest('.mini-qty');
+  if (!btn) return;
+  updateQty(btn.dataset.id, parseInt(btn.dataset.delta, 10));
+});
+
 document.getElementById('langPills').addEventListener('click', (e) => {
   const btn = e.target.closest('.lang-btn');
   if (btn) applyLang(btn.dataset.lang);
 });
 
 document.getElementById('copyWifiBtn').addEventListener('click', copyWifiPassword);
-orderNoteEl.addEventListener('input', refreshModalWa);
+
+orderNoteEl.addEventListener('input', () => {
+  folioNoteEl.value = orderNoteEl.value;
+  refreshModalWa();
+});
+folioNoteEl.addEventListener('input', () => {
+  orderNoteEl.value = folioNoteEl.value;
+  refreshModalWa();
+});
+
 showStaffBtn.addEventListener('click', openStaffModal);
+document.getElementById('folioStaffBtn').addEventListener('click', openStaffModal);
 closeModalBtn.addEventListener('click', closeStaffModal);
+folioClearBtn.addEventListener('click', clearCart);
+document.getElementById('modalClearBtn').addEventListener('click', clearCart);
+
 staffModalEl.addEventListener('click', (e) => {
   if (e.target === staffModalEl) closeStaffModal();
 });
@@ -640,11 +796,13 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') closeStaffModal();
 });
 
-document.getElementById('waOrderBtn').addEventListener('click', () => {
+function sendOrderViaWhatsApp() {
   const { count } = getCartEntries();
   if (count <= 0) return;
   openExternalSafe(waLink(buildOrderText(), VENUE.whatsappNumber));
-});
+}
+document.getElementById('waOrderBtn').addEventListener('click', sendOrderViaWhatsApp);
+document.getElementById('folioWaBtn').addEventListener('click', sendOrderViaWhatsApp);
 
 // Hydrate static venue/studio labels & initialize UI cleanly before external links
 document.getElementById('venueTitle').textContent = VENUE.name;

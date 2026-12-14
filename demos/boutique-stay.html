@@ -8,354 +8,585 @@
   <title>Chanthabouly Garden Villa — Direct Reservations | LAVEN</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Noto+Sans+Lao:wght@400;500;600&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+Lao:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
+    /* VIENTIANE TRAVERTINE & SMOKED TEAK — DIRECT RESERVATION STUDY */
     :root {
-      --bg: #F4F1EA;
-      --paper: #FAF8F4;
-      --obsidian: #080706;
-      --ink: #121110;
-      --muted: #615A51;
-      --line: #D9D2C7;
-      --bronze: #8E6E47;
+      --travertine: #F4F0E8;
+      --linen: #FAF8F3;
+      --teak: #161412;
+      --ink: #161412;
+      --stone: #595248;
+      --clay: #DFD8CA;
+      --brass: #926F3E;
+      --brass-hi: #D1B17E;
       --error: #9B2C2C;
       --ease: cubic-bezier(0.19, 1, 0.22, 1);
     }
+
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; border-radius: 0; }
     [hidden] { display: none !important; }
+    html { scroll-behavior: smooth; }
     body {
-      font-family: 'Space Grotesk', 'Noto Sans Lao', 'Noto Sans SC', sans-serif;
-      background: var(--bg);
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Lao', 'Noto Sans SC', sans-serif;
+      background: var(--travertine);
       color: var(--ink);
       line-height: 1.55;
       -webkit-font-smoothing: antialiased;
     }
-    .serif { font-family: 'Cormorant Garamond', 'Noto Sans Lao', 'Noto Sans SC', Georgia, serif; letter-spacing: -0.02em; }
-    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, [role="button"]:focus-visible {
-      outline: 2px solid var(--obsidian);
+    .serif {
+      font-family: 'Cormorant Garamond', 'Noto Sans Lao', 'Noto Sans SC', Georgia, serif;
+      letter-spacing: -0.02em;
+    }
+    .mono {
+      font-family: 'IBM Plex Mono', 'Noto Sans Lao', 'Noto Sans SC', monospace;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    a:focus-visible, button:focus-visible, input:focus-visible, [role="button"]:focus-visible, [role="radio"]:focus-visible {
+      outline: 2px solid var(--brass);
       outline-offset: 2px;
     }
 
-    .demo-bar {
-      background: var(--obsidian);
-      color: rgba(244, 241, 234, 0.78);
+    /* Unified Single-Row Top Bar aligned to 1200px architectural grid (matches cafe-menu.html) */
+    .top-bar {
+      background: var(--teak);
+      color: rgba(250, 248, 243, 0.8);
+      border-bottom: 1px solid #2A2622;
+    }
+    .top-bar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 6px clamp(14px, 3vw, 36px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .top-left { display: inline-flex; align-items: center; gap: 16px; }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      color: var(--linen);
       font-size: 0.7rem;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      padding: 11px clamp(20px, 4vw, 48px);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(250, 248, 243, 0.36);
+      white-space: nowrap;
     }
-    .demo-bar a { color: var(--paper); text-decoration: none; border-bottom: 1px solid rgba(250,248,244,0.4); padding-bottom: 1px; }
+    .back-link:hover { color: var(--brass-hi); border-color: var(--brass-hi); }
+    .study-tag { font-size: 0.68rem; color: rgba(250, 248, 243, 0.56); white-space: nowrap; }
 
-    .prop-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 12px clamp(20px, 4vw, 48px);
-      border-bottom: 1px solid var(--line);
-      background: var(--paper);
-      gap: 12px;
-    }
-    .prop-kicker { font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--bronze); }
-    .lang-group { display: inline-flex; gap: 4px; flex-shrink: 0; }
+    .lang-group { display: inline-flex; gap: 2px; flex-shrink: 0; }
     .lang-btn {
       border: 1px solid transparent;
       background: transparent;
-      color: var(--muted);
-      min-height: 40px;
-      min-width: 40px;
-      padding: 4px 10px;
-      font-family: inherit;
-      font-size: 0.74rem;
-      letter-spacing: 0.12em;
+      color: rgba(250, 248, 243, 0.68);
+      min-height: 44px;
+      min-width: 44px;
+      padding: 0 10px;
+      font-family: 'IBM Plex Mono', 'Noto Sans Lao', 'Noto Sans SC', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
       white-space: nowrap;
       flex-shrink: 0;
       cursor: pointer;
+      transition: color 0.18s ease, border-color 0.18s ease;
     }
-    .lang-btn.active { color: var(--ink); border-color: var(--ink); font-weight: 600; }
+    .lang-btn:hover { color: var(--linen); }
+    .lang-btn.active { color: var(--linen); border-color: var(--brass-hi); font-weight: 500; }
 
+    .page-shell {
+      max-width: 1200px;
+      margin: 0 auto;
+      border-left: 1px solid var(--clay);
+      border-right: 1px solid var(--clay);
+      background: var(--travertine);
+    }
+
+    .hero-kicker {
+      font-size: 0.68rem;
+      color: var(--brass-hi);
+      margin-bottom: 8px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* True Full-Bleed Architectural Hero with Deep Contrast Scrim */
     .hero {
       position: relative;
-      height: clamp(320px, 50vh, 460px);
+      height: clamp(220px, 34vh, 360px);
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
-      padding: clamp(24px, 4vw, 48px) clamp(20px, 4vw, 48px);
-      color: var(--paper);
-      background: var(--obsidian);
+      padding: clamp(20px, 3.6vw, 44px) clamp(16px, 4vw, 48px);
+      color: var(--linen);
+      background: var(--teak);
       overflow: hidden;
     }
-    .hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 45%;
+      z-index: 0;
+    }
     .hero::after {
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(16, 14, 12, 0.18) 0%, rgba(16, 14, 12, 0.84) 100%);
+      background: linear-gradient(180deg, rgba(22, 20, 18, 0.18) 0%, rgba(22, 20, 18, 0.58) 54%, rgba(22, 20, 18, 0.90) 100%);
       z-index: 1;
     }
-    .hero > * { position: relative; z-index: 2; }
-    .hero h1 { font-size: clamp(2.5rem, 6vw, 4.4rem); font-weight: 400; line-height: 0.96; margin-bottom: 12px; }
-    .hero p { color: rgba(250, 248, 244, 0.86); max-width: 560px; font-size: 0.96rem; }
+    .hero > :not(.hero-bg) { position: relative; z-index: 2; }
+    .hero h1 { font-size: clamp(2.1rem, 5.2vw, 3.9rem); font-weight: 400; line-height: 0.98; margin-bottom: 8px; }
+    .hero p { color: rgba(250, 248, 243, 0.92); max-width: 580px; font-size: 0.92rem; }
 
+    /* Compact Horizontal Facts Bar */
     .facts-bar {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      border-bottom: 1px solid var(--line);
-      background: var(--paper);
+      border-bottom: 1px solid var(--clay);
+      background: var(--linen);
     }
     .fact {
-      padding: 16px clamp(20px, 4vw, 48px);
-      border-right: 1px solid var(--line);
-      font-size: 0.74rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--muted);
+      padding: 13px clamp(12px, 3vw, 48px);
+      border-right: 1px solid var(--clay);
+      font-size: 0.68rem;
+      color: var(--stone);
+      text-align: center;
     }
     .fact:last-child { border-right: none; }
 
     .layout {
       display: grid;
       grid-template-columns: 1.35fr 0.85fr;
-      border-bottom: 1px solid var(--line);
+      border-bottom: 1px solid var(--clay);
     }
-    .rooms { border-right: 1px solid var(--line); }
+    .rooms { border-right: 1px solid var(--clay); }
     .room-card {
-      background: var(--bg);
-      border-bottom: 1px solid var(--line);
-      padding: clamp(22px, 3vw, 36px) clamp(20px, 4vw, 48px);
+      background: var(--travertine);
+      border-bottom: 1px solid var(--clay);
+      padding: clamp(20px, 3vw, 34px) clamp(16px, 4vw, 48px);
       cursor: pointer;
-      transition: background 0.25s ease;
+      transition: background 0.22s ease;
     }
     .room-card:last-child { border-bottom: none; }
-    .room-card:hover { background: var(--paper); }
+    .room-card:hover { background: var(--linen); }
     .room-card.selected {
-      background: var(--paper);
-      box-shadow: inset 4px 0 0 var(--obsidian);
+      background: var(--linen);
+      box-shadow: inset 4px 0 0 var(--brass);
     }
     .room-media {
       position: relative;
       aspect-ratio: 16 / 9;
-      background: #E2DBD0;
+      background: #E3DDD1;
+      border: 1px solid var(--clay);
       overflow: hidden;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
     }
     .room-media img {
       width: 100%; height: 100%; object-fit: cover; display: block;
-      transition: transform 0.85s var(--ease);
+      transition: transform 0.8s var(--ease);
     }
-    .room-card:hover .room-media img { transform: scale(1.04); }
+    .room-card:hover .room-media img { transform: scale(1.03); }
     .selected-flag {
       position: absolute;
       top: 0; right: 0;
-      background: var(--obsidian);
-      color: var(--paper);
-      font-size: 0.68rem;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
+      background: var(--teak);
+      color: var(--brass-hi);
+      font-size: 0.66rem;
       padding: 7px 14px;
     }
-    .selected-flag[hidden] { display: none; }
-    .room-top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+    .room-top { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; }
     .room-name {
       font-family: 'Cormorant Garamond', 'Noto Sans Lao', 'Noto Sans SC', serif;
-      font-size: clamp(1.6rem, 2.5vw, 2.05rem);
+      font-size: clamp(1.55rem, 2.4vw, 2.05rem);
       font-weight: 500;
-      line-height: 1.05;
+      line-height: 1.06;
     }
     .room-price { text-align: right; flex-shrink: 0; }
-    .room-price strong { display: block; font-size: 1.15rem; font-weight: 600; }
-    .room-price small { font-size: 0.74rem; color: var(--muted); }
-    .room-meta { font-size: 0.86rem; color: var(--muted); margin-top: 8px; }
+    .room-price strong {
+      display: block;
+      font-family: 'IBM Plex Mono', monospace;
+      font-variant-numeric: tabular-nums;
+      font-size: 1.08rem;
+      font-weight: 500;
+    }
+    .room-price small { font-size: 0.72rem; color: var(--stone); }
+    .room-meta { font-size: 0.86rem; color: var(--stone); margin-top: 6px; }
 
+    /* Bespoke Luxury Reservation Panel (Zero native <select> dropdowns) */
     .book-box {
-      padding: clamp(26px, 3.6vw, 44px) clamp(20px, 3.4vw, 42px);
-      background: var(--paper);
+      padding: clamp(24px, 3.4vw, 42px) clamp(16px, 3.4vw, 40px);
+      background: var(--linen);
       position: sticky;
       top: 0;
       align-self: start;
     }
-    .book-box h2 { font-size: 1.95rem; font-weight: 400; line-height: 1.05; margin-bottom: 6px; }
-    .book-sub { font-size: 0.84rem; color: var(--muted); margin-bottom: 24px; }
+    .book-box h2 { font-size: 1.9rem; font-weight: 400; line-height: 1.05; margin-bottom: 6px; }
+    .book-sub { font-size: 0.86rem; color: var(--stone); margin-bottom: 22px; }
 
     .field { margin-bottom: 16px; }
-    .field label {
-      display: block;
-      font-size: 0.69rem;
-      font-weight: 500;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--muted);
+    .field-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
       margin-bottom: 6px;
     }
-    .field input, .field select {
+    .field label, .field-label {
+      display: block;
+      font-size: 0.68rem;
+      font-weight: 500;
+      color: var(--stone);
+      margin-bottom: 6px;
+    }
+    .field-head .field-label { margin-bottom: 0; }
+    .field-cap { font-size: 0.64rem; color: var(--brass); }
+
+    .field input {
       width: 100%;
-      min-height: 44px;
+      min-height: 46px;
       padding: 10px 12px;
-      border: 1px solid var(--line);
-      background: var(--bg);
+      border: 1px solid var(--clay);
+      background: var(--travertine);
       color: var(--ink);
       font-family: inherit;
       font-size: 0.9rem;
+      transition: border-color 0.18s ease, background 0.18s ease;
     }
+    .field input:focus {
+      border-color: var(--brass);
+      background: #FFFFFF;
+      outline: none;
+    }
+    .field input[type="date"] {
+      font-family: 'IBM Plex Mono', monospace;
+      font-variant-numeric: tabular-nums;
+      font-size: 0.84rem;
+    }
+
+    /* Bespoke Guest Stepper (46px targets, zero native select arrows) */
+    .stepper {
+      display: grid;
+      grid-template-columns: 46px 1fr 46px;
+      border: 1px solid var(--clay);
+      background: var(--travertine);
+      min-height: 46px;
+      align-items: center;
+    }
+    .step-btn {
+      width: 46px;
+      height: 46px;
+      border: none;
+      background: transparent;
+      color: var(--ink);
+      font-size: 1.15rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: background 0.16s ease, color 0.16s ease;
+    }
+    .step-btn:first-child { border-right: 1px solid var(--clay); }
+    .step-btn:last-child { border-left: 1px solid var(--clay); }
+    .step-btn:hover:not(:disabled) { background: var(--teak); color: var(--linen); }
+    .step-btn:disabled { opacity: 0.34; cursor: not-allowed; }
+    .step-val {
+      text-align: center;
+      font-family: 'IBM Plex Mono', monospace;
+      font-variant-numeric: tabular-nums;
+      font-size: 0.96rem;
+      font-weight: 500;
+    }
+
+    /* Bespoke 1-Tap Transfer Selector (Zero native select, zero wrapping) */
+    .transfer-group {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+    .transfer-opt {
+      min-height: 46px;
+      padding: 6px 8px;
+      border: 1px solid var(--clay);
+      background: var(--travertine);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.78rem;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      text-align: center;
+      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    }
+    .transfer-opt:hover { border-color: var(--ink); }
+    .transfer-opt[aria-checked="true"] {
+      background: var(--teak);
+      border-color: var(--teak);
+      color: var(--linen);
+    }
+    .transfer-opt small {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.66rem;
+      color: var(--brass);
+    }
+    .transfer-opt[aria-checked="true"] small { color: var(--brass-hi); }
+
     .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .form-notice {
+      font-size: 0.8rem;
+      color: var(--ink);
+      border-left: 2px solid var(--brass);
+      padding: 8px 10px;
+      margin-bottom: 14px;
+      background: rgba(146, 111, 62, 0.09);
+    }
     .form-error {
       font-size: 0.8rem;
       color: var(--error);
       border-left: 2px solid var(--error);
-      padding: 6px 10px;
+      padding: 8px 10px;
       margin-bottom: 14px;
-      background: rgba(155, 44, 44, 0.06);
+      background: rgba(155, 44, 44, 0.07);
     }
 
     .estimate {
       border-top: 1px solid var(--ink);
       border-bottom: 1px solid var(--ink);
       padding: 16px 0;
-      margin: 20px 0 22px;
+      margin: 18px 0 20px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
     }
-    .est-nights { font-weight: 600; font-size: 0.86rem; letter-spacing: 0.06em; text-transform: uppercase; }
+    .est-nights { font-weight: 500; font-size: 0.8rem; }
     .est-right { text-align: right; }
-    .estimate strong { font-size: 1.4rem; font-weight: 600; }
-    .est-sub { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+    .estimate strong {
+      font-family: 'IBM Plex Mono', monospace;
+      font-variant-numeric: tabular-nums;
+      font-size: 1.38rem;
+      font-weight: 500;
+    }
+    .est-sub { font-size: 0.78rem; color: var(--stone); margin-top: 2px; }
 
     .cta-wa {
       width: 100%;
       min-height: 50px;
-      border: 1px solid var(--obsidian);
-      background: var(--obsidian);
-      color: var(--paper);
-      font-family: inherit;
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.16em;
+      border: 1px solid var(--teak);
+      background: var(--teak);
+      color: var(--linen);
+      font-family: 'IBM Plex Mono', 'Noto Sans Lao', 'Noto Sans SC', monospace;
+      font-size: 0.74rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
       cursor: pointer;
-      transition: background 0.22s ease, color 0.22s ease;
+      transition: background 0.22s ease, border-color 0.22s ease, opacity 0.2s ease;
     }
-    .cta-wa:hover { background: var(--bronze); border-color: var(--bronze); }
-    .micro { font-size: 0.76rem; color: var(--muted); margin-top: 12px; }
+    .cta-wa:hover:not(:disabled) { background: var(--brass); border-color: var(--brass); }
+    .cta-wa:disabled { opacity: 0.42; cursor: not-allowed; }
+    .micro { font-size: 0.78rem; color: var(--stone); margin-top: 12px; }
+
+    /* Mobile Sticky Reservation Jump Bar (Hides cleanly when #reserveSection or footer enters view) */
+    .mobile-jump {
+      display: none;
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      background: var(--teak);
+      color: var(--linen);
+      border-top: 1px solid #2C2824;
+      padding: 10px 14px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      z-index: 40;
+    }
+    .mobile-jump.off { display: none !important; }
+    .jump-info { min-width: 0; }
+    .jump-room {
+      font-size: 0.86rem;
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .jump-rate { font-size: 0.7rem; color: var(--brass-hi); }
+    .jump-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 16px;
+      background: var(--linen);
+      color: var(--teak);
+      text-decoration: none;
+      font-size: 0.7rem;
+      font-weight: 500;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
 
     .studio-foot {
       text-align: center;
       font-size: 0.72rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--muted);
-      padding: 28px 20px;
+      color: var(--stone);
+      padding: 20px 16px;
+      background: var(--linen);
     }
-    .studio-foot a { color: var(--ink); font-weight: 600; text-decoration: none; border-bottom: 1px solid var(--ink); }
+    .studio-foot a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0 4px;
+      color: var(--ink);
+      font-weight: 600;
+      text-decoration: none;
+      border-bottom: 1px solid var(--ink);
+    }
+    .studio-foot a:hover { color: var(--brass); border-color: var(--brass); }
 
     @media (max-width: 860px) {
-      .facts-bar { grid-template-columns: 1fr; }
-      .fact { border-right: none; border-bottom: 1px solid var(--line); padding: 12px 20px; }
-      .fact:last-child { border-bottom: none; }
+      .study-tag { display: none; }
+      .page-shell { border-left: none; border-right: none; }
+      .top-bar-inner { padding: 4px 12px; }
+      .hero { height: 225px; padding: 18px 16px; }
+      .hero-kicker { font-size: 0.62rem; margin-bottom: 4px; }
+      .hero h1 { font-size: 1.95rem; margin-bottom: 4px; }
+      .hero p { font-size: 0.82rem; line-height: 1.42; }
+      .fact { padding: 10px 6px; font-size: 0.58rem; letter-spacing: 0.05em; }
       .layout { grid-template-columns: 1fr; }
-      .rooms { border-right: none; border-bottom: 1px solid var(--line); }
-      .book-box { position: static; }
-      .hero { height: 340px; }
+      .rooms { border-right: none; border-bottom: 1px solid var(--clay); }
+      .room-card { padding: 18px 16px; }
+      .book-box { position: static; scroll-margin-top: 12px; }
+      .mobile-jump { display: flex; }
+      .studio-foot { padding-bottom: 28px; }
+    }
+    @media (max-width: 430px) {
+      .kicker-ext { display: none; }
     }
     @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
       *, *::before, *::after { transition: none !important; }
     }
   </style>
 </head>
 <body>
-  <header class="demo-bar">
-    <a href="../index.html" data-i18n="back">← Portfolio</a>
-    <span data-i18n="demoTag">02 / DIRECT RESERVATION STUDY</span>
-  </header>
-
-  <main>
-    <div class="prop-bar">
-      <span class="prop-kicker" data-i18n="perk">DIRECT RATE · SAVE 15% + BREAKFAST</span>
+  <header class="top-bar mono">
+    <div class="top-bar-inner">
+      <div class="top-left">
+        <a class="back-link" href="../" data-i18n="back">← Portfolio</a>
+        <span class="study-tag" data-i18n="demoTag">02 / DIRECT RESERVATION STUDY</span>
+      </div>
       <div class="lang-group" id="langGroup" role="group" aria-label="Language switcher">
         <button type="button" class="lang-btn active" data-lang="en" aria-pressed="true">EN</button>
         <button type="button" class="lang-btn" data-lang="lo" aria-pressed="false">ລາວ</button>
         <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
       </div>
     </div>
+  </header>
 
-    <section class="hero">
-      <img class="hero-bg" src="../assets/stay/villa-hero.webp" width="1200" height="675" fetchpriority="high" decoding="async" alt="Chanthabouly Garden Villa teak courtyard in Vientiane" />
-      <h1 class="serif" id="propertyTitle">Chanthabouly Garden Villa</h1>
-      <p data-i18n="sub">Quiet teak boutique sanctuary three minutes from the Mekong Riverfront. Airport and Lao-China Railway transfers arranged directly.</p>
-    </section>
+  <div class="page-shell">
+    <main>
+      <section class="hero">
+        <img class="hero-bg" src="../assets/stay/villa-hero.webp" width="1200" height="675" fetchpriority="high" decoding="async" alt="Chanthabouly Garden Villa teak courtyard in Vientiane" />
+        <span class="hero-kicker mono" id="propKicker">DIRECT RATE · −15%<span class="kicker-ext"> + BREAKFAST</span></span>
+        <h1 class="serif" id="propertyTitle">Chanthabouly Garden Villa</h1>
+        <p data-i18n="sub">Quiet teak boutique sanctuary three minutes from the Mekong Riverfront. Airport and Lao-China Railway transfers arranged directly.</p>
+      </section>
 
-    <div class="facts-bar">
-      <div class="fact" data-i18n="h1">3 MIN · MEKONG RIVERFRONT</div>
-      <div class="fact" data-i18n="h2">TRANSFERS · AIRPORT &amp; RAILWAY</div>
-      <div class="fact" data-i18n="h3">PAYMENT · ARRIVAL OR BCEL ONE</div>
+    <div class="facts-bar mono">
+      <div class="fact" data-i18n="h1">3 MIN · MEKONG</div>
+      <div class="fact" data-i18n="h2">AIRPORT &amp; RAILWAY</div>
+      <div class="fact" data-i18n="h3">CASH OR BCEL ONE</div>
     </div>
 
     <div class="layout">
       <div class="rooms" id="roomList"></div>
 
-      <aside class="book-box">
+      <aside class="book-box" id="reserveSection">
         <form id="bookingForm" novalidate>
           <h2 class="serif" data-i18n="bookTitle">Direct Reservation</h2>
           <p class="book-sub" data-i18n="bookSub">No credit card required. Instant confirmation from reception.</p>
 
           <div class="row-2">
             <div class="field">
-              <label for="checkin" data-i18n="ciLabel">Check-in</label>
+              <label class="mono" for="checkin" data-i18n="ciLabel">Check-in</label>
               <input type="date" id="checkin" required />
             </div>
             <div class="field">
-              <label for="checkout" data-i18n="coLabel">Check-out</label>
+              <label class="mono" for="checkout" data-i18n="coLabel">Check-out</label>
               <input type="date" id="checkout" required />
             </div>
           </div>
 
-          <div class="row-2">
-            <div class="field">
-              <label for="guests" data-i18n="gLabel">Guests</label>
-              <select id="guests"></select>
+          <div class="field">
+            <div class="field-head">
+              <span class="field-label mono" id="guestsLabel" data-i18n="gLabel">Guests</span>
+              <span class="field-cap mono" id="guestsCap">MAX 2</span>
             </div>
-            <div class="field">
-              <label for="transfer" data-i18n="tLabel">Transfer</label>
-              <select id="transfer"></select>
+            <div class="stepper" id="guestStepper" role="group" aria-labelledby="guestsLabel">
+              <button type="button" class="step-btn" id="guestsDec" aria-label="Decrease guests">−</button>
+              <span class="step-val" id="guestsVal" aria-live="polite">2</span>
+              <button type="button" class="step-btn" id="guestsInc" aria-label="Increase guests">+</button>
             </div>
           </div>
 
           <div class="field">
-            <label for="guestName" data-i18n="nameLabel">Guest Name</label>
+            <span class="field-label mono" id="transferLabel" data-i18n="tLabel">Transfer</span>
+            <div class="transfer-group" id="transferGroup" role="radiogroup" aria-labelledby="transferLabel"></div>
+          </div>
+
+          <div class="field">
+            <label class="mono" for="guestName" data-i18n="nameLabel">Guest Name</label>
             <input type="text" id="guestName" maxlength="80" placeholder="e.g. Alex / Somchai" />
           </div>
 
+          <div class="form-notice" id="formNotice" role="status" aria-live="polite" hidden></div>
           <div class="form-error" id="dateError" role="alert" hidden></div>
 
           <div class="estimate">
             <div>
-              <div class="est-nights" id="estLabel">2 nights</div>
+              <div class="est-nights mono" id="estLabel">2 nights</div>
               <div class="est-sub" id="estRoom">Garden Deluxe King</div>
               <div class="est-sub" id="estPickup" hidden></div>
             </div>
             <div class="est-right">
               <strong id="estUsd">$84</strong>
-              <div id="estLak" class="est-sub">≈ 1,890,000 LAK</div>
+              <div id="estLak" class="est-sub mono">≈ 1,890,000 LAK</div>
             </div>
           </div>
 
           <button class="cta-wa" id="bookBtn" type="submit" data-i18n="bookBtn">Reserve via WhatsApp</button>
-          <div class="micro" data-i18n="micro">Average reply under 10 minutes · English, Lao &amp; Thai</div>
+          <div class="micro" data-i18n="micro">Average reply under 10 minutes · English, Lao &amp; Chinese</div>
         </form>
       </aside>
     </div>
   </main>
 
-  <footer class="studio-foot">
-    <span data-i18n="builtBy">BUILT BY</span> <a href="../index.html" id="creditName">LAVEN</a> ·
-    <a id="wantSite" href="#" target="_blank" rel="noopener noreferrer" data-i18n="wantSite">COMMISSION FOR YOUR HOTEL, CLINIC OR SPA</a>
-  </footer>
+    <footer class="studio-foot mono" id="studioFoot">
+      <span data-i18n="builtBy">BUILT BY</span> <a href="../" id="creditName">LAVEN</a> ·
+      <a id="wantSite" href="#" target="_blank" rel="noopener noreferrer" data-i18n="wantSite">COMMISSION FOR YOUR HOTEL, CLINIC OR SPA</a>
+    </footer>
+  </div>
+
+  <div class="mobile-jump" id="mobileJumpBar" role="region" aria-label="Selected suite shortcut">
+    <div class="jump-info">
+      <div class="jump-room" id="jumpRoom">Garden Deluxe King</div>
+      <div class="jump-rate mono" id="jumpRate">$42 / night</div>
+    </div>
+    <a class="jump-btn mono" href="#reserveSection" data-i18n="jumpReserve">Reserve ↓</a>
+  </div>
 
   <script src="../config.js"></script>
   <script type="module" src="../assets/js/boutique-stay-page.js"></script>
