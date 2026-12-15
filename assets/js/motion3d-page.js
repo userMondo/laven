@@ -257,7 +257,7 @@ const cfg = window.STUDIO_CONFIG || {};
 const brand = (cfg.brandName || 'Laven').toUpperCase();
 const owner = cfg.ownerName || 'Phetmeexay';
 const city = cfg.city || 'Vientiane, Laos';
-const phoneDisplay = cfg.phoneDisplay || '+856 20 5628 0572';
+const phoneDisplay = cfg.phoneDisplay || '+856 20 5781 8437';
 
 document.querySelectorAll('[data-brand-name]').forEach((el) => { el.textContent = brand; });
 const colophon = document.getElementById('footerColophon');

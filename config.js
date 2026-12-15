@@ -5,8 +5,8 @@ window.STUDIO_CONFIG = {
   brandName: "Laven",
   ownerName: "Phetmeexay",
   city: "Vientiane, Laos",
-  whatsappNumber: "8562056280572",
-  phoneDisplay: "+856 20 5628 0572",
+  whatsappNumber: "8562057818437",
+  phoneDisplay: "+856 20 5781 8437",
   facebookUrl: "",       // Paste your https:// Facebook Page URL once created
   email: "",             // Paste your real email address once ready
   exchangeRateLakPerUsd: 22500,
