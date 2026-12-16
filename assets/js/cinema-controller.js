@@ -1,5 +1,5 @@
 // LAVEN Studio — Manifest-Driven Scroll Cinema Controller (Supports 4-Act Sanctuary & 5-Act Dark Hardware)
-import { createCyclesWebGLStage } from './laven-motion-gl.js';
+import { createCyclesWebGLStage } from './laven-motion-gl.js?v=20261216c';
 
 const PRESET_CHOREO = {
   4: {
@@ -146,6 +146,7 @@ export function createCinemaController({
   manifest,
   elements,
   getDictionary,
+  onBootProgress,
 }) {
   const {
     canvas,
@@ -227,11 +228,14 @@ export function createCinemaController({
   }
 
   function syncLoadPill() {
-    if (!stageLoadEl || !stageLoadText || !stageLoadFill) return;
-    const t = getDictionary();
     const pct = framesExpected > 0
       ? Math.min(1, framesLoaded / framesExpected)
       : (framesSettled ? 1 : 0);
+    if (typeof onBootProgress === 'function') {
+      onBootProgress(pct, framesSettled);
+    }
+    if (!stageLoadEl || !stageLoadText || !stageLoadFill) return;
+    const t = getDictionary();
     stageLoadFill.style.transform = `scaleX(${pct.toFixed(3)})`;
     if (framesSettled && framesLoaded === 0) {
       stageLoadEl.hidden = false;
@@ -382,7 +386,8 @@ export function createCinemaController({
     const dt = lastTs ? Math.max(0, Math.min(0.05, (ts - lastTs) * 0.001)) : 1 / 60;
     lastTs = ts;
 
-    const alpha = 1 - Math.exp(-4.2 * dt);
+    // Snappy laptop touchpad & trackpad response (~75ms follow vs sluggish 4.2) while smoothing wheel clicks
+    const alpha = 1 - Math.exp(-12.0 * dt);
     currentProgress += (targetProgress - currentProgress) * alpha;
     if (Math.abs(targetProgress - currentProgress) < 1e-4) {
       currentProgress = targetProgress;

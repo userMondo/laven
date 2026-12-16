@@ -1,6 +1,6 @@
 // LAVEN Studio — Page Orchestrator (Config Hydration, Language Switcher, Drawer & Cinema Init)
-import { buildI18n } from './motion3d-i18n.js';
-import { createCinemaController, loadSequenceManifest } from './cinema-controller.js';
+import { buildI18n } from './motion3d-i18n.js?v=20261216c';
+import { createCinemaController, loadSequenceManifest } from './cinema-controller.js?v=20261216c';
 
 const hasOwn = Object.prototype.hasOwnProperty;
 const EMAIL_RE = /^[a-zA-Z0-9.!$%'*+/=^_`{|}~-]{1,64}@[a-zA-Z0-9-]{1,63}(?:\.[a-zA-Z0-9-]{1,63})+$/;
@@ -85,6 +85,58 @@ const chapterGroup = document.getElementById('chapterGroup');
 const primaryNav = document.getElementById('primaryNav');
 const mobileMenuBtn = document.getElementById('mobileMenuBtn');
 const mobileNav = document.getElementById('mobileNav');
+const langGate = document.getElementById('langGate');
+const gateProgressFill = document.getElementById('gateProgressFill');
+const gateProgressTxt = document.getElementById('gateProgressTxt');
+let gateDismissTimer = null;
+
+function readQueryLang() {
+  try {
+    const q = new URLSearchParams(window.location.search).get('lang');
+    return q === 'en' || q === 'lo' ? q : '';
+  } catch (_) {
+    return '';
+  }
+}
+
+function readSessionLang() {
+  try {
+    const s = sessionStorage.getItem('laven_lang_chosen');
+    return s === 'en' || s === 'lo' ? s : '';
+  } catch (_) {
+    return '';
+  }
+}
+
+function saveSessionLang(lang) {
+  try { sessionStorage.setItem('laven_lang_chosen', lang); } catch (_) { /* private mode */ }
+}
+
+function dismissLangGate(immediate) {
+  if (!langGate) return;
+  document.body.classList.remove('gate-open');
+  if (immediate) {
+    langGate.hidden = true;
+    langGate.classList.remove('closing');
+    return;
+  }
+  langGate.classList.add('closing');
+  if (gateDismissTimer) clearTimeout(gateDismissTimer);
+  gateDismissTimer = setTimeout(() => {
+    gateDismissTimer = null;
+    if (langGate) langGate.hidden = true;
+  }, 560);
+}
+
+function updateGateProgress(pct, settled) {
+  const clamped = Math.max(0, Math.min(1, pct));
+  if (gateProgressFill) gateProgressFill.style.transform = `scaleX(${clamped.toFixed(3)})`;
+  if (gateProgressTxt) {
+    gateProgressTxt.textContent = settled || clamped >= 0.999
+      ? '3D STUDIO READY · ພ້ອມແລ້ວ'
+      : `PREPARING 3D STUDIO · ${Math.round(clamped * 100)}%`;
+  }
+}
 
 function setMobileNavOpen(open) {
   if (!mobileMenuBtn || !mobileNav) return;
@@ -95,7 +147,13 @@ function setMobileNavOpen(open) {
 }
 
 const onEscKey = (e) => {
-  if (e.key === 'Escape' && mobileNav && !mobileNav.hidden) {
+  if (e.key !== 'Escape') return;
+  if (langGate && !langGate.hidden && !langGate.classList.contains('closing')) {
+    saveSessionLang(currentLang || 'en');
+    dismissLangGate(false);
+    return;
+  }
+  if (mobileNav && !mobileNav.hidden) {
     setMobileNavOpen(false);
     if (mobileMenuBtn) mobileMenuBtn.focus();
   }
@@ -165,7 +223,20 @@ function applyLang(lang) {
 }
 
 document.querySelectorAll('.lang-btn').forEach((btn) => {
-  btn.addEventListener('click', () => applyLang(btn.dataset.lang));
+  btn.addEventListener('click', () => {
+    const chosen = btn.dataset.lang;
+    saveSessionLang(chosen);
+    applyLang(chosen);
+  });
+});
+
+document.querySelectorAll('[data-enter-lang]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const chosen = btn.dataset.enterLang;
+    saveSessionLang(chosen);
+    applyLang(chosen);
+    dismissLangGate(false);
+  });
 });
 
 const onPageShow = (e) => {
@@ -175,6 +246,7 @@ const onPageHide = (e) => {
   if (controller) controller.pause();
   if (e.persisted) return;
   pageUnloaded = true;
+  if (gateDismissTimer) clearTimeout(gateDismissTimer);
   document.removeEventListener('keydown', onEscKey);
   window.removeEventListener('resize', onDesktopResize);
   window.removeEventListener('pageshow', onPageShow);
@@ -184,7 +256,21 @@ const onPageHide = (e) => {
 window.addEventListener('pageshow', onPageShow);
 window.addEventListener('pagehide', onPageHide);
 
-applyLang('en');
+const urlLang = readQueryLang();
+const savedLang = readSessionLang();
+if (urlLang) {
+  saveSessionLang(urlLang);
+  applyLang(urlLang);
+  dismissLangGate(true);
+} else if (savedLang) {
+  applyLang(savedLang);
+  dismissLangGate(true);
+} else {
+  applyLang('en');
+  if (langGate && !langGate.hidden) {
+    document.body.classList.add('gate-open');
+  }
+}
 
 loadSequenceManifest(cfg.activeSequence).then((manifest) => {
   if (pageUnloaded) return;
@@ -206,6 +292,7 @@ loadSequenceManifest(cfg.activeSequence).then((manifest) => {
       tlSteps: Array.from(document.querySelectorAll('.rail-step')),
     },
     getDictionary: () => I18N[currentLang] || I18N.en,
+    onBootProgress: updateGateProgress,
   });
   const activeCanvas = controller.getCanvas();
   if (activeCanvas) activeCanvas.setAttribute('aria-label', I18N[currentLang].canvasAria);

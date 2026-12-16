@@ -36,6 +36,121 @@
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
     }
+    body.gate-open { overflow: hidden; }
+
+    /* Bilingual Architectural Entrance Gate (English / ພາສາລາວ + silent 3D frame preload) */
+    .lang-gate {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background:
+        radial-gradient(ellipse 65% 55% at 50% 35%, rgba(216, 180, 116, 0.08) 0%, rgba(5, 5, 5, 0) 70%),
+        #050505;
+      transition: opacity 0.55s var(--ease), visibility 0.55s var(--ease);
+    }
+    .lang-gate.closing {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .lang-gate-card {
+      width: min(520px, 100%);
+      padding: clamp(30px, 5vw, 48px) clamp(22px, 4.5vw, 44px);
+      background: #0A0908;
+      border: 1px solid var(--hairline);
+      border-top: 2px solid var(--brass);
+      text-align: center;
+    }
+    .lang-gate-brand {
+      font-size: 1.15rem;
+      font-weight: 500;
+      letter-spacing: 0.44em;
+      color: var(--alabaster);
+    }
+    .lang-gate-loc {
+      margin-top: 8px;
+      color: var(--brass);
+      font-size: 0.65rem;
+      letter-spacing: 0.24em;
+    }
+    .lang-gate-title {
+      margin-top: 28px;
+      font-size: clamp(1.55rem, 3.4vw, 2.15rem);
+      line-height: 1.2;
+      color: var(--alabaster);
+    }
+    .lang-gate-sub {
+      margin-top: 8px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    .lang-gate-grid {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .gate-choice {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 82px;
+      padding: 16px 14px;
+      background: #11100E;
+      border: 1px solid rgba(242, 237, 228, 0.18);
+      color: var(--alabaster);
+      cursor: pointer;
+      transition: border-color 0.22s var(--ease), background 0.22s var(--ease), color 0.22s var(--ease);
+    }
+    .gate-choice:hover, .gate-choice:focus-visible {
+      border-color: var(--brass);
+      background: var(--brass);
+      color: #080706;
+    }
+    .gate-choice-main {
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Lao', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+    .gate-choice-sub {
+      font-family: 'IBM Plex Mono', 'Noto Sans Lao', monospace;
+      font-size: 0.62rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      opacity: 0.72;
+    }
+    .gate-progress-wrap {
+      margin-top: 26px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .gate-progress-bar {
+      width: 100%;
+      height: 1px;
+      background: rgba(242, 237, 228, 0.14);
+      overflow: hidden;
+    }
+    .gate-progress-fill {
+      width: 100%;
+      height: 100%;
+      background: var(--brass);
+      transform-origin: left center;
+      transform: scaleX(0);
+      transition: transform 0.2s linear;
+    }
+    .gate-progress-txt {
+      color: rgba(242, 237, 228, 0.50);
+      font-size: 0.6rem;
+      letter-spacing: 0.18em;
+    }
 
     .serif {
       font-family: 'Cormorant Garamond', 'Noto Sans Lao', Georgia, serif;
@@ -219,7 +334,7 @@
        ===================================================================== */
     .cinema-track {
       position: relative;
-      height: 780vh;
+      height: 540vh;
       background: var(--obsidian);
     }
     .cinema-sticky {
@@ -295,15 +410,14 @@
     }
     .beat-entrance h1 em { font-style: italic; color: var(--brass); }
 
-    /* Beats 2 & 3: Architectural Frosted Obsidian Caption Card (14:1 contrast, never clashes with 3D screens) */
+    /* Beats 2, 3 & 4: Crisp Smoked-Obsidian Caption Card (zero WebGL backdrop-filter readback stall) */
     .beat-caption {
       left: clamp(22px, 4.5vw, 64px);
       bottom: clamp(32px, 5vh, 54px);
       transform: translateY(var(--beat-y, 0px));
       max-width: min(420px, 84vw);
-      background: rgba(6, 5, 5, 0.78);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(242, 237, 228, 0.10);
+      background: rgba(6, 5, 5, 0.88);
+      border: 1px solid rgba(242, 237, 228, 0.12);
       border-left: 2px solid var(--brass);
       padding: 18px 22px;
     }
@@ -379,9 +493,8 @@
       align-items: center;
       gap: 2px;
       padding: 6px 2px;
-      background: rgba(5, 5, 5, 0.56);
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(242, 237, 228, 0.08);
+      background: rgba(5, 5, 5, 0.78);
+      border: 1px solid rgba(242, 237, 228, 0.10);
     }
     .rail-track {
       position: relative;
@@ -671,24 +784,13 @@
       .mobile-drawer { display: none !important; }
     }
 
-    @media (pointer: coarse), (max-width: 960px) {
-      .beat-caption {
-        background: rgba(6, 5, 5, 0.90);
-        backdrop-filter: none;
-      }
-      .chapter-rail {
-        background: rgba(5, 5, 5, 0.80);
-        backdrop-filter: none;
-      }
-    }
-
     @media (max-width: 960px) {
       header { grid-template-columns: 1fr auto; gap: 8px; padding: 0 14px; }
       .primary-nav, .brand-loc, .hud-chapter { display: none; }
       .mobile-menu-btn { display: inline-grid; place-items: center; }
       .nav-r { gap: 4px; }
       .nav-r .btn { padding: 0 12px; }
-      .cinema-track { height: 640vh; }
+      .cinema-track { height: 520vh; }
 
       /* Mobile Ultra-Minimal Bottom-Anchored Entrance (zero rail/3D overlap!) */
       .beat-entrance {
@@ -763,6 +865,29 @@
   </style>
 </head>
 <body>
+  <div class="lang-gate" id="langGate" role="dialog" aria-modal="true" aria-labelledby="langGateTitle">
+    <div class="lang-gate-card">
+      <div class="lang-gate-brand" data-brand-name>LAVEN</div>
+      <div class="mono lang-gate-loc">VIENTIANE · LAOS</div>
+      <h2 class="serif lang-gate-title" id="langGateTitle">Select Language · ເລືອກພາສາ</h2>
+      <p class="lang-gate-sub">Choose your preferred language to enter · ເລືອກພາສາເພື່ອເຂົ້າຊົມ</p>
+      <div class="lang-gate-grid">
+        <button type="button" class="gate-choice" data-enter-lang="en">
+          <span class="gate-choice-main">English</span>
+          <span class="gate-choice-sub">Enter Studio</span>
+        </button>
+        <button type="button" class="gate-choice" data-enter-lang="lo">
+          <span class="gate-choice-main">ພາສາລາວ</span>
+          <span class="gate-choice-sub">ເຂົ້າຊົມເວັບ</span>
+        </button>
+      </div>
+      <div class="gate-progress-wrap" aria-live="polite">
+        <div class="gate-progress-bar"><div class="gate-progress-fill" id="gateProgressFill"></div></div>
+        <span class="mono gate-progress-txt" id="gateProgressTxt">PREPARING 3D STUDIO · 0%</span>
+      </div>
+    </div>
+  </div>
+
   <header id="siteHeader">
     <a class="brand" href="#top">
       <strong data-brand-name>LAVEN</strong>
@@ -1030,7 +1155,7 @@
     </div>
   </footer>
 
-  <script src="config.js"></script>
-  <script type="module" src="assets/js/motion3d-page.js"></script>
+  <script src="config.js?v=20261216c"></script>
+  <script type="module" src="assets/js/motion3d-page.js?v=20261216c"></script>
 </body>
 </html>
