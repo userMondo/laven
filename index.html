@@ -7,7 +7,6 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';" />
   <title>LAVEN — Digital Architecture &amp; Luxury Web Systems, Vientiane</title>
   <meta name="description" content="Laven Digital Studio, Vientiane — Full-screen dark luxury hospitality websites, 4-language QR menus, and direct WhatsApp booking systems delivered in 48 hours." />
-  <link rel="preload" as="image" href="assets/sanctuary-seq/f01.webp" fetchpriority="high" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+Lao:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -276,6 +275,12 @@
       transform: translateY(calc(-50% + var(--beat-y, 0px)));
       max-width: min(560px, 46vw);
     }
+    html[data-cinema-acts="5"] .beat-entrance {
+      max-width: min(420px, 32vw);
+    }
+    html[data-cinema-acts="5"] .beat-entrance h1 {
+      font-size: clamp(2.5rem, 4.4vw, 4.35rem);
+    }
     .beat-kicker {
       color: var(--brass);
       margin-bottom: 16px;
@@ -315,13 +320,30 @@
       line-height: 1.5;
     }
 
-    /* Beat 4: Centered Portal Finale floating over smoothly dimmed 3D obsidian veil */
+    /* Final Act: Centered Portal Finale (4-Act Sanctuary) or Left Negative-Space Close (5-Act Dark Hardware) */
     .beat-finale {
       left: 50%;
       top: 52%;
       width: min(640px, 90vw);
       text-align: center;
       transform: translate(-50%, calc(-50% + var(--beat-y, 0px))) scale(var(--beat-scale, 1));
+    }
+    html[data-cinema-acts="5"] .beat-finale {
+      left: clamp(22px, 5vw, 76px);
+      top: 38%;
+      width: min(410px, 32vw);
+      text-align: left;
+      transform: translateY(calc(-50% + var(--beat-y, 0px))) scale(var(--beat-scale, 1));
+    }
+    html[data-cinema-acts="5"] .beat-finale h2 {
+      font-size: clamp(2.1rem, 3.8vw, 3.6rem);
+    }
+    html[data-cinema-acts="5"] .beat-finale p {
+      margin-left: 0;
+      margin-right: 0;
+    }
+    html[data-cinema-acts="5"] .finale-actions {
+      justify-content: flex-start;
     }
     .beat-finale h2 {
       font-size: clamp(2.4rem, 5vw, 4.4rem);
@@ -645,6 +667,21 @@
     }
     .foot-links a:hover, .foot-top-link:hover { color: var(--brass); }
 
+    @media (min-width: 961px) {
+      .mobile-drawer { display: none !important; }
+    }
+
+    @media (pointer: coarse), (max-width: 960px) {
+      .beat-caption {
+        background: rgba(6, 5, 5, 0.90);
+        backdrop-filter: none;
+      }
+      .chapter-rail {
+        background: rgba(5, 5, 5, 0.80);
+        backdrop-filter: none;
+      }
+    }
+
     @media (max-width: 960px) {
       header { grid-template-columns: 1fr auto; gap: 8px; padding: 0 14px; }
       .primary-nav, .brand-loc, .hud-chapter { display: none; }
@@ -662,7 +699,9 @@
         max-width: none;
         transform: translateY(var(--beat-y, 0px));
       }
-      .beat-entrance h1 { font-size: clamp(2.2rem, 8.8vw, 3.0rem); }
+      html[data-cinema-acts="5"] .beat-entrance { max-width: none; }
+      .beat-entrance h1,
+      html[data-cinema-acts="5"] .beat-entrance h1 { font-size: clamp(2.2rem, 8.8vw, 3.0rem); }
 
       .beat-caption {
         left: 16px;
@@ -673,6 +712,19 @@
       }
       .beat-caption h2 { font-size: clamp(1.6rem, 6.8vw, 2.2rem); }
       .beat-finale { top: 50%; bottom: auto; width: calc(100vw - 36px); }
+      html[data-cinema-acts="5"] .beat-finale {
+        left: 16px;
+        right: 16px;
+        top: auto;
+        bottom: 72px;
+        width: auto;
+        background: rgba(6, 5, 5, 0.90);
+        border: 1px solid rgba(242, 237, 228, 0.10);
+        border-left: 2px solid var(--brass);
+        padding: 16px 18px;
+        transform: translateY(var(--beat-y, 0px));
+      }
+      html[data-cinema-acts="5"] .beat-finale h2 { font-size: clamp(1.7rem, 7vw, 2.3rem); }
       .finale-actions { flex-direction: column; width: 100%; gap: 8px; }
       .finale-actions .btn { width: 100%; }
 
@@ -742,7 +794,7 @@
   <main>
     <section class="cinema-track" id="top">
       <div class="cinema-sticky">
-        <canvas id="cyclesCanvas" width="1344" height="756" role="img" aria-label="Interactive full-screen 3D film showcasing Laven obsidian monolith, Mekong Roast 4-language cafe menu, gold-foil QR plaque, and Chanthabouly Villa booking system"></canvas>
+        <canvas id="cyclesCanvas" width="1344" height="756" role="img" aria-label="Interactive full-screen 3D film showcasing Laven business websites, 4-language cafe QR menu, and direct WhatsApp booking system"></canvas>
         <div class="cinema-scrim" aria-hidden="true"></div>
 
         <div class="overlay-layer">
@@ -752,23 +804,30 @@
             <h1 class="serif" data-i18n-em="b1h">Websites crafted like <em>luxury</em> objects.</h1>
           </div>
 
-          <!-- ACT II: BLACK GLASS IGNITION -->
+          <!-- ACT II: 4-LANGUAGE QR MENU -->
           <div class="overlay-beat beat-caption">
-            <div class="mono beat-kicker" data-i18n="b2k">02 / BLACK GLASS IGNITION</div>
+            <div class="mono beat-kicker" data-i18n="b2k">02 / 4-LANGUAGE QR MENU</div>
             <h2 class="serif" data-i18n-em="b2h">Four languages. <em>Zero</em> apps.</h2>
             <p data-i18n="b2p">Guests scan once on your table, switch effortlessly across EN, Lao, Thai, and Chinese, and order straight to staff or WhatsApp.</p>
           </div>
 
-          <!-- ACT III: EXPLODED ARCHITECTURE -->
+          <!-- ACT III: DIRECT BOOKING -->
           <div class="overlay-beat beat-caption">
             <div class="mono beat-kicker" data-i18n="b3k">03 / PHYSICAL + DIGITAL CRAFT</div>
             <h2 class="serif" data-i18n-em="b3h">Keep the <em>15–20%</em> commission.</h2>
             <p data-i18n="b3p">Laser-etched table plaques paired with direct WhatsApp room, cafe, and spa reservations in instant LAK + USD.</p>
           </div>
 
-          <!-- ACT IV: PORTAL FINALE -->
+          <!-- ACT IV (5-Act Sequences): CLINICS, SPAS & BRANDS -->
+          <div class="overlay-beat beat-caption" data-act-extra="5" hidden>
+            <div class="mono beat-kicker" data-i18n="b4ClinicK">04 / CLINICS, SPAS &amp; BRANDS</div>
+            <h2 class="serif" data-i18n-em="b4ClinicH">Built for <em>every</em> flagship.</h2>
+            <p data-i18n="b4ClinicP">Transparent treatment menus for clinics &amp; spas plus direct BCEL One + WhatsApp storefronts for Gen Z brands.</p>
+          </div>
+
+          <!-- FINAL ACT: ZERO UPFRONT RISK FINALE -->
           <div class="overlay-beat beat-finale">
-            <div class="mono beat-kicker" data-i18n="b4k">04 / ZERO UPFRONT RISK</div>
+            <div class="mono beat-kicker" data-i18n="b4k">ZERO UPFRONT RISK</div>
             <h2 class="serif" data-i18n-em="b4h">Test your live site in <em>24 hours</em>.</h2>
             <p data-i18n="b4p">Pay 50% via BCEL One, cash, or USDT only after approving your working mobile preview.</p>
             <div class="finale-actions">
@@ -785,6 +844,7 @@
           <div class="rail-track" aria-hidden="true"><div class="rail-fill" id="progRail"></div></div>
           <button type="button" class="rail-step" aria-current="false">03</button>
           <button type="button" class="rail-step" aria-current="false">04</button>
+          <button type="button" class="rail-step" aria-current="false" data-act-extra="5" hidden>05</button>
         </div>
 
         <!-- Subtle Scroll Cue (fades out once scrolling begins) -->
@@ -800,7 +860,7 @@
         </div>
 
         <div class="stage-load mono" id="stageLoad" role="status" aria-live="polite">
-          <span id="stageLoadText">LOADING FILM 0/72</span>
+          <span id="stageLoadText">LOADING FILM</span>
           <div class="stage-load-bar"><div class="stage-load-fill" id="stageLoadFill"></div></div>
         </div>
       </div>
@@ -819,7 +879,7 @@
         <div class="studies-grid">
           <a class="study study-1" href="demos/cafe-menu.html">
             <div class="study-img">
-              <img src="assets/cafe/cafe-hero.webp" width="1200" height="675" loading="eager" decoding="async" alt="Mekong Roast Cafe interior" />
+              <img src="assets/cafe/cafe-hero.webp" width="1200" height="675" loading="lazy" decoding="async" alt="Mekong Roast Cafe interior" />
             </div>
             <div class="study-meta mono"><span>01 · EN / ລາວ / ไทย / 中文</span><span data-i18n="s1Tag">QR MENU</span></div>
             <h3 class="serif">Mekong Roast</h3>
@@ -829,7 +889,7 @@
 
           <a class="study study-2" href="demos/boutique-stay.html">
             <div class="study-img">
-              <img src="assets/stay/villa-hero.webp" width="1200" height="675" loading="eager" decoding="async" alt="Chanthabouly Garden Villa" />
+              <img src="assets/stay/villa-hero.webp" width="1200" height="675" loading="lazy" decoding="async" alt="Chanthabouly Garden Villa" />
             </div>
             <div class="study-meta mono"><span>02 · EN / ລາວ / 中文</span><span data-i18n="s2Tag">DIRECT BOOKING</span></div>
             <h3 class="serif">Chanthabouly Villa</h3>
@@ -877,8 +937,8 @@
             <div>
               <span class="mono rate-tier" data-i18n="ed1">EDITION I · FAST ENTRY</span>
               <h3 class="serif" data-i18n="f1">QR Menu &amp; Brand Hub</h3>
-              <div class="rate-price">1,200,000 LAK</div>
-              <div class="mono rate-sub" data-i18n="f1Sub">≈ $55 USD · 24H TURNAROUND</div>
+              <div class="rate-price" data-price-lak="qrMenuLak">1,200,000 LAK</div>
+              <div class="mono rate-sub" data-i18n="f1Sub">≈ $53 USD · 24H TURNAROUND</div>
             </div>
             <ul class="rate-ul">
               <li data-i18n="f1a">Bilingual mobile menu or link-in-bio flagship</li>
@@ -886,7 +946,7 @@
               <li data-i18n="f1c">Print-ready A6 QR table cards · Zero monthly fees</li>
             </ul>
             <div class="rate-action">
-              <a class="btn ghost pkg-wa" data-pkg-en="QR Menu & Brand Hub (1.2M LAK)" data-pkg-lo="ເມນູ QR & ໜ້າລິ້ງຮ້ານ (1,200,000 LAK)" href="#" target="_blank" rel="noopener noreferrer" data-i18n="fCta">Request Preview ↗</a>
+              <a class="btn ghost pkg-wa" data-pkg-tier="qrMenuLak" data-pkg-i18n="f1" href="#" target="_blank" rel="noopener noreferrer" data-i18n="fCta">Request Preview ↗</a>
             </div>
           </div>
 
@@ -894,8 +954,8 @@
             <div>
               <span class="mono rate-tier" data-i18n="ed2">EDITION II · MOST POPULAR</span>
               <h3 class="serif" data-i18n="f2">Business Flagship Site</h3>
-              <div class="rate-price">2,200,000 LAK</div>
-              <div class="mono rate-sub" data-i18n="f2Sub">≈ $100 USD · 48H TURNAROUND</div>
+              <div class="rate-price" data-price-lak="businessSiteLak">2,200,000 LAK</div>
+              <div class="mono rate-sub" data-i18n="f2Sub">≈ $98 USD · 48H TURNAROUND</div>
             </div>
             <ul class="rate-ul">
               <li data-i18n="f2a">Up to 4 languages (EN · ລາວ · ไทย · 中文)</li>
@@ -903,7 +963,7 @@
               <li data-i18n="f2c">Cafes, hotels, clinics, spas &amp; Gen Z brands + 30d updates</li>
             </ul>
             <div class="rate-action">
-              <a class="btn pkg-wa" data-pkg-en="Business Flagship Site (2.2M LAK)" data-pkg-lo="ເວັບໄຊຄົບຊຸດທຸລະກິດ (2,200,000 LAK)" href="#" target="_blank" rel="noopener noreferrer" data-i18n="fCta">Request Preview ↗</a>
+              <a class="btn pkg-wa" data-pkg-tier="businessSiteLak" data-pkg-i18n="f2" href="#" target="_blank" rel="noopener noreferrer" data-i18n="fCta">Request Preview ↗</a>
             </div>
           </div>
 
@@ -911,8 +971,8 @@
             <div>
               <span class="mono rate-tier" data-i18n="ed3">EDITION III · 3D INTERACTIVE</span>
               <h3 class="serif" data-i18n="f3">Signature 3D Flagship</h3>
-              <div class="rate-price">6,500,000+ LAK</div>
-              <div class="mono rate-sub" data-i18n="f3Sub">≈ $290+ USD · 5–7 DAYS</div>
+              <div class="rate-price" data-price-lak="flagship3dLak" data-price-plus="true">6,500,000+ LAK</div>
+              <div class="mono rate-sub" data-i18n="f3Sub">≈ $289+ USD · 5–7 DAYS</div>
             </div>
             <ul class="rate-ul">
               <li data-i18n="f3a">Bespoke Cycles 3D scroll-driven film &amp; interactive web</li>
@@ -920,7 +980,7 @@
               <li data-i18n="f3c">Built for flagship brands, real estate, clinics &amp; launches</li>
             </ul>
             <div class="rate-action">
-              <a class="btn ghost pkg-wa" data-pkg-en="Signature 3D Flagship (6.5M+ LAK)" data-pkg-lo="ເວັບ 3D Flagship (6,500,000+ LAK)" href="#" target="_blank" rel="noopener noreferrer" data-i18n="fCta2">Discuss Project ↗</a>
+              <a class="btn ghost pkg-wa" data-pkg-tier="flagship3dLak" data-pkg-plus="true" data-pkg-i18n="f3" href="#" target="_blank" rel="noopener noreferrer" data-i18n="fCta2">Discuss Project ↗</a>
             </div>
           </div>
         </div>

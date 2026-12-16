@@ -1,0 +1,16 @@
+{
+  "brandName": "Laven",
+  "ownerName": "Phetmeexay",
+  "city": "Vientiane, Laos",
+  "whatsappNumber": "8562057818437",
+  "phoneDisplay": "+856 20 5781 8437",
+  "facebookUrl": "",
+  "email": "",
+  "exchangeRateLakPerUsd": 22500,
+  "pricing": {
+    "qrMenuLak": 1200000,
+    "businessSiteLak": 2200000,
+    "flagship3dLak": 6500000
+  },
+  "activeSequence": "dark-hardware-5act"
+}

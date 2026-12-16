@@ -1,0 +1,10 @@
+{
+  "id": "dark-hardware-5act",
+  "frames": 144,
+  "pad": 3,
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "theme": "dark",
+  "acts": 5
+}

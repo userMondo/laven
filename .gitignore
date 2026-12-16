@@ -1,7 +1,22 @@
-# Keep internal strategy, leads, and scratch files private (never publish to GitHub Pages)
+# Keep internal strategy, leads, scratch, render outputs, and secrets private
 PLAYBOOK.md
 LEADS.md
 tools/
 25d-tasks/
+frames_png/
+
+# Archives, 3D binaries, caches, and credentials
+*.tar.gz
+*.tar.xz
+*.blend
+*.blend1
+__pycache__/
+*.pyc
+.env
+.env.*
+*.pem
+*.key
+
+# OS noise
 .DS_Store
 Thumbs.db
