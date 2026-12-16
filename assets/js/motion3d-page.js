@@ -1,6 +1,6 @@
 // LAVEN Studio — Page Orchestrator (Config Hydration, Language Switcher, Drawer & Cinema Init)
-import { buildI18n } from './motion3d-i18n.js?v=20261216c';
-import { createCinemaController, loadSequenceManifest } from './cinema-controller.js?v=20261216c';
+import { buildI18n } from './motion3d-i18n.js?v=20261217a';
+import { createCinemaController, loadSequenceManifest } from './cinema-controller.js?v=20261217a';
 
 const hasOwn = Object.prototype.hasOwnProperty;
 const EMAIL_RE = /^[a-zA-Z0-9.!$%'*+/=^_`{|}~-]{1,64}@[a-zA-Z0-9-]{1,63}(?:\.[a-zA-Z0-9-]{1,63})+$/;
@@ -239,6 +239,27 @@ document.querySelectorAll('[data-enter-lang]').forEach((btn) => {
   });
 });
 
+const onAnchorClick = (e) => {
+  const link = e.target.closest('a[href^="#"]');
+  if (!link) return;
+  const href = link.getAttribute('href');
+  if (!href || href.length < 2) return;
+  if (href === '#top') {
+    e.preventDefault();
+    if (controller) controller.replayFromStart();
+    else window.scrollTo({ top: 0, behavior: 'smooth' });
+    return;
+  }
+  const target = document.querySelector(href);
+  if (target) {
+    e.preventDefault();
+    if (controller) controller.unlockForSection();
+    const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    target.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
+  }
+};
+document.addEventListener('click', onAnchorClick);
+
 const onPageShow = (e) => {
   if (e.persisted && controller) controller.resume();
 };
@@ -247,6 +268,7 @@ const onPageHide = (e) => {
   if (e.persisted) return;
   pageUnloaded = true;
   if (gateDismissTimer) clearTimeout(gateDismissTimer);
+  document.removeEventListener('click', onAnchorClick);
   document.removeEventListener('keydown', onEscKey);
   window.removeEventListener('resize', onDesktopResize);
   window.removeEventListener('pageshow', onPageShow);

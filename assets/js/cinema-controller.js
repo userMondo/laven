@@ -1,97 +1,26 @@
-// LAVEN Studio — Manifest-Driven Scroll Cinema Controller (Supports 4-Act Sanctuary & 5-Act Dark Hardware)
-import { createCyclesWebGLStage } from './laven-motion-gl.js?v=20261216c';
+// LAVEN Studio — Chapter-Driven Cinema Controller (Apple / Porsche Inertia-Gated Architecture)
+// Every gentle laptop touchpad scroll or mobile swipe glides smoothly at 35–42 FPS directly
+// between exact Cycles Act keyframes, then seamlessly releases into the page after the final Act.
+import { createCyclesWebGLStage } from './laven-motion-gl.js?v=20261217a';
 
-const PRESET_CHOREO = {
+const PRESET_ACTS = {
   4: {
-    portalStart: 0.85,
     chapterKey: 'chapters4',
-    knots: [
-      [0.00, 0.00],
-      [0.14, 0.09],
-      [0.44, 0.37],
-      [0.80, 0.84],
-      [0.93, 0.98],
-      [1.00, 1.00],
-    ],
-    beats: [
-      { max: 0.20, jump: 0.00, in0: -0.05, in1: 0.00, out0: 0.11, out1: 0.19 },
-      { max: 0.47, jump: 0.32, in0: 0.19,  in1: 0.26, out0: 0.40, out1: 0.47 },
-      { max: 0.84, jump: 0.62, in0: 0.47,  in1: 0.54, out0: 0.76, out1: 0.83 },
-      { max: 1.01, jump: 0.94, in0: 0.84,  in1: 0.91, out0: 1.05, out1: 1.10 },
-    ],
+    portalOnFinal: true,
+    // Normalized Act keyframe anchors for 4-Act Sanctuary (72f -> [0, 26, 54, 71])
+    anchors: [0.0, 0.37, 0.76, 1.0],
   },
   5: {
-    // 5-Act Dark Real-Hardware keeps Act 05 hardware crisp on the right; left CTA sits in dark negative space
-    portalStart: null,
     chapterKey: 'chapters5',
-    knots: [
-      [0.00, 0.000],
-      [0.24, 0.287],
-      [0.50, 0.566],
-      [0.76, 0.790],
-      [1.00, 1.000],
-    ],
-    beats: [
-      { max: 0.18, jump: 0.00, in0: -0.05, in1: 0.00, out0: 0.10, out1: 0.17 },
-      { max: 0.42, jump: 0.24, in0: 0.18,  in1: 0.23, out0: 0.35, out1: 0.41 },
-      { max: 0.66, jump: 0.50, in0: 0.42,  in1: 0.48, out0: 0.60, out1: 0.65 },
-      { max: 0.86, jump: 0.76, in0: 0.66,  in1: 0.72, out0: 0.81, out1: 0.85 },
-      { max: 1.01, jump: 0.98, in0: 0.86,  in1: 0.92, out0: 1.05, out1: 1.10 },
-    ],
+    portalOnFinal: false,
+    // Exact 5-Act Dark Real-Hardware Blender keyframes (144f -> f001, f042, f082, f114, f144)
+    anchors: [0.0, 41 / 143, 81 / 143, 113 / 143, 1.0],
   },
 };
 
-function computeHermiteTangents(knots) {
-  const n = knots.length;
-  const d = [];
-  for (let i = 0; i < n - 1; i++) {
-    d.push((knots[i + 1][1] - knots[i][1]) / Math.max(1e-6, knots[i + 1][0] - knots[i][0]));
-  }
-  const m = new Array(n).fill(0);
-  m[0] = d[0];
-  m[n - 1] = d[n - 2];
-  for (let i = 1; i < n - 1; i++) {
-    m[i] = d[i - 1] * d[i] <= 0 ? 0 : (d[i - 1] + d[i]) * 0.5;
-  }
-  for (let i = 0; i < n - 1; i++) {
-    if (Math.abs(d[i]) < 1e-6) {
-      m[i] = 0;
-      m[i + 1] = 0;
-    } else {
-      const a = m[i] / d[i];
-      const b = m[i + 1] / d[i];
-      const h = Math.hypot(a, b);
-      if (h > 3) {
-        const s = 3 / h;
-        m[i] = s * a * d[i];
-        m[i + 1] = s * b * d[i];
-      }
-    }
-  }
-  return m;
-}
-
-function makeSplineEvaluator(knots) {
-  const tangents = computeHermiteTangents(knots);
-  return function evalSpline(p) {
-    const x = Math.max(0, Math.min(1, p));
-    for (let i = 0; i < knots.length - 1; i++) {
-      const [x0, y0] = knots[i];
-      const [x1, y1] = knots[i + 1];
-      if (x <= x1 || i === knots.length - 2) {
-        const h = Math.max(1e-6, x1 - x0);
-        const t = Math.max(0, Math.min(1, (x - x0) / h));
-        const t2 = t * t;
-        const t3 = t2 * t;
-        const h00 = 2 * t3 - 3 * t2 + 1;
-        const h10 = t3 - 2 * t2 + t;
-        const h01 = -2 * t3 + 3 * t2;
-        const h11 = t3 - t2;
-        return Math.max(0, Math.min(1, h00 * y0 + h10 * h * tangents[i] + h01 * y1 + h11 * h * tangents[i + 1]));
-      }
-    }
-    return x;
-  };
+function easeInOutCubic(t) {
+  const x = Math.max(0, Math.min(1, t));
+  return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
 }
 
 function smoothstep(e0, e1, x) {
@@ -168,6 +97,8 @@ export function createCinemaController({
     return {
       syncLanguage() {},
       measureAndSync() {},
+      unlockForSection() {},
+      replayFromStart() {},
       getCanvas() { return canvas; },
       pause() {},
       resume() {},
@@ -175,12 +106,14 @@ export function createCinemaController({
     };
   }
 
-  const preset = PRESET_CHOREO[manifest.acts] || (manifest.acts >= 5 ? PRESET_CHOREO[5] : PRESET_CHOREO[4]);
-  const BEATS = preset.beats;
-  const isFiveAct = BEATS.length >= 5;
+  const preset = PRESET_ACTS[manifest.acts] || (manifest.acts >= 5 ? PRESET_ACTS[5] : PRESET_ACTS[4]);
+  const actCount = preset.anchors.length;
+  const lastAct = actCount - 1;
+  const maxFrameIdx = Math.max(1, manifest.frames - 1);
+  const actFrames = preset.anchors.map((u) => Math.round(u * maxFrameIdx));
+  const isFiveAct = actCount >= 5;
 
-  // Expose active act count for CSS layout (5-act left-aligned finale) and toggle injected 5th-act nodes
-  document.documentElement.dataset.cinemaActs = String(BEATS.length);
+  document.documentElement.dataset.cinemaActs = String(actCount);
   [...beats, ...tlSteps].forEach((el) => {
     if (el && el.dataset && el.dataset.actExtra === '5') {
       el.hidden = !isFiveAct;
@@ -188,43 +121,45 @@ export function createCinemaController({
   });
   const activeBeats = beats.filter((el) => !el.hidden);
   const activeSteps = tlSteps.filter((el) => !el.hidden);
-  const beatWasHidden = new Array(activeBeats.length).fill(false);
 
-  const scrollToFilmU = makeSplineEvaluator(preset.knots);
   const filmDurationSec = manifest.frames / Math.max(1, manifest.fps);
-  const PORTAL_START = preset.portalStart;
-  const IDLE_AMBIENT_TIMEOUT_MS = 12000;
-  const IDLE_TICK_MS = 66;
-
-  let activeBeat = 0;
-  let framesLoaded = 0;
-  let framesExpected = 0;
-  let framesSettled = false;
-  let trackTop = 0;
-  let scrollableDist = 1;
-  let targetProgress = 0;
-  let currentProgress = 0;
-  let prevFilmU = 0;
-  let lastRenderedProg = -1;
-  let lastTimecodeText = '';
-  let stageVisible = true;
-  let rafId = null;
-  let idleTimerId = null;
-  let lastTs = 0;
-  let lastInteractionTs = performance.now();
-
   const reducedMq = window.matchMedia('(prefers-reduced-motion: reduce)');
   let reduced = reducedMq.matches;
 
-  function calcPortal(progress) {
-    return PORTAL_START === null ? 0 : smoothstep(PORTAL_START, 0.96, progress);
+  // Playback & gesture state
+  let currentAct = 0;
+  let currentFilmU = 0;
+  let anim = null; // { fromAct, toAct, fromU, toU, startTs, durationMs }
+  let rafId = null;
+  let framesLoaded = 0;
+  let framesExpected = 0;
+  let framesSettled = false;
+  let lastHudText = '';
+  let wasBelowCinema = window.scrollY > 8;
+  let replayingToTop = false;
+
+  // Touchpad inertia-gate state (prevents 1 trackpad swipe from double-skipping 2 Acts!)
+  let wheelAccum = 0;
+  let lastWheelTs = 0;
+  let gestureCooldownUntil = 0;
+  let releaseLockUntil = 0;
+
+  // Mobile touch swipe state
+  let touchStartY = 0;
+  let touchStartX = 0;
+  let touchTracking = false;
+  let touchTriggered = false;
+
+  function calcPortal(filmU) {
+    if (!preset.portalOnFinal) return 0;
+    return smoothstep(0.84, 0.98, filmU);
   }
 
-  function formatChapterReadout(idx, progress) {
+  function formatChapterReadout(actIdx, filmU) {
     const t = getDictionary();
     const list = (t && t[preset.chapterKey]) || [];
-    const label = list[Math.min(idx, Math.max(0, list.length - 1))] || '';
-    return `${label} · ${formatTimecode(progress, filmDurationSec)}`;
+    const label = list[Math.min(actIdx, Math.max(0, list.length - 1))] || '';
+    return `${label} · ${formatTimecode(filmU, filmDurationSec)}`;
   }
 
   function syncLoadPill() {
@@ -250,87 +185,80 @@ export function createCinemaController({
     }
   }
 
-  function measureTrack() {
-    const rect = track.getBoundingClientRect();
-    trackTop = rect.top + window.scrollY;
-    scrollableDist = Math.max(1, track.offsetHeight - stageEl.offsetHeight);
-  }
-
-  function setBeat(idx) {
-    if (idx === activeBeat) return;
-    activeBeat = idx;
-    activeSteps.forEach((s, i) => {
-      const on = i === idx;
-      s.classList.toggle('active', on);
-      s.setAttribute('aria-current', on ? 'step' : 'false');
+  function syncRailAndHud(displayAct, filmU) {
+    activeSteps.forEach((btn, i) => {
+      const on = i === displayAct;
+      btn.classList.toggle('active', on);
+      btn.setAttribute('aria-current', on ? 'step' : 'false');
     });
+    if (progRail) progRail.style.transform = `scaleY(${filmU.toFixed(4)})`;
+    if (scrubberFill) scrubberFill.style.transform = `scaleX(${filmU.toFixed(4)})`;
+    if (scrollCueEl) scrollCueEl.classList.toggle('fade', displayAct > 0 || filmU > 0.02);
+    if (hudChapter) {
+      const label = formatChapterReadout(displayAct, filmU);
+      if (label !== lastHudText) {
+        hudChapter.textContent = label;
+        lastHudText = label;
+      }
+    }
   }
 
-  function updateKineticBeats(progress, isReduced) {
+  function applyBeatVisual(el, op, dy, isFinale) {
+    const visible = op > 0.01;
+    el.classList.toggle('active', visible);
+    el.classList.toggle('interactive', op > 0.45);
+    el.style.opacity = op.toFixed(3);
+    el.style.visibility = visible ? 'visible' : 'hidden';
+    el.style.setProperty('--beat-y', `${dy.toFixed(1)}px`);
+    if (isFinale) {
+      el.style.setProperty('--beat-scale', (0.97 + 0.03 * op).toFixed(4));
+    }
+  }
+
+  function syncBeatsSettled(actIdx) {
     const count = activeBeats.length;
     for (let i = 0; i < count; i++) {
-      const el = activeBeats[i];
-      // Always map the final .beat-finale element to the true final Act so CTA never disappears
-      const beatIdx = (i === count - 1) ? (BEATS.length - 1) : Math.min(i, BEATS.length - 1);
-      const b = BEATS[beatIdx];
-      if (!b) continue;
-      if (isReduced) {
-        const on = beatIdx === activeBeat;
-        beatWasHidden[i] = !on;
-        el.classList.toggle('active', on);
-        el.classList.toggle('interactive', on);
-        el.style.opacity = on ? '1' : '0';
-        el.style.visibility = on ? 'visible' : 'hidden';
-        el.style.setProperty('--beat-y', '0px');
-        if (i === count - 1) el.style.setProperty('--beat-scale', '1');
-        continue;
-      }
+      const isFinale = i === count - 1;
+      const mappedAct = isFinale ? lastAct : Math.min(i, lastAct);
+      applyBeatVisual(activeBeats[i], mappedAct === actIdx ? 1 : 0, 0, isFinale);
+    }
+  }
 
-      const fadeIn = b.in1 <= b.in0 ? 1 : smoothstep(b.in0, b.in1, progress);
-      const fadeOut = b.out1 <= b.out0 ? 1 : 1 - smoothstep(b.out0, b.out1, progress);
-      const op = Math.max(0, Math.min(1, fadeIn * fadeOut));
-      const visible = op > 0.01;
-      if (!visible && beatWasHidden[i]) continue;
-      beatWasHidden[i] = !visible;
-      const dy = (1 - fadeIn) * 28 - (1 - fadeOut) * 30;
-
-      el.classList.toggle('active', visible);
-      el.classList.toggle('interactive', op > 0.35);
-      el.style.opacity = op.toFixed(3);
-      el.style.visibility = visible ? 'visible' : 'hidden';
-      el.style.setProperty('--beat-y', `${dy.toFixed(1)}px`);
-      if (i === count - 1) {
-        el.style.setProperty('--beat-scale', (0.96 + 0.04 * fadeIn).toFixed(4));
+  function syncBeatsTransition(fromAct, toAct, t) {
+    const count = activeBeats.length;
+    const outOp = 1 - smoothstep(0.0, 0.28, t);
+    const inOp = smoothstep(0.68, 1.0, t);
+    const dir = toAct >= fromAct ? 1 : -1;
+    for (let i = 0; i < count; i++) {
+      const isFinale = i === count - 1;
+      const mappedAct = isFinale ? lastAct : Math.min(i, lastAct);
+      if (mappedAct === fromAct) {
+        applyBeatVisual(activeBeats[i], outOp, -dir * (1 - outOp) * 20, isFinale);
+      } else if (mappedAct === toAct) {
+        applyBeatVisual(activeBeats[i], inOp, dir * (1 - inOp) * 24, isFinale);
+      } else {
+        applyBeatVisual(activeBeats[i], 0, 0, isFinale);
       }
     }
   }
 
-  function syncHud(progress, isReduced) {
-    const bIdx = BEATS.findIndex((b) => progress < b.max);
-    const resolvedIdx = bIdx === -1 ? BEATS.length - 1 : bIdx;
-    setBeat(resolvedIdx);
-
-    if (Math.abs(progress - lastRenderedProg) > 1e-4) {
-      if (progRail) progRail.style.transform = `scaleY(${progress.toFixed(4)})`;
-      if (scrubberFill) scrubberFill.style.transform = `scaleX(${progress.toFixed(4)})`;
-      updateKineticBeats(progress, isReduced);
-      lastRenderedProg = progress;
-    }
-
-    if (hudChapter) {
-      const label = formatChapterReadout(resolvedIdx, progress);
-      if (label !== lastTimecodeText) {
-        hudChapter.textContent = label;
-        lastTimecodeText = label;
-      }
-    }
+  function predecodeAroundAct(actIdx) {
+    const prevIdx = Math.max(0, actIdx - 1);
+    const nextIdx = Math.min(lastAct, actIdx + 1);
+    stage.predecodeRange(actFrames[prevIdx], actFrames[nextIdx], actFrames[actIdx]);
   }
+
+  // Fast startup bootstrap: Act 01 + first half of Act 01->02 + all 5 Act hero keyframes
+  const initialFrames = [];
+  const act2Frame = actFrames[1] || Math.min(20, maxFrameIdx);
+  for (let f = 0; f <= Math.min(act2Frame, 20); f++) initialFrames.push(f);
+  for (let i = 0; i < actFrames.length; i++) initialFrames.push(actFrames[i]);
 
   const stage = createCyclesWebGLStage(canvas, stageEl, {
     totalFrames: manifest.frames,
     texWidth: manifest.width,
     texHeight: manifest.height,
-    portraitPan: 0.14,
+    initialFrames,
     frameUrl: (idx) => new URL(
       `../${manifest.id}/f${String(idx + 1).padStart(manifest.pad, '0')}.webp`,
       import.meta.url
@@ -345,207 +273,330 @@ export function createCinemaController({
       framesExpected = expected;
       framesSettled = true;
       syncLoadPill();
+      predecodeAroundAct(currentAct);
     },
     onFrameAvailable: () => {
-      if (stageVisible && !document.hidden) wakeLoop(true);
-    },
-    onWakeNeeded: () => {
-      lastInteractionTs = performance.now();
-      if (stageVisible && !document.hidden && !reduced) wakeLoop(false);
+      if (!anim && !document.hidden) {
+        stage.render(currentFilmU, 0, reduced, calcPortal(currentFilmU));
+      }
     },
   });
 
-  function cancelTimers() {
+  function cancelAnim() {
     if (rafId) {
       cancelAnimationFrame(rafId);
       rafId = null;
     }
-    if (idleTimerId) {
-      clearTimeout(idleTimerId);
-      idleTimerId = null;
-    }
+    anim = null;
   }
 
-  function snapToScrollTarget() {
-    currentProgress = targetProgress;
-    prevFilmU = scrollToFilmU(currentProgress);
-    lastRenderedProg = -1;
+  function renderAtRest(actIdx) {
+    cancelAnim();
+    currentAct = Math.max(0, Math.min(lastAct, actIdx));
+    currentFilmU = preset.anchors[currentAct];
+    syncBeatsSettled(currentAct);
+    syncRailAndHud(currentAct, currentFilmU);
+    stage.render(currentFilmU, 0, reduced, calcPortal(currentFilmU));
+    predecodeAroundAct(currentAct);
   }
 
-  function renderOnce() {
-    snapToScrollTarget();
-    const portal = calcPortal(currentProgress);
-    syncHud(currentProgress, true);
-    stage.render(prevFilmU, 0, true, portal);
-  }
-
-  function loop(ts) {
+  function stepAnim(ts) {
     rafId = null;
-    if (document.hidden || !stageVisible || reduced) return;
+    if (!anim || document.hidden) return;
+    const elapsed = Math.max(0, ts - anim.startTs);
+    const rawT = Math.min(1, elapsed / anim.durationMs);
+    const eased = easeInOutCubic(rawT);
+    currentFilmU = anim.fromU + (anim.toU - anim.fromU) * eased;
 
-    const dt = lastTs ? Math.max(0, Math.min(0.05, (ts - lastTs) * 0.001)) : 1 / 60;
-    lastTs = ts;
+    const displayAct = rawT >= 0.55 ? anim.toAct : anim.fromAct;
+    syncBeatsTransition(anim.fromAct, anim.toAct, rawT);
+    syncRailAndHud(displayAct, currentFilmU);
+    stage.render(currentFilmU, 0, false, calcPortal(currentFilmU));
 
-    // Snappy laptop touchpad & trackpad response (~75ms follow vs sluggish 4.2) while smoothing wheel clicks
-    const alpha = 1 - Math.exp(-12.0 * dt);
-    currentProgress += (targetProgress - currentProgress) * alpha;
-    if (Math.abs(targetProgress - currentProgress) < 1e-4) {
-      currentProgress = targetProgress;
-    }
-
-    const filmU = scrollToFilmU(currentProgress);
-    const vel = dt > 0 ? ((filmU - prevFilmU) / Math.max(dt, 0.001)) * 1.45 : 0;
-    prevFilmU = filmU;
-
-    const scrollSettled = Math.abs(targetProgress - currentProgress) < 1e-4 && Math.abs(vel) < 1e-3;
-    const pointerSettled = stage.isPointerSettled ? stage.isPointerSettled() : true;
-    const isIdle = scrollSettled && pointerSettled;
-
-    const portal = calcPortal(currentProgress);
-    syncHud(currentProgress, false);
-    stage.render(filmU, vel, false, portal);
-
-    if (!isIdle) {
-      rafId = requestAnimationFrame(loop);
+    if (rawT < 1) {
+      rafId = requestAnimationFrame(stepAnim);
       return;
     }
 
-    lastTs = 0;
-    // Pause at 0 FPS on mobile/Canvas2D or after 12s idle on desktop; otherwise use 15fps timer (never 60/120Hz rAF)
-    const allowIdleEmbers = stage.backend === 'webgl2' && !stage.mobileTier
-      && (performance.now() - lastInteractionTs) < IDLE_AMBIENT_TIMEOUT_MS;
-    if (allowIdleEmbers) {
-      idleTimerId = setTimeout(() => {
-        idleTimerId = null;
-        if (!document.hidden && stageVisible && !reduced && !rafId) {
-          rafId = requestAnimationFrame(loop);
-        }
-      }, IDLE_TICK_MS);
+    const landed = anim.toAct;
+    anim = null;
+    currentAct = landed;
+    currentFilmU = preset.anchors[landed];
+    syncBeatsSettled(landed);
+    syncRailAndHud(landed, currentFilmU);
+    stage.render(currentFilmU, 0, false, calcPortal(currentFilmU));
+
+    const now = performance.now();
+    gestureCooldownUntil = now + 260;
+    if (landed === lastAct) {
+      releaseLockUntil = now + 420;
     }
+    predecodeAroundAct(landed);
   }
 
-  function wakeLoop(markActive) {
-    if (markActive) lastInteractionTs = performance.now();
-    if (document.hidden || !stageVisible) return;
+  function playToAct(targetActIdx) {
+    const target = Math.max(0, Math.min(lastAct, targetActIdx));
+    if (target === currentAct && !anim) return;
+
     if (reduced) {
-      renderOnce();
+      renderAtRest(target);
       return;
     }
-    if (idleTimerId) {
-      clearTimeout(idleTimerId);
-      idleTimerId = null;
+
+    // Ensure full path of this transition is highest-priority in ImageBitmap cache
+    const fromFrame = Math.round(currentFilmU * maxFrameIdx);
+    const toFrame = actFrames[target];
+    stage.predecodeRange(fromFrame, toFrame, fromFrame);
+
+    const frameDist = Math.abs(toFrame - fromFrame);
+    // ~38 FPS silky cinema glide on single-Act steps (~0.78–1.08s), swift fly-through on rail jumps
+    const durationMs = Math.max(520, Math.min(1300, frameDist * 26));
+    const fromAct = anim ? anim.toAct : currentAct;
+    cancelAnim();
+    anim = {
+      fromAct,
+      toAct: target,
+      fromU: currentFilmU,
+      toU: preset.anchors[target],
+      startTs: performance.now(),
+      durationMs,
+    };
+    currentAct = target;
+    rafId = requestAnimationFrame(stepAnim);
+  }
+
+  function isGateOpen() {
+    return document.body.classList.contains('gate-open');
+  }
+
+  function normalizeWheelDelta(e) {
+    if (e.deltaMode === 1) return e.deltaY * 32;
+    if (e.deltaMode === 2) return e.deltaY * window.innerHeight;
+    return e.deltaY;
+  }
+
+  function onWheel(e) {
+    if (isGateOpen()) return;
+    if (window.scrollY > 4) {
+      wheelAccum = 0;
+      return;
     }
-    if (!rafId) {
-      lastTs = 0;
-      rafId = requestAnimationFrame(loop);
+    if (Math.abs(e.deltaX) > Math.abs(e.deltaY) || e.deltaY === 0) return;
+
+    const now = performance.now();
+    const gap = now - lastWheelTs;
+    lastWheelTs = now;
+    const dy = normalizeWheelDelta(e);
+
+    // Scrolling down while settled on final Act -> release smoothly into #studies/#fees!
+    if (dy > 0 && currentAct >= lastAct && !anim) {
+      if (now < releaseLockUntil && gap < 120) {
+        e.preventDefault();
+      }
+      return;
+    }
+
+    // Scrolling up while already settled at Act 01 -> allow native top overscroll
+    if (dy < 0 && currentAct === 0 && !anim) {
+      return;
+    }
+
+    // Inside cinema stage: intercept scroll and drive silky Act playback
+    e.preventDefault();
+
+    if (anim) return;
+
+    // A deliberate pause (>= 120ms) proves the user started a fresh gesture; clear residual cooldown
+    if (now < gestureCooldownUntil) {
+      if (gap >= 120) {
+        gestureCooldownUntil = 0;
+        wheelAccum = 0;
+      } else {
+        return;
+      }
+    }
+
+    if (gap > 140 || (wheelAccum !== 0 && Math.sign(dy) !== Math.sign(wheelAccum))) {
+      wheelAccum = 0;
+    }
+    wheelAccum += dy;
+
+    if (wheelAccum >= 20 && currentAct < lastAct) {
+      wheelAccum = 0;
+      playToAct(currentAct + 1);
+    } else if (wheelAccum <= -20 && currentAct > 0) {
+      wheelAccum = 0;
+      playToAct(currentAct - 1);
     }
   }
 
-  function updateScrollTarget() {
-    const relScroll = window.scrollY - trackTop;
-    const scrolled = Math.max(0, Math.min(scrollableDist, relScroll));
-    targetProgress = scrolled / scrollableDist;
-    if (siteHeader) siteHeader.classList.toggle('solid', relScroll > scrollableDist * 0.94);
-    if (scrollCueEl) scrollCueEl.classList.toggle('fade', targetProgress > 0.025);
-    wakeLoop(true);
-  }
-
-  function syncLoopState() {
-    const shouldRun = !document.hidden && stageVisible && !reduced;
-    stage.setActive(shouldRun);
-    if (shouldRun) {
-      wakeLoop(true);
-    } else {
-      cancelTimers();
+  function onTouchStart(e) {
+    if (isGateOpen() || e.touches.length !== 1) return;
+    if (window.scrollY > 4) {
+      touchTracking = false;
+      return;
     }
-    if (reduced && stageVisible && !document.hidden) renderOnce();
+    touchStartY = e.touches[0].clientY;
+    touchStartX = e.touches[0].clientX;
+    touchTracking = true;
+    touchTriggered = false;
   }
 
-  const onResize = () => {
-    measureTrack();
-    updateScrollTarget();
-  };
-  const onReducedChange = (e) => {
+  function onTouchMove(e) {
+    if (!touchTracking || touchTriggered || isGateOpen() || e.touches.length !== 1) return;
+    if (window.scrollY > 4) {
+      touchTracking = false;
+      return;
+    }
+    const dy = touchStartY - e.touches[0].clientY; // positive = swipe up (next Act)
+    const dx = Math.abs(touchStartX - e.touches[0].clientX);
+    if (dx > Math.abs(dy) || Math.abs(dy) < 12) return;
+
+    // Allow native page scroll down past Act 05, and native pull-to-refresh at Act 01
+    if (dy > 0 && currentAct >= lastAct && !anim) return;
+    if (dy < 0 && currentAct === 0 && !anim) return;
+
+    e.preventDefault();
+    if (anim) return;
+
+    if (dy >= 34 && currentAct < lastAct) {
+      touchTriggered = true;
+      playToAct(currentAct + 1);
+    } else if (dy <= -34 && currentAct > 0) {
+      touchTriggered = true;
+      playToAct(currentAct - 1);
+    }
+  }
+
+  function onTouchEnd() {
+    touchTracking = false;
+    touchTriggered = false;
+  }
+
+  function onKeyDown(e) {
+    if (isGateOpen() || window.scrollY > 4) return;
+    const tag = e.target && e.target.tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+
+    if (e.key === 'ArrowDown' || e.key === 'PageDown') {
+      if (currentAct < lastAct) {
+        e.preventDefault();
+        if (!anim) playToAct(currentAct + 1);
+      }
+    } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
+      if (currentAct > 0) {
+        e.preventDefault();
+        if (!anim) playToAct(currentAct - 1);
+      }
+    }
+  }
+
+  function onScroll() {
+    const sy = window.scrollY;
+    if (siteHeader) siteHeader.classList.toggle('solid', sy > 36);
+    if (replayingToTop) {
+      if (sy <= 4) {
+        replayingToTop = false;
+        wasBelowCinema = false;
+      }
+      return;
+    }
+    if (sy > 8) {
+      wasBelowCinema = true;
+    } else if (wasBelowCinema && sy <= 4) {
+      // Returned cleanly from #studies back to the top cinema stage -> land on Act 05 cleanly
+      wasBelowCinema = false;
+      gestureCooldownUntil = performance.now() + 300;
+      if (currentAct !== lastAct && !anim) {
+        renderAtRest(lastAct);
+      }
+    }
+  }
+
+  function onVisibility() {
+    if (document.hidden && anim) {
+      renderAtRest(anim.toAct);
+    }
+  }
+
+  function onReducedChange(e) {
     reduced = e.matches;
-    lastRenderedProg = -1;
-    beatWasHidden.fill(false);
-    syncLoopState();
-  };
-  window.addEventListener('scroll', updateScrollTarget, { passive: true });
-  window.addEventListener('resize', onResize, { passive: true });
-  document.addEventListener('visibilitychange', syncLoopState);
-  if (reducedMq.addEventListener) reducedMq.addEventListener('change', onReducedChange);
-
-  let trackObserver = null;
-  if ('IntersectionObserver' in window) {
-    trackObserver = new IntersectionObserver(
-      (entries) => {
-        const wasVisible = stageVisible;
-        stageVisible = entries[0].isIntersecting;
-        if (!wasVisible && stageVisible) {
-          measureTrack();
-          const relScroll = window.scrollY - trackTop;
-          targetProgress = Math.max(0, Math.min(scrollableDist, relScroll)) / scrollableDist;
-          snapToScrollTarget();
-        }
-        syncLoopState();
-      },
-      { rootMargin: '160px 0px' }
-    );
-    trackObserver.observe(track);
+    if (anim) renderAtRest(anim.toAct);
+    else renderAtRest(currentAct);
   }
+
+  window.addEventListener('wheel', onWheel, { passive: false });
+  track.addEventListener('touchstart', onTouchStart, { passive: true });
+  track.addEventListener('touchmove', onTouchMove, { passive: false });
+  track.addEventListener('touchend', onTouchEnd, { passive: true });
+  track.addEventListener('touchcancel', onTouchEnd, { passive: true });
+  window.addEventListener('keydown', onKeyDown);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  document.addEventListener('visibilitychange', onVisibility);
+  if (reducedMq.addEventListener) reducedMq.addEventListener('change', onReducedChange);
 
   const stepHandlers = [];
   activeSteps.forEach((btn, i) => {
     const handler = () => {
-      const beatIdx = (i === activeSteps.length - 1) ? (BEATS.length - 1) : Math.min(i, BEATS.length - 1);
-      const b = BEATS[beatIdx];
-      if (!b) return;
-      measureTrack();
-      const targetY = trackTop + Math.round(b.jump * scrollableDist);
-      window.scrollTo({ top: targetY, behavior: reduced ? 'auto' : 'smooth' });
+      const targetAct = i === activeSteps.length - 1 ? lastAct : Math.min(i, lastAct);
+      if (window.scrollY > 4) {
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      }
+      playToAct(targetAct);
     };
     btn.addEventListener('click', handler);
     stepHandlers.push([btn, handler]);
   });
 
-  measureTrack();
-  updateScrollTarget();
-  snapToScrollTarget();
-  syncLoopState();
+  // If user landed deep-linked below #top (e.g. #fees or #studies), snap cinema silently to final Act
+  if (window.scrollY > 8) {
+    if (siteHeader) siteHeader.classList.add('solid');
+    renderAtRest(lastAct);
+  } else {
+    renderAtRest(0);
+  }
 
   return {
     getCanvas() {
       return stage.getCanvas ? stage.getCanvas() : canvas;
     },
     syncLanguage() {
-      lastTimecodeText = '';
-      if (hudChapter) {
-        lastTimecodeText = formatChapterReadout(activeBeat, currentProgress);
-        hudChapter.textContent = lastTimecodeText;
-      }
+      lastHudText = '';
+      syncRailAndHud(currentAct, currentFilmU);
       syncLoadPill();
     },
     measureAndSync() {
-      measureTrack();
-      updateScrollTarget();
+      onScroll();
+    },
+    unlockForSection() {
+      if (currentAct !== lastAct || anim) {
+        renderAtRest(lastAct);
+      }
+      wasBelowCinema = true;
+    },
+    replayFromStart() {
+      wasBelowCinema = false;
+      replayingToTop = window.scrollY > 4;
+      window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+      renderAtRest(0);
     },
     pause() {
-      cancelTimers();
-      stage.setActive(false);
+      if (anim) renderAtRest(anim.toAct);
     },
     resume() {
-      measureTrack();
-      updateScrollTarget();
-      snapToScrollTarget();
-      syncLoopState();
+      onScroll();
+      stage.render(currentFilmU, 0, reduced, calcPortal(currentFilmU));
     },
     destroy() {
-      cancelTimers();
-      if (trackObserver) trackObserver.disconnect();
-      window.removeEventListener('scroll', updateScrollTarget);
-      window.removeEventListener('resize', onResize);
-      document.removeEventListener('visibilitychange', syncLoopState);
+      cancelAnim();
+      window.removeEventListener('wheel', onWheel);
+      track.removeEventListener('touchstart', onTouchStart);
+      track.removeEventListener('touchmove', onTouchMove);
+      track.removeEventListener('touchend', onTouchEnd);
+      track.removeEventListener('touchcancel', onTouchEnd);
+      window.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('scroll', onScroll);
+      document.removeEventListener('visibilitychange', onVisibility);
       if (reducedMq.removeEventListener) reducedMq.removeEventListener('change', onReducedChange);
       stepHandlers.forEach(([btn, fn]) => btn.removeEventListener('click', fn));
       stage.destroy();
