@@ -1,7 +1,7 @@
 // LAVEN Studio — Chapter-Driven Cinema Controller (Apple / Porsche Inertia-Gated Architecture)
 // Every gentle laptop touchpad scroll or mobile swipe glides smoothly at 35–42 FPS directly
 // between exact Cycles Act keyframes, then seamlessly releases into the page after the final Act.
-import { createCyclesWebGLStage } from './laven-motion-gl.js?v=20261217f';
+import { createCyclesWebGLStage } from './laven-motion-gl.js?v=20261223a';
 
 const PRESET_ACTS = {
   4: {

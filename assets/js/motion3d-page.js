@@ -1,6 +1,6 @@
 // LAVEN Studio — Page Orchestrator (Config Hydration, Language Switcher, Drawer & Cinema Init)
-import { buildI18n } from './motion3d-i18n.js?v=20261217f';
-import { createCinemaController, loadSequenceManifest } from './cinema-controller.js?v=20261217f';
+import { buildI18n } from './motion3d-i18n.js?v=20261223a';
+import { createCinemaController, loadSequenceManifest } from './cinema-controller.js?v=20261223a';
 
 const hasOwn = Object.prototype.hasOwnProperty;
 const EMAIL_RE = /^[a-zA-Z0-9.!$%'*+/=^_`{|}~-]{1,64}@[a-zA-Z0-9-]{1,63}(?:\.[a-zA-Z0-9-]{1,63})+$/;
