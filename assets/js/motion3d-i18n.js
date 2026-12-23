@@ -57,7 +57,7 @@ export function buildI18n(cfg = {}) {
       s2Tag: 'DIRECT BOOKING',
       s2p: 'Direct WhatsApp suite & transfer reservations with automatic night and airport transfer totals in USD + LAK.',
       s3Tag: 'BUSINESS LANDING',
-      s3p: 'Dark-luxury clinic & business flagship landing page with upfront service pricing, spaces showcase, and 1-tap WhatsApp slot booking.',
+      s3p: 'Sculptural beauty & clinic flagship landing page with upfront service pricing, atelier showcase, and 1-tap WhatsApp slot booking.',
       openDemo: 'OPEN LIVE STUDY ↗',
       mKicker: '48-HOUR DELIVERY',
       mTitle: 'From WhatsApp brief to launch.',

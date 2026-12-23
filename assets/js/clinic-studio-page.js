@@ -107,6 +107,9 @@ const COPY = {
     spacesK: 'THE SANCTUARY',
     spacesT: 'Private suites designed for calm care.',
     spacesNote: 'AURA AESTHETIC & DENTAL · VIENTIANE',
+    sp0k: '00 · SENSORY RITUAL',
+    sp0t: 'Botanical Glass Calm',
+    sp0p: 'Aesthetic precision without cold hospital lighting — warm travertine, botanical optics, and unhurried one-guest-at-a-time appointments.',
     sp1k: '01 · DERMATOLOGY & LASER',
     sp1t: 'Skin Renewal Suites',
     sp1p: 'Private single-guest rooms equipped for medical-grade Hydrafacial, Pico laser resurfacing, and post-treatment LED recovery.',
@@ -167,6 +170,9 @@ const COPY = {
     spacesK: 'ສະຖານທີ່ໃຫ້ບໍລິການ',
     spacesT: 'ຫ້ອງປິ່ນປົວສ່ວນຕົວ ງຽບສະຫງົບ.',
     spacesNote: 'AURA AESTHETIC & DENTAL · ວຽງຈັນ',
+    sp0k: '00 · ບັນຍາກາດສ່ວນຕົວ',
+    sp0t: 'ຄວາມສະຫງົບແບບ Atelier',
+    sp0p: 'ບໍ່ມີບັນຍາກາດແຂງກະດ້າງຄືໂຮງໝໍທົ່ວໄປ — ໃສ່ໃຈແສງທຳມະຊາດ, ຄວາມສະອາດ ແລະ ເວລາສ່ວນຕົວໃຫ້ແຂກແຕ່ລະທ່ານ.',
     sp1k: '01 · ຜິວໜັງ & ເລເຊີ',
     sp1t: 'ຫ້ອງດູແລຜິວພັນສ່ວນຕົວ',
     sp1p: 'ຫ້ອງສ່ວນຕົວພ້ອມອຸປະກອນມາດຕະຖານ ສຳລັບ Hydrafacial, Pico Laser ແລະ ແສງ LED ຟື້ນຟູຜິວ.',
@@ -227,6 +233,9 @@ const COPY = {
     spacesK: '诊所空间',
     spacesT: '静谧私密的独立诊疗套房。',
     spacesNote: 'AURA 美肤与齿科 · 万象',
+    sp0k: '00 · 感官美学空间',
+    sp0t: '柔光艺术疗愈体验',
+    sp0p: '告别冰冷医院感——以温润洞石、柔光折射与一对一预约制，营造松弛私密的护理节奏。',
     sp1k: '01 · 皮肤与激光中心',
     sp1t: '私密美肤套房',
     sp1p: '独立单人空间，配备医用级水光焕肤、皮秒激光净肤与 LED 舒缓修复仪。',
@@ -657,19 +666,17 @@ bookWaBtn.addEventListener('click', (e) => {
   syncBookingPanel();
 });
 
-if ('IntersectionObserver' in window && mobileJumpBar) {
-  let panelInView = false;
-  let footInView = false;
-  const syncJump = () => mobileJumpBar.classList.toggle('off', panelInView || footInView);
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.target === bookPanel) panelInView = entry.isIntersecting;
-      if (entry.target === studioFoot) footInView = entry.isIntersecting;
-    });
-    syncJump();
-  }, { threshold: 0.05 });
-  io.observe(bookPanel);
-  if (studioFoot) io.observe(studioFoot);
+if (mobileJumpBar && bookPanel) {
+  const syncJumpFromScroll = () => {
+    const vh = window.innerHeight || 800;
+    const panelRect = bookPanel.getBoundingClientRect();
+    const footRect = studioFoot ? studioFoot.getBoundingClientRect() : null;
+    const hide = panelRect.top < vh - 96 || (footRect && footRect.top < vh);
+    mobileJumpBar.classList.toggle('off', Boolean(hide));
+  };
+  window.addEventListener('scroll', syncJumpFromScroll, { passive: true });
+  window.addEventListener('resize', syncJumpFromScroll, { passive: true });
+  syncJumpFromScroll();
 }
 
 const cfg = window.STUDIO_CONFIG || {};

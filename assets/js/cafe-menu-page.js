@@ -121,6 +121,10 @@ const UI = {
   en: {
     back: '← Portfolio',
     demoTag: '01 / CAFE QR MENU STUDY',
+    roastPill: 'BOLAVEN 1,200M · ROASTERY',
+    heroTagline: 'Small-batch Bolaven highland Arabica, cold coconut espresso & morning French butter pastry in Chanthabouly.',
+    posterStamp: 'FRESH ROAST · DAILY',
+    receiptStamp: '★ TABLE ORDER TICKET ★',
     wifi: 'WI-FI',
     map: 'MAPS',
     mapSub: 'Directions',
@@ -165,6 +169,10 @@ const UI = {
   lo: {
     back: '← ໜ້າຫຼັກ',
     demoTag: '01 / ຕົວຢ່າງເມນູ QR ຄາເຟ່',
+    roastPill: 'ໂບລະເວນ 1,200M · ຄົ້ວສົດ',
+    heroTagline: 'ກາເຟອາຣາບິກ້າໂບລະເວນຄົ້ວສົດ, ເອສເປຣສໂຊນ້ຳໝາກພ້າວ ແລະ ຄຣົວຊອງເນີຍຝຣັ່ງອົບໃໝ່ທຸກເຊົ້າ.',
+    posterStamp: 'ຄົ້ວສົດ · ທຸກມື້',
+    receiptStamp: '★ ໃບສັ່ງເຄື່ອງດື່ມ ★',
     wifi: 'WI-FI',
     map: 'ແຜນທີ່',
     mapSub: 'ນຳທາງ',
@@ -209,6 +217,10 @@ const UI = {
   th: {
     back: '← หน้าหลัก',
     demoTag: '01 / ตัวอย่างเมนู QR คาเฟ่',
+    roastPill: 'โบลาเวน 1,200M · คั่วสด',
+    heroTagline: 'กาแฟอาราบิก้าโบลาเวนคั่วสด เอสเปรสโซมะพร้าวอ่อน และครัวซองต์เนยฝรั่งเศสอบใหม่ทุกเช้า',
+    posterStamp: 'คั่วสดใหม่ · ทุกวัน',
+    receiptStamp: '★ ใบสั่งเครื่องดื่ม ★',
     wifi: 'WI-FI',
     map: 'แผนที่',
     mapSub: 'นำทาง',
@@ -253,6 +265,10 @@ const UI = {
   zh: {
     back: '← 作品集',
     demoTag: '01 / 咖啡馆多语言菜单演示',
+    roastPill: '波罗芬高原 1,200M · 自家烘焙',
+    heroTagline: '小批次老挝波罗芬高原阿拉比卡、万象椰青浓缩与每日现烤法式黄油可颂。',
+    posterStamp: '每日新鲜烘焙',
+    receiptStamp: '★ 桌边点单小票 ★',
     wifi: 'WI-FI',
     map: '地图',
     mapSub: '路线导航',
