@@ -321,24 +321,62 @@ function waLink(msg, phoneOverride) {
     : '#';
 }
 
-function openExternalSafe(url) {
-  const safe = typeof window.safeHttpUrl === 'function' ? window.safeHttpUrl(url) : '';
-  if (!safe) return;
-  const a = document.createElement('a');
-  a.href = safe;
-  a.target = '_blank';
-  a.rel = 'noopener noreferrer';
-  a.click();
-}
-
 const MENU_BY_ID = new Map(MENU.map((m) => [m.id, m]));
 const fmtLak = (n) => `${n.toLocaleString('en-US')} LAK`;
+const CART_STORAGE_KEY = 'laven_cafe_cart_v1';
 
 let lang = 'en';
 let activeCat = 'all';
 const cart = new Map();
 let toastTimer = null;
 let lastFocusedBeforeModal = null;
+
+function readInitialLang() {
+  try {
+    const q = new URLSearchParams(window.location.search).get('lang');
+    if (q && Object.prototype.hasOwnProperty.call(UI, q)) return q;
+    const s = sessionStorage.getItem('laven_lang_chosen');
+    if (s && Object.prototype.hasOwnProperty.call(UI, s)) return s;
+  } catch (_) { /* ignore storage errors */ }
+  return 'en';
+}
+
+function persistCart() {
+  try {
+    const items = {};
+    for (const [id, qty] of cart.entries()) {
+      if (MENU_BY_ID.has(id) && Number.isInteger(qty) && qty > 0) items[id] = qty;
+    }
+    const note = orderNoteEl ? orderNoteEl.value.slice(0, 120) : '';
+    if (Object.keys(items).length === 0 && !note) {
+      localStorage.removeItem(CART_STORAGE_KEY);
+    } else {
+      localStorage.setItem(CART_STORAGE_KEY, JSON.stringify({ items, note }));
+    }
+  } catch (_) { /* private browsing */ }
+}
+
+function loadPersistedCart() {
+  try {
+    const raw = localStorage.getItem(CART_STORAGE_KEY);
+    if (!raw) return;
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== 'object') return;
+    if (parsed.items && typeof parsed.items === 'object') {
+      Object.entries(parsed.items).forEach(([id, rawQty]) => {
+        const qty = Number(rawQty);
+        if (MENU_BY_ID.has(id) && Number.isInteger(qty) && qty >= 1 && qty <= 99) {
+          cart.set(id, qty);
+        }
+      });
+    }
+    if (typeof parsed.note === 'string') {
+      const cleanNote = parsed.note.slice(0, 120);
+      orderNoteEl.value = cleanNote;
+      folioNoteEl.value = cleanNote;
+    }
+  } catch (_) { /* ignore corrupted storage */ }
+}
 
 // Cache per-item card nodes so +/- taps update in place without wiping DOM or <img> elements
 const cardRefs = new Map();
@@ -351,6 +389,7 @@ const trayFilled = document.getElementById('trayFilled');
 const trayActions = document.getElementById('trayActions');
 const staffModalEl = document.getElementById('staffModal');
 const summaryRowsEl = document.getElementById('summaryRows');
+const modalNoteDisplayEl = document.getElementById('modalNoteDisplay');
 const orderNoteEl = document.getElementById('orderNote');
 const folioRowsEl = document.getElementById('folioRows');
 const folioEmptyEl = document.getElementById('folioEmpty');
@@ -563,8 +602,28 @@ function buildOrderText() {
   return lines.join('\n');
 }
 
-function refreshModalWa() {
-  document.getElementById('modalWaLink').href = waLink(buildOrderText(), VENUE.whatsappNumber);
+function syncModalNoteDisplay() {
+  if (!modalNoteDisplayEl) return;
+  const note = orderNoteEl.value.trim().slice(0, 120);
+  if (!note) {
+    modalNoteDisplayEl.hidden = true;
+    modalNoteDisplayEl.textContent = '';
+    return;
+  }
+  modalNoteDisplayEl.textContent = `${UI[lang].waNoteLabel}: ${note}`;
+  modalNoteDisplayEl.hidden = false;
+}
+
+function refreshAllWaOrderLinks() {
+  const { count } = getCartEntries();
+  const href = count > 0 ? waLink(buildOrderText(), VENUE.whatsappNumber) : '#';
+  const modalWa = document.getElementById('modalWaLink');
+  const folioWa = document.getElementById('folioWaBtn');
+  const trayWa = document.getElementById('waOrderBtn');
+  if (modalWa) modalWa.href = href;
+  if (folioWa) folioWa.href = href;
+  if (trayWa) trayWa.href = href;
+  syncModalNoteDisplay();
 }
 
 function renderOrderViews() {
@@ -594,6 +653,8 @@ function renderOrderViews() {
     document.getElementById('folioUsd').textContent = `≈ $${(total / rate).toFixed(2)} USD`;
   }
 
+  refreshAllWaOrderLinks();
+
   // Keep Staff Modal live if currently open
   if (staffModalEl.classList.contains('open')) {
     if (!hasItems) {
@@ -602,7 +663,8 @@ function renderOrderViews() {
       summaryRowsEl.textContent = '';
       summaryRowsEl.appendChild(buildSummaryRowsFragment(entries));
       document.getElementById('modalTotal').textContent = fmtLak(total);
-      refreshModalWa();
+      const modalUsdEl = document.getElementById('modalUsd');
+      if (modalUsdEl) modalUsdEl.textContent = `≈ $${(total / rate).toFixed(2)} USD`;
     }
   }
 }
@@ -612,6 +674,7 @@ function updateQty(id, delta) {
   const next = Math.max(0, Math.min(99, (cart.get(id) || 0) + delta));
   if (next === 0) cart.delete(id);
   else cart.set(id, next);
+  persistCart();
   syncCardQty(id);
   renderOrderViews();
 }
@@ -620,6 +683,9 @@ function clearCart() {
   const hadItems = cart.size > 0;
   const ids = Array.from(cart.keys());
   cart.clear();
+  orderNoteEl.value = '';
+  folioNoteEl.value = '';
+  persistCart();
   ids.forEach((id) => syncCardQty(id));
   renderOrderViews();
   if (hadItems) showToast(UI[lang].orderCleared);
@@ -662,6 +728,11 @@ function applyLang(nextLang) {
   orderTrayEl.setAttribute('aria-label', u.trayAria);
   document.getElementById('directWaBtn').href = waLink(u.waQuestion, VENUE.whatsappNumber);
   document.getElementById('wantThisWa').href = waLink(u.waStudio);
+  const studioLang = lang === 'lo' ? 'lo' : 'en';
+  try { sessionStorage.setItem('laven_lang_chosen', studioLang); } catch (_) { /* ignore */ }
+  document.querySelectorAll('.back-link, #creditLink').forEach((a) => {
+    a.href = `../?lang=${studioLang}`;
+  });
 
   syncCategoryTabs();
   syncCardTextsAndVisibility();
@@ -715,7 +786,9 @@ function openStaffModal() {
   summaryRowsEl.textContent = '';
   summaryRowsEl.appendChild(buildSummaryRowsFragment(entries));
   document.getElementById('modalTotal').textContent = fmtLak(total);
-  refreshModalWa();
+  const modalUsdEl = document.getElementById('modalUsd');
+  if (modalUsdEl) modalUsdEl.textContent = `≈ $${(total / getRate()).toFixed(2)} USD`;
+  refreshAllWaOrderLinks();
   lastFocusedBeforeModal = document.activeElement;
   staffModalEl.classList.add('open');
   closeModalBtn.focus();
@@ -776,11 +849,13 @@ document.getElementById('copyWifiBtn').addEventListener('click', copyWifiPasswor
 
 orderNoteEl.addEventListener('input', () => {
   folioNoteEl.value = orderNoteEl.value;
-  refreshModalWa();
+  persistCart();
+  refreshAllWaOrderLinks();
 });
 folioNoteEl.addEventListener('input', () => {
   orderNoteEl.value = folioNoteEl.value;
-  refreshModalWa();
+  persistCart();
+  refreshAllWaOrderLinks();
 });
 
 showStaffBtn.addEventListener('click', openStaffModal);
@@ -796,13 +871,17 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') closeStaffModal();
 });
 
-function sendOrderViaWhatsApp() {
+function guardEmptyWaClick(e) {
   const { count } = getCartEntries();
-  if (count <= 0) return;
-  openExternalSafe(waLink(buildOrderText(), VENUE.whatsappNumber));
+  if (count <= 0) {
+    e.preventDefault();
+    return;
+  }
+  refreshAllWaOrderLinks();
 }
-document.getElementById('waOrderBtn').addEventListener('click', sendOrderViaWhatsApp);
-document.getElementById('folioWaBtn').addEventListener('click', sendOrderViaWhatsApp);
+document.getElementById('waOrderBtn').addEventListener('click', guardEmptyWaClick);
+document.getElementById('folioWaBtn').addEventListener('click', guardEmptyWaClick);
+document.getElementById('modalWaLink').addEventListener('click', guardEmptyWaClick);
 
 // Hydrate static venue/studio labels & initialize UI cleanly before external links
 document.getElementById('venueTitle').textContent = VENUE.name;
@@ -818,4 +897,6 @@ document.getElementById('creditLink').textContent = brandUpper;
 
 buildCategoryTabsOnce();
 buildMenuDomOnce();
-applyLang('en');
+loadPersistedCart();
+MENU.forEach((m) => syncCardQty(m.id));
+applyLang(readInitialLang());

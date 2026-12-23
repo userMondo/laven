@@ -500,26 +500,78 @@ export function createCyclesWebGLStage(
       const aspect = cw / Math.max(1, ch);
       const isLandscape = aspect >= 1.05;
 
-      // Desktop: true edge-to-edge cinema cover; Mobile portrait: crisp uncropped hardware frame positioned cleanly above bottom card
-      let s;
-      let dx;
-      let dy;
+      // Desktop: full-width uncropped framing on 16:10 (zero iPhone clip) + soft obsidian top/bottom melt;
+      // Mobile portrait: full-width uncropped hardware floating organically out of obsidian with feathered top/bottom edges
+      ctx.fillStyle = '#050505';
+      ctx.fillRect(0, 0, cw, ch);
+
       if (isLandscape) {
-        s = Math.max(cw / iw, ch / ih);
+        const s = aspect < 1.76 ? (cw / iw) : Math.max(cw / iw, ch / ih);
         const dw = iw * s;
         const dh = ih * s;
-        dx = (cw - dw) * 0.5;
-        dy = (ch - dh) * 0.5;
+        const dx = (cw - dw) * 0.5;
+        const dy = aspect < 1.76
+          ? Math.max(0, Math.round((ch - dh) * 0.22))
+          : Math.round((ch - dh) * 0.5 - ch * 0.025);
+
         ctx.drawImage(res.src, dx, dy, dw, dh);
+
+        // Seamless top obsidian ceiling melt when 16:10 leaves top breathing room under header
+        if (dy > 0) {
+          const topEnd = dy + Math.round(dh * 0.10);
+          const topGrad = ctx.createLinearGradient(0, dy - 1, 0, topEnd);
+          topGrad.addColorStop(0, '#050505');
+          topGrad.addColorStop(1, 'rgba(5, 5, 5, 0)');
+          ctx.fillStyle = topGrad;
+          ctx.fillRect(0, dy - 1, cw, topEnd - dy + 2);
+        }
+
+        // Soft bottom obsidian floor melt so horizontal caption dock & chapter bar integrate seamlessly
+        const imgBottom = Math.min(ch, dy + dh);
+        const botStart = Math.max(0, imgBottom - Math.round(dh * 0.16));
+        const botGrad = ctx.createLinearGradient(0, botStart, 0, imgBottom + 2);
+        botGrad.addColorStop(0, 'rgba(5, 5, 5, 0)');
+        botGrad.addColorStop(0.72, 'rgba(5, 5, 5, 0.72)');
+        botGrad.addColorStop(1, '#050505');
+        ctx.fillStyle = botGrad;
+        ctx.fillRect(0, botStart, cw, imgBottom - botStart + 4);
       } else {
-        s = cw / iw;
+        const s = cw / iw;
         const dw = iw * s;
         const dh = ih * s;
-        dx = (cw - dw) * 0.5;
-        dy = Math.max(Math.round(ch * 0.13), Math.round((ch - dh) * 0.34));
-        ctx.fillStyle = '#050505';
+        const dx = (cw - dw) * 0.5;
+        const dy = Math.max(Math.round(ch * 0.15), Math.round((ch - dh) * 0.345));
+
+        // Warm obsidian-brass studio radial aura bridges the 3D hardware and bottom typography smoothly
+        const amb = ctx.createRadialGradient(
+          cw * 0.5, dy + dh * 0.62, cw * 0.06,
+          cw * 0.5, dy + dh * 0.62, cw * 1.12
+        );
+        amb.addColorStop(0, 'rgba(216, 180, 116, 0.095)');
+        amb.addColorStop(0.5, 'rgba(216, 180, 116, 0.03)');
+        amb.addColorStop(1, 'rgba(5, 5, 5, 0)');
+        ctx.fillStyle = amb;
         ctx.fillRect(0, 0, cw, ch);
+
         ctx.drawImage(res.src, dx, dy, dw, dh);
+
+        // Feathered top & bottom obsidian gradients eliminate any hard horizontal 16:9 edge on mobile portrait
+        const topFadeH = Math.round(dh * 0.17);
+        const topGrad = ctx.createLinearGradient(0, dy - 1, 0, dy + topFadeH);
+        topGrad.addColorStop(0, '#050505');
+        topGrad.addColorStop(0.35, 'rgba(5, 5, 5, 0.55)');
+        topGrad.addColorStop(1, 'rgba(5, 5, 5, 0)');
+        ctx.fillStyle = topGrad;
+        ctx.fillRect(0, dy - 1, cw, topFadeH + 2);
+
+        const botFadeH = Math.round(dh * 0.24);
+        const botY = dy + dh - botFadeH;
+        const botGrad = ctx.createLinearGradient(0, botY, 0, dy + dh + 2);
+        botGrad.addColorStop(0, 'rgba(5, 5, 5, 0)');
+        botGrad.addColorStop(0.65, 'rgba(5, 5, 5, 0.68)');
+        botGrad.addColorStop(1, '#050505');
+        ctx.fillStyle = botGrad;
+        ctx.fillRect(0, botY, cw, botFadeH + 3);
       }
 
       if (portalQ > 0) {

@@ -6,6 +6,7 @@
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';" />
   <title>Mekong Roast — Editorial QR Menu | LAVEN</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+Lao:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -134,12 +135,21 @@
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(22, 20, 18, 0.16) 0%, rgba(22, 20, 18, 0.56) 58%, rgba(22, 20, 18, 0.86) 100%);
+      background: linear-gradient(180deg, rgba(16, 14, 12, 0.22) 0%, rgba(16, 14, 12, 0.62) 55%, rgba(16, 14, 12, 0.94) 100%);
       z-index: 1;
     }
     .hero > :not(.hero-bg) { position: relative; z-index: 2; }
-    .hero h1 { font-size: clamp(2.2rem, 5vw, 3.35rem); font-weight: 400; line-height: 0.98; margin-bottom: 6px; }
-    .hero p { font-size: 0.74rem; color: rgba(250, 248, 243, 0.88); }
+    .hero h1 { font-size: clamp(2.2rem, 5vw, 3.35rem); font-weight: 400; line-height: 0.98; margin-bottom: 8px; }
+    .hero p {
+      display: inline-block;
+      width: fit-content;
+      max-width: 100%;
+      font-size: 0.72rem;
+      color: rgba(250, 248, 243, 0.94);
+      background: rgba(14, 12, 10, 0.78);
+      border-left: 2px solid var(--brass-hi);
+      padding: 4px 10px;
+    }
 
     .quick-actions {
       display: grid;
@@ -438,6 +448,10 @@
     .tray-hint { font-size: 0.76rem; color: rgba(250, 248, 243, 0.82); white-space: nowrap; }
     .tray-actions { display: flex; gap: 6px; flex-shrink: 0; }
     .tray-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
       min-height: 44px;
       padding: 0 11px;
       font-family: 'IBM Plex Mono', 'Noto Sans Lao', 'Noto Sans Thai', 'Noto Sans SC', monospace;
@@ -482,6 +496,15 @@
     }
     .modal h2 { font-size: 1.65rem; font-weight: 400; }
     .modal-sub { font-size: 0.82rem; color: var(--stone); margin-bottom: 12px; }
+    .modal-note-display {
+      margin: 10px 0 4px;
+      padding: 8px 10px;
+      background: var(--travertine);
+      border-left: 2px solid var(--brass);
+      font-size: 0.84rem;
+      color: var(--ink);
+      overflow-wrap: anywhere;
+    }
     .summary-total {
       display: flex;
       justify-content: space-between;
@@ -544,7 +567,7 @@
       .top-bar-inner { padding: 4px 10px; gap: 6px; }
       .hours { display: none; }
       .lang-btn { padding: 0 6px; font-size: 0.68rem; }
-      .hero { height: 205px; padding: 18px 16px; }
+      .hero { height: 214px; padding: 18px 16px 22px; }
       .menu-list { grid-template-columns: 1fr; }
       .item { flex-direction: row; align-items: center; padding: 14px 14px; gap: 12px; }
       .item-photo { width: 92px; height: 92px; aspect-ratio: 1 / 1; flex-shrink: 0; }
@@ -620,7 +643,7 @@
               <div class="folio-usd mono" id="folioUsd">≈ $0.00 USD</div>
               <input type="text" class="note-input" id="folioNote" maxlength="120" placeholder="Table # or note (e.g. less sweet)" />
               <div class="modal-btns">
-                <button type="button" class="mbtn primary" id="folioWaBtn" data-i18n="mSend">Send via WhatsApp</button>
+                <a class="mbtn primary" id="folioWaBtn" href="#" target="_blank" rel="noopener noreferrer" data-i18n="mSend">Send via WhatsApp</a>
                 <button type="button" class="mbtn ghost" id="folioStaffBtn" data-i18n="showStaff">Show Staff</button>
               </div>
             </div>
@@ -661,7 +684,7 @@
     </div>
     <div class="tray-actions" id="trayActions" hidden>
       <button class="tray-btn" id="showStaffBtn" type="button">Show Staff</button>
-      <button class="tray-btn wa" id="waOrderBtn" type="button">WhatsApp</button>
+      <a class="tray-btn wa" id="waOrderBtn" href="#" target="_blank" rel="noopener noreferrer">WhatsApp</a>
     </div>
   </div>
 
@@ -673,10 +696,12 @@
       </div>
       <p class="modal-sub" data-i18n="mSub">Show this screen to staff or send via WhatsApp.</p>
       <div id="summaryRows"></div>
+      <div class="modal-note-display" id="modalNoteDisplay" hidden></div>
       <div class="summary-total">
         <span data-i18n="mTotal">Total</span>
         <span class="mono" id="modalTotal">0 LAK</span>
       </div>
+      <div class="folio-usd mono" id="modalUsd">≈ $0.00 USD</div>
       <input type="text" class="note-input" id="orderNote" maxlength="120" placeholder="Table # or note (e.g. less sweet)" />
       <div class="modal-btns">
         <a class="mbtn primary" id="modalWaLink" href="#" target="_blank" rel="noopener noreferrer" data-i18n="mSend">Send via WhatsApp</a>
@@ -687,7 +712,7 @@
 
   <div class="toast mono" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="../config.js"></script>
-  <script type="module" src="../assets/js/cafe-menu-page.js"></script>
+  <script src="../config.js?v=20261217d"></script>
+  <script type="module" src="../assets/js/cafe-menu-page.js?v=20261217d"></script>
 </body>
 </html>

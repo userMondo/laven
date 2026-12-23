@@ -291,6 +291,16 @@ let activeNotice = null;
 const roomRefs = new Map();
 const transferRefs = new Map();
 
+function readInitialLang() {
+  try {
+    const q = new URLSearchParams(window.location.search).get('lang');
+    if (q && Object.prototype.hasOwnProperty.call(TEXT, q)) return q;
+    const s = sessionStorage.getItem('laven_lang_chosen');
+    if (s && Object.prototype.hasOwnProperty.call(TEXT, s)) return s;
+  } catch (_) { /* ignore storage errors */ }
+  return 'en';
+}
+
 // Initialize default dates: tomorrow -> +2 nights (strictly local calendar)
 const todayCal = todayYMD();
 const d1 = addCalendarDays(todayCal, 1);
@@ -532,6 +542,24 @@ function getBookingState() {
   };
 }
 
+function buildBookingMessage(st) {
+  const t = TEXT[lang];
+  const name = guestNameInput.value.trim().slice(0, 80) || t.waGuestDefault;
+  const nightWord = st.nights === 1 ? t.nightOne : t.nightMany;
+  const roomName = st.room.name[lang] || st.room.name.en;
+  const staffEn = lang !== 'en' ? ` (${st.room.name.en})` : '';
+  return [
+    t.waIntro,
+    `${t.nameLabel}: ${name}`,
+    `${roomName}${staffEn} ($${st.room.usd}${t.perNight})`,
+    `${st.ciStr} → ${st.coStr} (${st.nights} ${nightWord})`,
+    `${t.gLabel}: ${st.guests}`,
+    `${t.tLabel}: ${formatPickupFull(st.pickup, lang)}`,
+    `${t.waTotal}: $${st.totalUsd} (≈ ${st.totalLak.toLocaleString('en-US')} LAK)`,
+    t.waAvail,
+  ].join('\n');
+}
+
 function updateEstimate() {
   const t = TEXT[lang];
   const st = getBookingState();
@@ -548,8 +576,9 @@ function updateEstimate() {
     pNote.hidden = true;
     estUsdEl.textContent = '—';
     estLakEl.hidden = true;
-    bookBtn.disabled = true;
+    bookBtn.classList.add('disabled');
     bookBtn.setAttribute('aria-disabled', 'true');
+    bookBtn.href = '#';
   } else {
     const nightWord = st.nights === 1 ? t.nightOne : t.nightMany;
     estLabelEl.textContent = `${st.nights} ${nightWord}`;
@@ -562,8 +591,9 @@ function updateEstimate() {
     estUsdEl.textContent = `$${st.totalUsd}`;
     estLakEl.textContent = `≈ ${st.totalLak.toLocaleString('en-US')} LAK`;
     estLakEl.hidden = false;
-    bookBtn.disabled = false;
+    bookBtn.classList.remove('disabled');
     bookBtn.removeAttribute('aria-disabled');
+    bookBtn.href = waLink(buildBookingMessage(st), PROPERTY.whatsappNumber);
   }
 
   // Sync mobile sticky jump shortcut
@@ -604,6 +634,11 @@ function applyLang(nextLang) {
   document.getElementById('langGroup').setAttribute('aria-label', t.langAria);
   if (mobileJumpBar) mobileJumpBar.setAttribute('aria-label', t.jumpAria);
   document.getElementById('wantSite').href = waLink(t.waStudio);
+  const studioLang = lang === 'lo' ? 'lo' : 'en';
+  try { sessionStorage.setItem('laven_lang_chosen', studioLang); } catch (_) { /* ignore */ }
+  document.querySelectorAll('.back-link, #creditName').forEach((a) => {
+    a.href = `../?lang=${studioLang}`;
+  });
   if (!dateErrorEl.hidden) dateErrorEl.textContent = t.dateError;
   renderNotice();
 
@@ -639,12 +674,14 @@ guestsDecBtn.addEventListener('click', () => {
   guestCount = Math.max(1, guestCount - 1);
   setNotice(null);
   syncGuestStepper(getSelectedRoom(), false);
+  updateEstimate();
 });
 guestsIncBtn.addEventListener('click', () => {
   const maxG = getSelectedRoom().maxGuests || 4;
   guestCount = Math.min(maxG, guestCount + 1);
   setNotice(null);
   syncGuestStepper(getSelectedRoom(), false);
+  updateEstimate();
 });
 
 transferGroupEl.addEventListener('click', (e) => {
@@ -662,12 +699,40 @@ document.getElementById('langGroup').addEventListener('click', (e) => {
   if (btn) applyLang(btn.dataset.lang);
 });
 
-const handleCi = () => { onCheckinChange(); updateEstimate(); };
-const handleCo = () => { onCheckoutChange(); updateEstimate(); };
+let lastCiVal = ciInput.value;
+let lastCoVal = coInput.value;
+const handleCi = (e) => {
+  if (e && e.type === 'change' && ciInput.value === lastCiVal) return;
+  onCheckinChange();
+  lastCiVal = ciInput.value;
+  lastCoVal = coInput.value;
+  updateEstimate();
+};
+const handleCo = (e) => {
+  if (e && e.type === 'change' && coInput.value === lastCoVal) return;
+  onCheckoutChange();
+  lastCoVal = coInput.value;
+  updateEstimate();
+};
 ciInput.addEventListener('change', handleCi);
 ciInput.addEventListener('input', handleCi);
 coInput.addEventListener('change', handleCo);
 coInput.addEventListener('input', handleCo);
+guestNameInput.addEventListener('input', updateEstimate);
+
+bookBtn.addEventListener('click', (e) => {
+  const t = TEXT[lang];
+  const st = getBookingState();
+  if (!st.validDates) {
+    e.preventDefault();
+    dateErrorEl.textContent = t.dateError;
+    dateErrorEl.hidden = false;
+    (st.ciValid ? coInput : ciInput).focus();
+    return;
+  }
+  dateErrorEl.hidden = true;
+  bookBtn.href = waLink(buildBookingMessage(st), PROPERTY.whatsappNumber);
+});
 
 formEl.addEventListener('submit', (e) => {
   e.preventDefault();
@@ -680,22 +745,7 @@ formEl.addEventListener('submit', (e) => {
     return;
   }
   dateErrorEl.hidden = true;
-  const name = guestNameInput.value.trim().slice(0, 80) || t.waGuestDefault;
-  const nightWord = st.nights === 1 ? t.nightOne : t.nightMany;
-  const roomName = st.room.name[lang] || st.room.name.en;
-  const staffEn = lang !== 'en' ? ` (${st.room.name.en})` : '';
-  const msg = [
-    t.waIntro,
-    `${t.nameLabel}: ${name}`,
-    `${roomName}${staffEn} ($${st.room.usd}${t.perNight})`,
-    `${st.ciStr} → ${st.coStr} (${st.nights} ${nightWord})`,
-    `${t.gLabel}: ${st.guests}`,
-    `${t.tLabel}: ${formatPickupFull(st.pickup, lang)}`,
-    `${t.waTotal}: $${st.totalUsd} (≈ ${st.totalLak.toLocaleString('en-US')} LAK)`,
-    t.waAvail,
-  ].join('\n');
-
-  openExternalSafe(waLink(msg, PROPERTY.whatsappNumber));
+  openExternalSafe(waLink(buildBookingMessage(st), PROPERTY.whatsappNumber));
 });
 
 // Hide mobile sticky jump shortcut whenever #bookingForm OR footer enters viewport
@@ -726,4 +776,4 @@ document.getElementById('creditName').textContent = brandUpper;
 
 buildTransferButtonsOnce();
 buildRoomsDomOnce();
-applyLang('en');
+applyLang(readInitialLang());

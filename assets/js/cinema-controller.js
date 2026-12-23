@@ -1,7 +1,7 @@
 // LAVEN Studio — Chapter-Driven Cinema Controller (Apple / Porsche Inertia-Gated Architecture)
 // Every gentle laptop touchpad scroll or mobile swipe glides smoothly at 35–42 FPS directly
 // between exact Cycles Act keyframes, then seamlessly releases into the page after the final Act.
-import { createCyclesWebGLStage } from './laven-motion-gl.js?v=20261217a';
+import { createCyclesWebGLStage } from './laven-motion-gl.js?v=20261217f';
 
 const PRESET_ACTS = {
   4: {
@@ -18,9 +18,11 @@ const PRESET_ACTS = {
   },
 };
 
-function easeInOutCubic(t) {
+// Gentle luxury cinema ease (soft start, steady mid-glide without whip-pan, velvety settle)
+function easeLuxuryGlide(t) {
   const x = Math.max(0, Math.min(1, t));
-  return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+  const sine = 0.5 - 0.5 * Math.cos(Math.PI * x);
+  return 0.72 * sine + 0.28 * (x * x * (3 - 2 * x));
 }
 
 function smoothstep(e0, e1, x) {
@@ -87,6 +89,7 @@ export function createCinemaController({
     stageLoadFill,
     scrollCueEl,
     hudChapter,
+    railLabel,
     progRail,
     scrubberFill,
     beats,
@@ -135,6 +138,8 @@ export function createCinemaController({
   let framesExpected = 0;
   let framesSettled = false;
   let lastHudText = '';
+  let lastRailText = '';
+  let hoverActIdx = -1;
   let wasBelowCinema = window.scrollY > 8;
   let replayingToTop = false;
 
@@ -155,11 +160,28 @@ export function createCinemaController({
     return smoothstep(0.84, 0.98, filmU);
   }
 
-  function formatChapterReadout(actIdx, filmU) {
+  function getChapterLabel(actIdx) {
     const t = getDictionary();
     const list = (t && t[preset.chapterKey]) || [];
-    const label = list[Math.min(actIdx, Math.max(0, list.length - 1))] || '';
-    return `${label} · ${formatTimecode(filmU, filmDurationSec)}`;
+    return list[Math.min(actIdx, Math.max(0, list.length - 1))] || `0${actIdx + 1}`;
+  }
+
+  function syncRailLabel(displayAct) {
+    if (!railLabel) return;
+    const isPreview = hoverActIdx >= 0 && hoverActIdx < actCount;
+    const label = getChapterLabel(isPreview ? hoverActIdx : displayAct);
+    railLabel.classList.toggle('preview', isPreview);
+    if (label !== lastRailText) {
+      railLabel.textContent = label;
+      lastRailText = label;
+    }
+  }
+
+  function formatChapterReadout(actIdx, filmU) {
+    if (railLabel) {
+      return `${formatTimecode(filmU, filmDurationSec)} / ${formatTimecode(1, filmDurationSec)}`;
+    }
+    return `${getChapterLabel(actIdx)} · ${formatTimecode(filmU, filmDurationSec)}`;
   }
 
   function syncLoadPill() {
@@ -185,13 +207,22 @@ export function createCinemaController({
     }
   }
 
+  function syncStepLabels() {
+    activeSteps.forEach((btn, i) => {
+      const label = getChapterLabel(i);
+      btn.title = label;
+      btn.setAttribute('aria-label', label);
+    });
+  }
+
   function syncRailAndHud(displayAct, filmU) {
     activeSteps.forEach((btn, i) => {
       const on = i === displayAct;
       btn.classList.toggle('active', on);
       btn.setAttribute('aria-current', on ? 'step' : 'false');
     });
-    if (progRail) progRail.style.transform = `scaleY(${filmU.toFixed(4)})`;
+    syncRailLabel(displayAct);
+    if (progRail) progRail.style.transform = `scaleX(${filmU.toFixed(4)})`;
     if (scrubberFill) scrubberFill.style.transform = `scaleX(${filmU.toFixed(4)})`;
     if (scrollCueEl) scrollCueEl.classList.toggle('fade', displayAct > 0 || filmU > 0.02);
     if (hudChapter) {
@@ -206,7 +237,7 @@ export function createCinemaController({
   function applyBeatVisual(el, op, dy, isFinale) {
     const visible = op > 0.01;
     el.classList.toggle('active', visible);
-    el.classList.toggle('interactive', op > 0.45);
+    el.classList.toggle('interactive', op > 0.35);
     el.style.opacity = op.toFixed(3);
     el.style.visibility = visible ? 'visible' : 'hidden';
     el.style.setProperty('--beat-y', `${dy.toFixed(1)}px`);
@@ -226,16 +257,16 @@ export function createCinemaController({
 
   function syncBeatsTransition(fromAct, toAct, t) {
     const count = activeBeats.length;
-    const outOp = 1 - smoothstep(0.0, 0.28, t);
-    const inOp = smoothstep(0.68, 1.0, t);
+    const outOp = 1 - smoothstep(0.0, 0.22, t);
+    const inOp = smoothstep(0.42, 0.76, t);
     const dir = toAct >= fromAct ? 1 : -1;
     for (let i = 0; i < count; i++) {
       const isFinale = i === count - 1;
       const mappedAct = isFinale ? lastAct : Math.min(i, lastAct);
       if (mappedAct === fromAct) {
-        applyBeatVisual(activeBeats[i], outOp, -dir * (1 - outOp) * 20, isFinale);
+        applyBeatVisual(activeBeats[i], outOp, -dir * (1 - outOp) * 16, isFinale);
       } else if (mappedAct === toAct) {
-        applyBeatVisual(activeBeats[i], inOp, dir * (1 - inOp) * 24, isFinale);
+        applyBeatVisual(activeBeats[i], inOp, dir * (1 - inOp) * 18, isFinale);
       } else {
         applyBeatVisual(activeBeats[i], 0, 0, isFinale);
       }
@@ -305,7 +336,7 @@ export function createCinemaController({
     if (!anim || document.hidden) return;
     const elapsed = Math.max(0, ts - anim.startTs);
     const rawT = Math.min(1, elapsed / anim.durationMs);
-    const eased = easeInOutCubic(rawT);
+    const eased = easeLuxuryGlide(rawT);
     currentFilmU = anim.fromU + (anim.toU - anim.fromU) * eased;
 
     const displayAct = rawT >= 0.55 ? anim.toAct : anim.fromAct;
@@ -349,8 +380,8 @@ export function createCinemaController({
     stage.predecodeRange(fromFrame, toFrame, fromFrame);
 
     const frameDist = Math.abs(toFrame - fromFrame);
-    // ~38 FPS silky cinema glide on single-Act steps (~0.78–1.08s), swift fly-through on rail jumps
-    const durationMs = Math.max(520, Math.min(1300, frameDist * 26));
+    // Consistent luxury glide (~27-28 fps -> ~1.32–1.48s per Act, capped at 1.72s for multi-Act rail jumps)
+    const durationMs = Math.max(1320, Math.min(1720, frameDist * 36));
     const fromAct = anim ? anim.toAct : currentAct;
     cancelAnim();
     anim = {
@@ -537,15 +568,29 @@ export function createCinemaController({
 
   const stepHandlers = [];
   activeSteps.forEach((btn, i) => {
-    const handler = () => {
-      const targetAct = i === activeSteps.length - 1 ? lastAct : Math.min(i, lastAct);
+    const targetAct = i === activeSteps.length - 1 ? lastAct : Math.min(i, lastAct);
+    const onClick = () => {
       if (window.scrollY > 4) {
         window.scrollTo({ top: 0, behavior: 'auto' });
       }
       playToAct(targetAct);
     };
-    btn.addEventListener('click', handler);
-    stepHandlers.push([btn, handler]);
+    const onEnter = () => {
+      hoverActIdx = targetAct;
+      syncRailLabel(currentAct);
+    };
+    const onLeave = () => {
+      if (hoverActIdx === targetAct) {
+        hoverActIdx = -1;
+        syncRailLabel(currentAct);
+      }
+    };
+    btn.addEventListener('click', onClick);
+    btn.addEventListener('mouseenter', onEnter);
+    btn.addEventListener('focus', onEnter);
+    btn.addEventListener('mouseleave', onLeave);
+    btn.addEventListener('blur', onLeave);
+    stepHandlers.push([btn, onClick, onEnter, onLeave]);
   });
 
   // If user landed deep-linked below #top (e.g. #fees or #studies), snap cinema silently to final Act
@@ -562,6 +607,8 @@ export function createCinemaController({
     },
     syncLanguage() {
       lastHudText = '';
+      lastRailText = '';
+      syncStepLabels();
       syncRailAndHud(currentAct, currentFilmU);
       syncLoadPill();
     },
@@ -598,7 +645,13 @@ export function createCinemaController({
       window.removeEventListener('scroll', onScroll);
       document.removeEventListener('visibilitychange', onVisibility);
       if (reducedMq.removeEventListener) reducedMq.removeEventListener('change', onReducedChange);
-      stepHandlers.forEach(([btn, fn]) => btn.removeEventListener('click', fn));
+      stepHandlers.forEach(([btn, onClick, onEnter, onLeave]) => {
+        btn.removeEventListener('click', onClick);
+        btn.removeEventListener('mouseenter', onEnter);
+        btn.removeEventListener('focus', onEnter);
+        btn.removeEventListener('mouseleave', onLeave);
+        btn.removeEventListener('blur', onLeave);
+      });
       stage.destroy();
     },
   };

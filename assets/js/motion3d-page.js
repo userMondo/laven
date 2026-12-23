@@ -1,6 +1,6 @@
 // LAVEN Studio — Page Orchestrator (Config Hydration, Language Switcher, Drawer & Cinema Init)
-import { buildI18n } from './motion3d-i18n.js?v=20261217a';
-import { createCinemaController, loadSequenceManifest } from './cinema-controller.js?v=20261217a';
+import { buildI18n } from './motion3d-i18n.js?v=20261217f';
+import { createCinemaController, loadSequenceManifest } from './cinema-controller.js?v=20261217f';
 
 const hasOwn = Object.prototype.hasOwnProperty;
 const EMAIL_RE = /^[a-zA-Z0-9.!$%'*+/=^_`{|}~-]{1,64}@[a-zA-Z0-9-]{1,63}(?:\.[a-zA-Z0-9-]{1,63})+$/;
@@ -134,16 +134,20 @@ function updateGateProgress(pct, settled) {
   if (gateProgressTxt) {
     gateProgressTxt.textContent = settled || clamped >= 0.999
       ? '3D STUDIO READY · ພ້ອມແລ້ວ'
-      : `PREPARING 3D STUDIO · ${Math.round(clamped * 100)}%`;
+      : `PREPARING 3D · ກຳລັງກຽມ 3D · ${Math.round(clamped * 100)}%`;
   }
 }
 
-function setMobileNavOpen(open) {
+function setMobileNavOpen(open, restoreFocus = false) {
   if (!mobileMenuBtn || !mobileNav) return;
   mobileNav.hidden = !open;
   mobileMenuBtn.setAttribute('aria-expanded', String(open));
   const t = I18N[currentLang];
   mobileMenuBtn.textContent = open ? t.navClose : t.navMenu;
+  if (!open) {
+    if (restoreFocus) mobileMenuBtn.focus();
+    else if (document.activeElement === mobileMenuBtn) mobileMenuBtn.blur();
+  }
 }
 
 const onEscKey = (e) => {
@@ -154,8 +158,7 @@ const onEscKey = (e) => {
     return;
   }
   if (mobileNav && !mobileNav.hidden) {
-    setMobileNavOpen(false);
-    if (mobileMenuBtn) mobileMenuBtn.focus();
+    setMobileNavOpen(false, true);
   }
 };
 
@@ -166,8 +169,13 @@ const onDesktopResize = () => {
 };
 
 if (mobileMenuBtn && mobileNav) {
-  mobileMenuBtn.addEventListener('click', () => setMobileNavOpen(mobileNav.hidden));
-  mobileNav.addEventListener('click', (e) => { if (e.target.closest('a')) setMobileNavOpen(false); });
+  mobileMenuBtn.addEventListener('click', () => {
+    const nextOpen = mobileNav.hidden;
+    setMobileNavOpen(nextOpen);
+  });
+  mobileNav.addEventListener('click', (e) => {
+    if (e.target.closest('a')) setMobileNavOpen(false);
+  });
   document.addEventListener('keydown', onEscKey);
   window.addEventListener('resize', onDesktopResize, { passive: true });
 }
@@ -215,6 +223,10 @@ function applyLang(lang) {
   if (mobileMenuBtn && mobileNav) mobileMenuBtn.textContent = mobileNav.hidden ? t.navMenu : t.navClose;
   const activeCanvas = controller ? controller.getCanvas() : document.getElementById('cyclesCanvas');
   if (activeCanvas) activeCanvas.setAttribute('aria-label', t.canvasAria);
+  document.querySelectorAll('a[data-study-href]').forEach((a) => {
+    const base = a.dataset.studyHref;
+    if (base) a.href = `${base}?lang=${nextLang}`;
+  });
   updateWhatsAppLinks(nextLang);
   if (controller) {
     controller.syncLanguage();
@@ -253,6 +265,7 @@ const onAnchorClick = (e) => {
   const target = document.querySelector(href);
   if (target) {
     e.preventDefault();
+    if (mobileNav && !mobileNav.hidden) setMobileNavOpen(false);
     if (controller) controller.unlockForSection();
     const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     target.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
@@ -308,6 +321,7 @@ loadSequenceManifest(cfg.activeSequence).then((manifest) => {
       stageLoadFill: document.getElementById('stageLoadFill'),
       scrollCueEl: document.getElementById('scrollCue'),
       hudChapter: document.getElementById('hudChapter'),
+      railLabel: document.getElementById('railLabel'),
       progRail: document.getElementById('progRail'),
       scrubberFill: document.getElementById('scrubberFill'),
       beats: Array.from(document.querySelectorAll('.overlay-beat')),

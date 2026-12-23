@@ -6,6 +6,7 @@
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';" />
   <title>LAVEN — Digital Architecture &amp; Luxury Web Systems, Vientiane</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <meta name="description" content="Laven Digital Studio, Vientiane — Full-screen dark luxury hospitality websites, 4-language QR menus, and direct WhatsApp booking systems delivered in 48 hours." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -77,15 +78,15 @@
       letter-spacing: 0.24em;
     }
     .lang-gate-title {
-      margin-top: 28px;
-      font-size: clamp(1.55rem, 3.4vw, 2.15rem);
+      margin-top: 26px;
+      font-size: clamp(1.3rem, 3.2vw, 2.1rem);
       line-height: 1.2;
       color: var(--alabaster);
     }
     .lang-gate-sub {
       margin-top: 8px;
       font-size: 0.86rem;
-      color: var(--muted);
+      color: rgba(242, 237, 228, 0.78);
     }
     .lang-gate-grid {
       margin-top: 28px;
@@ -147,9 +148,10 @@
       transition: transform 0.2s linear;
     }
     .gate-progress-txt {
-      color: rgba(242, 237, 228, 0.50);
-      font-size: 0.6rem;
-      letter-spacing: 0.18em;
+      color: rgba(242, 237, 228, 0.74);
+      font-size: clamp(0.54rem, 2.5vw, 0.62rem);
+      letter-spacing: clamp(0.06em, 0.35vw, 0.14em);
+      white-space: nowrap;
     }
 
     .serif {
@@ -197,12 +199,12 @@
       align-items: center;
       gap: 20px;
       padding: 0 clamp(18px, 4.5vw, 64px);
-      background: linear-gradient(180deg, rgba(5, 5, 5, 0.72) 0%, rgba(5, 5, 5, 0.0) 100%);
+      background: linear-gradient(180deg, rgba(5, 5, 5, 0.90) 0%, rgba(5, 5, 5, 0.50) 62%, rgba(5, 5, 5, 0.0) 100%);
       border-bottom: 1px solid transparent;
       transition: background 0.4s var(--ease), border-color 0.4s var(--ease);
     }
     header.solid {
-      background: rgba(5, 5, 5, 0.90);
+      background: rgba(5, 5, 5, 0.92);
       backdrop-filter: blur(12px);
       border-bottom-color: var(--hairline);
     }
@@ -216,7 +218,7 @@
       color: var(--alabaster);
     }
     .brand strong { font-size: 0.96rem; font-weight: 500; letter-spacing: 0.36em; }
-    .brand-loc { color: rgba(242, 237, 228, 0.48); font-size: 0.64rem; }
+    .brand-loc { color: rgba(242, 237, 228, 0.68); font-size: 0.64rem; }
 
     .primary-nav {
       display: flex;
@@ -229,7 +231,7 @@
       align-items: center;
       min-height: 44px;
       padding: 0 14px;
-      color: rgba(242, 237, 228, 0.64);
+      color: rgba(242, 237, 228, 0.80);
       text-decoration: none;
       transition: color 0.25s ease;
     }
@@ -240,7 +242,7 @@
     .lang-btn {
       background: transparent;
       border: 1px solid transparent;
-      color: rgba(242, 237, 228, 0.56);
+      color: rgba(242, 237, 228, 0.72);
       cursor: pointer;
       font-family: 'IBM Plex Mono', 'Noto Sans Lao', monospace;
       font-size: 0.7rem;
@@ -385,21 +387,27 @@
 
     /* Beat 1: Ultra-Minimal Left Negative Space Entrance (Monumental quiet luxury) */
     .beat-entrance {
-      left: clamp(22px, 5vw, 76px);
-      top: 50%;
+      left: clamp(22px, 4.5vw, 68px);
+      top: 46%;
       transform: translateY(calc(-50% + var(--beat-y, 0px)));
       max-width: min(560px, 46vw);
     }
     html[data-cinema-acts="5"] .beat-entrance {
-      max-width: min(420px, 32vw);
+      max-width: min(390px, 28vw);
     }
     html[data-cinema-acts="5"] .beat-entrance h1 {
-      font-size: clamp(2.5rem, 4.4vw, 4.35rem);
+      font-size: clamp(2.45rem, 4.1vw, 4.15rem);
+    }
+    html[lang="lo"][data-cinema-acts="5"] .beat-entrance {
+      max-width: min(360px, 26vw);
+    }
+    html[lang="lo"][data-cinema-acts="5"] .beat-entrance h1 {
+      font-size: clamp(2.05rem, 3.3vw, 3.25rem);
     }
     .beat-kicker {
       color: var(--brass);
-      margin-bottom: 16px;
-      letter-spacing: 0.24em;
+      margin-bottom: 14px;
+      letter-spacing: 0.22em;
       font-size: 0.66rem;
     }
     .beat-entrance h1 {
@@ -410,28 +418,41 @@
     }
     .beat-entrance h1 em { font-style: italic; color: var(--brass); }
 
-    /* Beats 2, 3 & 4: Crisp Smoked-Obsidian Caption Card (zero WebGL backdrop-filter readback stall) */
+    /* Beats 2, 3 & 4: Low-Profile Architectural Horizontal Subtitle Dock (zero hardware overlap!) */
     .beat-caption {
       left: clamp(22px, 4.5vw, 64px);
-      bottom: clamp(32px, 5vh, 54px);
+      right: clamp(22px, 4.5vw, 64px);
+      bottom: 62px;
       transform: translateY(var(--beat-y, 0px));
-      max-width: min(420px, 84vw);
-      background: rgba(6, 5, 5, 0.88);
-      border: 1px solid rgba(242, 237, 228, 0.12);
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      align-items: center;
+      gap: 4px 36px;
+      background: rgba(6, 5, 5, 0.92);
+      border: 1px solid rgba(242, 237, 228, 0.14);
       border-left: 2px solid var(--brass);
-      padding: 18px 22px;
+      padding: 13px 22px;
+    }
+    .beat-caption .beat-kicker {
+      grid-column: 1;
+      margin-bottom: 4px;
     }
     .beat-caption h2 {
-      font-size: clamp(1.75rem, 3vw, 2.65rem);
-      line-height: 1.04;
+      grid-column: 1;
+      font-size: clamp(1.55rem, 2.35vw, 2.2rem);
+      line-height: 1.06;
       color: var(--alabaster);
+      text-wrap: balance;
     }
     .beat-caption h2 em { font-style: italic; color: var(--brass); }
     .beat-caption p {
-      margin-top: 8px;
+      grid-column: 2;
+      grid-row: 1 / span 2;
+      align-self: center;
+      margin-top: 0;
       font-size: 0.85rem;
-      color: rgba(242, 237, 228, 0.80);
-      line-height: 1.5;
+      color: rgba(242, 237, 228, 0.84);
+      line-height: 1.48;
     }
 
     /* Final Act: Centered Portal Finale (4-Act Sanctuary) or Left Negative-Space Close (5-Act Dark Hardware) */
@@ -443,14 +464,14 @@
       transform: translate(-50%, calc(-50% + var(--beat-y, 0px))) scale(var(--beat-scale, 1));
     }
     html[data-cinema-acts="5"] .beat-finale {
-      left: clamp(22px, 5vw, 76px);
-      top: 38%;
-      width: min(410px, 32vw);
+      left: clamp(22px, 4.5vw, 68px);
+      top: clamp(185px, 34%, 315px);
+      width: min(440px, 34vw);
       text-align: left;
       transform: translateY(calc(-50% + var(--beat-y, 0px))) scale(var(--beat-scale, 1));
     }
     html[data-cinema-acts="5"] .beat-finale h2 {
-      font-size: clamp(2.1rem, 3.8vw, 3.6rem);
+      font-size: clamp(2.1rem, 3.6vw, 3.45rem);
     }
     html[data-cinema-acts="5"] .beat-finale p {
       margin-left: 0;
@@ -470,7 +491,7 @@
       margin: 12px auto 0;
       max-width: 480px;
       font-size: 0.9rem;
-      color: rgba(242, 237, 228, 0.8);
+      color: rgba(242, 237, 228, 0.84);
     }
     .finale-actions {
       margin-top: 24px;
@@ -481,71 +502,98 @@
       gap: 18px;
     }
 
-    /* Whisper-Quiet Vertical Chapter Rail (Right Edge, subtle obsidian backing for contrast) */
+    /* Architectural Bottom-Center Horizontal Chapter Bar (zero 3D iPhone overlap, high WCAG contrast) */
     .chapter-rail {
       position: absolute;
-      right: clamp(12px, 2vw, 24px);
-      top: 50%;
-      transform: translateY(-50%);
+      left: 50%;
+      bottom: 10px;
+      transform: translateX(-50%);
       z-index: 10;
       display: flex;
-      flex-direction: column;
+      flex-direction: row;
       align-items: center;
       gap: 2px;
-      padding: 6px 2px;
-      background: rgba(5, 5, 5, 0.78);
-      border: 1px solid rgba(242, 237, 228, 0.10);
+      padding: 0 10px;
+      background: rgba(5, 5, 5, 0.86);
+      border: 1px solid rgba(242, 237, 228, 0.14);
     }
     .rail-track {
       position: relative;
-      width: 1px;
-      height: 54px;
-      background: rgba(242, 237, 228, 0.16);
-      margin: 6px 0;
+      width: 54px;
+      height: 1px;
+      background: rgba(242, 237, 228, 0.24);
+      margin: 0 6px 0 8px;
     }
     .rail-fill {
       position: absolute;
       inset: 0;
       background: var(--brass);
-      transform-origin: top center;
-      transform: scaleY(0);
+      transform-origin: left center;
+      transform: scaleX(0);
     }
     .rail-step {
+      position: relative;
       display: inline-grid;
       place-items: center;
       min-width: 44px;
       min-height: 44px;
       background: transparent;
       border: none;
-      color: rgba(242, 237, 228, 0.36);
+      color: rgba(242, 237, 228, 0.74);
       font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.64rem;
+      font-size: 0.68rem;
       letter-spacing: 0.12em;
       cursor: pointer;
-      transition: color 0.25s ease;
+      transition: color 0.22s ease;
     }
-    .rail-step:hover { color: rgba(242, 237, 228, 0.85); }
+    .rail-step:hover { color: var(--alabaster); }
     .rail-step.active { color: var(--brass); font-weight: 500; }
+    .rail-step.active::after {
+      content: "";
+      position: absolute;
+      left: 11px;
+      right: 11px;
+      bottom: 7px;
+      height: 1.5px;
+      background: var(--brass);
+    }
+    .rail-label {
+      width: 215px;
+      flex: 0 0 215px;
+      padding: 0 8px 0 4px;
+      color: rgba(242, 237, 228, 0.80);
+      font-size: 0.62rem;
+      letter-spacing: 0.14em;
+      text-align: left;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      pointer-events: none;
+      transition: color 0.18s ease;
+    }
+    .rail-label.preview {
+      color: var(--brass);
+    }
 
-    /* Minimal Bottom-Center Breathing Scroll Cue (fades out at 4% scroll) */
+    /* Minimal Bottom-Center Breathing Scroll Cue (fades out at Act 02) */
     .scroll-cue {
       position: absolute;
       left: 50%;
-      bottom: 24px;
+      bottom: 68px;
       transform: translateX(-50%);
       z-index: 8;
       pointer-events: none;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 10px;
-      color: rgba(242, 237, 228, 0.62);
+      gap: 8px;
+      color: rgba(242, 237, 228, 0.74);
       transition: opacity 0.45s ease;
     }
     .scroll-cue.fade { opacity: 0; }
     .scroll-line {
       width: 1px;
-      height: 36px;
+      height: 30px;
       background: linear-gradient(180deg, var(--brass) 0%, rgba(216, 180, 116, 0) 100%);
       animation: pulseDrop 2.2s var(--ease) infinite;
     }
@@ -558,12 +606,12 @@
     /* Subtle Bottom-Right Chapter & Live Film Timecode + Non-Blocking Loader + Razor 2px Timeline Scrubber */
     .hud-chapter {
       position: absolute;
-      right: clamp(18px, 4.5vw, 64px);
+      right: clamp(22px, 4.5vw, 64px);
       bottom: 24px;
       z-index: 8;
       pointer-events: none;
-      color: rgba(242, 237, 228, 0.56);
-      font-size: 0.62rem;
+      color: rgba(242, 237, 228, 0.76);
+      font-size: 0.64rem;
     }
     .cinema-scrubber {
       position: absolute;
@@ -584,17 +632,23 @@
       transform: scaleX(0);
       will-change: transform;
     }
+    body.gate-open .stage-load { display: none; }
     .stage-load {
       position: absolute;
-      left: clamp(22px, 5vw, 76px);
-      bottom: 24px;
+      top: calc(var(--header-h) + 10px);
+      left: 50%;
+      transform: translateX(-50%);
       z-index: 9;
       pointer-events: none;
       display: flex;
       flex-direction: column;
+      align-items: center;
       gap: 5px;
-      min-width: 140px;
-      color: rgba(242, 237, 228, 0.65);
+      min-width: 158px;
+      padding: 6px 14px;
+      background: rgba(5, 5, 5, 0.86);
+      border: 1px solid rgba(242, 237, 228, 0.14);
+      color: rgba(242, 237, 228, 0.82);
     }
     .stage-load-bar { width: 100%; height: 1px; background: rgba(242, 237, 228, 0.18); }
     .stage-load-fill {
@@ -615,7 +669,7 @@
     }
     .sec {
       padding: clamp(68px, 9vw, 128px) clamp(18px, 4.5vw, 64px);
-      scroll-margin-top: var(--header-h);
+      scroll-margin-top: calc(var(--header-h) + 16px);
       border-top: 1px solid var(--hairline);
     }
     .sec-head {
@@ -792,27 +846,32 @@
       .nav-r .btn { padding: 0 12px; }
       .cinema-track { height: 100svh; }
 
-      /* Mobile Ultra-Minimal Bottom-Anchored Entrance (zero rail/3D overlap!) */
+      /* Mobile Ultra-Minimal Bottom-Anchored Entrance (balanced optical spacing matching Act 05) */
       .beat-entrance {
         left: 20px;
         right: 20px;
         top: auto;
-        bottom: 126px;
+        bottom: clamp(164px, 23vh, 206px);
         max-width: none;
         transform: translateY(var(--beat-y, 0px));
       }
-      html[data-cinema-acts="5"] .beat-entrance { max-width: none; }
+      html[data-cinema-acts="5"] .beat-entrance,
+      html[lang="lo"][data-cinema-acts="5"] .beat-entrance { max-width: none; }
       .beat-entrance h1,
-      html[data-cinema-acts="5"] .beat-entrance h1 { font-size: clamp(2.2rem, 8.8vw, 3.0rem); }
+      html[data-cinema-acts="5"] .beat-entrance h1,
+      html[lang="lo"][data-cinema-acts="5"] .beat-entrance h1 { font-size: clamp(2.15rem, 8.2vw, 2.95rem); }
 
       .beat-caption {
+        display: block;
         left: 16px;
         right: 16px;
-        bottom: 72px;
+        bottom: clamp(106px, 16.5vh, 146px);
         max-width: none;
-        padding: 14px 16px;
+        padding: 15px 16px;
       }
-      .beat-caption h2 { font-size: clamp(1.6rem, 6.8vw, 2.2rem); }
+      .beat-caption .beat-kicker { margin-bottom: 6px; }
+      .beat-caption h2 { font-size: clamp(1.55rem, 6.4vw, 2.1rem); }
+      .beat-caption p { margin-top: 8px; }
       .beat-finale { top: 50%; bottom: auto; width: calc(100vw - 36px); }
       html[data-cinema-acts="5"] .beat-finale {
         left: 16px;
@@ -820,13 +879,14 @@
         top: auto;
         bottom: 72px;
         width: auto;
-        background: rgba(6, 5, 5, 0.90);
-        border: 1px solid rgba(242, 237, 228, 0.10);
+        background: rgba(6, 5, 5, 0.92);
+        border: 1px solid rgba(242, 237, 228, 0.14);
         border-left: 2px solid var(--brass);
         padding: 16px 18px;
         transform: translateY(var(--beat-y, 0px));
       }
-      html[data-cinema-acts="5"] .beat-finale h2 { font-size: clamp(1.7rem, 7vw, 2.3rem); }
+      .rail-label { display: none; }
+      html[data-cinema-acts="5"] .beat-finale h2 { font-size: clamp(1.65rem, 6.6vw, 2.25rem); }
       .finale-actions { flex-direction: column; width: 100%; gap: 8px; }
       .finale-actions .btn { width: 100%; }
 
@@ -839,10 +899,10 @@
         bottom: 14px;
         flex-direction: row;
         justify-content: space-between;
-        padding: 2px 8px;
+        padding: 0 8px;
       }
       .rail-track { display: none; }
-      .scroll-cue { bottom: 68px; gap: 6px; }
+      .scroll-cue { bottom: 82px; gap: 6px; }
       .scroll-line { height: 22px; }
 
       .studies-grid { display: block; }
@@ -883,7 +943,7 @@
       </div>
       <div class="gate-progress-wrap" aria-live="polite">
         <div class="gate-progress-bar"><div class="gate-progress-fill" id="gateProgressFill"></div></div>
-        <span class="mono gate-progress-txt" id="gateProgressTxt">PREPARING 3D STUDIO · 0%</span>
+        <span class="mono gate-progress-txt" id="gateProgressTxt">PREPARING 3D · ກຳລັງກຽມ 3D · 0%</span>
       </div>
     </div>
   </div>
@@ -936,11 +996,11 @@
             <p data-i18n="b2p">Guests scan once on your table, switch effortlessly across EN, Lao, Thai, and Chinese, and order straight to staff or WhatsApp.</p>
           </div>
 
-          <!-- ACT III: DIRECT BOOKING -->
+          <!-- ACT III: HOTELS & VILLAS DIRECT BOOKING -->
           <div class="overlay-beat beat-caption">
-            <div class="mono beat-kicker" data-i18n="b3k">03 / PHYSICAL + DIGITAL CRAFT</div>
+            <div class="mono beat-kicker" data-i18n="b3k">03 / HOTELS &amp; VILLAS · 0% COMMISSION</div>
             <h2 class="serif" data-i18n-em="b3h">Keep the <em>15–20%</em> commission.</h2>
-            <p data-i18n="b3p">Laser-etched table plaques paired with direct WhatsApp room, cafe, and spa reservations in instant LAK + USD.</p>
+            <p data-i18n="b3p">Direct WhatsApp suite, villa, and airport transfer reservations with instant LAK + USD totals — zero OTA middlemen.</p>
           </div>
 
           <!-- ACT IV (5-Act Sequences): CLINICS, SPAS & BRANDS -->
@@ -962,14 +1022,15 @@
           </div>
         </div>
 
-        <!-- Minimal Right-Edge Chapter Index Rail -->
+        <!-- Architectural Bottom-Center Chapter Index Bar -->
         <div class="chapter-rail" id="chapterGroup" role="group" aria-label="Jump to film chapter">
           <button type="button" class="rail-step active" aria-current="step">01</button>
           <button type="button" class="rail-step" aria-current="false">02</button>
-          <div class="rail-track" aria-hidden="true"><div class="rail-fill" id="progRail"></div></div>
           <button type="button" class="rail-step" aria-current="false">03</button>
           <button type="button" class="rail-step" aria-current="false">04</button>
           <button type="button" class="rail-step" aria-current="false" data-act-extra="5" hidden>05</button>
+          <div class="rail-track" aria-hidden="true"><div class="rail-fill" id="progRail"></div></div>
+          <span class="rail-label mono" id="railLabel" aria-hidden="true">01 · STUDIO HOOK</span>
         </div>
 
         <!-- Subtle Scroll Cue (fades out once scrolling begins) -->
@@ -1002,9 +1063,9 @@
         </div>
 
         <div class="studies-grid">
-          <a class="study study-1" href="demos/cafe-menu.html">
+          <a class="study study-1" href="demos/cafe-menu.html" data-study-href="demos/cafe-menu.html">
             <div class="study-img">
-              <img src="assets/cafe/cafe-hero.webp" width="1200" height="675" loading="lazy" decoding="async" alt="Mekong Roast Cafe interior" />
+              <img src="assets/cafe/cafe-hero.webp" width="1200" height="675" loading="eager" decoding="async" alt="Mekong Roast Cafe interior" />
             </div>
             <div class="study-meta mono"><span>01 · EN / ລາວ / ไทย / 中文</span><span data-i18n="s1Tag">QR MENU</span></div>
             <h3 class="serif">Mekong Roast</h3>
@@ -1012,9 +1073,9 @@
             <span class="study-go mono" data-i18n="openDemo">OPEN LIVE STUDY ↗</span>
           </a>
 
-          <a class="study study-2" href="demos/boutique-stay.html">
+          <a class="study study-2" href="demos/boutique-stay.html" data-study-href="demos/boutique-stay.html">
             <div class="study-img">
-              <img src="assets/stay/villa-hero.webp" width="1200" height="675" loading="lazy" decoding="async" alt="Chanthabouly Garden Villa" />
+              <img src="assets/stay/villa-hero.webp" width="1200" height="675" loading="eager" decoding="async" alt="Chanthabouly Garden Villa" />
             </div>
             <div class="study-meta mono"><span>02 · EN / ລາວ / 中文</span><span data-i18n="s2Tag">DIRECT BOOKING</span></div>
             <h3 class="serif">Chanthabouly Villa</h3>
@@ -1155,7 +1216,7 @@
     </div>
   </footer>
 
-  <script src="config.js?v=20261217a"></script>
-  <script type="module" src="assets/js/motion3d-page.js?v=20261217a"></script>
+  <script src="config.js?v=20261217f"></script>
+  <script type="module" src="assets/js/motion3d-page.js?v=20261217f"></script>
 </body>
 </html>

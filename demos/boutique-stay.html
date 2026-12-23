@@ -6,6 +6,7 @@
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';" />
   <title>Chanthabouly Garden Villa — Direct Reservations | LAVEN</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+Lao:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -107,9 +108,15 @@
     }
 
     .hero-kicker {
+      display: inline-block;
+      width: fit-content;
+      max-width: 100%;
       font-size: 0.68rem;
-      color: var(--brass-hi);
-      margin-bottom: 8px;
+      color: #EBD09B;
+      background: rgba(12, 10, 9, 0.84);
+      border-left: 2px solid var(--brass-hi);
+      padding: 4px 10px;
+      margin-bottom: 10px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -140,7 +147,7 @@
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(22, 20, 18, 0.18) 0%, rgba(22, 20, 18, 0.58) 54%, rgba(22, 20, 18, 0.90) 100%);
+      background: linear-gradient(180deg, rgba(14, 12, 10, 0.28) 0%, rgba(14, 12, 10, 0.70) 52%, rgba(14, 12, 10, 0.94) 100%);
       z-index: 1;
     }
     .hero > :not(.hero-bg) { position: relative; z-index: 2; }
@@ -269,6 +276,7 @@
       font-family: 'IBM Plex Mono', monospace;
       font-variant-numeric: tabular-nums;
       font-size: 0.84rem;
+      color-scheme: light;
     }
 
     /* Bespoke Guest Stepper (46px targets, zero native select arrows) */
@@ -379,6 +387,10 @@
     .est-sub { font-size: 0.78rem; color: var(--stone); margin-top: 2px; }
 
     .cta-wa {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
       width: 100%;
       min-height: 50px;
       border: 1px solid var(--teak);
@@ -392,8 +404,8 @@
       cursor: pointer;
       transition: background 0.22s ease, border-color 0.22s ease, opacity 0.2s ease;
     }
-    .cta-wa:hover:not(:disabled) { background: var(--brass); border-color: var(--brass); }
-    .cta-wa:disabled { opacity: 0.42; cursor: not-allowed; }
+    .cta-wa:hover:not(.disabled) { background: var(--brass); border-color: var(--brass); }
+    .cta-wa.disabled { opacity: 0.42; cursor: not-allowed; }
     .micro { font-size: 0.78rem; color: var(--stone); margin-top: 12px; }
 
     /* Mobile Sticky Reservation Jump Bar (Hides cleanly when #reserveSection or footer enters view) */
@@ -567,7 +579,7 @@
             </div>
           </div>
 
-          <button class="cta-wa" id="bookBtn" type="submit" data-i18n="bookBtn">Reserve via WhatsApp</button>
+          <a class="cta-wa" id="bookBtn" href="#" target="_blank" rel="noopener noreferrer" data-i18n="bookBtn">Reserve via WhatsApp</a>
           <div class="micro" data-i18n="micro">Average reply under 10 minutes · English, Lao &amp; Chinese</div>
         </form>
       </aside>
@@ -588,7 +600,7 @@
     <a class="jump-btn mono" href="#reserveSection" data-i18n="jumpReserve">Reserve ↓</a>
   </div>
 
-  <script src="../config.js"></script>
-  <script type="module" src="../assets/js/boutique-stay-page.js"></script>
+  <script src="../config.js?v=20261217d"></script>
+  <script type="module" src="../assets/js/boutique-stay-page.js?v=20261217d"></script>
 </body>
 </html>
