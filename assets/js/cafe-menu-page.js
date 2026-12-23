@@ -1,11 +1,8 @@
-// LAVEN Studio — Client Cafe QR Menu Demo (strict CSP, zero innerHTML, client-customizable)
+// LAVEN Studio — Mekong Roast: Bolaven Brew Lab (Mood-Shifting Drink Stage, Aroma Particles, 4-Lang E2E)
 
-// ============================================================
-// EDIT THIS SINGLE OBJECT TO CUSTOMIZE FOR ANY VIENTIANE CAFE
-// ============================================================
 const VENUE = {
   name: 'Mekong Roast',
-  whatsappNumber: '', // Put client's WhatsApp digits here (e.g. '8562055303355'); blank uses STUDIO_CONFIG
+  whatsappNumber: '', // Put client's WhatsApp digits here; blank uses STUDIO_CONFIG
   wifiPassword: 'Mekong2026',
   mapsUrl: 'https://maps.google.com/?q=Nam+Phou+Vientiane+Laos',
   hoursPrefix: {
@@ -27,92 +24,204 @@ const MENU = [
   {
     id: 'bolaven-latte',
     cat: 'signature',
-    img: '../assets/cafe/bolaven-latte.webp',
+    img: '../assets/cafe/lab-bolaven-latte.webp',
     price: 45000,
+    mood: {
+      bg: '#130A06',
+      bgDeep: '#090403',
+      glow: 'rgba(217, 138, 60, 0.36)',
+      glow2: 'rgba(242, 180, 99, 0.16)',
+      accent: '#F2B463',
+      rgb: [242, 180, 99],
+    },
+    origin: { en: 'BOLAVEN PLATEAU · 1,200M', lo: 'ພູພຽງໂບລະເວນ · 1,200M', th: 'ที่ราบสูงโบลาเวน · 1,200M', zh: '老挝波罗芬高原 · 1,200M' },
+    notes: {
+      en: ['Caramel Crema', 'Roasted Hazelnut', 'Cold Milk'],
+      lo: ['ຄາຣາເມລ', 'ຖົ່ວຄົ້ວຫອມ', 'ນົມສົດເຢັນ'],
+      th: ['คาราเมล', 'เฮเซลนัทคั่ว', 'นมสดเย็น'],
+      zh: ['焦糖油脂', '烘烤榛果', '冰鲜奶'],
+    },
+    profile: { aroma: 92, body: 84, sweet: 52 },
     name: { en: 'Bolaven Iced Latte', lo: 'ລາເຕ້ເຢັນໂບລະເວນ', th: 'ลาเต้เย็นโบลาเวน', zh: '波罗芬冰拿铁' },
     desc: {
-      en: 'Single-origin Bolaven Arabica double shot, cold milk.',
-      lo: 'ກາເຟອາຣາບິກ້າໂບລະເວນ 2 ຊັອດ ປະສົມນົມສົດເຢັນ.',
-      th: 'กาแฟอาราบิก้าโบลาเวน ดับเบิลช็อต นมสดเย็น',
-      zh: '老挝波罗芬高原单品浓缩配丝滑冰鲜奶。',
+      en: 'Single-origin Bolaven highland Arabica double shot poured over crystal ice and chilled farm milk.',
+      lo: 'ກາເຟອາຣາບິກ້າໂບລະເວນຄົ້ວສົດ 2 ຊັອດ ເທລົງນົມສົດເຢັນ ຫອມເຂັ້ມລົງໂຕ.',
+      th: 'กาแฟอาราบิก้าโบลาเวน ดับเบิลช็อตคั่วสด ราดบนนมสดเย็น หอมเข้มลงตัว',
+      zh: '老挝波罗芬高原单品双份浓缩，注入冰镇鲜奶，焦糖香气绵密顺滑。',
     },
   },
   {
     id: 'coconut-espresso',
     cat: 'signature',
-    img: '../assets/cafe/coconut-espresso.webp',
+    img: '../assets/cafe/lab-coconut-espresso.webp',
     price: 52000,
+    mood: {
+      bg: '#0B1210',
+      bgDeep: '#050908',
+      glow: 'rgba(84, 172, 152, 0.34)',
+      glow2: 'rgba(232, 201, 150, 0.16)',
+      accent: '#7CD3BC',
+      rgb: [124, 211, 188],
+    },
+    origin: { en: 'VIENTIANE TROPICAL · FRESH PRESS', lo: 'ໝາກພ້າວອ່ອນສົດ · ວຽງຈັນ', th: 'มะพร้าวอ่อนสด · เวียงจันทน์', zh: '万象鲜椰 · 现榨基底' },
+    notes: {
+      en: ['Young Coconut', 'Dark Crema', 'Crisp Finish'],
+      lo: ['ນ້ຳໝາກພ້າວສົດ', 'ຄຣີມມ້າເຂັ້ມ', 'ສົດຊື່ນ'],
+      th: ['น้ำมะพร้าวสด', 'ครีม่าเข้ม', 'สดชื่น'],
+      zh: ['清甜嫩椰青', '深烘浓缩', '清爽回甘'],
+    },
+    profile: { aroma: 88, body: 68, sweet: 66 },
     name: { en: 'Coconut Espresso', lo: 'ເອສເປຣສໂຊນ້ຳໝາກພ້າວ', th: 'เอสเปรสโซมะพร้าวสด', zh: '万象椰青浓缩' },
     desc: {
-      en: 'Fresh young coconut water layered beneath dark Lao espresso.',
-      lo: 'ນ້ຳໝາກພ້າວອ່ອນສົດ ທັອບດ້ວຍເອສເປຣສໂຊຄົ້ວເຂັ້ມ.',
-      th: 'น้ำมะพร้าวอ่อนสด ท็อปด้วยเอสเปรสโซคั่วเข้ม',
-      zh: '新鲜嫩椰子水打底，淋上深烘浓缩咖啡。',
+      en: 'Naturally sweet young coconut water cleanly layered beneath a dark velvety Lao espresso float.',
+      lo: 'ນ້ຳໝາກພ້າວອ່ອນສົດຫວານທຳມະຊາດ ທັອບດ້ວຍຊັອດເອສເປຣສໂຊຄົ້ວເຂັ້ມ.',
+      th: 'น้ำมะพร้าวอ่อนสดหวานธรรมชาติ ท็อปด้วยเอสเปรสโซคั่วเข้ม',
+      zh: '天然清甜嫩椰子水打底，顶部轻浮深烘浓缩咖啡，层次分明。',
     },
   },
   {
     id: 'lao-dirty',
     cat: 'signature',
-    img: '../assets/cafe/dirty-bolaven.webp',
+    img: '../assets/cafe/lab-dirty-bolaven.webp',
     price: 48000,
+    mood: {
+      bg: '#150908',
+      bgDeep: '#090404',
+      glow: 'rgba(198, 99, 59, 0.36)',
+      glow2: 'rgba(240, 160, 115, 0.16)',
+      accent: '#F09E71',
+      rgb: [240, 158, 113],
+    },
+    origin: { en: 'NO ICE · HOT RISTRETTO OVER COLD CREAM', lo: 'ບໍ່ໃສ່ນ້ຳກ້ອນ · ຊັອດຮ້ອນເທິງນົມເຢັນ', th: 'ไม่ใส่น้ำแข็ง · ช็อตร้อนบนนมเย็นจัด', zh: '不加冰 · 热精萃配冰镇厚乳' },
+    notes: {
+      en: ['Dark Cacao', 'Velvet Cream', 'Copper Ristretto'],
+      lo: ['ດາກໂກໂກ້', 'ນົມເຢັນເຂັ້ມຂຸ້ນ', 'ຣິສເຕຣດໂຕ'],
+      th: ['ดาร์กโกโก้', 'นมเย็นเข้มข้น', 'ริสเทรตโต'],
+      zh: ['黑可可', '冰镇丝绒乳', '浓萃咖啡'],
+    },
+    profile: { aroma: 96, body: 95, sweet: 46 },
     name: { en: 'Dirty Bolaven', lo: 'ເດີຕີ້ໂບລະເວນ', th: 'เดอร์ตี้ โบลาเวน', zh: '波罗芬 Dirty' },
     desc: {
-      en: 'Chilled velvet milk under hot ristretto. Served without ice.',
-      lo: 'ນົມເຢັນຈັດ ເທຊັອດກາເຟຮ້ອນເຂັ້ມຂຸ້ນໃສ່ດ້ານເທິງ (ບໍ່ໃສ່ນ້ຳກ້ອນ).',
-      th: 'นมเย็นจัด ราดด้วยช็อตเอสเปรสโซร้อน (ไม่ใส่น้ำแข็ง)',
-      zh: '冰镇鲜奶配热浓缩，不加冰。',
+      en: 'Chilled velvet milk beneath hot ristretto espresso blooming downward in marbled copper ribbons.',
+      lo: 'ນົມເຢັນຈັດ ລາດດ້ວຍຊັອດກາເຟຮ້ອນເຂັ້ມຂຸ້ນໃສ່ດ້ານເທິງ (ເສີບແບບບໍ່ໃສ່ນ້ຳກ້ອນ).',
+      th: 'นมเย็นจัด ราดด้วยช็อตเอสเปรสโซร้อนเข้มข้น เสิร์ฟแบบไม่ใส่น้ำแข็ง',
+      zh: '零度冰镇厚乳配热精萃浓缩，大理石纹缓慢下沉，第一口冰火交融。',
     },
   },
   {
     id: 'uji-matcha',
     cat: 'noncoffee',
-    img: '../assets/cafe/uji-matcha.webp',
+    img: '../assets/cafe/lab-uji-matcha.webp',
     price: 55000,
+    mood: {
+      bg: '#07130C',
+      bgDeep: '#030A06',
+      glow: 'rgba(66, 168, 98, 0.36)',
+      glow2: 'rgba(159, 224, 158, 0.16)',
+      accent: '#8DE098',
+      rgb: [141, 224, 152],
+    },
+    origin: { en: 'UJI, KYOTO · FIRST HARVEST CEREMONIAL', lo: 'ອຸຈິ, ກຽວໂຕ · ມັດຊະເກຣດພິທີການ', th: 'อุจิ เกียวโต · มัทฉะเกรดพิธีการ', zh: '日本宇治 · 一番茶仪式级' },
+    notes: {
+      en: ['Umami Jade', 'Bamboo Whisked', 'Fresh or Oat'],
+      lo: ['ອູມາມິແທ້', 'ຕີສົດດ້ວຍແປງໄມ້ໄຜ່', 'ນົມສົດ ຫຼື ໂອ໊ດ'],
+      th: ['อูมามิแท้', 'ตีสดทุกแก้ว', 'นมสดหรือนมโอ๊ต'],
+      zh: ['鲜爽海苔韵', '现点手刷', '可选燕麦奶'],
+    },
+    profile: { aroma: 90, body: 78, sweet: 44 },
     name: { en: 'Ceremonial Uji Matcha', lo: 'ມັດຊະລາເຕ້ເຢັນ', th: 'มัทฉะลาเต้เย็น', zh: '冰宇治抹茶拿铁' },
     desc: {
-      en: 'Stone-ground Japanese Uji matcha whisked with fresh or oat milk.',
-      lo: 'ຜົງມັດຊະແທ້ຈາກຍີ່ປຸ່ນ ຕີສົດກັບນົມສົດ ຫຼື ນົມໂອ໊ດ.',
-      th: 'มัทฉะแท้จากญี่ปุ่น ตีสดกับนมสดหรือนมโอ๊ต',
-      zh: '现刷日本宇治抹茶，可选鲜奶或燕麦奶。',
+      en: 'Stone-ground Kyoto Uji matcha whisked to order and poured in emerald clouds over fresh or oat milk.',
+      lo: 'ຜົງມັດຊະແທ້ຈາກຍີ່ປຸ່ນ ຕີສົດກັບນົມສົດ ຫຼື ນົມໂອ໊ດ ຫອມລະມຸນບໍ່ຝາດ.',
+      th: 'มัทฉะแท้จากญี่ปุ่น ตีสดกับนมสดหรือนมโอ๊ต หอมละมุนไม่ฝาด',
+      zh: '日本京都宇治石磨抹茶现点手刷，翡翠茶云缓缓坠入鲜奶或燕麦奶。',
     },
   },
   {
     id: 'passion-soda',
     cat: 'noncoffee',
-    img: '../assets/cafe/passion-soda.webp',
+    img: '../assets/cafe/lab-passion-soda.webp',
     price: 38000,
+    mood: {
+      bg: '#160E04',
+      bgDeep: '#0A0602',
+      glow: 'rgba(232, 166, 40, 0.36)',
+      glow2: 'rgba(255, 211, 102, 0.16)',
+      accent: '#FFD166',
+      rgb: [255, 209, 102],
+    },
+    origin: { en: 'LAO FOREST HONEY · SPARKLING BOTANICAL', lo: 'ນ້ຳເຜິ້ງປ່າລາວ · ໂຊດາສົດຊື່ນ', th: 'น้ำผึ้งป่าลาว · โซดาสดชื่น', zh: '老挝森林蜂蜜 · 鲜果气泡' },
+    notes: {
+      en: ['Fresh Passionfruit', 'Wild Honey', 'Garden Mint'],
+      lo: ['ໝາກໜອດສົດ', 'ນ້ຳເຜິ້ງປ່າ', 'ໃບສະລະແໜ່'],
+      th: ['เสาวรสสด', 'น้ำผึ้งป่า', 'ใบสะระแหน่'],
+      zh: ['鲜百香果', '野生蜂蜜', '鲜薄荷叶'],
+    },
+    profile: { aroma: 84, body: 48, sweet: 74 },
     name: { en: 'Passionfruit Honey Fizz', lo: 'ໝາກໜອດນ້ຳເຜິ້ງໂຊດາ', th: 'เสาวรสน้ำผึ้งโซดา', zh: '百香果蜂蜜气泡水' },
     desc: {
-      en: 'Fresh passionfruit, forest honey, mint and sparkling soda.',
-      lo: 'ໝາກໜອດສົດ, ນ້ຳເຜິ້ງປ່າ, ໃບສະລະແໜ່ ແລະ ໂຊດາ.',
-      th: 'เสาวรสสด น้ำผึ้งป่า ใบสะระแหน่ และโซดา',
-      zh: '本地新鲜百香果配森林蜂蜜与气泡水。',
+      en: 'Sun-ripened Lao passionfruit, wild forest honey, crushed mint, and crisp chilled sparkling water.',
+      lo: 'ໝາກໜອດສົດປັ່ນຄູ່ນ້ຳເຜິ້ງປ່າ, ໃບສະລະແໜ່ ແລະ ໂຊດາເຢັນຊື່ນໃຈ.',
+      th: 'เสาวรสสด น้ำผึ้งป่า ใบสะระแหน่ และโซดาเย็นสดชื่น',
+      zh: '本地鲜百香果与老挝森林野生蜂蜜调制，注入冰爽气泡水与鲜薄荷。',
     },
   },
   {
     id: 'butter-croissant',
     cat: 'bakery',
-    img: '../assets/cafe/butter-croissant.webp',
+    img: '../assets/cafe/lab-butter-croissant.webp',
     price: 42000,
+    mood: {
+      bg: '#170D06',
+      bgDeep: '#0A0603',
+      glow: 'rgba(214, 143, 58, 0.34)',
+      glow2: 'rgba(245, 203, 132, 0.15)',
+      accent: '#F5CB84',
+      rgb: [245, 203, 132],
+    },
+    origin: { en: 'FRENCH AOP BUTTER · BAKED 06:30 DAILY', lo: 'ເນີຍຝຣັ່ງ AOP · ອົບສົດ 06:30 ທຸກເຊົ້າ', th: 'เนยฝรั่งเศส AOP · อบสดทุก 06:30', zh: '法国 AOP 黄油 · 每日 06:30 现烤' },
+    notes: {
+      en: ['27 Flaky Layers', 'Cultured Butter', 'Warm Crust'],
+      lo: ['ກອບນອກນຸ້ມໃນ', 'ຫອມເນີຍແທ້', 'ອົບສົດທຸກເຊົ້າ'],
+      th: ['กรอบนอกนุ่มใน', 'หอมเนยแท้', 'อบสดทุกเช้า'],
+      zh: ['酥脆千层', '法式发酵黄油', '出炉余温'],
+    },
+    profile: { aroma: 95, body: 82, sweet: 58 },
     name: { en: 'French Butter Croissant', lo: 'ຄຣົວຊອງເນີຍຝຣັ່ງ', th: 'ครัวซองต์เนยฝรั่งเศส', zh: '法式黄油可颂' },
     desc: {
-      en: 'Baked every morning with French AOP butter.',
-      lo: 'ອົບສົດໃໝ່ທຸກເຊົ້າ ຫອມເນີຍແທ້ຈາກຝຣັ່ງ.',
-      th: 'อบสดใหม่ทุกเช้า หอมเนยแท้จากฝรั่งเศส',
-      zh: '每日清晨使用法国黄油现烤。',
+      en: 'Hand-laminated every morning with French AOP cultured butter until deeply caramelized and honeycombed.',
+      lo: 'ອົບສົດໃໝ່ທຸກເຊົ້າດ້ວຍເນີຍຝຣັ່ງແທ້ ກອບນອກນຸ້ມໃນ ຫອມກິ່ນເນີຍ.',
+      th: 'อบสดใหม่ทุกเช้าด้วยเนยฝรั่งเศสแท้ กรอบนอกนุ่มใน หอมเนย',
+      zh: '每日清晨手工开酥，甄选法国 AOP 发酵黄油烘烤至金黄酥脆。',
     },
   },
   {
     id: 'avo-sourdough',
     cat: 'bakery',
-    img: '../assets/cafe/avo-sourdough.webp',
+    img: '../assets/cafe/lab-avo-sourdough.webp',
     price: 78000,
+    mood: {
+      bg: '#0C130C',
+      bgDeep: '#050905',
+      glow: 'rgba(127, 163, 82, 0.34)',
+      glow2: 'rgba(214, 227, 139, 0.14)',
+      accent: '#C9DF7F',
+      rgb: [201, 223, 127],
+    },
+    origin: { en: 'ALL-DAY BRUNCH · 36H WILD SOURDOUGH', lo: 'ອາຫານເຊົ້າຕະຫຼອດມື້ · ຊາວໂດໝັກ 36 ຊມ.', th: 'บรันช์ตลอดวัน · ซาวโดว์หมัก 36 ชม.', zh: '全天早午餐 · 36 小时天然酵母酸包' },
+    notes: {
+      en: ['Lao Avocado', 'Two Poached Eggs', 'Chili Oil'],
+      lo: ['ອາໂວກາໂດສົດ', 'ໄຂ່ດາວນ້ຳ 2 ໜ່ວຍ', 'ເຂົ້າຈີ່ຊາວໂດ'],
+      th: ['อะโวคาโดสด', 'ไข่โพช 2 ฟอง', 'ซาวโดว์โฮมเมด'],
+      zh: ['老挝鲜牛油果', '双水波蛋', '初榨橄榄油'],
+    },
+    profile: { aroma: 80, body: 92, sweet: 24 },
     name: { en: 'Avocado Sourdough', lo: 'ເຂົ້າຈີ່ອາໂວກາໂດໄຂ່ດາວນ້ຳ', th: 'ซาวโดว์อะโวคาโดไข่ลวก', zh: '牛油果水波蛋酸面包' },
     desc: {
-      en: 'Artisan sourdough, smashed Lao avocado, two poached eggs.',
-      lo: 'ເຂົ້າຈີ່ຊາວໂດ, ອາໂວກາໂດສົດ ແລະ ໄຂ່ 2 ໜ່ວຍ.',
-      th: 'ซาวโดว์โฮมเมด อะโวคาโดสด ไข่โพช 2 ฟอง',
-      zh: '手作酸面包配老挝牛油果与两颗水波蛋。',
+      en: 'Blistered country sourdough topped with smashed Lao avocado, two glossy poached eggs, and sea salt.',
+      lo: 'ເຂົ້າຈີ່ຊາວໂດອົບກອບ, ອາໂວກາໂດສົດ ແລະ ໄຂ່ດາວນ້ຳ 2 ໜ່ວຍ.',
+      th: 'ซาวโดว์โฮมเมด อะโวคาโดสด และไข่โพช 2 ฟอง',
+      zh: '手作天然酵母酸面包配绵密老挝牛油果与两颗流心水波蛋。',
     },
   },
 ];
@@ -120,11 +229,14 @@ const MENU = [
 const UI = {
   en: {
     back: '← Portfolio',
-    demoTag: '01 / CAFE QR MENU STUDY',
-    roastPill: 'BOLAVEN 1,200M · ROASTERY',
-    heroTagline: 'Small-batch Bolaven highland Arabica, cold coconut espresso & morning French butter pastry in Chanthabouly.',
-    posterStamp: 'FRESH ROAST · DAILY',
-    receiptStamp: '★ TABLE ORDER TICKET ★',
+    brandBar: 'MEKONG ROAST · BOLAVEN BREW LAB',
+    stageHint: 'TAP ANY SPECIMEN TO SHIFT ROOM MOOD',
+    ledgerKicker: 'COMPLETE TASTING LEDGER',
+    ledgerTitle: 'Every pour, brewed to order.',
+    mAroma: 'AROMA',
+    mBody: 'BODY',
+    mSweet: 'SWEET',
+    addToOrder: '+ Add to Order',
     wifi: 'WI-FI',
     map: 'MAPS',
     mapSub: 'Directions',
@@ -158,21 +270,24 @@ const UI = {
     catAria: 'Menu categories',
     quickAria: 'Quick venue actions',
     trayAria: 'Order summary bar',
-    titleSuffix: 'Editorial QR Menu',
+    titleSuffix: 'Bolaven Brew Lab',
     waQuestion: `Hi ${VENUE.name}! I have a question about your menu.`,
     waOrderHead: `Hello ${VENUE.name}! I'd like to order:`,
     waNoteLabel: 'Note',
     waTotalLabel: 'Total',
-    waStudio: `Hi Laven! I saw your ${VENUE.name} QR Menu study and want one for my cafe.`,
+    waStudio: `Hi Laven! I saw your ${VENUE.name} Bolaven Brew Lab interactive cafe menu and want one for my cafe.`,
     cats: { all: 'All', signature: 'Signature', noncoffee: 'Tea & Matcha', bakery: 'Bakery' },
   },
   lo: {
     back: '← ໜ້າຫຼັກ',
-    demoTag: '01 / ຕົວຢ່າງເມນູ QR ຄາເຟ່',
-    roastPill: 'ໂບລະເວນ 1,200M · ຄົ້ວສົດ',
-    heroTagline: 'ກາເຟອາຣາບິກ້າໂບລະເວນຄົ້ວສົດ, ເອສເປຣສໂຊນ້ຳໝາກພ້າວ ແລະ ຄຣົວຊອງເນີຍຝຣັ່ງອົບໃໝ່ທຸກເຊົ້າ.',
-    posterStamp: 'ຄົ້ວສົດ · ທຸກມື້',
-    receiptStamp: '★ ໃບສັ່ງເຄື່ອງດື່ມ ★',
+    brandBar: 'MEKONG ROAST · BOLAVEN BREW LAB',
+    stageHint: 'ກົດເລືອກເມນູເພື່ອປ່ຽນບັນຍາກາດແສງ',
+    ledgerKicker: 'ລາຍການເມນູທັງໝົດ',
+    ledgerTitle: 'ຊົງສົດໃໝ່ທຸກແກ້ວ.',
+    mAroma: 'ຄວາມຫອມ',
+    mBody: 'ຄວາມເຂັ້ມ',
+    mSweet: 'ຄວາມຫວານ',
+    addToOrder: '+ ເພີ່ມໃສ່ອໍເດີ້',
     wifi: 'WI-FI',
     map: 'ແຜນທີ່',
     mapSub: 'ນຳທາງ',
@@ -181,24 +296,24 @@ const UI = {
     waBtn: 'WHATSAPP',
     clear: 'ລ້າງລາຍການ',
     orderCleared: 'ລ້າງລາຍການສັ່ງແລ້ວ',
-    metaServiceK: 'ສັ່ງເທິງໂຕະ',
+    metaServiceK: 'ສັ່ງຢູ່ໂຕະ',
     metaServiceV: 'ຍື່ນໃຫ້ພະນັກງານ ຫຼື WhatsApp',
-    metaPayK: 'ຊ່ອງທາງໂອນ',
+    metaPayK: 'ຊ່ອງທາງຊຳລະ',
     metaPayV: 'BCEL One · ເງິນສົດ',
     metaHoursK: 'ເວລາເປີດ',
-    emptyHint: 'ກົດ + ເທິງເມນູເພື່ອເລືອກໃສ່ກະຕ່າໄດ້ເລີຍ.',
-    emptyShort: 'ກົດ + ເລືອກເມນູໃສ່ກະຕ່າ',
+    emptyHint: 'ກົດ + ເທິງເມນູເພື່ອເລືອກລາຍການສັ່ງ.',
+    emptyShort: 'ກົດ + ເລືອກເມນູໃສ່ລາຍການສັ່ງ',
     itemOne: 'ລາຍການ',
     itemMany: 'ລາຍການ',
     copiedPrefix: 'ກັອບລະຫັດ WI-FI ແລ້ວ: ',
     copyFallbackPrefix: 'ລະຫັດ WI-FI: ',
     credit: 'ອອກແບບໂດຍ',
-    wantThis: 'ຢາກໄດ້ເມນູແບບນີ້ໃຫ້ຮ້ານໂຕເອງ',
+    wantThis: 'ສ້າງເມນູແບບນີ້ໃຫ້ຄາເຟ່ຂອງທ່ານ',
     mTitle: 'ລາຍການທີ່ເລືອກ',
-    mSub: 'ຍື່ນໜ້າຈໍນີ້ໃຫ້ພະນັກງານເບິ່ງ ຫຼື ກົດສົ່ງເຂົ້າ WhatsApp ເລີຍ.',
+    mSub: 'ຍື່ນໜ້າຈໍນີ້ໃຫ້ພະນັກງານເບິ່ງ ຫຼື ກົດສົ່ງຜ່ານ WhatsApp.',
     mTotal: 'ລວມທັງໝົດ',
     notePh: 'ເບີໂຕະ ຫຼື ໝາຍເຫດ (ເຊັ່ນ: ຫວານໜ້ອຍ)',
-    mSend: 'ສົ່ງເຂົ້າ WhatsApp',
+    mSend: 'ສົ່ງຜ່ານ WhatsApp',
     mClose: 'ປິດ',
     addAria: 'ເພີ່ມ',
     removeAria: 'ຫຼຸດ',
@@ -206,21 +321,24 @@ const UI = {
     catAria: 'ໝວດເມນູ',
     quickAria: 'ປຸ່ມລັດຂໍ້ມູນຮ້ານ',
     trayAria: 'ແຖບສະຫຼຸບລາຍການສັ່ງ',
-    titleSuffix: 'ເມນູ QR 4 ພາສາ',
+    titleSuffix: 'Bolaven Brew Lab',
     waQuestion: `ສະບາຍດີ ${VENUE.name}! ຂໍຖາມກ່ຽວກັບເມນູແດ່.`,
     waOrderHead: `ສະບາຍດີ ${VENUE.name}! ຢາກສັ່ງ:`,
     waNoteLabel: 'ໝາຍເຫດ',
     waTotalLabel: 'ລວມທັງໝົດ',
-    waStudio: `ສະບາຍດີ Laven! ເຫັນຕົວຢ່າງເມນູ QR ${VENUE.name} ແລ້ວມັກຫຼາຍ ຢາກເຮັດໃຫ້ຮ້ານແດ່.`,
+    waStudio: `ສະບາຍດີ Laven! ເຫັນຕົວຢ່າງ Bolaven Brew Lab ຂອງ ${VENUE.name} ແລ້ວ ສົນໃຈຢາກເຮັດໃຫ້ຮ້ານ.`,
     cats: { all: 'ທັງໝົດ', signature: 'ກາເຟແນະນຳ', noncoffee: 'ຊາ & ມັດຊະ', bakery: 'ເບເກີຣີ' },
   },
   th: {
     back: '← หน้าหลัก',
-    demoTag: '01 / ตัวอย่างเมนู QR คาเฟ่',
-    roastPill: 'โบลาเวน 1,200M · คั่วสด',
-    heroTagline: 'กาแฟอาราบิก้าโบลาเวนคั่วสด เอสเปรสโซมะพร้าวอ่อน และครัวซองต์เนยฝรั่งเศสอบใหม่ทุกเช้า',
-    posterStamp: 'คั่วสดใหม่ · ทุกวัน',
-    receiptStamp: '★ ใบสั่งเครื่องดื่ม ★',
+    brandBar: 'MEKONG ROAST · BOLAVEN BREW LAB',
+    stageHint: 'แตะเลือกเมนูเพื่อเปลี่ยนบรรยากาศแสง',
+    ledgerKicker: 'รายการเมนูทั้งหมด',
+    ledgerTitle: 'ชงสดใหม่ทุกแก้ว.',
+    mAroma: 'ความหอม',
+    mBody: 'ความเข้ม',
+    mSweet: 'ความหวาน',
+    addToOrder: '+ เพิ่มลงรายการ',
     wifi: 'WI-FI',
     map: 'แผนที่',
     mapSub: 'นำทาง',
@@ -254,21 +372,24 @@ const UI = {
     catAria: 'หมวดหมู่เมนู',
     quickAria: 'เมนูลัดข้อมูลร้าน',
     trayAria: 'แถบสรุปรายการสั่ง',
-    titleSuffix: 'เมนู QR 4 ภาษา',
+    titleSuffix: 'Bolaven Brew Lab',
     waQuestion: `สวัสดี ${VENUE.name}! ขอสอบถามเกี่ยวกับเมนูหน่อยครับ/ค่ะ`,
     waOrderHead: `สวัสดี ${VENUE.name}! ต้องการสั่ง:`,
     waNoteLabel: 'หมายเหตุ',
     waTotalLabel: 'รวมทั้งหมด',
-    waStudio: `สวัสดี Laven! สนใจเมนู QR แบบ ${VENUE.name} สำหรับร้านของฉัน`,
+    waStudio: `สวัสดี Laven! สนใจเมนู Bolaven Brew Lab แบบ ${VENUE.name} สำหรับร้านของฉัน`,
     cats: { all: 'ทั้งหมด', signature: 'ซิกเนเจอร์', noncoffee: 'ชา & มัทฉะ', bakery: 'เบเกอรี่' },
   },
   zh: {
     back: '← 作品集',
-    demoTag: '01 / 咖啡馆多语言菜单演示',
-    roastPill: '波罗芬高原 1,200M · 自家烘焙',
-    heroTagline: '小批次老挝波罗芬高原阿拉比卡、万象椰青浓缩与每日现烤法式黄油可颂。',
-    posterStamp: '每日新鲜烘焙',
-    receiptStamp: '★ 桌边点单小票 ★',
+    brandBar: 'MEKONG ROAST · 波罗芬烘焙实验室',
+    stageHint: '点击任意饮品切换沉浸光影氛围',
+    ledgerKicker: '完整风味清单',
+    ledgerTitle: '每一杯皆为现点手冲。',
+    mAroma: '香气',
+    mBody: '醇厚度',
+    mSweet: '甜度',
+    addToOrder: '+ 加入点单',
     wifi: 'WI-FI',
     map: '地图',
     mapSub: '路线导航',
@@ -289,7 +410,7 @@ const UI = {
     copiedPrefix: '已复制 WI-FI: ',
     copyFallbackPrefix: 'WI-FI 密码: ',
     credit: '制作',
-    wantThis: '为您的店铺定制同款菜单',
+    wantThis: '为您的店铺定制同款交互菜单',
     mTitle: '点单明细',
     mSub: '直接向店员出示，或通过 WhatsApp 发送。',
     mTotal: '合计',
@@ -302,12 +423,12 @@ const UI = {
     catAria: '菜单分类',
     quickAria: '门店快捷操作',
     trayAria: '点单汇总栏',
-    titleSuffix: '多语言二维码菜单',
+    titleSuffix: '波罗芬烘焙实验室',
     waQuestion: `您好 ${VENUE.name}，我想咨询一下菜单。`,
     waOrderHead: `您好 ${VENUE.name}，我想点单：`,
     waNoteLabel: '备注',
     waTotalLabel: '合计',
-    waStudio: `您好 Laven！我对 ${VENUE.name} 同款多语言二维码菜单感兴趣。`,
+    waStudio: `您好 Laven！我对 ${VENUE.name} 同款沉浸式多语言菜单感兴趣。`,
     cats: { all: '全部', signature: '招牌咖啡', noncoffee: '茶与抹茶', bakery: '烘焙早午餐' },
   },
 };
@@ -330,7 +451,6 @@ function ensureScriptFont(code) {
 function getRate() {
   return typeof window.getExchangeRate === 'function' ? window.getExchangeRate() : 22500;
 }
-
 function waLink(msg, phoneOverride) {
   return typeof window.buildWhatsAppLink === 'function'
     ? window.buildWhatsAppLink(msg, phoneOverride)
@@ -343,9 +463,44 @@ const CART_STORAGE_KEY = 'laven_cafe_cart_v1';
 
 let lang = 'en';
 let activeCat = 'all';
+let activeItemId = MENU[0].id;
 const cart = new Map();
 let toastTimer = null;
+let swapTimer = null;
 let lastFocusedBeforeModal = null;
+let activeRgb = MENU[0].mood.rgb.slice();
+
+const cardRefs = new Map();
+const specimenRefs = new Map();
+
+const menuListEl = document.getElementById('menuList');
+const specimenRailEl = document.getElementById('specimenRail');
+const catTabsEl = document.getElementById('catTabs');
+const orderTrayEl = document.getElementById('orderTray');
+const trayEmptyHint = document.getElementById('trayEmptyHint');
+const trayFilled = document.getElementById('trayFilled');
+const trayActions = document.getElementById('trayActions');
+const staffModalEl = document.getElementById('staffModal');
+const summaryRowsEl = document.getElementById('summaryRows');
+const modalNoteDisplayEl = document.getElementById('modalNoteDisplay');
+const orderNoteEl = document.getElementById('orderNote');
+const folioRowsEl = document.getElementById('folioRows');
+const folioEmptyEl = document.getElementById('folioEmpty');
+const folioActiveEl = document.getElementById('folioActive');
+const folioClearBtn = document.getElementById('folioClearBtn');
+const folioNoteEl = document.getElementById('folioNote');
+const showStaffBtn = document.getElementById('showStaffBtn');
+const closeModalBtn = document.getElementById('closeModalBtn');
+const headerBagBtn = document.getElementById('headerBagBtn');
+const headerBagLabel = document.getElementById('headerBagLabel');
+
+const stageInfoEl = document.getElementById('stageInfo');
+const stageHeroImg = document.getElementById('stageHeroImg');
+const stageAddBtn = document.getElementById('stageAddBtn');
+const stageQtyPill = document.getElementById('stageQtyPill');
+const stageQtyVal = document.getElementById('stageQtyVal');
+const stageDecBtn = document.getElementById('stageDecBtn');
+const stageIncBtn = document.getElementById('stageIncBtn');
 
 function readInitialLang() {
   try {
@@ -353,7 +508,7 @@ function readInitialLang() {
     if (q && Object.prototype.hasOwnProperty.call(UI, q)) return q;
     const s = sessionStorage.getItem('laven_lang_chosen');
     if (s && Object.prototype.hasOwnProperty.call(UI, s)) return s;
-  } catch (_) { /* ignore storage errors */ }
+  } catch (_) { /* ignore */ }
   return 'en';
 }
 
@@ -391,29 +546,12 @@ function loadPersistedCart() {
       orderNoteEl.value = cleanNote;
       folioNoteEl.value = cleanNote;
     }
-  } catch (_) { /* ignore corrupted storage */ }
+  } catch (_) { /* ignore */ }
 }
 
-// Cache per-item card nodes so +/- taps update in place without wiping DOM or <img> elements
-const cardRefs = new Map();
-
-const menuListEl = document.getElementById('menuList');
-const catTabsEl = document.getElementById('catTabs');
-const orderTrayEl = document.getElementById('orderTray');
-const trayEmptyHint = document.getElementById('trayEmptyHint');
-const trayFilled = document.getElementById('trayFilled');
-const trayActions = document.getElementById('trayActions');
-const staffModalEl = document.getElementById('staffModal');
-const summaryRowsEl = document.getElementById('summaryRows');
-const modalNoteDisplayEl = document.getElementById('modalNoteDisplay');
-const orderNoteEl = document.getElementById('orderNote');
-const folioRowsEl = document.getElementById('folioRows');
-const folioEmptyEl = document.getElementById('folioEmpty');
-const folioActiveEl = document.getElementById('folioActive');
-const folioClearBtn = document.getElementById('folioClearBtn');
-const folioNoteEl = document.getElementById('folioNote');
-const showStaffBtn = document.getElementById('showStaffBtn');
-const closeModalBtn = document.getElementById('closeModalBtn');
+function getVisibleItems() {
+  return activeCat === 'all' ? MENU : MENU.filter((m) => m.cat === activeCat);
+}
 
 function getCartEntries() {
   const entries = [];
@@ -430,19 +568,166 @@ function getCartEntries() {
   return { entries, count, total };
 }
 
+function applyRoomMood(item) {
+  const root = document.documentElement.style;
+  root.setProperty('--mood-bg', item.mood.bg);
+  root.setProperty('--mood-bg-deep', item.mood.bgDeep);
+  root.setProperty('--mood-glow', item.mood.glow);
+  root.setProperty('--mood-glow-2', item.mood.glow2);
+  root.setProperty('--mood-accent', item.mood.accent);
+  activeRgb = item.mood.rgb.slice();
+}
+
+function syncStageQty() {
+  const q = cart.get(activeItemId) || 0;
+  const u = UI[lang];
+  stageAddBtn.textContent = u.addToOrder;
+  stageAddBtn.hidden = q > 0;
+  stageQtyPill.hidden = q <= 0;
+  stageQtyVal.textContent = String(q);
+}
+
+function renderStage(animate = false) {
+  const item = MENU_BY_ID.get(activeItemId) || MENU[0];
+  activeItemId = item.id;
+  const u = UI[lang];
+  const rate = getRate();
+  const visible = getVisibleItems();
+  const visIdx = Math.max(0, visible.findIndex((m) => m.id === item.id));
+
+  applyRoomMood(item);
+
+  const paintContent = () => {
+    const catLabel = u.cats[item.cat] || item.cat;
+    document.getElementById('stageIndex').textContent = `${String(visIdx + 1).padStart(2, '0')} / ${String(visible.length).padStart(2, '0')} · ${catLabel}`;
+    document.getElementById('stageOrigin').textContent = item.origin[lang] || item.origin.en;
+    const primaryName = item.name[lang] || item.name.en;
+    document.getElementById('stageTitle').textContent = primaryName;
+    const subEl = document.getElementById('stageSubLo');
+    subEl.textContent = lang === 'lo' ? item.name.en : item.name.lo;
+    document.getElementById('stageDesc').textContent = item.desc[lang] || item.desc.en;
+
+    const notesEl = document.getElementById('stageNotes');
+    notesEl.textContent = '';
+    const notes = item.notes[lang] || item.notes.en;
+    notes.forEach((n) => {
+      const chip = document.createElement('span');
+      chip.className = 'note-chip';
+      chip.textContent = n;
+      notesEl.appendChild(chip);
+    });
+
+    document.getElementById('valAroma').textContent = String(item.profile.aroma);
+    document.getElementById('valBody').textContent = String(item.profile.body);
+    document.getElementById('valSweet').textContent = String(item.profile.sweet);
+    document.getElementById('barAroma').style.width = `${item.profile.aroma}%`;
+    document.getElementById('barBody').style.width = `${item.profile.body}%`;
+    document.getElementById('barSweet').style.width = `${item.profile.sweet}%`;
+
+    document.getElementById('stagePriceLak').textContent = fmtLak(item.price);
+    document.getElementById('stagePriceUsd').textContent = `≈ $${(item.price / rate).toFixed(2)} USD`;
+
+    if (stageHeroImg.getAttribute('src') !== item.img) {
+      stageHeroImg.src = item.img;
+    }
+    stageHeroImg.alt = primaryName;
+    syncStageQty();
+  };
+
+  if (animate) {
+    if (swapTimer) clearTimeout(swapTimer);
+    stageInfoEl.classList.add('switching');
+    stageHeroImg.classList.add('swapping');
+    swapTimer = setTimeout(() => {
+      paintContent();
+      stageInfoEl.classList.remove('switching');
+      stageHeroImg.classList.remove('swapping');
+      swapTimer = null;
+    }, 150);
+  } else {
+    paintContent();
+  }
+
+  // Highlight active specimen & ledger row
+  specimenRefs.forEach((ref, id) => {
+    const on = id === item.id;
+    ref.btn.classList.toggle('selected', on);
+    ref.btn.setAttribute('aria-selected', String(on));
+  });
+  cardRefs.forEach((ref, id) => {
+    ref.article.classList.toggle('stage-active', id === item.id);
+  });
+}
+
+function selectStageItem(id, animate = true) {
+  if (!MENU_BY_ID.has(id)) return;
+  if (id === activeItemId && animate) return;
+  activeItemId = id;
+  renderStage(animate);
+}
+
+function stepStage(delta) {
+  const visible = getVisibleItems();
+  if (visible.length <= 1) return;
+  const idx = visible.findIndex((m) => m.id === activeItemId);
+  const nextIdx = ((idx < 0 ? 0 : idx) + delta + visible.length) % visible.length;
+  selectStageItem(visible[nextIdx].id, true);
+}
+
+function buildSpecimensOnce() {
+  const frag = document.createDocumentFragment();
+  MENU.forEach((item) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'specimen-btn';
+    btn.role = 'option';
+    btn.dataset.id = item.id;
+
+    const thumb = document.createElement('span');
+    thumb.className = 'specimen-thumb';
+    const img = document.createElement('img');
+    img.src = item.img;
+    img.width = 88;
+    img.height = 88;
+    img.decoding = 'async';
+    img.alt = '';
+    thumb.appendChild(img);
+
+    const meta = document.createElement('span');
+    meta.className = 'specimen-meta';
+    const name = document.createElement('span');
+    name.className = 'specimen-name';
+    const price = document.createElement('span');
+    price.className = 'specimen-price';
+    price.textContent = fmtLak(item.price);
+    meta.append(name, price);
+
+    const badge = document.createElement('span');
+    badge.className = 'specimen-badge';
+    badge.hidden = true;
+
+    btn.append(thumb, meta, badge);
+    frag.appendChild(btn);
+    specimenRefs.set(item.id, { btn, name, badge });
+  });
+  specimenRailEl.appendChild(frag);
+}
+
 function buildMenuDomOnce() {
   const rate = getRate();
   const frag = document.createDocumentFragment();
   MENU.forEach((item) => {
     const article = document.createElement('article');
     article.className = 'item';
+    article.dataset.id = item.id;
 
     const photoWrap = document.createElement('div');
     photoWrap.className = 'item-photo';
+    photoWrap.dataset.focusId = item.id;
     const img = document.createElement('img');
     img.src = item.img;
-    img.width = 420;
-    img.height = 420;
+    img.width = 160;
+    img.height = 160;
     img.loading = 'lazy';
     img.decoding = 'async';
     img.alt = item.name.en;
@@ -450,13 +735,15 @@ function buildMenuDomOnce() {
 
     const content = document.createElement('div');
     content.className = 'item-content';
+    content.dataset.focusId = item.id;
 
     const catTag = document.createElement('div');
     catTag.className = 'item-cat mono';
-    const titleEl = document.createElement('h2');
+    const titleEl = document.createElement('h3');
     titleEl.className = 'item-name';
     const descEl = document.createElement('p');
     descEl.className = 'item-desc';
+    content.append(catTag, titleEl, descEl);
 
     const bottom = document.createElement('div');
     bottom.className = 'item-bottom';
@@ -492,8 +779,7 @@ function buildMenuDomOnce() {
 
     qtyCtrl.append(minusBtn, numSpan, plusBtn);
     bottom.append(priceEl, qtyCtrl);
-    content.append(catTag, titleEl, descEl, bottom);
-    article.append(photoWrap, content);
+    article.append(photoWrap, content, bottom);
     frag.appendChild(article);
 
     cardRefs.set(item.id, { article, img, catTag, titleEl, descEl, minusBtn, numSpan, plusBtn });
@@ -504,29 +790,43 @@ function buildMenuDomOnce() {
 function syncCardTextsAndVisibility() {
   const u = UI[lang];
   MENU.forEach((item) => {
-    const ref = cardRefs.get(item.id);
-    if (!ref) return;
     const nameStr = item.name[lang] || item.name.en;
-    ref.catTag.textContent = u.cats[item.cat] || item.cat;
-    ref.titleEl.textContent = nameStr;
-    ref.descEl.textContent = item.desc[lang] || item.desc.en;
-    ref.img.alt = nameStr;
-    ref.minusBtn.setAttribute('aria-label', `${u.removeAria} ${nameStr}`);
-    ref.plusBtn.setAttribute('aria-label', `${u.addAria} ${nameStr}`);
-    ref.article.hidden = activeCat !== 'all' && item.cat !== activeCat;
+    const isHidden = activeCat !== 'all' && item.cat !== activeCat;
+
+    const ref = cardRefs.get(item.id);
+    if (ref) {
+      ref.catTag.textContent = u.cats[item.cat] || item.cat;
+      ref.titleEl.textContent = nameStr;
+      ref.descEl.textContent = item.desc[lang] || item.desc.en;
+      ref.img.alt = nameStr;
+      ref.minusBtn.setAttribute('aria-label', `${u.removeAria} ${nameStr}`);
+      ref.plusBtn.setAttribute('aria-label', `${u.addAria} ${nameStr}`);
+      ref.article.hidden = isHidden;
+    }
+
+    const sref = specimenRefs.get(item.id);
+    if (sref) {
+      sref.name.textContent = nameStr;
+      sref.btn.hidden = isHidden;
+    }
   });
 }
 
 function syncCardQty(id) {
-  const ref = cardRefs.get(id);
-  if (!ref) return;
   const q = cart.get(id) || 0;
-  if (q <= 0 && document.activeElement === ref.minusBtn) {
-    ref.plusBtn.focus();
+  const ref = cardRefs.get(id);
+  if (ref) {
+    if (q <= 0 && document.activeElement === ref.minusBtn) ref.plusBtn.focus();
+    ref.minusBtn.hidden = q <= 0;
+    ref.numSpan.hidden = q <= 0;
+    ref.numSpan.textContent = String(q);
   }
-  ref.minusBtn.hidden = q <= 0;
-  ref.numSpan.hidden = q <= 0;
-  ref.numSpan.textContent = String(q);
+  const sref = specimenRefs.get(id);
+  if (sref) {
+    sref.badge.hidden = q <= 0;
+    sref.badge.textContent = `×${q}`;
+  }
+  if (id === activeItemId) syncStageQty();
 }
 
 function buildCategoryTabsOnce() {
@@ -647,7 +947,6 @@ function renderOrderViews() {
   const rate = getRate();
   const { entries, count, total } = getCartEntries();
 
-  // Mobile sticky bar (compact empty prompt OR single-line active summary)
   const hasItems = count > 0;
   trayEmptyHint.hidden = hasItems;
   trayFilled.hidden = !hasItems;
@@ -657,8 +956,10 @@ function renderOrderViews() {
   document.getElementById('trayTotal').textContent = fmtLak(total);
   showStaffBtn.textContent = u.showStaff;
   document.getElementById('waOrderBtn').textContent = u.waBtn;
+  if (headerBagLabel) {
+    headerBagLabel.textContent = hasItems ? `${count} ${unit} · ${fmtLak(total)}` : `0 ${u.itemMany}`;
+  }
 
-  // Desktop persistent folio
   folioEmptyEl.hidden = hasItems;
   folioActiveEl.hidden = !hasItems;
   folioClearBtn.hidden = !hasItems;
@@ -671,7 +972,6 @@ function renderOrderViews() {
 
   refreshAllWaOrderLinks();
 
-  // Keep Staff Modal live if currently open
   if (staffModalEl.classList.contains('open')) {
     if (!hasItems) {
       closeStaffModal();
@@ -725,6 +1025,7 @@ function applyLang(nextLang) {
     if (u[k] !== undefined) el.textContent = u[k];
   });
 
+  document.getElementById('venueTitle').textContent = u.brandBar;
   const openEl = document.getElementById('ui-open');
   openEl.textContent = '';
   const prefixSpan = document.createElement('span');
@@ -744,14 +1045,21 @@ function applyLang(nextLang) {
   orderTrayEl.setAttribute('aria-label', u.trayAria);
   document.getElementById('directWaBtn').href = waLink(u.waQuestion, VENUE.whatsappNumber);
   document.getElementById('wantThisWa').href = waLink(u.waStudio);
+
   const studioLang = lang === 'lo' ? 'lo' : 'en';
   try { sessionStorage.setItem('laven_lang_chosen', studioLang); } catch (_) { /* ignore */ }
+  try {
+    const url = new URL(window.location.href);
+    url.searchParams.set('lang', lang);
+    history.replaceState(null, '', url.pathname + url.search + url.hash);
+  } catch (_) { /* ignore */ }
   document.querySelectorAll('.back-link, #creditLink').forEach((a) => {
     a.href = `../?lang=${studioLang}`;
   });
 
   syncCategoryTabs();
   syncCardTextsAndVisibility();
+  renderStage(false);
   renderOrderViews();
 }
 
@@ -771,9 +1079,7 @@ async function copyWifiPassword() {
     try {
       await navigator.clipboard.writeText(pw);
       copied = true;
-    } catch (_) {
-      copied = false;
-    }
+    } catch (_) { copied = false; }
   }
   if (!copied) {
     let ta = null;
@@ -786,19 +1092,18 @@ async function copyWifiPassword() {
       document.body.appendChild(ta);
       ta.select();
       copied = document.execCommand('copy');
-    } catch (_) {
-      copied = false;
-    } finally {
-      if (ta) ta.remove();
-    }
+    } catch (_) { copied = false; }
+    finally { if (ta) ta.remove(); }
   }
   showToast((copied ? u.copiedPrefix : u.copyFallbackPrefix) + pw);
 }
 
 function openStaffModal() {
   const { entries, count, total } = getCartEntries();
-  if (count <= 0) return;
-
+  if (count <= 0) {
+    document.getElementById('fullMenu').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    return;
+  }
   summaryRowsEl.textContent = '';
   summaryRowsEl.appendChild(buildSummaryRowsFragment(entries));
   document.getElementById('modalTotal').textContent = fmtLak(total);
@@ -819,41 +1124,127 @@ function closeStaffModal() {
     lastFocusedBeforeModal.offsetParent !== null &&
     !lastFocusedBeforeModal.closest('[hidden]')
   );
-  if (canRestore) {
-    lastFocusedBeforeModal.focus();
-    return;
-  }
-  const fallbackTarget = menuListEl.querySelector('.item:not([hidden]) .qty-btn.add') || catTabsEl.querySelector('.tab.active');
-  if (fallbackTarget && typeof fallbackTarget.focus === 'function') {
-    fallbackTarget.focus();
-  }
+  if (canRestore) lastFocusedBeforeModal.focus();
 }
 
-// --- Delegated Event Listeners (zero inline onclick) ---
+// --- Subtle Ambient Rising Aroma Particle Canvas (GPU-light, mood-tinted, reduced-motion safe) ---
+function initAromaParticles() {
+  const canvas = document.getElementById('aromaCanvas');
+  if (!canvas) return;
+  const reducedMq = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (reducedMq && reducedMq.matches) return;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  let w = 0;
+  let h = 0;
+  const particles = Array.from({ length: 26 }, () => ({
+    x: Math.random(),
+    y: Math.random(),
+    r: 1.2 + Math.random() * 2.4,
+    vy: 0.00018 + Math.random() * 0.00032,
+    phase: Math.random() * Math.PI * 2,
+    alpha: 0.12 + Math.random() * 0.34,
+  }));
+
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    w = Math.max(1, Math.floor(window.innerWidth * dpr));
+    h = Math.max(1, Math.floor(window.innerHeight * dpr));
+    canvas.width = w;
+    canvas.height = h;
+  }
+  resize();
+  window.addEventListener('resize', resize, { passive: true });
+
+  let raf = null;
+  function tick(ts) {
+    raf = null;
+    if (document.hidden) return;
+    ctx.clearRect(0, 0, w, h);
+    const [r, g, b] = activeRgb;
+    for (let i = 0; i < particles.length; i++) {
+      const p = particles[i];
+      p.y -= p.vy;
+      if (p.y < -0.04) {
+        p.y = 1.04;
+        p.x = Math.random();
+      }
+      const px = (p.x + Math.sin(ts * 0.00045 + p.phase) * 0.014) * w;
+      const py = p.y * h;
+      const fade = Math.sin(Math.max(0, Math.min(1, p.y)) * Math.PI);
+      ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${(p.alpha * fade).toFixed(3)})`;
+      ctx.beginPath();
+      ctx.arc(px, py, p.r * 1.4, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    raf = requestAnimationFrame(tick);
+  }
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && !raf) raf = requestAnimationFrame(tick);
+  });
+  raf = requestAnimationFrame(tick);
+}
+
+// --- Event Listeners ---
 catTabsEl.addEventListener('click', (e) => {
   const btn = e.target.closest('.tab');
   if (!btn) return;
   activeCat = btn.dataset.cat;
   syncCategoryTabs();
   syncCardTextsAndVisibility();
+  const visible = getVisibleItems();
+  if (visible.length > 0 && !visible.some((m) => m.id === activeItemId)) {
+    selectStageItem(visible[0].id, true);
+  } else {
+    renderStage(false);
+  }
 });
+
+specimenRailEl.addEventListener('click', (e) => {
+  const btn = e.target.closest('.specimen-btn');
+  if (btn) selectStageItem(btn.dataset.id, true);
+});
+
+document.getElementById('stagePrevBtn').addEventListener('click', () => stepStage(-1));
+document.getElementById('stageNextBtn').addEventListener('click', () => stepStage(1));
+
+stageAddBtn.addEventListener('click', () => updateQty(activeItemId, 1));
+stageIncBtn.addEventListener('click', () => updateQty(activeItemId, 1));
+stageDecBtn.addEventListener('click', () => updateQty(activeItemId, -1));
+
+// Touch swipe left/right on pedestal
+let swipeX = 0;
+const swipeZone = document.getElementById('pedestalSwipeZone');
+swipeZone.addEventListener('touchstart', (e) => {
+  if (e.touches.length === 1) swipeX = e.touches[0].clientX;
+}, { passive: true });
+swipeZone.addEventListener('touchend', (e) => {
+  if (!e.changedTouches.length) return;
+  const dx = e.changedTouches[0].clientX - swipeX;
+  if (Math.abs(dx) >= 42) stepStage(dx < 0 ? 1 : -1);
+}, { passive: true });
 
 menuListEl.addEventListener('click', (e) => {
   const btn = e.target.closest('.qty-btn');
-  if (!btn) return;
-  updateQty(btn.dataset.id, parseInt(btn.dataset.delta, 10));
+  if (btn) {
+    updateQty(btn.dataset.id, parseInt(btn.dataset.delta, 10));
+    return;
+  }
+  const focusTarget = e.target.closest('[data-focus-id]');
+  if (focusTarget) {
+    selectStageItem(focusTarget.dataset.focusId, true);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
 });
 
 folioRowsEl.addEventListener('click', (e) => {
   const btn = e.target.closest('.mini-qty');
-  if (!btn) return;
-  updateQty(btn.dataset.id, parseInt(btn.dataset.delta, 10));
+  if (btn) updateQty(btn.dataset.id, parseInt(btn.dataset.delta, 10));
 });
-
 summaryRowsEl.addEventListener('click', (e) => {
   const btn = e.target.closest('.mini-qty');
-  if (!btn) return;
-  updateQty(btn.dataset.id, parseInt(btn.dataset.delta, 10));
+  if (btn) updateQty(btn.dataset.id, parseInt(btn.dataset.delta, 10));
 });
 
 document.getElementById('langPills').addEventListener('click', (e) => {
@@ -875,6 +1266,7 @@ folioNoteEl.addEventListener('input', () => {
 });
 
 showStaffBtn.addEventListener('click', openStaffModal);
+if (headerBagBtn) headerBagBtn.addEventListener('click', openStaffModal);
 document.getElementById('folioStaffBtn').addEventListener('click', openStaffModal);
 closeModalBtn.addEventListener('click', closeStaffModal);
 folioClearBtn.addEventListener('click', clearCart);
@@ -884,7 +1276,14 @@ staffModalEl.addEventListener('click', (e) => {
   if (e.target === staffModalEl) closeStaffModal();
 });
 document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') closeStaffModal();
+  if (e.key === 'Escape') {
+    closeStaffModal();
+    return;
+  }
+  const tag = e.target && e.target.tagName;
+  if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+  if (e.key === 'ArrowRight') stepStage(1);
+  else if (e.key === 'ArrowLeft') stepStage(-1);
 });
 
 function guardEmptyWaClick(e) {
@@ -899,8 +1298,6 @@ document.getElementById('waOrderBtn').addEventListener('click', guardEmptyWaClic
 document.getElementById('folioWaBtn').addEventListener('click', guardEmptyWaClick);
 document.getElementById('modalWaLink').addEventListener('click', guardEmptyWaClick);
 
-// Hydrate static venue/studio labels & initialize UI cleanly before external links
-document.getElementById('venueTitle').textContent = VENUE.name;
 document.getElementById('wifiDisplay').textContent = VENUE.wifiPassword;
 const mapsEl = document.getElementById('mapsLink');
 if (mapsEl) {
@@ -912,7 +1309,9 @@ const brandUpper = (cfg.brandName || 'Laven').toUpperCase();
 document.getElementById('creditLink').textContent = brandUpper;
 
 buildCategoryTabsOnce();
+buildSpecimensOnce();
 buildMenuDomOnce();
 loadPersistedCart();
 MENU.forEach((m) => syncCardQty(m.id));
 applyLang(readInitialLang());
+initAromaParticles();
