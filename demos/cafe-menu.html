@@ -5,153 +5,220 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';" />
-  <title>Mekong Roast — Bolaven Brew Lab | LAVEN</title>
+  <title>Mekong Roast — Roastery Flagship &amp; 4-Language QR Menu | LAVEN</title>
   <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400;1,600&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+Lao:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+Lao:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
-    /* BOLAVEN BREW LAB — MOOD-SHIFTING ATMOSPHERIC DRINK STAGE (MEKONG ROAST) */
+    /* SUNLIT TRAVERTINE & ROASTED ESPRESSO ROASTERY — MEKONG ROAST (2-SECTION FLAGSHIP + QR MENU) */
     :root {
-      --mood-bg: #120906;
-      --mood-bg-deep: #080403;
-      --mood-glow: rgba(217, 138, 60, 0.34);
-      --mood-glow-2: rgba(242, 180, 99, 0.16);
-      --mood-accent: #F0B464;
-      --mood-ink: #F7F1E7;
-      --mood-muted: rgba(247, 241, 231, 0.68);
-      --glass: rgba(14, 9, 7, 0.66);
-      --line: rgba(247, 241, 231, 0.13);
+      --oat: #F3EDE4;
+      --linen: #FAF7F2;
+      --card: rgba(250, 247, 242, 0.94);
+      --espresso: #1B130E;
+      --espresso-deep: #110B08;
+      --muted: #64574E;
+      --caramel: #9A4718;
+      --crema: #E8BD7F;
+      --sage: #3B6B4C;
+      --line: rgba(27, 19, 14, 0.12);
       --ease: cubic-bezier(0.19, 1, 0.22, 1);
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     [hidden] { display: none !important; }
-    html {
-      background: var(--mood-bg-deep);
-      color-scheme: dark;
-      scroll-behavior: smooth;
-    }
+    html { background: var(--oat); scroll-behavior: smooth; }
     body {
-      font-family: 'Noto Sans Lao', 'Noto Sans Thai', 'Noto Sans SC', system-ui, -apple-system, sans-serif;
-      background-color: var(--mood-bg);
-      color: var(--mood-ink);
-      line-height: 1.52;
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Lao', 'Noto Sans Thai', 'Noto Sans SC', sans-serif;
+      background:
+        radial-gradient(ellipse 64% 38% at 90% 5%, rgba(232, 189, 127, 0.28) 0%, transparent 65%),
+        radial-gradient(ellipse 52% 36% at 8% 34%, rgba(59, 107, 76, 0.11) 0%, transparent 66%),
+        var(--oat);
+      color: var(--espresso);
+      line-height: 1.56;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
-      transition: background-color 0.85s var(--ease);
     }
-    .display {
-      font-family: 'Syne', 'Noto Sans Lao', 'Noto Sans Thai', 'Noto Sans SC', sans-serif;
-      letter-spacing: -0.03em;
+    .serif {
+      font-family: 'Cormorant Garamond', 'Noto Sans Lao', 'Noto Sans Thai', 'Noto Sans SC', Georgia, serif;
+      letter-spacing: -0.02em;
     }
-    html[lang="lo"] .display {
+    html[lang="lo"] .serif {
       font-family: 'Noto Sans Lao', sans-serif;
       letter-spacing: -0.01em;
     }
-    .serif-it {
-      font-family: 'Cormorant Garamond', 'Noto Sans Lao', 'Noto Sans Thai', 'Noto Sans SC', Georgia, serif;
-      font-style: italic;
-    }
-    html[lang="lo"] .serif-it { font-style: normal; }
     .mono {
       font-family: 'IBM Plex Mono', 'Noto Sans Lao', 'Noto Sans Thai', 'Noto Sans SC', monospace;
       font-variant-numeric: tabular-nums;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
+      font-weight: 500;
     }
     a:focus-visible, button:focus-visible, input:focus-visible {
-      outline: 2px solid var(--mood-accent);
+      outline: 2px solid var(--caramel);
       outline-offset: 2px;
     }
 
-    /* Full-Viewport Reactive Volumetric Lighting & Live Aroma Particle Field */
-    .mood-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      background:
-        radial-gradient(ellipse 68% 64% at 72% 44%, var(--mood-glow) 0%, transparent 66%),
-        radial-gradient(ellipse 52% 48% at 18% 78%, var(--mood-glow-2) 0%, transparent 64%),
-        linear-gradient(180deg, rgba(6, 4, 3, 0.35) 0%, rgba(6, 4, 3, 0.88) 100%);
-      transition: background 0.85s var(--ease);
+    .noscript-bar {
+      padding: 12px clamp(14px, 3vw, 36px);
+      background: var(--espresso);
+      color: var(--linen);
+      border-bottom: 1px solid var(--crema);
+      font-size: 0.86rem;
     }
-    #aromaCanvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 1;
-      pointer-events: none;
-      opacity: 0.72;
-    }
-    .page-layer { position: relative; z-index: 2; }
+    .noscript-bar a { color: var(--crema); }
 
-    /* Floating Smoked-Glass Masthead */
+    /* Pure CSS Scroll-Driven Reading Progress Hairline */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2.5px;
+      z-index: 60;
+      background: linear-gradient(90deg, var(--caramel) 0%, var(--crema) 50%, var(--sage) 100%);
+      transform-origin: left center;
+      transform: scaleX(0);
+      pointer-events: none;
+    }
+    @supports (animation-timeline: scroll()) {
+      .scroll-progress {
+        animation: growProgress linear both;
+        animation-timeline: scroll(root);
+      }
+      @keyframes growProgress {
+        from { transform: scaleX(0); }
+        to { transform: scaleX(1); }
+      }
+    }
+
+    /* Pure CSS Scroll-Driven Reveals (Compositor-Only Transforms, Zero JS Bloat) */
+    @supports (animation-timeline: view()) {
+      .sd-reveal {
+        animation: sdFadeUp linear both;
+        animation-timeline: view();
+        animation-range: entry 4% cover 24%;
+      }
+      .sd-parallax {
+        animation: sdParallax linear both;
+        animation-timeline: view();
+        animation-range: entry 0% exit 100%;
+      }
+      @keyframes sdFadeUp {
+        from { opacity: 0.15; transform: translateY(28px) scale(0.985); }
+        to { opacity: 1; transform: translateY(0) scale(1); }
+      }
+      @keyframes sdParallax {
+        from { transform: scale(1.09) translateY(-14px); }
+        to { transform: scale(1.03) translateY(14px); }
+      }
+    }
+
+    .sig-photo.is-img-fallback,
+    .item-photo.is-img-fallback {
+      position: relative;
+      background: linear-gradient(135deg, #211611 0%, #3A261B 100%);
+    }
+    .sig-photo.is-img-fallback::before,
+    .item-photo.is-img-fallback::before {
+      content: attr(data-fallback-label);
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      color: var(--crema);
+    }
+
+    /* Sticky Editorial Top Bar with 2-Section Switcher (Landing Story | Digital Menu) */
     .top-bar {
       position: sticky;
       top: 0;
       z-index: 35;
-      background: rgba(8, 5, 4, 0.78);
-      backdrop-filter: blur(16px);
+      background: rgba(243, 237, 228, 0.96);
       border-bottom: 1px solid var(--line);
+      color: var(--espresso);
     }
     .top-bar-inner {
-      max-width: 1320px;
+      max-width: 1240px;
       margin: 0 auto;
-      padding: 6px clamp(14px, 3vw, 40px);
+      padding: 6px clamp(12px, 3vw, 36px);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
     }
-    .top-left { display: inline-flex; align-items: center; gap: 14px; min-width: 0; }
+    .top-left { display: inline-flex; align-items: center; gap: 16px; min-width: 0; }
     .back-link {
       display: inline-flex;
       align-items: center;
       min-height: 44px;
-      color: var(--mood-ink);
-      font-size: 0.7rem;
+      color: var(--espresso);
+      font-size: 0.68rem;
       text-decoration: none;
-      border-bottom: 1px solid var(--mood-accent);
+      border-bottom: 1.5px solid var(--caramel);
       white-space: nowrap;
-      transition: color 0.2s ease;
     }
-    .back-link:hover { color: var(--mood-accent); }
-    .study-tag {
-      font-size: 0.66rem;
-      color: var(--mood-accent);
+    .back-link:hover { color: var(--caramel); }
+
+    /* Two-Section Navigation Pill in Masthead */
+    .section-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px;
+      border-radius: 999px;
+      background: rgba(27, 19, 14, 0.06);
+      border: 1px solid var(--line);
+    }
+    .section-nav a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 38px;
+      padding: 0 14px;
+      border-radius: 999px;
+      font-size: 0.64rem;
+      color: var(--muted);
+      text-decoration: none;
       white-space: nowrap;
-      opacity: 0.9;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .section-nav a:hover { color: var(--espresso); }
+    .section-nav a.active {
+      background: var(--espresso);
+      color: var(--linen);
     }
 
-    .top-right { display: inline-flex; align-items: center; gap: 10px; }
+    .top-right { display: inline-flex; align-items: center; gap: 8px; }
     .lang-group {
       display: inline-flex;
       gap: 2px;
-      padding: 3px;
+      padding: 2px;
+      background: rgba(27, 19, 14, 0.06);
       border-radius: 999px;
-      background: rgba(247, 241, 231, 0.06);
-      border: 1px solid var(--line);
       flex-shrink: 0;
     }
     .lang-btn {
       border: none;
       border-radius: 999px;
       background: transparent;
-      color: var(--mood-muted);
-      min-height: 38px;
-      min-width: 40px;
-      padding: 0 9px;
-      font-family: 'IBM Plex Mono', 'Noto Sans Lao', 'Noto Sans Thai', 'Noto Sans SC', monospace;
+      color: var(--muted);
+      min-height: 44px;
+      min-width: 44px;
+      padding: 0 10px;
+      font-family: inherit;
       font-size: 0.68rem;
+      font-weight: 600;
       white-space: nowrap;
+      flex-shrink: 0;
       cursor: pointer;
-      transition: background 0.2s ease, color 0.2s ease;
+      transition: background 0.18s ease, color 0.18s ease;
     }
-    .lang-btn:hover { color: var(--mood-ink); }
-    .lang-btn.active { background: var(--mood-accent); color: #0B0705; font-weight: 500; }
+    .lang-btn:hover { color: var(--espresso); }
+    .lang-btn.active { background: var(--espresso); color: var(--linen); }
 
     .header-bag {
       display: inline-flex;
@@ -160,569 +227,467 @@
       min-height: 44px;
       padding: 0 14px;
       border-radius: 999px;
-      border: 1px solid var(--mood-accent);
-      background: rgba(240, 180, 100, 0.12);
-      color: var(--mood-ink);
-      font-family: 'IBM Plex Mono', 'Noto Sans Lao', monospace;
-      font-size: 0.68rem;
+      border: 1px solid var(--espresso);
+      background: var(--espresso);
+      color: var(--linen);
+      font-size: 0.66rem;
       cursor: pointer;
       white-space: nowrap;
-      transition: background 0.2s ease, color 0.2s ease, border-color 0.5s ease;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s var(--ease);
     }
-    .header-bag:hover { background: var(--mood-accent); color: #0B0705; }
+    .header-bag:hover { background: var(--caramel); border-color: var(--caramel); transform: translateY(-1px); }
     .header-bag-dot {
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: var(--mood-accent);
-      box-shadow: 0 0 10px var(--mood-accent);
+      background: var(--crema);
     }
-    .header-bag:hover .header-bag-dot { background: #0B0705; }
-    .hours { font-size: 0.66rem; color: var(--mood-muted); white-space: nowrap; }
+
+    .page-shell {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: clamp(18px, 3vw, 32px) clamp(14px, 3vw, 36px) 56px;
+    }
 
     /* =====================================================================
-       ACT I: FULL-BLEED MOOD-SHIFTING INTERACTIVE DRINK STAGE
+       SECTION I: ROASTERY FLAGSHIP LANDING PAGE (#story)
        ===================================================================== */
-    .stage-shell {
-      max-width: 1320px;
-      margin: 0 auto;
-      padding: clamp(14px, 2vw, 24px) clamp(16px, 3.2vw, 40px) clamp(16px, 2.2vw, 26px);
-      min-height: calc(100svh - 58px);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: clamp(14px, 2vw, 22px);
+    .story-section {
+      scroll-margin-top: 76px;
     }
 
-    .stage-main {
-      display: grid;
-      grid-template-columns: minmax(0, 1.04fr) minmax(0, 1.06fr);
-      align-items: center;
-      gap: clamp(18px, 3.6vw, 48px);
-      flex: 1;
-    }
-
-    /* Left: Brew Telemetry, Origin Lore & Direct Stage Order Controls */
-    .stage-info {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      transition: opacity 0.28s var(--ease), transform 0.35s var(--ease);
-    }
-    .stage-info.switching { opacity: 0.28; transform: translateY(8px); }
-
-    .stage-kicker-row {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-    .stage-index {
-      display: inline-flex;
-      align-items: center;
-      padding: 5px 12px;
-      border-radius: 999px;
-      border: 1px solid var(--mood-accent);
-      color: var(--mood-accent);
-      font-size: 0.64rem;
-      transition: border-color 0.6s ease, color 0.6s ease;
-    }
-    .stage-origin {
-      font-size: 0.64rem;
-      color: var(--mood-muted);
-    }
-
-    .stage-title {
-      font-size: clamp(2.05rem, 4.1vw, 3.55rem);
-      font-weight: 800;
-      line-height: 0.98;
-      color: var(--mood-ink);
-    }
-    html[lang="lo"] .stage-title { line-height: 1.22; font-size: clamp(1.85rem, 3.4vw, 2.9rem); }
-    .stage-sub-lo {
-      font-family: 'Noto Sans Lao', 'Cormorant Garamond', sans-serif;
-      font-style: normal;
-      font-size: 1rem;
-      color: var(--mood-accent);
-      margin-top: -4px;
-      transition: color 0.6s ease;
-    }
-    .stage-desc {
-      font-size: 0.96rem;
-      color: rgba(247, 241, 231, 0.82);
-      max-width: 46ch;
-      line-height: 1.62;
-    }
-
-    /* Tasting Notes Chips */
-    .notes-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .note-chip {
-      padding: 5px 12px;
-      border-radius: 999px;
-      background: rgba(247, 241, 231, 0.06);
-      border: 1px solid var(--line);
-      font-size: 0.64rem;
-      color: rgba(247, 241, 231, 0.86);
-    }
-
-    /* Animated Live Brew Telemetry Gauges */
-    .brew-meters {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
-      padding: 14px 16px;
-      border-radius: 16px;
-      background: var(--glass);
-      border: 1px solid var(--line);
-      backdrop-filter: blur(12px);
-    }
-    .meter-head {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.6rem;
-      color: var(--mood-muted);
-      margin-bottom: 7px;
-    }
-    .meter-val { color: var(--mood-accent); }
-    .meter-track {
-      height: 3px;
-      border-radius: 999px;
-      background: rgba(247, 241, 231, 0.14);
+    /* Sculptural Rounded 34px Full-Bleed Roastery Hero Card */
+    .hero {
+      position: relative;
+      min-height: clamp(410px, 58vh, 560px);
+      border-radius: 34px;
       overflow: hidden;
-    }
-    .meter-fill {
-      height: 100%;
-      border-radius: 999px;
-      background: var(--mood-accent);
-      box-shadow: 0 0 10px var(--mood-accent);
-      width: 70%;
-      transition: width 0.65s var(--ease), background-color 0.65s ease;
-    }
-
-    /* Stage Price Monument + Tactile Add-To-Order Bar */
-    .stage-cta-row {
       display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 16px 22px;
-      margin-top: 4px;
-    }
-    .stage-price-box strong {
-      display: block;
-      font-family: 'IBM Plex Mono', monospace;
-      font-variant-numeric: tabular-nums;
-      font-size: 1.55rem;
-      font-weight: 500;
-      color: var(--mood-ink);
-      line-height: 1.1;
-    }
-    .stage-price-box small {
-      display: block;
-      margin-top: 3px;
-      font-size: 0.7rem;
-      color: var(--mood-muted);
-    }
-
-    .stage-order-ctrl {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .stage-add-btn {
-      display: inline-flex;
-      align-items: center;
+      flex-direction: column;
       justify-content: center;
-      gap: 10px;
-      min-height: 50px;
-      padding: 0 26px;
-      border-radius: 999px;
-      border: 1px solid var(--mood-accent);
-      background: var(--mood-accent);
-      color: #0A0604;
-      font-family: 'IBM Plex Mono', 'Noto Sans Lao', 'Noto Sans Thai', 'Noto Sans SC', monospace;
-      font-size: 0.74rem;
-      font-weight: 500;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      cursor: pointer;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35), 0 0 24px var(--mood-glow-2);
-      transition: transform 0.18s var(--ease), background 0.25s ease, color 0.25s ease;
+      padding: clamp(30px, 5vw, 66px) clamp(22px, 4.5vw, 58px);
+      background: var(--espresso-deep);
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      box-shadow: 0 24px 64px rgba(27, 19, 14, 0.14);
     }
-    .stage-add-btn:hover { transform: translateY(-2px); background: var(--mood-ink); border-color: var(--mood-ink); }
-    .stage-qty-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 3px;
-      border-radius: 999px;
-      background: rgba(247, 241, 231, 0.08);
-      border: 1px solid var(--mood-accent);
-    }
-    .stage-step-btn {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      border: none;
-      background: transparent;
-      color: var(--mood-ink);
-      font-size: 1.2rem;
-      cursor: pointer;
-      display: grid;
-      place-items: center;
-      transition: background 0.16s ease, color 0.16s ease;
-    }
-    .stage-step-btn:hover { background: var(--mood-accent); color: #0B0705; }
-    .stage-qty-val {
-      min-width: 26px;
-      text-align: center;
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.96rem;
-      font-weight: 500;
-    }
-
-    /* Right: Illuminated Sculptural Drink Pedestal + Rotating Brass Origin Compass */
-    .stage-pedestal-wrap {
-      position: relative;
-      display: grid;
-      place-items: center;
-      padding: 12px 0;
-    }
-    .pedestal-orbit {
-      position: relative;
-      width: min(415px, 80vw);
-      aspect-ratio: 1 / 1;
-      display: grid;
-      place-items: center;
-    }
-    .pedestal-halo {
-      position: absolute;
-      inset: 6%;
-      border-radius: 50%;
-      background: radial-gradient(circle, var(--mood-glow) 0%, var(--mood-glow-2) 48%, transparent 72%);
-      filter: blur(18px);
-      transition: background 0.85s var(--ease);
-    }
-    .compass-svg {
+    .hero-bg {
       position: absolute;
       inset: 0;
-      width: 100%;
-      height: 100%;
-      animation: slowSpin 42s linear infinite;
-      pointer-events: none;
-      opacity: 0.72;
-    }
-    .compass-svg text {
-      fill: var(--mood-accent);
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 10.5px;
-      letter-spacing: 0.28em;
-      transition: fill 0.6s ease;
-    }
-    .compass-svg circle {
-      stroke: var(--mood-accent);
-      stroke-opacity: 0.26;
-      fill: none;
-      transition: stroke 0.6s ease;
-    }
-    @keyframes slowSpin {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-
-    .pedestal-frame {
-      position: relative;
-      width: 78%;
-      aspect-ratio: 1 / 1;
-      border-radius: 50%;
-      overflow: hidden;
-      border: 1px solid rgba(247, 241, 231, 0.18);
-      box-shadow:
-        0 28px 68px rgba(0, 0, 0, 0.62),
-        0 0 0 10px rgba(247, 241, 231, 0.03);
-      background: #0B0705;
-      transition: transform 0.45s var(--ease);
-    }
-    .pedestal-frame::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: 50%;
-      box-shadow: inset 0 0 36px rgba(6, 4, 3, 0.78);
-      pointer-events: none;
-    }
-    #stageHeroImg {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      display: block;
-      transition: opacity 0.32s var(--ease), transform 0.55s var(--ease);
+      object-position: 66% center;
+      z-index: 0;
     }
-    #stageHeroImg.swapping {
-      opacity: 0.15;
-      transform: scale(0.93);
-    }
-
-    .stage-nav-btn {
+    .hero::after {
+      content: "";
       position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 46px;
-      height: 46px;
-      border-radius: 50%;
-      border: 1px solid rgba(247, 241, 231, 0.24);
-      background: rgba(10, 6, 5, 0.72);
-      backdrop-filter: blur(8px);
-      color: var(--mood-ink);
-      font-size: 1.05rem;
-      cursor: pointer;
-      display: grid;
-      place-items: center;
-      z-index: 4;
-      transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+      inset: 0;
+      background: linear-gradient(
+        98deg,
+        rgba(17, 11, 8, 0.95) 0%,
+        rgba(17, 11, 8, 0.84) 44%,
+        rgba(17, 11, 8, 0.28) 72%,
+        rgba(17, 11, 8, 0.08) 100%
+      );
+      z-index: 1;
     }
-    .stage-nav-btn:hover { background: var(--mood-accent); border-color: var(--mood-accent); color: #0B0705; }
-    .stage-nav-prev { left: -30px; }
-    .stage-nav-next { right: -30px; }
-
-    /* Bottom of Stage: Category Filters + Interactive Specimen Tasting Wheel Rail */
-    .stage-dock {
+    .hero > :not(.hero-bg) { position: relative; z-index: 2; }
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      width: fit-content;
+      max-width: 100%;
+      font-size: 0.64rem;
+      color: var(--crema);
+      background: rgba(17, 11, 8, 0.82);
+      border: 1px solid rgba(232, 189, 127, 0.36);
+      border-radius: 999px;
+      padding: 7px 16px;
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      font-size: clamp(2.65rem, 5.8vw, 4.95rem);
+      font-weight: 400;
+      line-height: 0.95;
+      max-width: 560px;
+      color: var(--linen);
+      margin-bottom: 14px;
+    }
+    html[lang="lo"] .hero h1 { line-height: 1.22; font-size: clamp(2.05rem, 4.2vw, 3.4rem); }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--crema);
+    }
+    html[lang="lo"] .hero h1 em { font-style: normal; }
+    .hero p {
+      color: rgba(250, 247, 242, 0.88);
+      max-width: 46ch;
+      font-size: 0.96rem;
+      line-height: 1.62;
+    }
+    .hero-actions {
       display: flex;
-      flex-direction: column;
-      gap: 14px;
-      padding-top: 14px;
-      border-top: 1px solid var(--line);
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 26px;
     }
-    .dock-top {
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 26px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: 1px solid var(--crema);
+      background: var(--crema);
+      color: var(--espresso-deep);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.2s var(--ease), background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+    .btn:hover { background: var(--linen); border-color: var(--linen); transform: translateY(-1px); }
+    .btn.ghost {
+      background: rgba(17, 11, 8, 0.65);
+      color: var(--linen);
+      border-color: rgba(250, 247, 242, 0.36);
+    }
+    .btn.ghost:hover { background: var(--linen); color: var(--espresso-deep); border-color: var(--linen); }
+
+    /* 3 Floating Venue Proof & Instant Utility Cards */
+    .facts-bar {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .fact {
+      padding: 18px 20px;
+      background: var(--card);
+      border: 1px solid rgba(255, 255, 255, 0.90);
+      border-radius: 22px;
+      box-shadow: 0 8px 24px rgba(27, 19, 14, 0.05);
+      text-align: left;
+      text-decoration: none;
+      color: inherit;
+      font-family: inherit;
+      display: block;
+      transition: transform 0.2s var(--ease), border-color 0.2s ease;
+    }
+    button.fact, a.fact { cursor: pointer; }
+    button.fact:hover, a.fact:hover {
+      transform: translateY(-2px);
+      border-color: rgba(154, 71, 24, 0.42);
+    }
+    .fact strong { display: block; font-size: 0.68rem; color: var(--caramel); }
+    .fact span { display: block; margin-top: 4px; font-size: 0.84rem; color: var(--muted); }
+
+    /* Editorial Scroll-Driven Craft Ribbon */
+    .craft-ribbon {
+      margin-top: clamp(28px, 4vw, 42px);
+      padding: 14px 20px;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 10px 18px;
-    }
-    .tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-    .tab {
-      min-height: 40px;
-      padding: 6px 15px;
-      border-radius: 999px;
-      border: 1px solid var(--line);
-      background: rgba(247, 241, 231, 0.04);
-      color: var(--mood-muted);
-      font-family: 'IBM Plex Mono', 'Noto Sans Lao', 'Noto Sans Thai', 'Noto Sans SC', monospace;
-      font-size: 0.68rem;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
-    }
-    .tab:hover { color: var(--mood-ink); border-color: rgba(247, 241, 231, 0.34); }
-    .tab.active {
-      background: var(--mood-accent);
-      border-color: var(--mood-accent);
-      color: #0A0604;
-      font-weight: 500;
-    }
-    .dock-hint { font-size: 0.62rem; color: var(--mood-muted); }
-
-    .specimen-rail {
-      display: flex;
-      gap: 10px;
-      overflow-x: auto;
-      padding-bottom: 4px;
-      scrollbar-width: thin;
-      scrollbar-color: var(--mood-accent) transparent;
-    }
-    .specimen-btn {
-      position: relative;
-      flex: 0 0 auto;
-      min-width: 176px;
-      padding: 8px 12px 8px 8px;
-      border-radius: 999px;
-      border: 1px solid var(--line);
-      background: rgba(12, 8, 6, 0.62);
-      color: var(--mood-ink);
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      cursor: pointer;
-      text-align: left;
-      transition: border-color 0.22s ease, background 0.22s ease, transform 0.22s var(--ease);
-    }
-    .specimen-btn:hover {
-      border-color: rgba(247, 241, 231, 0.38);
-      transform: translateY(-2px);
-    }
-    .specimen-btn.selected {
-      border-color: var(--mood-accent);
-      background: rgba(240, 180, 100, 0.14);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.36);
-    }
-    .specimen-thumb {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      overflow: hidden;
-      flex-shrink: 0;
-      border: 1px solid rgba(247, 241, 231, 0.2);
-      background: #080504;
-    }
-    .specimen-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .specimen-meta { min-width: 0; }
-    .specimen-name {
-      display: block;
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--mood-ink);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      max-width: 120px;
-    }
-    .specimen-price {
-      display: block;
-      font-family: 'IBM Plex Mono', monospace;
+      gap: 10px 24px;
       font-size: 0.64rem;
-      color: var(--mood-muted);
+      color: var(--muted);
     }
-    .specimen-badge {
-      position: absolute;
-      top: -4px;
-      right: 4px;
-      min-width: 22px;
-      height: 22px;
-      padding: 0 6px;
-      border-radius: 999px;
-      background: var(--mood-accent);
-      color: #0B0705;
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.64rem;
-      font-weight: 500;
-      display: grid;
-      place-items: center;
-    }
+    .craft-ribbon strong { color: var(--espresso); }
 
-    /* =====================================================================
-       ACT II: FULL TASTING LEDGER + SMOKED-GLASS BARISTA ORDER FOLIO
-       ===================================================================== */
-    .ledger-section {
-      max-width: 1320px;
-      margin: 0 auto;
-      padding: clamp(32px, 5vw, 60px) clamp(16px, 3.2vw, 40px) 48px;
-      border-top: 1px solid var(--line);
+    /* 3-Card House Signatures Editorial Bento */
+    .signatures-sec {
+      margin-top: clamp(34px, 4.8vw, 56px);
     }
-    .ledger-head {
+    .sec-head {
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
       flex-wrap: wrap;
-      gap: 12px 24px;
-      margin-bottom: 24px;
+      gap: 10px 24px;
+      margin-bottom: 22px;
     }
-    .ledger-kicker { font-size: 0.66rem; color: var(--mood-accent); margin-bottom: 6px; }
-    .ledger-head h2 { font-size: clamp(1.75rem, 3.2vw, 2.5rem); font-weight: 700; line-height: 1.08; }
-    .ledger-addr { font-size: 0.68rem; color: var(--mood-muted); }
+    .sec-kicker { font-size: 0.64rem; color: var(--caramel); margin-bottom: 6px; }
+    .sec-head h2 { font-size: clamp(2.1rem, 3.8vw, 3.1rem); font-weight: 400; line-height: 1.04; color: var(--espresso); }
+    html[lang="lo"] .sec-head h2 { line-height: 1.24; }
+    .sec-note { font-size: 0.66rem; color: var(--muted); }
 
-    .workspace {
+    .sig-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1.48fr) minmax(320px, 0.72fr);
-      gap: clamp(20px, 3vw, 38px);
+      grid-template-columns: 1.08fr 1fr 1fr;
+      gap: 16px;
+    }
+    .sig-card {
+      background: var(--linen);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 10px 30px rgba(27, 19, 14, 0.05);
+      transition: transform 0.28s var(--ease), box-shadow 0.28s ease, border-color 0.28s ease;
+    }
+    .sig-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(154, 71, 24, 0.36);
+      box-shadow: 0 20px 44px rgba(27, 19, 14, 0.10);
+    }
+    .sig-card.feature {
+      background: linear-gradient(160deg, #FAF7F2 0%, #F1E5D5 100%);
+      border-color: rgba(154, 71, 24, 0.28);
+    }
+    .sig-photo {
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      border-radius: 20px;
+      background: var(--espresso-deep);
+    }
+    .sig-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.8s var(--ease);
+    }
+    .sig-card:hover .sig-photo img { transform: scale(1.06); }
+    .sig-meta { font-size: 0.62rem; color: var(--sage); }
+    .sig-card h3 { font-size: 1.65rem; font-weight: 500; line-height: 1.1; color: var(--espresso); }
+    .sig-card p { font-size: 0.85rem; color: var(--muted); }
+    .sig-foot {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .sig-price { font-size: 0.78rem; color: var(--espresso); font-weight: 600; }
+    .sig-add-btn {
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: 999px;
+      border: 1px solid var(--espresso);
+      background: var(--espresso);
+      color: var(--linen);
+      font-size: 0.66rem;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    }
+    .sig-add-btn:hover { background: var(--caramel); border-color: var(--caramel); }
+
+    /* =====================================================================
+       ARCHITECTURAL PART II SPLIT BANNER — DIGITAL TABLE MENU (#fullMenu)
+       ===================================================================== */
+    .menu-divider {
+      margin-top: clamp(46px, 6.5vw, 76px);
+      padding: clamp(22px, 3vw, 34px) clamp(20px, 3.2vw, 36px);
+      border-radius: 28px;
+      background:
+        radial-gradient(ellipse 75% 90% at 92% 50%, rgba(232, 189, 127, 0.22) 0%, transparent 65%),
+        var(--espresso);
+      color: var(--linen);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px 28px;
+      scroll-margin-top: 76px;
+    }
+    .divider-kicker { font-size: 0.64rem; color: var(--crema); margin-bottom: 6px; }
+    .menu-divider h2 { font-size: clamp(1.9rem, 3.4vw, 2.75rem); font-weight: 400; line-height: 1.06; color: var(--linen); }
+    .menu-divider p { font-size: 0.88rem; color: rgba(250, 247, 242, 0.82); max-width: 44ch; margin-top: 6px; }
+    .divider-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .divider-pill {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(232, 189, 127, 0.34);
+      background: rgba(255, 255, 255, 0.06);
+      font-size: 0.64rem;
+      color: var(--crema);
+    }
+
+    /* =====================================================================
+       SECTION II: INTERACTIVE 4-LANGUAGE TABLE MENU + DEEP ESPRESSO FOLIO
+       ===================================================================== */
+    .workspace {
+      margin-top: clamp(26px, 3.6vw, 40px);
+      display: grid;
+      grid-template-columns: minmax(0, 1.32fr) minmax(330px, 0.84fr);
+      gap: clamp(22px, 3.2vw, 38px);
       align-items: start;
     }
 
-    /* Cocktail-Bar Horizontal Specimen Rows (ZERO boxy card grids!) */
-    .menu-list {
+    .tabs {
       display: flex;
-      flex-direction: column;
-      border-top: 1px solid var(--line);
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .tab {
+      min-height: 44px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--card);
+      color: var(--muted);
+      padding: 8px 18px;
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    }
+    .tab:hover { border-color: var(--caramel); color: var(--espresso); }
+    .tab.active {
+      background: var(--espresso);
+      border-color: var(--espresso);
+      color: var(--linen);
+    }
+
+    .menu-list {
+      display: grid;
+      gap: 12px;
+    }
+    .menu-empty {
+      padding: 24px 18px;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: var(--linen);
+      color: var(--muted);
+      font-size: 0.9rem;
     }
     .item {
       display: grid;
-      grid-template-columns: 76px minmax(0, 1fr) auto;
+      grid-template-columns: 88px minmax(0, 1fr) auto;
       align-items: center;
       gap: 16px;
-      padding: 16px 14px;
-      border-bottom: 1px solid var(--line);
-      background: transparent;
-      transition: background 0.2s ease, border-color 0.2s ease;
+      padding: 16px 18px;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: var(--card);
+      transition: transform 0.2s var(--ease), border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
     }
-    .item:hover { background: rgba(247, 241, 231, 0.04); }
-    .item.stage-active {
-      background: rgba(240, 180, 100, 0.07);
-      box-shadow: inset 3px 0 0 var(--mood-accent);
+    .item.no-photo {
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+    .item:hover {
+      background: var(--linen);
+      border-color: rgba(154, 71, 24, 0.34);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(27, 19, 14, 0.06);
+    }
+    .item.in-cart {
+      background: var(--linen);
+      border: 1.5px solid var(--caramel);
+      box-shadow: 0 12px 30px rgba(154, 71, 24, 0.12);
     }
     .item-photo {
-      width: 76px;
-      height: 76px;
-      border-radius: 50%;
+      position: relative;
+      width: 88px;
+      height: 88px;
+      border-radius: 18px;
       overflow: hidden;
-      border: 1px solid rgba(247, 241, 231, 0.20);
-      background: #0A0604;
-      cursor: pointer;
+      border: 1px solid var(--line);
+      background: var(--espresso-deep);
       flex-shrink: 0;
     }
-    .item-photo img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.5s var(--ease); }
-    .item:hover .item-photo img { transform: scale(1.08); }
-    .item-content { min-width: 0; cursor: pointer; }
-    .item-cat { font-size: 0.6rem; color: var(--mood-accent); margin-bottom: 3px; }
-    .item-name { font-size: 1.12rem; font-weight: 700; line-height: 1.2; color: var(--mood-ink); }
-    .item-desc { font-size: 0.84rem; color: var(--mood-muted); margin-top: 4px; line-height: 1.44; }
+    .item-photo img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.55s var(--ease); }
+    .item:hover .item-photo img { transform: scale(1.07); }
+    .item-content { min-width: 0; }
+    .item-origin { font-size: 0.6rem; color: var(--sage); margin-bottom: 3px; }
+    .item-name { font-size: 1.42rem; font-weight: 500; line-height: 1.12; color: var(--espresso); }
+    .item-sub-lo { font-size: 0.78rem; color: var(--caramel); margin-top: 2px; }
+    .item-desc { font-size: 0.84rem; color: var(--muted); margin-top: 5px; line-height: 1.46; }
+    .notes-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .note-chip {
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(27, 19, 14, 0.05);
+      border: 1px solid var(--line);
+      font-size: 0.58rem;
+      color: var(--muted);
+    }
     .item-bottom {
       display: flex;
-      align-items: center;
-      gap: 16px;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+      flex-shrink: 0;
     }
     .price {
       text-align: right;
       font-family: 'IBM Plex Mono', monospace;
       font-variant-numeric: tabular-nums;
       font-weight: 500;
-      font-size: 0.88rem;
-      color: var(--mood-ink);
+      font-size: 0.92rem;
+      color: var(--espresso);
       white-space: nowrap;
     }
-    .price small { display: block; font-weight: 400; color: var(--mood-muted); font-size: 0.68rem; }
+    .price small { display: block; font-weight: 400; color: var(--muted); font-size: 0.68rem; }
 
     .qty-ctrl { display: inline-flex; align-items: center; gap: 4px; }
     .qty-btn {
       width: 44px;
       height: 44px;
-      border: 1px solid rgba(247, 241, 231, 0.28);
+      border: 1px solid rgba(27, 19, 14, 0.24);
       border-radius: 50%;
-      background: transparent;
-      color: var(--mood-ink);
+      background: var(--linen);
+      color: var(--espresso);
       font-size: 1.15rem;
       cursor: pointer;
       display: grid;
       place-items: center;
       transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
     }
-    .qty-btn.add { background: rgba(240, 180, 100, 0.14); border-color: var(--mood-accent); color: var(--mood-accent); }
-    .qty-btn:hover { background: var(--mood-accent); border-color: var(--mood-accent); color: #0B0705; }
+    .qty-btn.add {
+      background: var(--espresso);
+      border-color: var(--espresso);
+      color: var(--linen);
+    }
+    .qty-btn:hover { background: var(--caramel); border-color: var(--caramel); color: var(--linen); }
     .qty-num {
       font-family: 'IBM Plex Mono', monospace;
       font-variant-numeric: tabular-nums;
-      font-weight: 500;
-      font-size: 0.88rem;
-      min-width: 22px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      min-width: 24px;
       text-align: center;
     }
 
-    /* Smoked-Glass Barista Order Folio */
+    /* Deep Velvet-Espresso Floating Order Folio Capsule (matches Aura Clinic's dark capsule) */
     .folio-col { position: sticky; top: 76px; }
     .folio-sticky {
-      background: var(--glass);
-      backdrop-filter: blur(18px);
-      border: 1px solid var(--line);
-      border-top: 2px solid var(--mood-accent);
-      border-radius: 22px;
-      padding: 24px 22px;
-      transition: border-color 0.6s ease;
+      background:
+        radial-gradient(ellipse 80% 50% at 92% 0%, rgba(232, 189, 127, 0.22) 0%, transparent 60%),
+        radial-gradient(ellipse 70% 50% at 0% 100%, rgba(59, 107, 76, 0.20) 0%, transparent 60%),
+        var(--espresso);
+      color: var(--linen);
+      border-radius: 30px;
+      padding: clamp(24px, 3.2vw, 36px) clamp(20px, 3vw, 32px);
+      box-shadow: 0 26px 60px rgba(27, 19, 14, 0.22);
     }
     .folio-head {
       display: flex;
@@ -730,13 +695,13 @@
       align-items: center;
       gap: 10px;
       padding-bottom: 14px;
-      border-bottom: 1px solid var(--line);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
     }
-    .folio-head h2 { font-size: 1.45rem; font-weight: 700; line-height: 1.08; }
+    .folio-head h2 { font-size: 2rem; font-weight: 400; line-height: 1.06; color: var(--linen); }
     .clear-btn {
       border: none;
       background: transparent;
-      color: var(--mood-muted);
+      color: var(--crema);
       min-height: 44px;
       padding: 0 8px;
       font-size: 0.66rem;
@@ -744,12 +709,12 @@
       text-decoration: underline;
       text-underline-offset: 4px;
     }
-    .clear-btn:hover { color: var(--mood-accent); }
+    .clear-btn:hover { color: var(--linen); }
     .folio-empty {
-      padding: 22px 0;
+      padding: 20px 0;
       font-size: 0.86rem;
-      color: var(--mood-muted);
-      border-bottom: 1px solid var(--line);
+      color: rgba(250, 247, 242, 0.78);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
     }
     .folio-rows { margin-top: 4px; }
     .folio-total {
@@ -757,21 +722,21 @@
       justify-content: space-between;
       align-items: baseline;
       padding: 14px 0 4px;
-      border-top: 1px solid var(--line);
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
       margin-top: 8px;
     }
     .folio-total strong {
       font-family: 'IBM Plex Mono', monospace;
       font-variant-numeric: tabular-nums;
-      font-size: 1.08rem;
-      color: var(--mood-accent);
+      font-size: 1.15rem;
+      color: var(--crema);
     }
-    .folio-usd { font-size: 0.72rem; color: var(--mood-muted); text-align: right; margin-bottom: 14px; }
+    .folio-usd { font-size: 0.72rem; color: rgba(250, 247, 242, 0.74); text-align: right; margin-bottom: 14px; }
 
     .folio-meta {
       margin-top: 20px;
       padding-top: 16px;
-      border-top: 1px solid var(--line);
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
       display: grid;
       gap: 10px;
     }
@@ -779,10 +744,15 @@
       display: flex;
       justify-content: space-between;
       gap: 10px;
-      font-size: 0.68rem;
+      font-size: 0.66rem;
     }
-    .folio-meta-row span:first-child { color: var(--mood-accent); }
-    .folio-meta-row span:last-child { color: var(--mood-muted); text-align: right; }
+    .folio-meta-row span:first-child { color: var(--crema); }
+    .folio-meta-row span:last-child, .folio-meta-row a {
+      color: rgba(250, 247, 242, 0.84);
+      text-align: right;
+      text-decoration: none;
+    }
+    .folio-meta-row a:hover { color: var(--linen); text-decoration: underline; }
 
     .summary-row {
       display: flex;
@@ -790,12 +760,12 @@
       align-items: center;
       gap: 10px;
       padding: 10px 0;
-      border-top: 1px solid var(--line);
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
       font-size: 0.86rem;
     }
     .summary-row:first-child { border-top: none; }
     .summary-info { min-width: 0; flex: 1; }
-    .summary-lo { color: var(--mood-muted); font-size: 0.76rem; }
+    .summary-lo { color: rgba(250, 247, 242, 0.72); font-size: 0.76rem; }
     .summary-right { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
     .summary-price {
       font-family: 'IBM Plex Mono', monospace;
@@ -805,90 +775,64 @@
       margin-right: 4px;
     }
     .mini-qty {
-      width: 40px;
-      height: 40px;
-      border: 1px solid var(--line);
+      width: 44px;
+      height: 44px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
       border-radius: 50%;
-      background: rgba(247, 241, 231, 0.05);
-      color: var(--mood-ink);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--linen);
       font-size: 1rem;
       cursor: pointer;
       display: grid;
       place-items: center;
     }
-    .mini-qty:hover { background: var(--mood-accent); border-color: var(--mood-accent); color: #0A0604; }
+    .mini-qty:hover { background: var(--crema); border-color: var(--crema); color: var(--espresso-deep); }
 
     .note-input {
       width: 100%;
-      min-height: 44px;
+      min-height: 46px;
       padding: 10px 14px;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      background: rgba(8, 5, 4, 0.72);
-      color: var(--mood-ink);
+      border: 1px solid rgba(255, 255, 255, 0.20);
+      border-radius: 14px;
+      background: rgba(17, 11, 8, 0.66);
+      color: var(--linen);
       font-family: inherit;
       font-size: 0.86rem;
       margin-bottom: 12px;
     }
-    .note-input::placeholder { color: rgba(247, 241, 231, 0.44); }
-    .note-input:focus { border-color: var(--mood-accent); outline: none; }
+    .note-input::placeholder { color: rgba(250, 247, 242, 0.50); }
+    .note-input:focus { border-color: var(--crema); outline: none; }
 
     .modal-btns { display: grid; gap: 8px; }
     .mbtn {
-      min-height: 46px;
+      min-height: 48px;
       border-radius: 999px;
-      border: 1px solid var(--mood-accent);
-      font-family: 'IBM Plex Mono', 'Noto Sans Lao', 'Noto Sans Thai', 'Noto Sans SC', monospace;
-      font-size: 0.7rem;
-      font-weight: 500;
+      border: 1px solid var(--crema);
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 600;
       letter-spacing: 0.12em;
       text-transform: uppercase;
       cursor: pointer;
       text-decoration: none;
       display: grid;
       place-items: center;
-      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+      transition: transform 0.18s var(--ease), background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
     }
-    .mbtn.primary { background: var(--mood-accent); color: #0B0705; }
-    .mbtn.primary:hover { background: var(--mood-ink); border-color: var(--mood-ink); color: #0B0705; }
-    .mbtn.ghost { background: transparent; color: var(--mood-ink); border-color: rgba(247, 241, 231, 0.30); }
-    .mbtn.ghost:hover { border-color: var(--mood-accent); color: var(--mood-accent); }
-
-    /* Roastery Venue Actions Bar */
-    .quick-actions {
-      margin-top: 34px;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
+    .mbtn.primary {
+      background: linear-gradient(120deg, #E8BD7F 0%, #FAF0E0 52%, #DFAA63 100%);
+      border: none;
+      color: var(--espresso-deep);
     }
-    .qbtn {
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      background: var(--glass);
-      backdrop-filter: blur(12px);
-      color: var(--mood-ink);
-      min-height: 62px;
-      padding: 12px 14px;
-      text-align: center;
-      text-decoration: none;
-      cursor: pointer;
-      font-family: inherit;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 3px;
-      transition: border-color 0.2s ease, background 0.2s ease;
-    }
-    .qbtn:hover { border-color: var(--mood-accent); background: rgba(240, 180, 100, 0.10); }
-    .qbtn strong { font-size: 0.68rem; color: var(--mood-accent); font-weight: 500; }
-    .qbtn span.sub { font-size: 0.78rem; color: var(--mood-muted); }
+    .mbtn.primary:hover { transform: translateY(-1px); filter: brightness(1.04); }
+    .mbtn.ghost { background: transparent; color: var(--linen); border-color: rgba(250, 247, 242, 0.34); }
+    .mbtn.ghost:hover { border-color: var(--crema); color: var(--crema); }
 
     .studio-foot {
-      margin-top: 28px;
+      margin-top: 44px;
       text-align: center;
       font-size: 0.68rem;
-      color: var(--mood-muted);
+      color: var(--muted);
       padding: 18px 16px;
       border-top: 1px solid var(--line);
     }
@@ -899,32 +843,31 @@
       min-width: 44px;
       min-height: 44px;
       padding: 0 4px;
-      color: var(--mood-ink);
-      font-weight: 500;
+      color: var(--espresso);
+      font-weight: 600;
       text-decoration: none;
-      border-bottom: 1px solid var(--mood-accent);
+      border-bottom: 1.5px solid var(--caramel);
     }
-    .studio-foot a:hover { color: var(--mood-accent); }
+    .studio-foot a:hover { color: var(--caramel); }
 
-    /* Mobile Sticky Order Bar */
+    /* Mobile Floating Order Capsule */
     .tray {
       display: none;
       position: fixed;
-      left: 10px; right: 10px; bottom: 10px;
-      background: rgba(12, 8, 6, 0.94);
-      backdrop-filter: blur(16px);
-      color: var(--mood-ink);
-      border: 1px solid var(--mood-accent);
+      left: 12px; right: 12px; bottom: 12px;
+      background: var(--espresso);
+      color: var(--linen);
+      border: 1px solid rgba(232, 189, 127, 0.44);
       border-radius: 999px;
       padding: 8px 10px 8px 18px;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
       z-index: 40;
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 14px 36px rgba(27, 19, 14, 0.36);
     }
     .tray-summary { min-width: 0; }
-    .tray-meta { font-size: 0.6rem; color: var(--mood-accent); white-space: nowrap; }
+    .tray-meta { font-size: 0.6rem; color: var(--crema); white-space: nowrap; }
     .tray-total {
       font-family: 'IBM Plex Mono', monospace;
       font-variant-numeric: tabular-nums;
@@ -932,35 +875,33 @@
       font-size: 0.9rem;
       white-space: nowrap;
     }
-    .tray-hint { font-size: 0.76rem; color: var(--mood-muted); white-space: nowrap; }
+    .tray-hint { font-size: 0.76rem; color: rgba(250, 247, 242, 0.80); white-space: nowrap; }
     .tray-actions { display: flex; gap: 6px; flex-shrink: 0; }
     .tray-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       text-decoration: none;
-      min-height: 42px;
-      padding: 0 12px;
+      min-height: 44px;
+      padding: 0 14px;
       border-radius: 999px;
-      font-family: 'IBM Plex Mono', 'Noto Sans Lao', 'Noto Sans Thai', 'Noto Sans SC', monospace;
       font-size: 0.64rem;
-      font-weight: 500;
+      font-weight: 600;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       white-space: nowrap;
       cursor: pointer;
-      border: 1px solid rgba(247, 241, 231, 0.34);
+      border: 1px solid rgba(250, 247, 242, 0.36);
       background: transparent;
-      color: var(--mood-ink);
+      color: var(--linen);
     }
-    .tray-btn.wa { background: var(--mood-accent); color: #0B0705; border-color: var(--mood-accent); }
+    .tray-btn.wa { background: var(--crema); color: var(--espresso-deep); border-color: var(--crema); }
 
-    /* Staff Ticket Modal */
+    /* Focus-Trapped Staff Ticket Modal */
     .modal-bg {
       position: fixed;
       inset: 0;
-      background: rgba(5, 3, 2, 0.80);
-      backdrop-filter: blur(8px);
+      background: rgba(12, 8, 6, 0.82);
       display: none;
       place-items: center;
       padding: 16px;
@@ -968,15 +909,16 @@
     }
     .modal-bg.open { display: grid; }
     .modal {
-      background: #140D0A;
-      border: 1px solid var(--mood-accent);
-      border-radius: 24px;
+      background: var(--espresso);
+      color: var(--linen);
+      border: 1px solid rgba(232, 189, 127, 0.48);
+      border-radius: 26px;
       width: 100%;
       max-width: 460px;
       padding: 24px 22px;
       max-height: 88vh;
       overflow-y: auto;
-      box-shadow: 0 28px 72px rgba(0, 0, 0, 0.65);
+      box-shadow: 0 28px 72px rgba(0, 0, 0, 0.60);
     }
     .modal-head {
       display: flex;
@@ -985,16 +927,16 @@
       gap: 10px;
       margin-bottom: 4px;
     }
-    .modal h2 { font-size: 1.5rem; font-weight: 700; }
-    .modal-sub { font-size: 0.82rem; color: var(--mood-muted); margin-bottom: 12px; }
+    .modal h2 { font-size: 1.85rem; font-weight: 400; color: var(--linen); }
+    .modal-sub { font-size: 0.82rem; color: rgba(250, 247, 242, 0.76); margin-bottom: 12px; }
     .modal-note-display {
       margin: 10px 0 4px;
       padding: 9px 12px;
-      background: rgba(240, 180, 100, 0.14);
-      border-left: 2px solid var(--mood-accent);
+      background: rgba(232, 189, 127, 0.14);
+      border-left: 2px solid var(--crema);
       border-radius: 0 10px 10px 0;
       font-size: 0.84rem;
-      color: var(--mood-ink);
+      color: var(--linen);
       overflow-wrap: anywhere;
     }
     .summary-total {
@@ -1003,18 +945,18 @@
       font-weight: 600;
       font-size: 1rem;
       padding: 14px 0 4px;
-      border-top: 1px solid var(--line);
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
     }
-    .summary-total .mono { font-size: 1rem; color: var(--mood-accent); }
+    .summary-total .mono { font-size: 1rem; color: var(--crema); }
 
     .toast {
       position: fixed;
       top: 66px;
       left: 50%;
       transform: translateX(-50%);
-      background: #140D0A;
-      color: var(--mood-ink);
-      border: 1px solid var(--mood-accent);
+      background: var(--espresso);
+      color: var(--linen);
+      border: 1px solid var(--crema);
       border-radius: 999px;
       padding: 10px 18px;
       font-size: 0.7rem;
@@ -1027,45 +969,52 @@
     .toast.show { opacity: 1; }
 
     @media (max-width: 960px) {
-      body { padding-bottom: 84px; }
-      .study-tag, .hours, .header-bag { display: none; }
-      .stage-shell { min-height: auto; padding-top: 14px; }
-      .stage-main { grid-template-columns: 1fr; gap: 18px; }
-      .stage-pedestal-wrap { order: -1; padding: 0; }
-      .pedestal-orbit { width: min(268px, 74vw); }
-      .stage-nav-prev { left: -14px; }
-      .stage-nav-next { right: -14px; }
+      body { padding-bottom: 88px; }
+      .section-nav, .header-bag { display: none; }
+      .facts-bar { grid-template-columns: 1fr; }
+      .sig-grid { grid-template-columns: 1fr; }
       .workspace { grid-template-columns: 1fr; }
       .folio-col { display: none; }
       .tray { display: flex; }
     }
-    @media (max-width: 580px) {
-      .top-bar-inner { padding: 5px 10px; gap: 6px; }
-      .lang-btn { min-width: 36px; padding: 0 7px; font-size: 0.66rem; }
-      .brew-meters { gap: 10px; padding: 12px; }
-      .item { grid-template-columns: 60px minmax(0, 1fr); gap: 12px; padding: 14px 6px; }
-      .item-photo { width: 60px; height: 60px; }
-      .item-bottom { grid-column: 1 / -1; justify-content: space-between; padding-top: 6px; }
+    @media (max-width: 600px) {
+      .hero { min-height: 380px; padding: 26px 20px; border-radius: 26px; }
+      .hero::after {
+        background: linear-gradient(180deg, rgba(17, 11, 8, 0.90) 0%, rgba(17, 11, 8, 0.80) 65%, rgba(17, 11, 8, 0.62) 100%);
+      }
+      .hero-actions { flex-direction: column; }
+      .hero-actions .btn { width: 100%; }
+      .item { grid-template-columns: 70px minmax(0, 1fr); gap: 12px; padding: 14px; }
+      .item.no-photo { grid-template-columns: 1fr; }
+      .item-photo { width: 70px; height: 70px; }
+      .item-bottom {
+        grid-column: 1 / -1;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: 8px;
+        border-top: 1px solid var(--line);
+      }
       .price { text-align: left; }
-      .quick-actions { grid-template-columns: 1fr; }
-      .dock-hint { display: none; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .compass-svg { animation: none; }
-      *, *::before, *::after { transition: none !important; }
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; animation: none !important; }
     }
   </style>
 </head>
 <body>
-  <div class="mood-backdrop" aria-hidden="true"></div>
-  <canvas id="aromaCanvas" aria-hidden="true"></canvas>
+  <div class="scroll-progress" aria-hidden="true"></div>
 
-  <div class="page-layer">
+  <div class="page-layer" id="pageLayer">
     <header class="top-bar mono">
       <div class="top-bar-inner">
         <div class="top-left">
           <a class="back-link" href="../" data-i18n="back">← Portfolio</a>
-          <span class="study-tag" id="venueTitle">MEKONG ROAST · BOLAVEN BREW LAB</span>
+          <nav class="section-nav" id="sectionNav" aria-label="Page sections">
+            <a href="#story" class="active" data-sec-link="story" data-i18n="secStory">01 · Roastery</a>
+            <a href="#fullMenu" data-sec-link="fullMenu" data-i18n="secMenu">02 · Digital Menu</a>
+          </nav>
         </div>
         <div class="top-right">
           <div class="lang-group" id="langPills" role="group" aria-label="Language switcher">
@@ -1074,8 +1023,7 @@
             <button type="button" class="lang-btn" data-lang="th" aria-pressed="false">ไทย</button>
             <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
           </div>
-          <span class="hours" id="ui-open"><span class="hours-prefix">DAILY · </span>07:30–19:00</span>
-          <button type="button" class="header-bag" id="headerBagBtn">
+          <button type="button" class="header-bag mono" id="headerBagBtn">
             <span class="header-bag-dot" aria-hidden="true"></span>
             <span id="headerBagLabel">0 ITEMS</span>
           </button>
@@ -1083,105 +1031,91 @@
       </div>
     </header>
 
-    <main>
-      <!-- ACT I: LIVE MOOD-SHIFTING DRINK STAGE -->
-      <section class="stage-shell" aria-label="Interactive drink stage">
-        <div class="stage-main">
-          <div class="stage-info" id="stageInfo">
-            <div class="stage-kicker-row mono">
-              <span class="stage-index" id="stageIndex">01 / 07 · SIGNATURE</span>
-              <span class="stage-origin" id="stageOrigin">BOLAVEN PLATEAU · 1,200M</span>
-            </div>
+    <noscript>
+      <div class="noscript-bar">
+        Mekong Roast (07:30–19:00 · Wi-Fi: Mekong2026) — Enable JavaScript for the interactive 4-language order menu, or order directly via
+        <a href="https://wa.me/8562057818437" target="_blank" rel="noopener noreferrer">WhatsApp</a>.
+      </div>
+    </noscript>
 
-            <h1 class="display stage-title" id="stageTitle">Bolaven Iced Latte</h1>
-            <div class="serif-it stage-sub-lo" id="stageSubLo">ລາເຕ້ເຢັນໂບລະເວນ</div>
-            <p class="stage-desc" id="stageDesc">Single-origin Bolaven Arabica double shot, cold milk.</p>
-
-            <div class="notes-row mono" id="stageNotes"></div>
-
-            <div class="brew-meters mono" aria-label="Flavor profile">
-              <div>
-                <div class="meter-head"><span data-i18n="mAroma">AROMA</span><span class="meter-val" id="valAroma">92</span></div>
-                <div class="meter-track"><div class="meter-fill" id="barAroma"></div></div>
-              </div>
-              <div>
-                <div class="meter-head"><span data-i18n="mBody">BODY</span><span class="meter-val" id="valBody">85</span></div>
-                <div class="meter-track"><div class="meter-fill" id="barBody"></div></div>
-              </div>
-              <div>
-                <div class="meter-head"><span data-i18n="mSweet">SWEET</span><span class="meter-val" id="valSweet">55</span></div>
-                <div class="meter-track"><div class="meter-fill" id="barSweet"></div></div>
-              </div>
-            </div>
-
-            <div class="stage-cta-row">
-              <div class="stage-price-box">
-                <strong id="stagePriceLak">45,000 LAK</strong>
-                <small class="mono" id="stagePriceUsd">≈ $2.00 USD</small>
-              </div>
-
-              <div class="stage-order-ctrl">
-                <button type="button" class="stage-add-btn" id="stageAddBtn">+ Add to Order</button>
-                <div class="stage-qty-pill" id="stageQtyPill" hidden>
-                  <button type="button" class="stage-step-btn" id="stageDecBtn" aria-label="Remove item">−</button>
-                  <span class="stage-qty-val" id="stageQtyVal">1</span>
-                  <button type="button" class="stage-step-btn" id="stageIncBtn" aria-label="Add item">+</button>
-                </div>
-              </div>
+    <div class="page-shell">
+      <main>
+        <!-- =================================================================
+             SECTION I: ROASTERY FLAGSHIP LANDING PAGE
+             ================================================================= -->
+        <section class="story-section" id="story">
+          <div class="hero">
+            <img class="hero-bg sd-parallax" src="../assets/cafe/brew-lab-hero.webp" width="1200" height="675" fetchpriority="high" decoding="async" alt="Mekong Roast signature Uji Matcha, Bolaven Iced Latte, and Passionfruit Honey Fizz" />
+            <span class="hero-kicker mono" id="heroKicker">SETTHATHIRATH RD · OPEN DAILY 07:30–19:00</span>
+            <h1 class="serif" id="heroTitle" data-i18n-em="heroTitle">Bolaven Craft, <em>Poured Fresh</em>.</h1>
+            <p data-i18n="heroSub">Single-origin 1,200m Bolaven Plateau Arabica, Kyoto Uji ceremonial matcha, and warm French AOP butter croissants in the heart of Chanthabouly. Order effortlessly in 4 languages.</p>
+            <div class="hero-actions">
+              <a class="btn" href="#fullMenu" data-i18n="heroCta1">Open Digital Menu ↓</a>
+              <button type="button" class="btn ghost" id="heroWifiBtn" data-i18n="heroCta2">Copy Wi-Fi · Mekong2026</button>
             </div>
           </div>
 
-          <div class="stage-pedestal-wrap" id="pedestalSwipeZone">
-            <div class="pedestal-orbit">
-              <div class="pedestal-halo" aria-hidden="true"></div>
-              <svg class="compass-svg" viewBox="0 0 400 400" aria-hidden="true">
-                <defs>
-                  <path id="compassCircle" d="M 200,200 m -176,0 a 176,176 0 1,1 352,0 a 176,176 0 1,1 -352,0" />
-                </defs>
-                <circle cx="200" cy="200" r="160" stroke-dasharray="3 7" />
-                <text>
-                  <textPath href="#compassCircle" startOffset="0%">MEKONG ROAST · BOLAVEN BREW LAB · CRAFT DRINKS &amp; BAKERY · VIENTIANE ·</textPath>
-                </text>
-              </svg>
-
-              <div class="pedestal-frame" id="pedestalFrame">
-                <img id="stageHeroImg" src="../assets/cafe/lab-bolaven-latte.webp" width="768" height="768" fetchpriority="high" decoding="async" alt="Bolaven Iced Latte" />
-              </div>
-
-              <button type="button" class="stage-nav-btn stage-nav-prev" id="stagePrevBtn" aria-label="Previous drink">←</button>
-              <button type="button" class="stage-nav-btn stage-nav-next" id="stageNextBtn" aria-label="Next drink">→</button>
+          <div class="facts-bar sd-reveal">
+            <div class="fact">
+              <strong class="mono" data-i18n="f1k">BOLAVEN PLATEAU · 1,200M</strong>
+              <span data-i18n="f1v">Small-batch Lao Arabica roasted fresh weekly</span>
             </div>
+            <button type="button" class="fact" id="copyWifiBtn">
+              <strong class="mono" id="wifiCardTitle">WI-FI · MEKONG2026</strong>
+              <span data-i18n="f2v">Tap once to copy fast cafe Wi-Fi password</span>
+            </button>
+            <a class="fact" id="mapsLink" href="https://maps.google.com/?q=Nam+Phou+Vientiane+Laos" target="_blank" rel="noopener noreferrer">
+              <strong class="mono" data-i18n="f3k">SETTHATHIRATH RD · MAPS ↗</strong>
+              <span data-i18n="f3v">Open daily 07:30–19:00 · BCEL One &amp; Cash</span>
+            </a>
           </div>
-        </div>
 
-        <div class="stage-dock">
-          <div class="dock-top">
-            <div class="tabs" id="catTabs" role="group" aria-label="Menu categories"></div>
-            <span class="dock-hint mono" data-i18n="stageHint">TAP ANY SPECIMEN TO SHIFT ROOM MOOD</span>
+          <div class="craft-ribbon mono sd-reveal" aria-hidden="true">
+            <span><strong>01</strong> BOLAVEN ARABICA 1,200M</span>
+            <span><strong>02</strong> KYOTO UJI MATCHA</span>
+            <span><strong>03</strong> FRENCH AOP CROISSANTS 06:30</span>
+            <span><strong>04</strong> EN · ລາວ · ไทย · 中文 QR MENU</span>
           </div>
-          <div class="specimen-rail" id="specimenRail" role="listbox" aria-label="Drink selector"></div>
-        </div>
-      </section>
 
-      <!-- ACT II: FULL TASTING LEDGER + BARISTA ORDER FOLIO -->
-      <section class="ledger-section" id="fullMenu">
-        <div class="ledger-head">
+          <section class="signatures-sec">
+            <div class="sec-head sd-reveal">
+              <div>
+                <div class="sec-kicker mono" data-i18n="sigK">HOUSE SIGNATURES</div>
+                <h2 class="serif" data-i18n="sigT">Crafted to order every morning.</h2>
+              </div>
+              <span class="sec-note mono" data-i18n="sigNote">MEKONG ROAST · CHANTHABOULY, VIENTIANE</span>
+            </div>
+
+            <div class="sig-grid" id="signatureGrid"></div>
+          </section>
+        </section>
+
+        <!-- =================================================================
+             ARCHITECTURAL SPLIT: PART II — 4-LANGUAGE DIGITAL TABLE MENU
+             ================================================================= -->
+        <section class="menu-divider sd-reveal" id="fullMenu">
           <div>
-            <div class="ledger-kicker mono" data-i18n="ledgerKicker">COMPLETE TASTING LEDGER</div>
-            <h2 class="display" data-i18n="ledgerTitle">Every pour, brewed to order.</h2>
+            <div class="divider-kicker mono" data-i18n="menuPartK">SECTION 02 · INTERACTIVE TABLE MENU</div>
+            <h2 class="serif" data-i18n="menuPartT">Scan, tap &amp; order in four languages.</h2>
+            <p data-i18n="menuPartP">Build your table order below — show the bilingual ticket to staff or send straight to our barista via WhatsApp.</p>
           </div>
-          <p class="ledger-addr mono" id="ui-addr">SETTHATHIRATH RD, CHANTHABOULY · VIENTIANE</p>
-        </div>
+          <div class="divider-badges mono">
+            <span class="divider-pill">EN · ລາວ · ไทย · 中文</span>
+            <span class="divider-pill" data-i18n="zeroApp">ZERO APP REQUIRED</span>
+          </div>
+        </section>
 
         <div class="workspace">
           <div class="menu-col">
+            <div class="tabs" id="catTabs" role="group" aria-label="Menu categories"></div>
             <div class="menu-list" id="menuList"></div>
+            <p class="menu-empty" id="menuEmpty" hidden data-i18n="catEmpty">No items available in this category yet.</p>
           </div>
 
           <aside class="folio-col" id="folioPanel" aria-label="Order summary">
             <div class="folio-sticky">
               <div class="folio-head">
-                <h2 class="display" data-i18n="mTitle">Order Summary</h2>
+                <h2 class="serif" data-i18n="mTitle">Order Summary</h2>
                 <button type="button" class="clear-btn mono" id="folioClearBtn" hidden data-i18n="clear">Clear</button>
               </div>
               <p class="folio-empty" id="folioEmpty" data-i18n="emptyHint">Tap + on any item to build your table order.</p>
@@ -1194,7 +1128,7 @@
                 <div class="folio-usd mono" id="folioUsd">≈ $0.00 USD</div>
                 <input type="text" class="note-input" id="folioNote" maxlength="120" placeholder="Table # or note (e.g. less sweet)" />
                 <div class="modal-btns">
-                  <a class="mbtn primary" id="folioWaBtn" href="#" target="_blank" rel="noopener noreferrer" data-i18n="mSend">Send via WhatsApp</a>
+                  <a class="mbtn primary" id="folioWaBtn" href="#" target="_blank" rel="noopener noreferrer" data-i18n="mSend">Send via WhatsApp ↗</a>
                   <button type="button" class="mbtn ghost" id="folioStaffBtn" data-i18n="showStaff">Show Staff</button>
                 </div>
               </div>
@@ -1210,35 +1144,24 @@
                 </div>
                 <div class="folio-meta-row">
                   <span data-i18n="metaHoursK">HOURS</span>
-                  <span>07:30–19:00</span>
+                  <span id="folioHours">07:30–19:00</span>
+                </div>
+                <div class="folio-meta-row">
+                  <span data-i18n="metaDirectK">DIRECT CHAT</span>
+                  <a id="directWaBtn" href="https://wa.me/8562057818437" target="_blank" rel="noopener noreferrer" data-i18n="waSub">WhatsApp Barista ↗</a>
                 </div>
               </div>
             </div>
           </aside>
         </div>
+      </main>
 
-        <nav class="quick-actions" id="quickActionsNav" aria-label="Quick venue actions">
-          <button class="qbtn" id="copyWifiBtn" type="button">
-            <strong class="mono" data-i18n="wifi">WI-FI</strong>
-            <span class="sub" id="wifiDisplay">Mekong2026</span>
-          </button>
-          <a class="qbtn" id="mapsLink" href="https://maps.google.com/?q=Nam+Phou+Vientiane+Laos" target="_blank" rel="noopener noreferrer">
-            <strong class="mono" data-i18n="map">MAPS</strong>
-            <span class="sub" data-i18n="mapSub">Directions</span>
-          </a>
-          <a class="qbtn" id="directWaBtn" href="#" target="_blank" rel="noopener noreferrer">
-            <strong class="mono">WHATSAPP</strong>
-            <span class="sub" data-i18n="waSub">Order / Chat</span>
-          </a>
-        </nav>
-
-        <footer class="studio-foot mono">
-          <span data-i18n="credit">BUILT BY</span>
-          <a href="../" id="creditLink">LAVEN</a> ·
-          <a id="wantThisWa" href="#" target="_blank" rel="noopener noreferrer" data-i18n="wantThis">COMMISSION THIS FOR YOUR CAFE</a>
-        </footer>
-      </section>
-    </main>
+      <footer class="studio-foot mono">
+        <span data-i18n="credit">BUILT BY</span>
+        <a href="../" id="creditLink">LAVEN</a> ·
+        <a id="wantThisWa" href="https://wa.me/8562057818437" target="_blank" rel="noopener noreferrer" data-i18n="wantThis">COMMISSION THIS FOR YOUR CAFE</a>
+      </footer>
+    </div>
   </div>
 
   <div class="tray" id="orderTray" role="region" aria-label="Order summary bar">
@@ -1258,7 +1181,7 @@
   <div class="modal-bg" id="staffModal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
     <div class="modal">
       <div class="modal-head">
-        <h2 class="display" id="mTitle" data-i18n="mTitle">Order Summary</h2>
+        <h2 class="serif" id="mTitle" data-i18n="mTitle">Order Summary</h2>
         <button type="button" class="clear-btn mono" id="modalClearBtn" data-i18n="clear">Clear</button>
       </div>
       <p class="modal-sub" data-i18n="mSub">Show this screen to staff or send via WhatsApp.</p>
@@ -1271,15 +1194,15 @@
       <div class="folio-usd mono" id="modalUsd">≈ $0.00 USD</div>
       <input type="text" class="note-input" id="orderNote" maxlength="120" placeholder="Table # or note (e.g. less sweet)" />
       <div class="modal-btns">
-        <a class="mbtn primary" id="modalWaLink" href="#" target="_blank" rel="noopener noreferrer" data-i18n="mSend">Send via WhatsApp</a>
-        <button class="mbtn ghost" id="closeModalBtn" type="button" data-i18n="mClose">Close</button>
+        <a class="mbtn primary" id="modalWaLink" href="#" target="_blank" rel="noopener noreferrer" data-i18n="mSend">Send via WhatsApp ↗</a>
+        <button type="button" class="mbtn ghost" id="closeModalBtn" data-i18n="mClose">Close</button>
       </div>
     </div>
   </div>
 
   <div class="toast mono" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="../config.js?v=20261223e"></script>
-  <script type="module" src="../assets/js/cafe-menu-page.js?v=20261223e"></script>
+  <script src="../config.js?v=20261224b"></script>
+  <script type="module" src="../assets/js/cafe-menu-page.js?v=20261224b"></script>
 </body>
 </html>

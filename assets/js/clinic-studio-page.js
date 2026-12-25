@@ -1,6 +1,23 @@
-// LAVEN Studio — Business & Clinic Flagship Landing Study (strict CSP, zero innerHTML, WebView-safe WA links)
+// LAVEN Studio — Business & Clinic Flagship Landing Study (strict CSP, WAI-ARIA radiogroup, IntersectionObserver)
+import {
+  addCalendarDays,
+  attachImageFallback,
+  bindRadioGroupKeys,
+  diffCalendarDays,
+  ensureGoogleFont,
+  formatYMD,
+  getRate,
+  parseYMD,
+  readInitialLang,
+  renderEmTuple,
+  syncRadioGroupTabIndex,
+  todayYMD,
+  waLink,
+} from './laven-utils.js?v=20261224a';
 
 const CLINIC = {
+  isDemo: true, // Set false for real client previews to warn if whatsappNumber is blank
+  hours: '09:00–20:00',
   name: {
     en: 'Aura Clinic Vientiane',
     lo: 'Aura Clinic ວຽງຈັນ',
@@ -118,6 +135,7 @@ const COPY = {
     sp2p: 'Zero-sensitivity laser whitening, digital smile previews, and custom porcelain veneers delivered with clinical calm.',
     srvK: 'TRANSPARENT TREATMENT MENU',
     srvT: 'Select a treatment to book.',
+    catEmpty: 'No treatments available in this category yet.',
     cats: { all: 'All', skin: 'Skin & Laser', dental: 'Dental', wellness: 'Wellness' },
     selectedBadge: 'SELECTED',
     freeLabel: 'Complimentary',
@@ -181,6 +199,7 @@ const COPY = {
     sp2p: 'ຟອກສີແຂ້ວ Laser, ອອກແບບຮອຍຍິ້ມ ແລະ ເຮັດ Veneer ໃນບັນຍາກາດທີ່ຜ່ອນຄາຍ.',
     srvK: 'ລາຍການບໍລິການ & ລາຄາ',
     srvT: 'ເລືອກບໍລິການເພື່ອຈອງຄິວ.',
+    catEmpty: 'ຍັງບໍ່ມີບໍລິການໃນໝວດນີ້.',
     cats: { all: 'ທັງໝົດ', skin: 'ຜິວໜັງ & ເລເຊີ', dental: 'ທັນຕະກຳ', wellness: 'ຜ່ອນຄາຍ' },
     selectedBadge: 'ເລືອກແລ້ວ',
     freeLabel: 'ຟຣີ',
@@ -244,6 +263,7 @@ const COPY = {
     sp2p: '温和激光美白、数字化微笑预览与定制全瓷贴面，在宁静中完成蜕变。',
     srvK: '透明服务与价目表',
     srvT: '选择项目即可在线预约。',
+    catEmpty: '该分类暂无项目。',
     cats: { all: '全部', skin: '美肤激光', dental: '美学齿科', wellness: '舒缓护理' },
     selectedBadge: '已选择',
     freeLabel: '免费',
@@ -281,76 +301,21 @@ const COPY = {
   },
 };
 
-let zhFontLoaded = false;
-function ensureZhFont() {
-  if (zhFontLoaded) return;
-  zhFontLoaded = true;
-  const link = document.createElement('link');
-  link.rel = 'stylesheet';
-  link.href = 'https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500&display=swap';
-  document.head.appendChild(link);
+const ZH_FONT_HREF = 'https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500&display=swap';
+
+if (!CLINIC.isDemo && !CLINIC.whatsappNumber) {
+  console.warn(`[LAVEN] CLINIC.whatsappNumber is empty for "${CLINIC.name.en}" — bookings will fall back to STUDIO_CONFIG.`);
 }
 
-function pad2(n) { return String(n).padStart(2, '0'); }
-function formatYMD(y, m, d) { return `${y}-${pad2(m)}-${pad2(d)}`; }
-function todayYMD() {
-  const now = new Date();
-  return { y: now.getFullYear(), m: now.getMonth() + 1, d: now.getDate() };
-}
-function addCalendarDays({ y, m, d }, deltaDays) {
-  const dt = new Date(Date.UTC(y, m - 1, d + deltaDays));
-  return { y: dt.getUTCFullYear(), m: dt.getUTCMonth() + 1, d: dt.getUTCDate() };
-}
-function parseYMD(str) {
-  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(str || '').trim());
-  if (!m) return null;
-  const y = Number(m[1]);
-  const mo = Number(m[2]);
-  const d = Number(m[3]);
-  const check = new Date(Date.UTC(y, mo - 1, d));
-  if (check.getUTCFullYear() !== y || check.getUTCMonth() + 1 !== mo || check.getUTCDate() !== d) return null;
-  return { y, m: mo, d };
-}
-function diffCalendarDays(a, b) {
-  if (!a || !b) return 0;
-  return Math.round((Date.UTC(b.y, b.m - 1, b.d) - Date.UTC(a.y, a.m - 1, a.d)) / 86400000);
-}
-
-function getRate() {
-  return typeof window.getExchangeRate === 'function' ? window.getExchangeRate() : 22500;
-}
-function waLink(msg, phoneOverride) {
-  return typeof window.buildWhatsAppLink === 'function' ? window.buildWhatsAppLink(msg, phoneOverride) : '#';
-}
-function renderEmTuple(el, tuple) {
-  if (!Array.isArray(tuple)) return;
-  el.textContent = '';
-  if (tuple[0]) el.appendChild(document.createTextNode(tuple[0]));
-  if (tuple[1]) {
-    const em = document.createElement('em');
-    em.textContent = tuple[1];
-    el.appendChild(em);
-  }
-  if (tuple[2]) el.appendChild(document.createTextNode(tuple[2]));
-}
 function fmtPrice(lak, t) {
   if (lak <= 0) return { lakText: t.freeLabel, usdText: '$0 USD' };
   const usd = Math.round(lak / getRate());
   return { lakText: `${lak.toLocaleString('en-US')} LAK`, usdText: `≈ $${usd} USD` };
 }
 
-function readInitialLang() {
-  try {
-    const q = new URLSearchParams(window.location.search).get('lang');
-    if (q && Object.prototype.hasOwnProperty.call(COPY, q)) return q;
-    const s = sessionStorage.getItem('laven_lang_chosen');
-    if (s && Object.prototype.hasOwnProperty.call(COPY, s)) return s;
-  } catch (_) { /* ignore */ }
-  return 'en';
-}
-
 const catTabsEl = document.getElementById('catTabs');
 const serviceListEl = document.getElementById('serviceList');
+const serviceEmptyEl = document.getElementById('serviceEmpty');
 const slotGroupEl = document.getElementById('slotGroup');
 const apptDateEl = document.getElementById('apptDate');
 const clientNameEl = document.getElementById('clientName');
@@ -360,6 +325,10 @@ const bookWaBtn = document.getElementById('bookWaBtn');
 const bookPanel = document.getElementById('bookPanel');
 const studioFoot = document.getElementById('studioFoot');
 const mobileJumpBar = document.getElementById('mobileJumpBar');
+
+document.querySelectorAll('.hero-bg, .space-photo img').forEach((img) => {
+  attachImageFallback(img, img.parentElement);
+});
 
 let lang = 'en';
 let activeCat = 'all';
@@ -425,12 +394,18 @@ function buildSlotsOnce() {
 }
 
 function syncSlots() {
+  const btns = [];
+  let activeBtn = null;
   CLINIC.slots.forEach((s) => {
     const ref = slotRefs.get(s.id);
     if (!ref) return;
-    ref.btn.setAttribute('aria-checked', String(selectedSlotId === s.id));
+    const on = selectedSlotId === s.id;
+    ref.btn.setAttribute('aria-checked', String(on));
     ref.lbl.textContent = s.label[lang] || s.label.en;
+    btns.push(ref.btn);
+    if (on) activeBtn = ref.btn;
   });
+  syncRadioGroupTabIndex(btns, activeBtn);
 }
 
 function buildServicesOnce() {
@@ -470,16 +445,19 @@ function buildServicesOnce() {
 
 function syncServices() {
   const t = COPY[lang];
+  let visibleCount = 0;
   CLINIC.services.forEach((srv) => {
     const ref = serviceRefs.get(srv.id);
     if (!ref) return;
     const isSel = srv.id === selectedServiceId;
+    const isHidden = activeCat !== 'all' && srv.cat !== activeCat;
+    if (!isHidden) visibleCount++;
     const catLabel = t.cats[srv.cat] || srv.cat;
     const durLabel = srv.dur[lang] || srv.dur.en;
     const p = fmtPrice(srv.lak, t);
     ref.row.classList.toggle('selected', isSel);
     ref.row.setAttribute('aria-pressed', String(isSel));
-    ref.row.hidden = activeCat !== 'all' && srv.cat !== activeCat;
+    ref.row.hidden = isHidden;
     ref.meta.textContent = `${catLabel} · ${durLabel}`;
     ref.name.textContent = srv.name[lang] || srv.name.en;
     ref.desc.textContent = srv.desc[lang] || srv.desc.en;
@@ -488,6 +466,7 @@ function syncServices() {
     ref.badge.hidden = !isSel;
     ref.badge.textContent = t.selectedBadge;
   });
+  if (serviceEmptyEl) serviceEmptyEl.hidden = visibleCount > 0;
 }
 
 function getDateState() {
@@ -564,7 +543,7 @@ function syncBookingPanel() {
 
 function applyLang(nextLang) {
   lang = Object.prototype.hasOwnProperty.call(COPY, nextLang) ? nextLang : 'en';
-  if (lang === 'zh') ensureZhFont();
+  if (lang === 'zh') ensureGoogleFont('clinic-zh', ZH_FONT_HREF);
   const t = COPY[lang];
   document.documentElement.lang = lang;
   const clinicName = CLINIC.name[lang] || CLINIC.name.en;
@@ -643,6 +622,12 @@ slotGroupEl.addEventListener('click', (e) => {
   syncSlots();
   syncBookingPanel();
 });
+bindRadioGroupKeys(slotGroupEl, '.slot-opt', (btn) => {
+  if (!btn || !btn.dataset.slot) return;
+  selectedSlotId = btn.dataset.slot;
+  syncSlots();
+  syncBookingPanel();
+});
 
 document.getElementById('langGroup').addEventListener('click', (e) => {
   const btn = e.target.closest('.lang-btn');
@@ -666,22 +651,31 @@ bookWaBtn.addEventListener('click', (e) => {
   syncBookingPanel();
 });
 
-if (mobileJumpBar && bookPanel) {
-  const syncJumpFromScroll = () => {
-    const vh = window.innerHeight || 800;
-    const panelRect = bookPanel.getBoundingClientRect();
-    const footRect = studioFoot ? studioFoot.getBoundingClientRect() : null;
-    const hide = panelRect.top < vh - 96 || (footRect && footRect.top < vh);
-    mobileJumpBar.classList.toggle('off', Boolean(hide));
+if ('IntersectionObserver' in window && mobileJumpBar && bookPanel) {
+  let panelInView = false;
+  let footInView = false;
+  const syncJumpVisibility = () => {
+    mobileJumpBar.classList.toggle('off', panelInView || footInView);
   };
-  window.addEventListener('scroll', syncJumpFromScroll, { passive: true });
-  window.addEventListener('resize', syncJumpFromScroll, { passive: true });
-  syncJumpFromScroll();
+  const jumpObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.target === bookPanel) panelInView = entry.isIntersecting;
+        if (entry.target === studioFoot) footInView = entry.isIntersecting;
+      });
+      syncJumpVisibility();
+    },
+    { threshold: 0.05 }
+  );
+  jumpObserver.observe(bookPanel);
+  if (studioFoot) jumpObserver.observe(studioFoot);
 }
 
 const cfg = window.STUDIO_CONFIG || {};
 const brandUpper = (cfg.brandName || 'Laven').toUpperCase();
 document.getElementById('creditName').textContent = brandUpper;
+const metaHoursEl = document.getElementById('metaHoursVal');
+if (metaHoursEl) metaHoursEl.textContent = CLINIC.hours;
 const mapsEl = document.getElementById('mapsLink');
 if (mapsEl) {
   const safeMap = typeof window.safeHttpUrl === 'function' ? window.safeHttpUrl(CLINIC.mapsUrl) : '';
@@ -691,4 +685,4 @@ if (mapsEl) {
 buildTabsOnce();
 buildSlotsOnce();
 buildServicesOnce();
-applyLang(readInitialLang());
+applyLang(readInitialLang(COPY, 'en'));

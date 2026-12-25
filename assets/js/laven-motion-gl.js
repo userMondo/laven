@@ -1,17 +1,22 @@
-// LAVEN Studio — Zero-Copy Hardware 2D Canvas Cinema Engine (Apple.com AirPods Pro Architecture)
-// Replaces WebGL texSubImage2D driver stalls with zero-copy GPU-backed ImageBitmap ctx.drawImage,
-// full-sequence compressed WebP Blob preloader (~15MB total RAM), and Act-ahead ImageBitmap
-// pre-decoding so every chapter glide plays at silky 35–60 FPS on laptop touchpads and phones.
+// LAVEN Studio — Zero-Copy Hardware 2D Canvas Cinema Engine
+// Instant static-poster LCP handoff, strict mobile/reduced-motion keyframe-only mode (0 background bloat),
+// and demand-triggered desktop WebP Blob caching with capped GPU ImageBitmap LRU.
 
-function isLowBandwidth() {
+export function isLowBandwidth() {
   const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
-  return !!(conn && (conn.saveData || conn.effectiveType === 'slow-2g' || conn.effectiveType === '2g'));
+  return !!(
+    conn &&
+    (conn.saveData ||
+      conn.effectiveType === 'slow-2g' ||
+      conn.effectiveType === '2g' ||
+      conn.effectiveType === '3g')
+  );
 }
 
-function isMobileGpuTier() {
+export function isMobileViewportOrTouch() {
   const coarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
   const lowCores = typeof navigator.hardwareConcurrency === 'number' && navigator.hardwareConcurrency <= 4;
-  return coarse || lowCores || window.innerWidth <= 900;
+  return coarse || lowCores || window.innerWidth <= 960;
 }
 
 function getSourceDims(src) {
@@ -33,8 +38,6 @@ function releaseSource(src) {
   }
 }
 
-// OOM-safe LRU ImageBitmap loader + full-sequence compressed WebP Blob cache (~15MB total)
-// Pre-decodes entire upcoming Act ranges off the main thread before the user even swipes!
 function createFrameLoader({
   totalFrames,
   texWidth,
@@ -43,49 +46,47 @@ function createFrameLoader({
   initialFrames,
   frameUrl,
   mobileTier,
+  stillsOnly,
   onFrameLoaded,
   onProgress,
   onInitialReady,
 }) {
   const supportsBitmap = typeof createImageBitmap === 'function' && typeof fetch === 'function';
-  const lowBandwidth = isLowBandwidth();
   const decodeMaxW = maxDecodeWidth && texWidth > maxDecodeWidth ? maxDecodeWidth : 0;
-  const decodeW = decodeMaxW || texWidth || 1344;
+  const decodeW = decodeMaxW || texWidth || 1920;
   const decodeH = decodeMaxW
-    ? Math.max(1, Math.round((texHeight || 756) * (decodeMaxW / Math.max(1, texWidth || 1344))))
-    : (texHeight || 756);
+    ? Math.max(1, Math.round((texHeight || 1080) * (decodeMaxW / Math.max(1, texWidth || 1920))))
+    : (texHeight || 1080);
   const frameBytes = Math.max(1, decodeW * decodeH * 4);
 
-  // Mobile capped strictly (~52 MiB bitmap budget); desktop holds ~80-100 bitmaps (~320-400 MiB)
-  // so 2+ complete Acts remain pre-decoded in GPU-backed ImageBitmaps simultaneously!
-  const maxCached = mobileTier
-    ? Math.min(28, Math.max(14, Math.floor(56_000_000 / frameBytes)))
-    : Math.min(totalFrames, Math.max(52, Math.floor(380_000_000 / frameBytes)));
+  // Strict RAM cap: stillsOnly <= 6 bitmaps (~12-20 MiB); desktop <= ~180 MiB
+  const maxCached = stillsOnly
+    ? 6
+    : mobileTier
+      ? Math.min(20, Math.max(10, Math.floor(42_000_000 / frameBytes)))
+      : Math.min(totalFrames, Math.max(36, Math.floor(180_000_000 / frameBytes)));
 
-  const stride = lowBandwidth ? Math.max(1, Math.floor(totalFrames / 24)) : 1;
   const RETRY_COOLDOWN_MS = 8000;
-
-  const cache = new Map(); // idx -> ImageBitmap | HTMLImageElement (LRU ordered)
-  const blobCache = new Map(); // idx -> compressed WebP Blob (~100KB each; ~15MB total)
-  const inFlight = new Map(); // idx -> AbortController | HTMLImageElement
-  const bgInFlight = new Map(); // idx -> AbortController
+  const cache = new Map();
+  const blobCache = new Map();
+  const inFlight = new Map();
+  const bgInFlight = new Map();
   const failedUntil = new Map();
   const initialTargets = new Set();
   let initialSettled = 0;
   let initialLoaded = 0;
   let initialNotified = false;
-  let pinnedRange = [0, Math.min(totalFrames - 1, 44)];
+  let bgStreamAllowed = false;
+  let pinnedRange = [0, Math.min(totalFrames - 1, 20)];
   let bgNextIdx = 0;
   let destroyed = false;
-  const MAX_CONCURRENCY = mobileTier ? 4 : 6;
-  const MAX_BG_CONCURRENCY = mobileTier ? 2 : 4;
+  const MAX_CONCURRENCY = stillsOnly ? 2 : (mobileTier ? 4 : 6);
+  const MAX_BG_CONCURRENCY = 3;
   const pendingQueue = [];
   const pendingSet = new Set();
 
-  function snapIdx(idx) {
-    const clamped = Math.max(0, Math.min(totalFrames - 1, idx));
-    if (clamped === totalFrames - 1) return clamped;
-    return Math.min(totalFrames - 1, Math.round(clamped / stride) * stride);
+  function clampIdx(idx) {
+    return Math.max(0, Math.min(totalFrames - 1, idx));
   }
 
   function isInCooldown(idx) {
@@ -139,12 +140,12 @@ function createFrameLoader({
     if (!destroyed && !initialNotified && initialSettled >= initialExpected) {
       initialNotified = true;
       if (onInitialReady) onInitialReady(initialLoaded, initialExpected);
-      pumpBgBlobs();
+      if (bgStreamAllowed) pumpBgBlobs();
     }
   }
 
   function enqueue(idx, front = false) {
-    const snapped = snapIdx(idx);
+    const snapped = clampIdx(idx);
     if (cache.has(snapped) || inFlight.has(snapped) || pendingSet.has(snapped) || isInCooldown(snapped)) return;
     pendingSet.add(snapped);
     if (front) pendingQueue.unshift(snapped);
@@ -171,7 +172,7 @@ function createFrameLoader({
             return res.blob();
           })
           .then((blob) => {
-            if (!destroyed) blobCache.set(idx, blob);
+            if (!destroyed && !stillsOnly) blobCache.set(idx, blob);
             return blob;
           });
 
@@ -237,9 +238,9 @@ function createFrameLoader({
     img.src = frameUrl(idx);
   }
 
-  // Gently streams all remaining compressed WebP Blobs (~15MB total) into RAM once initial window settles
+  // Only streams remaining frames on desktop broadband AFTER the user engages the cinema
   function pumpBgBlobs() {
-    if (destroyed || lowBandwidth || !supportsBitmap || !initialNotified) return;
+    if (destroyed || stillsOnly || !bgStreamAllowed || !supportsBitmap || !initialNotified) return;
     if (pendingQueue.length > 0 || inFlight.size >= MAX_CONCURRENCY) return;
     while (!destroyed && bgInFlight.size < MAX_BG_CONCURRENCY && bgNextIdx < totalFrames) {
       const idx = bgNextIdx++;
@@ -277,14 +278,12 @@ function createFrameLoader({
     }
   }
 
-  // Pre-decode an entire Act transition range [startIdx..endIdx] off-main-thread before the user swipes!
   function predecodeRange(startIdx, endIdx, priorityCenter) {
-    if (destroyed) return;
-    const lo = Math.max(0, Math.min(totalFrames - 1, Math.min(startIdx, endIdx)));
-    const hi = Math.max(0, Math.min(totalFrames - 1, Math.max(startIdx, endIdx)));
+    if (destroyed || stillsOnly) return;
+    const lo = clampIdx(Math.min(startIdx, endIdx));
+    const hi = clampIdx(Math.max(startIdx, endIdx));
     pinnedRange = [lo, hi];
 
-    // Keep queue clean and prioritized around the active/upcoming Act range
     const remainingInitial = [];
     for (const k of initialTargets) {
       if (!cache.has(k) && !inFlight.has(k)) remainingInitial.push(k);
@@ -296,9 +295,8 @@ function createFrameLoader({
       ? Math.max(lo, Math.min(hi, priorityCenter))
       : lo;
     enqueue(center);
-    // Outward from center -> guarantees both forward & backward chapter starts are ready first
     const span = Math.max(hi - center, center - lo);
-    for (let step = 1; step <= span; step += stride) {
+    for (let step = 1; step <= span; step++) {
       if (center + step <= hi) enqueue(center + step);
       if (center - step >= lo) enqueue(center - step);
     }
@@ -307,8 +305,7 @@ function createFrameLoader({
   }
 
   function resolve(idx) {
-    const clamped = Math.max(0, Math.min(totalFrames - 1, idx));
-    const snapped = snapIdx(clamped);
+    const snapped = clampIdx(idx);
     const exact = cache.get(snapped);
     if (exact) {
       const { w, h } = getSourceDims(exact);
@@ -319,11 +316,10 @@ function createFrameLoader({
     }
     enqueue(snapped, true);
     pump();
-    // Nearest decoded neighbor fallback so frames never flash blank
     let bestIdx = -1;
     let bestDist = Infinity;
     for (const k of cache.keys()) {
-      const d = Math.abs(k - clamped);
+      const d = Math.abs(k - snapped);
       if (d < bestDist) {
         const s = cache.get(k);
         const { w, h } = getSourceDims(s);
@@ -336,12 +332,9 @@ function createFrameLoader({
     return bestIdx >= 0 ? { idx: bestIdx, src: cache.get(bestIdx) } : null;
   }
 
-  // Initial Act 01 + hero keyframes bootstrap (fast gate progress 0% -> 100%)
-  const bootList = Array.isArray(initialFrames) && initialFrames.length > 0
-    ? initialFrames
-    : Array.from({ length: Math.min(totalFrames, mobileTier ? 12 : 20) }, (_, i) => i);
+  const bootList = Array.isArray(initialFrames) && initialFrames.length > 0 ? initialFrames : [0];
   for (let i = 0; i < bootList.length; i++) {
-    const s = snapIdx(bootList[i]);
+    const s = clampIdx(bootList[i]);
     if (!initialTargets.has(s)) {
       initialTargets.add(s);
       enqueue(s);
@@ -354,6 +347,11 @@ function createFrameLoader({
   return {
     resolve,
     predecodeRange,
+    enableBackgroundStream() {
+      if (stillsOnly || bgStreamAllowed) return;
+      bgStreamAllowed = true;
+      pumpBgBlobs();
+    },
     destroy() {
       destroyed = true;
       pendingQueue.length = 0;
@@ -410,18 +408,19 @@ export function createCyclesWebGLStage(
     texWidth = 1920,
     texHeight = 1080,
     initialFrames = null,
+    stillsOnly = false,
     frameUrl,
     onLoadProgress,
     onReadyCount,
     onFrameAvailable,
+    onFirstFrameDrawn,
   }
 ) {
-  const mobileTier = isMobileGpuTier();
+  const mobileTier = isMobileViewportOrTouch();
   const compactLaptop = !mobileTier && window.innerWidth <= 1600;
   const maxDpr = mobileTier ? 1.5 : (compactLaptop ? 1.25 : 1.5);
   const maxBackingDim = mobileTier ? 1024 : (compactLaptop ? 1600 : 1920);
   const maxBackingPixels = mobileTier ? 1024 * 768 : (compactLaptop ? 1600 * 1000 : 1920 * 1200);
-  // Decode resolution matches display backing width -> zero wasted RAM/decode overhead!
   const maxDecodeWidth = mobileTier ? 960 : (compactLaptop ? 1440 : 1920);
 
   const ctx = canvas.getContext('2d', { alpha: false, desynchronized: true }) || canvas.getContext('2d');
@@ -431,9 +430,9 @@ export function createCyclesWebGLStage(
   }
 
   let lastDrawnIdx = -1;
-  let lastPortalQ = -1;
   let lastDrawW = 0;
   let lastDrawH = 0;
+  let firstFrameNotified = false;
 
   const loader = createFrameLoader({
     totalFrames,
@@ -443,6 +442,7 @@ export function createCyclesWebGLStage(
     initialFrames,
     frameUrl,
     mobileTier,
+    stillsOnly,
     onFrameLoaded: (idx) => {
       if (idx === 0 || lastDrawnIdx === -1) lastDrawnIdx = -1;
       if (onFrameAvailable) onFrameAvailable(idx);
@@ -467,41 +467,37 @@ export function createCyclesWebGLStage(
   return {
     backend: 'canvas2d-zerocopy',
     mobileTier,
+    stillsOnly,
     getCanvas() {
       return canvas;
     },
-    setActive() {},
-    isPointerSettled() {
-      return true;
+    enableBackgroundStream() {
+      loader.enableBackgroundStream();
     },
     predecodeRange(startIdx, endIdx, priorityCenter) {
       loader.predecodeRange(startIdx, endIdx, priorityCenter);
     },
-    render(progress, _velocity, _reducedMotion, portal = 0) {
+    render(progress) {
       if (!ctx) return;
       const targetIdx = Math.round(Math.max(0, Math.min(totalFrames - 1, progress * (totalFrames - 1))));
       const res = loader.resolve(targetIdx);
-      const portalQ = Math.round(Math.max(0, Math.min(1, portal)) * 100);
       const cw = canvas.width;
       const ch = canvas.height;
       if (!res) return;
-      if (res.idx === lastDrawnIdx && portalQ === lastPortalQ && cw === lastDrawW && ch === lastDrawH) {
-        return; // Zero-work idle frame (0% GPU burn when settled on an Act!)
+      if (res.idx === lastDrawnIdx && cw === lastDrawW && ch === lastDrawH) {
+        return;
       }
 
       const { w: iw, h: ih } = getSourceDims(res.src);
       if (iw <= 0 || ih <= 0) return;
 
       lastDrawnIdx = res.idx;
-      lastPortalQ = portalQ;
       lastDrawW = cw;
       lastDrawH = ch;
 
       const aspect = cw / Math.max(1, ch);
       const isLandscape = aspect >= 1.05;
 
-      // Desktop: full-width uncropped framing on 16:10 (zero iPhone clip) + soft obsidian top/bottom melt;
-      // Mobile portrait: full-width uncropped hardware floating organically out of obsidian with feathered top/bottom edges
       ctx.fillStyle = '#050505';
       ctx.fillRect(0, 0, cw, ch);
 
@@ -516,7 +512,6 @@ export function createCyclesWebGLStage(
 
         ctx.drawImage(res.src, dx, dy, dw, dh);
 
-        // Seamless top obsidian ceiling melt when 16:10 leaves top breathing room under header
         if (dy > 0) {
           const topEnd = dy + Math.round(dh * 0.10);
           const topGrad = ctx.createLinearGradient(0, dy - 1, 0, topEnd);
@@ -526,7 +521,6 @@ export function createCyclesWebGLStage(
           ctx.fillRect(0, dy - 1, cw, topEnd - dy + 2);
         }
 
-        // Soft bottom obsidian floor melt so horizontal caption dock & chapter bar integrate seamlessly
         const imgBottom = Math.min(ch, dy + dh);
         const botStart = Math.max(0, imgBottom - Math.round(dh * 0.16));
         const botGrad = ctx.createLinearGradient(0, botStart, 0, imgBottom + 2);
@@ -542,7 +536,6 @@ export function createCyclesWebGLStage(
         const dx = (cw - dw) * 0.5;
         const dy = Math.max(Math.round(ch * 0.15), Math.round((ch - dh) * 0.345));
 
-        // Warm obsidian-brass studio radial aura bridges the 3D hardware and bottom typography smoothly
         const amb = ctx.createRadialGradient(
           cw * 0.5, dy + dh * 0.62, cw * 0.06,
           cw * 0.5, dy + dh * 0.62, cw * 1.12
@@ -555,7 +548,6 @@ export function createCyclesWebGLStage(
 
         ctx.drawImage(res.src, dx, dy, dw, dh);
 
-        // Feathered top & bottom obsidian gradients eliminate any hard horizontal 16:9 edge on mobile portrait
         const topFadeH = Math.round(dh * 0.17);
         const topGrad = ctx.createLinearGradient(0, dy - 1, 0, dy + topFadeH);
         topGrad.addColorStop(0, '#050505');
@@ -574,10 +566,9 @@ export function createCyclesWebGLStage(
         ctx.fillRect(0, botY, cw, botFadeH + 3);
       }
 
-      if (portalQ > 0) {
-        const dim = Math.min(0.84, (portalQ / 100) * 0.84);
-        ctx.fillStyle = `rgba(5, 5, 5, ${dim.toFixed(3)})`;
-        ctx.fillRect(0, 0, cw, ch);
+      if (!firstFrameNotified) {
+        firstFrameNotified = true;
+        if (onFirstFrameDrawn) onFirstFrameDrawn();
       }
     },
     destroy() {

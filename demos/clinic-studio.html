@@ -19,7 +19,7 @@
       --plum: #1E131D;
       --plum-deep: #130B13;
       --muted: #655763;
-      --rose: #B55674;
+      --rose: #9E3B5B;
       --rose-soft: #E5B4C3;
       --iris: #606EC2;
       --line: rgba(30, 19, 29, 0.12);
@@ -60,13 +60,44 @@
       outline-offset: 2px;
     }
 
+    .noscript-bar {
+      padding: 12px clamp(14px, 3vw, 36px);
+      background: var(--plum);
+      color: var(--mist);
+      border-bottom: 1px solid var(--rose-soft);
+      font-size: 0.86rem;
+    }
+    .noscript-bar a { color: var(--rose-soft); }
+
+    .space-photo.is-img-fallback {
+      position: relative;
+      background: linear-gradient(135deg, #EAE2DB 0%, #DFD3DA 100%);
+    }
+    .space-photo.is-img-fallback::before {
+      content: "CLINIC SUITE";
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      font-size: 0.68rem;
+      letter-spacing: 0.16em;
+      color: var(--rose);
+    }
+    .service-empty {
+      padding: 24px 18px;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: var(--mist);
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
     /* Translucent Sculptural Glass Top Bar */
     .top-bar {
       position: sticky;
       top: 0;
       z-index: 30;
-      background: rgba(241, 236, 230, 0.84);
-      backdrop-filter: blur(16px);
+      background: rgba(241, 236, 230, 0.96);
       border-bottom: 1px solid var(--line);
       color: var(--plum);
     }
@@ -106,7 +137,7 @@
       border-radius: 999px;
       background: transparent;
       color: var(--muted);
-      min-height: 40px;
+      min-height: 44px;
       min-width: 44px;
       padding: 0 11px;
       font-family: inherit;
@@ -170,9 +201,8 @@
       max-width: 100%;
       font-size: 0.64rem;
       color: var(--rose);
-      background: rgba(255, 255, 255, 0.82);
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(181, 86, 116, 0.30);
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(158, 59, 91, 0.30);
       border-radius: 999px;
       padding: 7px 16px;
       margin-bottom: 18px;
@@ -188,10 +218,7 @@
     html[lang="lo"] .hero h1 { line-height: 1.22; font-size: clamp(2.0rem, 4.2vw, 3.35rem); }
     .hero h1 em {
       font-style: italic;
-      background: linear-gradient(120deg, var(--rose) 0%, var(--iris) 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
+      color: var(--rose);
     }
     html[lang="lo"] .hero h1 em { font-style: normal; }
     .hero p {
@@ -228,8 +255,7 @@
     }
     .btn:hover { background: var(--rose); border-color: var(--rose); transform: translateY(-1px); }
     .btn.ghost {
-      background: rgba(255, 255, 255, 0.72);
-      backdrop-filter: blur(10px);
+      background: rgba(255, 255, 255, 0.90);
       color: var(--plum);
       border-color: rgba(30, 19, 29, 0.24);
     }
@@ -244,8 +270,7 @@
     }
     .fact {
       padding: 18px 20px;
-      background: var(--glass);
-      backdrop-filter: blur(14px);
+      background: rgba(255, 253, 250, 0.92);
       border: 1px solid rgba(255, 255, 255, 0.85);
       border-radius: 22px;
       box-shadow: 0 8px 24px rgba(30, 19, 29, 0.04);
@@ -356,8 +381,7 @@
       padding: 20px 22px;
       border: 1px solid var(--line);
       border-radius: 22px;
-      background: var(--glass);
-      backdrop-filter: blur(12px);
+      background: rgba(255, 253, 250, 0.92);
       cursor: pointer;
       display: flex;
       justify-content: space-between;
@@ -659,6 +683,13 @@
     </div>
   </header>
 
+  <noscript>
+    <div class="noscript-bar">
+      Aura Clinic Vientiane (09:00–20:00) — Enable JavaScript for the interactive treatment selector, or book directly via
+      <a href="https://wa.me/8562057818437" target="_blank" rel="noopener noreferrer">WhatsApp</a>.
+    </div>
+  </noscript>
+
   <div class="page-shell">
     <main>
       <section class="hero">
@@ -699,7 +730,7 @@
         <div class="spaces-grid">
           <article class="space-card art-feature">
             <div class="space-photo">
-              <img src="../assets/clinic/aura-ritual-art.webp" width="800" height="600" loading="eager" decoding="async" alt="Iridescent pearl-glass orb and cobalt-rose crystal dish botanical ritual artwork" />
+              <img src="../assets/clinic/aura-ritual-art.webp" width="800" height="600" loading="lazy" decoding="async" alt="Iridescent pearl-glass orb and cobalt-rose crystal dish botanical ritual artwork" />
             </div>
             <div class="space-meta mono" data-i18n="sp0k">00 · SENSORY RITUAL</div>
             <h3 class="serif" data-i18n="sp0t">Botanical Glass Calm</h3>
@@ -708,7 +739,7 @@
 
           <article class="space-card">
             <div class="space-photo">
-              <img src="../assets/clinic/clinic-skin.webp" width="800" height="600" loading="eager" decoding="async" alt="Private dermatology and laser facial suite at Aura Clinic" />
+              <img src="../assets/clinic/clinic-skin.webp" width="800" height="600" loading="lazy" decoding="async" alt="Private dermatology and laser facial suite at Aura Clinic" />
             </div>
             <div class="space-meta mono" data-i18n="sp1k">01 · DERMATOLOGY &amp; LASER</div>
             <h3 class="serif" data-i18n="sp1t">Skin Renewal Suites</h3>
@@ -717,7 +748,7 @@
 
           <article class="space-card">
             <div class="space-photo">
-              <img src="../assets/clinic/clinic-dental.webp" width="800" height="600" loading="eager" decoding="async" alt="Minimalist cosmetic dentistry studio at Aura Clinic" />
+              <img src="../assets/clinic/clinic-dental.webp" width="800" height="600" loading="lazy" decoding="async" alt="Minimalist cosmetic dentistry studio at Aura Clinic" />
             </div>
             <div class="space-meta mono" data-i18n="sp2k">02 · COSMETIC DENTISTRY</div>
             <h3 class="serif" data-i18n="sp2t">Smile Architecture Studio</h3>
@@ -734,6 +765,7 @@
           </div>
           <div class="tabs" id="catTabs" role="group" aria-label="Treatment categories"></div>
           <div id="serviceList"></div>
+          <p class="service-empty" id="serviceEmpty" hidden data-i18n="catEmpty">No treatments available in this category yet.</p>
         </section>
 
         <aside class="book-panel" id="bookPanel">
@@ -777,7 +809,7 @@
             </div>
             <div class="clinic-meta-row">
               <span data-i18n="metaHoursK">HOURS</span>
-              <span>09:00–20:00</span>
+              <span id="metaHoursVal">09:00–20:00</span>
             </div>
             <div class="clinic-meta-row">
               <span data-i18n="metaPayK">PAYMENT</span>
@@ -790,7 +822,7 @@
 
     <footer class="studio-foot mono" id="studioFoot">
       <span data-i18n="builtBy">BUILT BY</span> <a href="../" id="creditName">LAVEN</a> ·
-      <a id="wantSite" href="#" target="_blank" rel="noopener noreferrer" data-i18n="wantSite">COMMISSION A LANDING WEBSITE FOR YOUR BUSINESS</a>
+      <a id="wantSite" href="https://wa.me/8562057818437" target="_blank" rel="noopener noreferrer" data-i18n="wantSite">COMMISSION A LANDING WEBSITE FOR YOUR BUSINESS</a>
     </footer>
   </div>
 
@@ -802,7 +834,7 @@
     <a class="jump-btn mono" href="#bookPanel" data-i18n="jumpBook">Book ↓</a>
   </div>
 
-  <script src="../config.js?v=20261223c"></script>
-  <script type="module" src="../assets/js/clinic-studio-page.js?v=20261223c"></script>
+  <script src="../config.js?v=20261224a"></script>
+  <script type="module" src="../assets/js/clinic-studio-page.js?v=20261224a"></script>
 </body>
 </html>

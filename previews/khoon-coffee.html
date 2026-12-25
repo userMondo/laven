@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en" data-season="default">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';" />
+  <title>KHOON ຄູນ — Coffee · Flower · Plant | Live 24h Preview by LAVEN</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+Lao:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* KHOON ຄູນ — COFFEE · FLOWER · PLANT (Lao Timber & Botanical Garden + 1-Line Seasonal Theme Switcher) */
+    :root {
+      --bg: #F4F1EA;
+      --card: #FAF8F3;
+      --ink: #1C261E;
+      --muted: #556157;
+      --line: #DCD6C8;
+      --brand: #264833;
+      --brand-deep: #172E20;
+      --accent: #9A7442;
+      --accent-soft: rgba(154, 116, 66, 0.14);
+      --banner-bg: #172E20;
+      --banner-ink: #F4F1EA;
+      --ease: cubic-bezier(0.19, 1, 0.22, 1);
+    }
+
+    /* 1-LINE SEASONAL THEME SWITCHES (2-minute client refresh, zero layout breakage!) */
+    html[data-season="newyear"] {
+      --bg: #F5F2EB;
+      --card: #FBF9F4;
+      --brand: #182338;
+      --brand-deep: #0F1726;
+      --accent: #B88A3B;
+      --accent-soft: rgba(184, 138, 59, 0.16);
+      --banner-bg: #0F1726;
+      --banner-ink: #F5E6C4;
+    }
+    html[data-season="cny"] {
+      --bg: #F7F1E9;
+      --card: #FDF9F3;
+      --brand: #7D1D1D;
+      --brand-deep: #521010;
+      --accent: #C9922E;
+      --accent-soft: rgba(201, 146, 46, 0.16);
+      --banner-bg: #5E1111;
+      --banner-ink: #F9E5B4;
+    }
+    html[data-season="pimai"] {
+      --bg: #F6F3E8;
+      --card: #FCF9F0;
+      --brand: #2C5132;
+      --brand-deep: #1A3620;
+      --accent: #C79214;
+      --accent-soft: rgba(227, 179, 44, 0.20);
+      --banner-bg: #26492B;
+      --banner-ink: #FCE79C;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    [hidden] { display: none !important; }
+    body {
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Lao', 'Noto Sans Thai', 'Noto Sans SC', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+    .serif {
+      font-family: 'Cormorant Garamond', 'Noto Sans Lao', 'Noto Sans Thai', 'Noto Sans SC', Georgia, serif;
+      letter-spacing: -0.02em;
+    }
+    html[lang="lo"] .serif { font-family: 'Noto Sans Lao', sans-serif; letter-spacing: -0.01em; }
+    .mono {
+      font-family: 'IBM Plex Mono', 'Noto Sans Lao', 'Noto Sans Thai', 'Noto Sans SC', monospace;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    /* Live Preview & Seasonal Refresh Switcher Ribbon */
+    .preview-ribbon {
+      background: var(--banner-bg);
+      color: var(--banner-ink);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      transition: background-color 0.35s ease;
+    }
+    .preview-ribbon-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 8px clamp(12px, 3vw, 28px);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px 14px;
+      font-size: 0.66rem;
+    }
+    .ribbon-note { opacity: 0.92; }
+    .season-bar { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+    .season-label { opacity: 0.72; margin-right: 4px; font-size: 0.62rem; }
+    .season-btn {
+      min-height: 32px;
+      padding: 0 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: transparent;
+      color: var(--banner-ink);
+      font-family: inherit;
+      font-size: 0.62rem;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    }
+    .season-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #111;
+      font-weight: 600;
+    }
+
+    /* Top Language & Brand Bar */
+    .top-bar {
+      background: var(--card);
+      border-bottom: 1px solid var(--line);
+    }
+    .top-bar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 6px clamp(12px, 3vw, 28px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-lock {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+    .brand-lock strong { font-size: 1.25rem; font-weight: 600; color: var(--brand); }
+    .brand-lock span { font-size: 0.66rem; color: var(--muted); }
+    .lang-group { display: inline-flex; gap: 3px; flex-shrink: 0; }
+    .lang-btn {
+      min-height: 40px;
+      min-width: 40px;
+      padding: 0 9px;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--muted);
+      font-family: 'IBM Plex Mono', 'Noto Sans Lao', 'Noto Sans Thai', 'Noto Sans SC', monospace;
+      font-size: 0.7rem;
+      cursor: pointer;
+    }
+    .lang-btn.active { background: var(--brand); color: #FAF8F3; }
+
+    .shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: clamp(16px, 3vw, 28px) clamp(12px, 3vw, 28px) 48px;
+    }
+
+    /* Seasonal Greeting Banner (shows automatically when a holiday theme is active!) */
+    .season-greeting {
+      margin-bottom: 16px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      background: var(--brand);
+      color: #FAF8F3;
+      border: 1px solid var(--accent);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+      font-size: 0.84rem;
+    }
+    .season-greeting strong { color: #FCE79C; font-weight: 600; }
+
+    /* Warm Botanical Wooden-House Hero */
+    .hero {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      min-height: clamp(220px, 30vh, 300px);
+      background: var(--brand-deep);
+      color: #FAF8F3;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: clamp(20px, 3.5vw, 38px) clamp(18px, 3.5vw, 36px);
+      border: 1px solid var(--line);
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 45%;
+      opacity: 0.72;
+      z-index: 0;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(20, 32, 23, 0.25) 0%, rgba(18, 30, 21, 0.74) 58%, rgba(16, 26, 19, 0.94) 100%);
+      z-index: 1;
+    }
+    .hero > :not(.hero-bg) { position: relative; z-index: 2; }
+    .hero-pill {
+      display: inline-block;
+      width: fit-content;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(250, 248, 243, 0.14);
+      border: 1px solid rgba(250, 248, 243, 0.30);
+      font-size: 0.64rem;
+      margin-bottom: 10px;
+      color: #F4E7C5;
+    }
+    .hero h1 { font-size: clamp(2.1rem, 4.8vw, 3.4rem); font-weight: 500; line-height: 1.02; }
+    .hero-sub { margin-top: 6px; font-size: 0.9rem; color: rgba(250, 248, 243, 0.88); max-width: 56ch; }
+    .hero-meta {
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      font-size: 0.68rem;
+      color: rgba(250, 248, 243, 0.84);
+    }
+
+    /* Quick Actions */
+    .quick-actions {
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .qbtn {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--card);
+      color: var(--ink);
+      min-height: 58px;
+      padding: 10px 8px;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+      font-family: inherit;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      transition: border-color 0.18s ease, background 0.18s ease;
+    }
+    .qbtn:hover { border-color: var(--brand); background: var(--accent-soft); }
+    .qbtn strong { font-size: 0.68rem; color: var(--brand); }
+    .qbtn span { font-size: 0.76rem; color: var(--muted); }
+
+    /* Photo-Forgiving Menu Workspace + Sticky Order Card */
+    .workspace {
+      margin-top: 22px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(300px, 0.72fr);
+      gap: 22px;
+      align-items: start;
+    }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .tab {
+      min-height: 42px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--muted);
+      font-family: 'IBM Plex Mono', 'Noto Sans Lao', 'Noto Sans Thai', 'Noto Sans SC', monospace;
+      font-size: 0.7rem;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .tab.active { background: var(--brand); border-color: var(--brand); color: #FAF8F3; }
+
+    .price-disclaimer {
+      margin-bottom: 12px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      border-left: 3px solid var(--accent);
+      font-size: 0.78rem;
+      color: var(--ink);
+    }
+
+    .menu-list {
+      display: grid;
+      gap: 10px;
+    }
+    .item {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      transition: border-color 0.18s ease;
+    }
+    .item:hover { border-color: var(--accent); }
+    .item-main { min-width: 0; flex: 1; }
+    .item-tag {
+      display: inline-block;
+      font-size: 0.6rem;
+      color: var(--accent);
+      margin-bottom: 2px;
+    }
+    .item-name { font-size: 1.06rem; font-weight: 600; color: var(--ink); line-height: 1.25; }
+    .item-desc { font-size: 0.82rem; color: var(--muted); margin-top: 3px; }
+    .item-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+    .price {
+      text-align: right;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.86rem;
+      font-weight: 500;
+    }
+    .price small { display: block; font-size: 0.66rem; color: var(--muted); font-weight: 400; }
+
+    .qty-ctrl { display: inline-flex; align-items: center; gap: 4px; }
+    .qty-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid var(--brand);
+      background: transparent;
+      color: var(--brand);
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+    .qty-btn.add { background: var(--brand); color: #FAF8F3; }
+    .qty-btn:hover { background: var(--accent); border-color: var(--accent); color: #111; }
+    .qty-num { min-width: 20px; text-align: center; font-family: 'IBM Plex Mono', monospace; font-size: 0.86rem; }
+
+    /* Sticky Order Card */
+    .folio {
+      position: sticky;
+      top: 16px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--brand);
+      border-radius: 18px;
+      padding: 20px 18px;
+    }
+    .folio-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+    }
+    .folio-head h2 { font-size: 1.45rem; font-weight: 500; }
+    .clear-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.68rem;
+      cursor: pointer;
+      text-decoration: underline;
+      min-height: 36px;
+    }
+    .folio-empty { padding: 18px 0; font-size: 0.84rem; color: var(--muted); }
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 0.84rem;
+    }
+    .summary-row small { color: var(--muted); display: block; font-size: 0.74rem; }
+    .folio-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 12px 0 4px;
+      font-weight: 600;
+    }
+    .folio-usd { text-align: right; font-size: 0.72rem; color: var(--muted); margin-bottom: 12px; }
+    .note-input {
+      width: 100%;
+      min-height: 42px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.84rem;
+      margin-bottom: 10px;
+    }
+    .btn-stack { display: grid; gap: 8px; }
+    .mbtn {
+      min-height: 44px;
+      border-radius: 12px;
+      border: 1px solid var(--brand);
+      background: var(--brand);
+      color: #FAF8F3;
+      text-decoration: none;
+      display: grid;
+      place-items: center;
+      font-family: 'IBM Plex Mono', 'Noto Sans Lao', monospace;
+      font-size: 0.72rem;
+      cursor: pointer;
+    }
+    .mbtn.ghost { background: transparent; color: var(--brand); }
+    .mbtn:hover { background: var(--accent); border-color: var(--accent); color: #111; }
+
+    /* Owner Launch Callout Box */
+    .owner-cta {
+      margin-top: 28px;
+      padding: 20px;
+      border-radius: 18px;
+      background: var(--brand-deep);
+      color: #FAF8F3;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+    .owner-cta h3 { font-size: 1.35rem; font-weight: 500; }
+    .owner-cta p { font-size: 0.84rem; color: rgba(250, 248, 243, 0.82); margin-top: 4px; max-width: 58ch; }
+    .owner-cta a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 0 20px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #111;
+      text-decoration: none;
+      font-size: 0.72rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* Mobile Tray & Staff Modal */
+    .tray {
+      display: none;
+      position: fixed;
+      left: 10px; right: 10px; bottom: 10px;
+      background: var(--brand-deep);
+      color: #FAF8F3;
+      border: 1px solid var(--accent);
+      border-radius: 16px;
+      padding: 10px 12px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      z-index: 40;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    }
+    .tray-actions { display: flex; gap: 6px; }
+    .tray-btn {
+      min-height: 40px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(250, 248, 243, 0.35);
+      background: transparent;
+      color: #FAF8F3;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.68rem;
+      cursor: pointer;
+    }
+    .tray-btn.wa { background: var(--accent); border-color: var(--accent); color: #111; font-weight: 600; }
+
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 22, 17, 0.72);
+      display: none;
+      place-items: center;
+      padding: 16px;
+      z-index: 60;
+    }
+    .modal-bg.open { display: grid; }
+    .modal {
+      background: var(--card);
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      width: 100%;
+      max-width: 440px;
+      padding: 20px;
+      max-height: 86vh;
+      overflow-y: auto;
+    }
+
+    @media (max-width: 860px) {
+      body { padding-bottom: 78px; }
+      .workspace { grid-template-columns: 1fr; }
+      .folio { display: none; }
+      .tray { display: flex; }
+      .brand-lock span { display: none; }
+    }
+    @media (max-width: 520px) {
+      .item { flex-direction: column; align-items: flex-start; }
+      .item-right { width: 100%; justify-content: space-between; padding-top: 6px; border-top: 1px dashed var(--line); }
+      .price { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+  <div class="preview-ribbon mono">
+    <div class="preview-ribbon-inner">
+      <span class="ribbon-note" data-i18n="ribbonNote">24H LIVE PREVIEW FOR KHOON ຄູນ · BUILT BY LAVEN</span>
+      <div class="season-bar" id="seasonBar" role="group" aria-label="Seasonal theme preview">
+        <span class="season-label" data-i18n="seasonLbl">THEME:</span>
+        <button type="button" class="season-btn active" data-season-set="default">Garden</button>
+        <button type="button" class="season-btn" data-season-set="newyear">New Year 2027</button>
+        <button type="button" class="season-btn" data-season-set="cny">CNY</button>
+        <button type="button" class="season-btn" data-season-set="pimai">Pi Mai Lao</button>
+      </div>
+    </div>
+  </div>
+
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <div class="brand-lock">
+        <strong class="serif">KHOON ຄູນ</strong>
+        <span class="mono">COFFEE · FLOWER · PLANT</span>
+      </div>
+      <div class="lang-group" id="langPills" role="group" aria-label="Language switcher">
+        <button type="button" class="lang-btn active" data-lang="en">EN</button>
+        <button type="button" class="lang-btn" data-lang="lo">ລາວ</button>
+        <button type="button" class="lang-btn" data-lang="th">ไทย</button>
+        <button type="button" class="lang-btn" data-lang="zh">中文</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <div class="season-greeting" id="seasonGreeting" hidden>
+      <strong id="seasonGreetTitle"></strong>
+      <span id="seasonGreetSub"></span>
+    </div>
+
+    <section class="hero">
+      <img class="hero-bg" src="../assets/stay/villa-heritage-hero.webp" width="1200" height="675" fetchpriority="high" decoding="async" alt="KHOON Coffee wooden house and lush tropical garden ambiance in Chanthabouly, Vientiane" />
+      <span class="hero-pill mono" data-i18n="heroPill">COFFEE · FLOWER · PLANT · 4.8★ VIENTIANE</span>
+      <h1 class="serif">KHOON ຄູນ</h1>
+      <p class="hero-sub" data-i18n="heroSub">House-roasted Lao specialty drip coffee, ceremonial matcha &amp; freshly baked pastries inside a quiet wooden-house garden in Phontongsawat.</p>
+      <div class="hero-meta mono">
+        <span data-i18n="hoursVal">MON, WED–SUN · 08:00–16:00 (CLOSED TUE)</span>
+        <span data-i18n="addrVal">585 PHONTONGSAWAT · CHANTHABOULY</span>
+      </div>
+    </section>
+
+    <nav class="quick-actions" aria-label="Venue shortcuts">
+      <a class="qbtn" href="https://maps.google.com/?q=KHOON+Coffee+Phontongsawat+Chanthabouly+Vientiane" target="_blank" rel="noopener noreferrer">
+        <strong class="mono" data-i18n="mapK">GOOGLE MAPS</strong>
+        <span data-i18n="mapV">Directions</span>
+      </a>
+      <a class="qbtn" id="directWaBtn" href="https://wa.me/8562055303355" target="_blank" rel="noopener noreferrer">
+        <strong class="mono">WHATSAPP</strong>
+        <span>020 55 303 355</span>
+      </a>
+      <a class="qbtn" href="https://www.facebook.com/khooncoffee" target="_blank" rel="noopener noreferrer">
+        <strong class="mono">FACEBOOK</strong>
+        <span>@khooncoffee</span>
+      </a>
+    </nav>
+
+    <div class="workspace">
+      <div>
+        <div class="tabs" id="catTabs" role="group" aria-label="Menu categories"></div>
+        <div class="price-disclaimer" data-i18n="sampleNote">Preview built with KHOON's popular items &amp; typical Vientiane pricing — we swap in your exact board prices, seasonal specials &amp; real shop photos in 24 hours.</div>
+        <div class="menu-list" id="menuList"></div>
+      </div>
+
+      <aside class="folio" aria-label="Table order summary">
+        <div class="folio-head">
+          <h2 class="serif" data-i18n="orderTitle">Table Order</h2>
+          <button type="button" class="clear-btn mono" id="clearBtn" hidden data-i18n="clear">Clear</button>
+        </div>
+        <p class="folio-empty" id="folioEmpty" data-i18n="emptyHint">Tap + on any drink or pastry to build your order and show staff or send via WhatsApp.</p>
+        <div id="folioActive" hidden>
+          <div id="folioRows"></div>
+          <div class="folio-total">
+            <span data-i18n="total">Total</span>
+            <span class="mono" id="folioTotal">0 LAK</span>
+          </div>
+          <div class="folio-usd mono" id="folioUsd">≈ $0.00 USD</div>
+          <input type="text" class="note-input" id="orderNote" maxlength="120" placeholder="Table # or sweetness note" />
+          <div class="btn-stack">
+            <a class="mbtn" id="folioWaBtn" href="#" target="_blank" rel="noopener noreferrer" data-i18n="sendWa">Send to KHOON WhatsApp ↗</a>
+            <button type="button" class="mbtn ghost" id="openStaffBtn" data-i18n="showStaff">Show Staff Screen</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <section class="owner-cta">
+      <div>
+        <h3 class="serif" data-i18n="ownerH">Like this 4-language QR menu for KHOON ຄູນ?</h3>
+        <p data-i18n="ownerP">Launch in 24–48h with your real photos, exact prices &amp; printable A6 table QR cards. One-time fee (zero monthly bills) + 1st seasonal theme refresh included free.</p>
+      </div>
+      <a class="mono" id="launchWithLaven" href="https://wa.me/8562057818437" target="_blank" rel="noopener noreferrer" data-i18n="ownerBtn">Approve &amp; Launch with LAVEN ↗</a>
+    </section>
+  </main>
+
+  <div class="tray" id="mobileTray" hidden>
+    <div>
+      <div class="mono" style="font-size:0.62rem;opacity:0.8;" id="trayCount">0 ITEMS</div>
+      <div class="mono" style="font-size:0.9rem;font-weight:600;" id="trayTotal">0 LAK</div>
+    </div>
+    <div class="tray-actions">
+      <button type="button" class="tray-btn mono" id="mobStaffBtn" data-i18n="showStaff">Show Staff</button>
+      <a class="tray-btn wa mono" id="mobWaBtn" href="#" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+    </div>
+  </div>
+
+  <div class="modal-bg" id="staffModal" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="folio-head">
+        <h2 class="serif" data-i18n="orderTitle">Table Order</h2>
+        <button type="button" class="clear-btn mono" id="closeModalBtn" data-i18n="close">Close</button>
+      </div>
+      <div id="modalRows" style="margin-top:8px;"></div>
+      <div class="folio-total">
+        <span data-i18n="total">Total</span>
+        <span class="mono" id="modalTotal">0 LAK</span>
+      </div>
+      <div class="folio-usd mono" id="modalUsd">≈ $0.00 USD</div>
+      <a class="mbtn" id="modalWaBtn" href="#" target="_blank" rel="noopener noreferrer" data-i18n="sendWa">Send to KHOON WhatsApp ↗</a>
+    </div>
+  </div>
+
+  <script src="../config.js?v=20261225a"></script>
+  <script type="module" src="../assets/js/preview-khoon.js?v=20261225a"></script>
+</body>
+</html>

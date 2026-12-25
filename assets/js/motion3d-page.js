@@ -1,26 +1,13 @@
 // LAVEN Studio — Page Orchestrator (Config Hydration, Language Switcher, Drawer & Cinema Init)
-import { buildI18n } from './motion3d-i18n.js?v=20261223c';
-import { createCinemaController, loadSequenceManifest } from './cinema-controller.js?v=20261223c';
+import { buildI18n } from './motion3d-i18n.js?v=20261225a';
+import { createCinemaController, loadSequenceManifest } from './cinema-controller.js?v=20261224a';
+import { attachImageFallback, readInitialLang, renderEmTuple, waLink } from './laven-utils.js?v=20261224a';
 
 const hasOwn = Object.prototype.hasOwnProperty;
 const EMAIL_RE = /^[a-zA-Z0-9.!$%'*+/=^_`{|}~-]{1,64}@[a-zA-Z0-9-]{1,63}(?:\.[a-zA-Z0-9-]{1,63})+$/;
 
-function safeWaLink(msg) {
-  return typeof window.buildWhatsAppLink === 'function' ? window.buildWhatsAppLink(msg) : '#';
-}
 function safeUrl(u) {
   return typeof window.safeHttpUrl === 'function' ? window.safeHttpUrl(u) : '';
-}
-function renderEmTuple(el, tuple) {
-  if (!Array.isArray(tuple)) return;
-  el.textContent = '';
-  if (tuple[0]) el.appendChild(document.createTextNode(tuple[0]));
-  if (tuple[1]) {
-    const em = document.createElement('em');
-    em.textContent = tuple[1];
-    el.appendChild(em);
-  }
-  if (tuple[2]) el.appendChild(document.createTextNode(tuple[2]));
 }
 
 const cfg = window.STUDIO_CONFIG || {};
@@ -75,6 +62,11 @@ if (footEmail && typeof cfg.email === 'string') {
   }
 }
 
+// Attach resilient image fallbacks to study cards & hero poster
+document.querySelectorAll('.study-img img, #cinemaPoster').forEach((img) => {
+  attachImageFallback(img, img.parentElement);
+});
+
 // --- Elements & UI State ---
 let currentLang = 'en';
 let controller = null;
@@ -85,57 +77,9 @@ const chapterGroup = document.getElementById('chapterGroup');
 const primaryNav = document.getElementById('primaryNav');
 const mobileMenuBtn = document.getElementById('mobileMenuBtn');
 const mobileNav = document.getElementById('mobileNav');
-const langGate = document.getElementById('langGate');
-const gateProgressFill = document.getElementById('gateProgressFill');
-const gateProgressTxt = document.getElementById('gateProgressTxt');
-let gateDismissTimer = null;
-
-function readQueryLang() {
-  try {
-    const q = new URLSearchParams(window.location.search).get('lang');
-    return q === 'en' || q === 'lo' ? q : '';
-  } catch (_) {
-    return '';
-  }
-}
-
-function readSessionLang() {
-  try {
-    const s = sessionStorage.getItem('laven_lang_chosen');
-    return s === 'en' || s === 'lo' ? s : '';
-  } catch (_) {
-    return '';
-  }
-}
 
 function saveSessionLang(lang) {
   try { sessionStorage.setItem('laven_lang_chosen', lang); } catch (_) { /* private mode */ }
-}
-
-function dismissLangGate(immediate) {
-  if (!langGate) return;
-  document.body.classList.remove('gate-open');
-  if (immediate) {
-    langGate.hidden = true;
-    langGate.classList.remove('closing');
-    return;
-  }
-  langGate.classList.add('closing');
-  if (gateDismissTimer) clearTimeout(gateDismissTimer);
-  gateDismissTimer = setTimeout(() => {
-    gateDismissTimer = null;
-    if (langGate) langGate.hidden = true;
-  }, 560);
-}
-
-function updateGateProgress(pct, settled) {
-  const clamped = Math.max(0, Math.min(1, pct));
-  if (gateProgressFill) gateProgressFill.style.transform = `scaleX(${clamped.toFixed(3)})`;
-  if (gateProgressTxt) {
-    gateProgressTxt.textContent = settled || clamped >= 0.999
-      ? '3D STUDIO READY · ພ້ອມແລ້ວ'
-      : `PREPARING 3D · ກຳລັງກຽມ 3D · ${Math.round(clamped * 100)}%`;
-  }
 }
 
 function setMobileNavOpen(open, restoreFocus = false) {
@@ -152,11 +96,6 @@ function setMobileNavOpen(open, restoreFocus = false) {
 
 const onEscKey = (e) => {
   if (e.key !== 'Escape') return;
-  if (langGate && !langGate.hidden && !langGate.classList.contains('closing')) {
-    saveSessionLang(currentLang || 'en');
-    dismissLangGate(false);
-    return;
-  }
   if (mobileNav && !mobileNav.hidden) {
     setMobileNavOpen(false, true);
   }
@@ -170,8 +109,7 @@ const onDesktopResize = () => {
 
 if (mobileMenuBtn && mobileNav) {
   mobileMenuBtn.addEventListener('click', () => {
-    const nextOpen = mobileNav.hidden;
-    setMobileNavOpen(nextOpen);
+    setMobileNavOpen(mobileNav.hidden);
   });
   mobileNav.addEventListener('click', (e) => {
     if (e.target.closest('a')) setMobileNavOpen(false);
@@ -182,8 +120,8 @@ if (mobileMenuBtn && mobileNav) {
 
 function updateWhatsAppLinks(lang) {
   const t = hasOwn.call(I18N, lang) ? I18N[lang] : I18N.en;
-  const defHref = safeWaLink(t.waDefault);
-  ['nav-wa', 'hero-wa', 'foot-wa', 'metaWaVal'].forEach((id) => {
+  const defHref = waLink(t.waDefault);
+  ['nav-wa', 'act1-wa', 'hero-wa', 'foot-wa', 'metaWaVal'].forEach((id) => {
     const el = document.getElementById(id);
     if (el) el.href = defHref;
   });
@@ -193,7 +131,7 @@ function updateWhatsAppLinks(lang) {
     const tier = a.dataset.pkgTier;
     const lak = tier && hasOwn.call(pricing, tier) ? formatLak(pricing[tier], a.dataset.pkgPlus === 'true') : '';
     const detail = lak ? `${label} (${lak})` : label;
-    a.href = safeWaLink(`${t.waPkgPrefix}${detail}`);
+    a.href = waLink(`${t.waPkgPrefix}${detail}`);
   });
 }
 
@@ -242,15 +180,6 @@ document.querySelectorAll('.lang-btn').forEach((btn) => {
   });
 });
 
-document.querySelectorAll('[data-enter-lang]').forEach((btn) => {
-  btn.addEventListener('click', () => {
-    const chosen = btn.dataset.enterLang;
-    saveSessionLang(chosen);
-    applyLang(chosen);
-    dismissLangGate(false);
-  });
-});
-
 const onAnchorClick = (e) => {
   const link = e.target.closest('a[href^="#"]');
   if (!link) return;
@@ -280,7 +209,6 @@ const onPageHide = (e) => {
   if (controller) controller.pause();
   if (e.persisted) return;
   pageUnloaded = true;
-  if (gateDismissTimer) clearTimeout(gateDismissTimer);
   document.removeEventListener('click', onAnchorClick);
   document.removeEventListener('keydown', onEscKey);
   window.removeEventListener('resize', onDesktopResize);
@@ -291,21 +219,9 @@ const onPageHide = (e) => {
 window.addEventListener('pageshow', onPageShow);
 window.addEventListener('pagehide', onPageHide);
 
-const urlLang = readQueryLang();
-const savedLang = readSessionLang();
-if (urlLang) {
-  saveSessionLang(urlLang);
-  applyLang(urlLang);
-  dismissLangGate(true);
-} else if (savedLang) {
-  applyLang(savedLang);
-  dismissLangGate(true);
-} else {
-  applyLang('en');
-  if (langGate && !langGate.hidden) {
-    document.body.classList.add('gate-open');
-  }
-}
+const initialLang = readInitialLang(I18N, 'en');
+saveSessionLang(initialLang);
+applyLang(initialLang);
 
 loadSequenceManifest(cfg.activeSequence).then((manifest) => {
   if (pageUnloaded) return;
@@ -313,6 +229,7 @@ loadSequenceManifest(cfg.activeSequence).then((manifest) => {
     manifest,
     elements: {
       canvas: document.getElementById('cyclesCanvas'),
+      posterImg: document.getElementById('cinemaPoster'),
       stageEl: document.querySelector('.cinema-sticky'),
       track: document.querySelector('.cinema-track'),
       siteHeader: document.getElementById('siteHeader'),
@@ -328,7 +245,6 @@ loadSequenceManifest(cfg.activeSequence).then((manifest) => {
       tlSteps: Array.from(document.querySelectorAll('.rail-step')),
     },
     getDictionary: () => I18N[currentLang] || I18N.en,
-    onBootProgress: updateGateProgress,
   });
   const activeCanvas = controller.getCanvas();
   if (activeCanvas) activeCanvas.setAttribute('aria-label', I18N[currentLang].canvasAria);

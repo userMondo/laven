@@ -7,21 +7,21 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';" />
   <title>LAVEN — Digital Architecture &amp; Luxury Web Systems, Vientiane</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-  <meta name="description" content="Laven Digital Studio, Vientiane — Full-screen dark luxury hospitality websites, 4-language QR menus, and direct WhatsApp booking systems delivered in 48 hours." />
+  <meta name="description" content="Laven Digital Studio, Vientiane — Luxury hospitality websites, 4-language QR menus, and direct WhatsApp booking systems delivered in 48 hours." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+Lao:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
-    /* THE OBSIDIAN SANCTUARY — FULL-SCREEN DARK LUXURY CINEMA + ALL-DARK ATELIER */
+    /* THE OBSIDIAN SANCTUARY — PRODUCTION-HARDENED 5-ACT HERO + ALL-DARK ATELIER */
     :root {
       --obsidian: #050505;
       --charcoal: #0B0A09;
       --surface: #11100E;
       --alabaster: #F2EDE4;
-      --muted: #9C9488;
+      --muted: #A9A196;
       --brass: #D8B474;
       --brass-dim: rgba(216, 180, 116, 0.22);
-      --hairline: rgba(242, 237, 228, 0.12);
+      --hairline: rgba(242, 237, 228, 0.14);
       --header-h: 68px;
       --ease: cubic-bezier(0.19, 1, 0.22, 1);
     }
@@ -36,122 +36,6 @@
       line-height: 1.55;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
-    }
-    body.gate-open { overflow: hidden; }
-
-    /* Bilingual Architectural Entrance Gate (English / ພາສາລາວ + silent 3D frame preload) */
-    .lang-gate {
-      position: fixed;
-      inset: 0;
-      z-index: 200;
-      display: grid;
-      place-items: center;
-      padding: 24px;
-      background:
-        radial-gradient(ellipse 65% 55% at 50% 35%, rgba(216, 180, 116, 0.08) 0%, rgba(5, 5, 5, 0) 70%),
-        #050505;
-      transition: opacity 0.55s var(--ease), visibility 0.55s var(--ease);
-    }
-    .lang-gate.closing {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
-    .lang-gate-card {
-      width: min(520px, 100%);
-      padding: clamp(30px, 5vw, 48px) clamp(22px, 4.5vw, 44px);
-      background: #0A0908;
-      border: 1px solid var(--hairline);
-      border-top: 2px solid var(--brass);
-      text-align: center;
-    }
-    .lang-gate-brand {
-      font-size: 1.15rem;
-      font-weight: 500;
-      letter-spacing: 0.44em;
-      color: var(--alabaster);
-    }
-    .lang-gate-loc {
-      margin-top: 8px;
-      color: var(--brass);
-      font-size: 0.65rem;
-      letter-spacing: 0.24em;
-    }
-    .lang-gate-title {
-      margin-top: 26px;
-      font-size: clamp(1.3rem, 3.2vw, 2.1rem);
-      line-height: 1.2;
-      color: var(--alabaster);
-    }
-    .lang-gate-sub {
-      margin-top: 8px;
-      font-size: 0.86rem;
-      color: rgba(242, 237, 228, 0.78);
-    }
-    .lang-gate-grid {
-      margin-top: 28px;
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-    }
-    .gate-choice {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      min-height: 82px;
-      padding: 16px 14px;
-      background: #11100E;
-      border: 1px solid rgba(242, 237, 228, 0.18);
-      color: var(--alabaster);
-      cursor: pointer;
-      transition: border-color 0.22s var(--ease), background 0.22s var(--ease), color 0.22s var(--ease);
-    }
-    .gate-choice:hover, .gate-choice:focus-visible {
-      border-color: var(--brass);
-      background: var(--brass);
-      color: #080706;
-    }
-    .gate-choice-main {
-      font-family: 'Plus Jakarta Sans', 'Noto Sans Lao', sans-serif;
-      font-size: 1.05rem;
-      font-weight: 600;
-      letter-spacing: 0.02em;
-    }
-    .gate-choice-sub {
-      font-family: 'IBM Plex Mono', 'Noto Sans Lao', monospace;
-      font-size: 0.62rem;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      opacity: 0.72;
-    }
-    .gate-progress-wrap {
-      margin-top: 26px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-    }
-    .gate-progress-bar {
-      width: 100%;
-      height: 1px;
-      background: rgba(242, 237, 228, 0.14);
-      overflow: hidden;
-    }
-    .gate-progress-fill {
-      width: 100%;
-      height: 100%;
-      background: var(--brass);
-      transform-origin: left center;
-      transform: scaleX(0);
-      transition: transform 0.2s linear;
-    }
-    .gate-progress-txt {
-      color: rgba(242, 237, 228, 0.74);
-      font-size: clamp(0.54rem, 2.5vw, 0.62rem);
-      letter-spacing: clamp(0.06em, 0.35vw, 0.14em);
-      white-space: nowrap;
     }
 
     .serif {
@@ -180,15 +64,26 @@
     }
     html[lang="lo"] em,
     html[lang="lo"] h1 em,
-    html[lang="lo"] h2 em { font-style: normal; color: var(--brass); white-space: nowrap; }
-    .beat-caption h2 em, .beat-finale h2 em { white-space: nowrap; }
+    html[lang="lo"] h2 em { font-style: normal; color: var(--brass); }
 
     a:focus-visible, button:focus-visible {
       outline: 2px solid var(--brass);
       outline-offset: 3px;
     }
 
-    /* Ultra-Minimal Transparent Floating Cinema Header (turns Smoked Obsidian below cinema) */
+    .noscript-bar {
+      position: relative;
+      z-index: 90;
+      margin-top: var(--header-h);
+      padding: 12px clamp(18px, 4.5vw, 64px);
+      background: #17130D;
+      border-bottom: 1px solid var(--brass);
+      color: var(--alabaster);
+      font-size: 0.85rem;
+    }
+    .noscript-bar a { color: var(--brass); }
+
+    /* Ultra-Minimal Transparent Floating Cinema Header */
     header {
       position: fixed;
       top: 0; left: 0; right: 0;
@@ -201,11 +96,10 @@
       padding: 0 clamp(18px, 4.5vw, 64px);
       background: linear-gradient(180deg, rgba(5, 5, 5, 0.90) 0%, rgba(5, 5, 5, 0.50) 62%, rgba(5, 5, 5, 0.0) 100%);
       border-bottom: 1px solid transparent;
-      transition: background 0.4s var(--ease), border-color 0.4s var(--ease);
+      transition: background 0.35s var(--ease), border-color 0.35s var(--ease);
     }
     header.solid {
-      background: rgba(5, 5, 5, 0.92);
-      backdrop-filter: blur(12px);
+      background: rgba(5, 5, 5, 0.96);
       border-bottom-color: var(--hairline);
     }
 
@@ -218,7 +112,7 @@
       color: var(--alabaster);
     }
     .brand strong { font-size: 0.96rem; font-weight: 500; letter-spacing: 0.36em; }
-    .brand-loc { color: rgba(242, 237, 228, 0.68); font-size: 0.64rem; }
+    .brand-loc { color: rgba(242, 237, 228, 0.72); font-size: 0.64rem; }
 
     .primary-nav {
       display: flex;
@@ -231,7 +125,7 @@
       align-items: center;
       min-height: 44px;
       padding: 0 14px;
-      color: rgba(242, 237, 228, 0.80);
+      color: rgba(242, 237, 228, 0.84);
       text-decoration: none;
       transition: color 0.25s ease;
     }
@@ -242,7 +136,7 @@
     .lang-btn {
       background: transparent;
       border: 1px solid transparent;
-      color: rgba(242, 237, 228, 0.72);
+      color: rgba(242, 237, 228, 0.76);
       cursor: pointer;
       font-family: 'IBM Plex Mono', 'Noto Sans Lao', monospace;
       font-size: 0.7rem;
@@ -257,12 +151,12 @@
       transition: color 0.2s ease, border-color 0.2s ease;
     }
     .lang-btn:hover { color: var(--alabaster); }
-    .lang-btn.active { color: var(--brass); border-color: rgba(216, 180, 116, 0.45); }
+    .lang-btn.active { color: var(--brass); border-color: rgba(216, 180, 116, 0.50); }
 
     .mobile-menu-btn {
       display: none;
-      background: rgba(5, 5, 5, 0.45);
-      border: 1px solid rgba(242, 237, 228, 0.24);
+      background: rgba(5, 5, 5, 0.65);
+      border: 1px solid rgba(242, 237, 228, 0.28);
       color: var(--alabaster);
       min-width: 44px;
       min-height: 44px;
@@ -276,8 +170,7 @@
       top: var(--header-h);
       left: 0; right: 0;
       z-index: 75;
-      background: rgba(8, 7, 6, 0.96);
-      backdrop-filter: blur(14px);
+      background: rgba(8, 7, 6, 0.98);
       border-bottom: 1px solid var(--brass-dim);
       padding: 8px 18px 16px;
       display: grid;
@@ -313,16 +206,16 @@
     }
     .btn:hover { background: var(--alabaster); border-color: var(--alabaster); color: #050505; }
     .btn.ghost {
-      background: rgba(5, 5, 5, 0.35);
+      background: rgba(5, 5, 5, 0.45);
       color: var(--alabaster);
-      border-color: rgba(242, 237, 228, 0.34);
+      border-color: rgba(242, 237, 228, 0.36);
     }
     .btn.ghost:hover { background: var(--alabaster); color: #050505; border-color: var(--alabaster); }
     .text-cta {
       display: inline-flex;
       align-items: center;
       min-height: 44px;
-      color: rgba(242, 237, 228, 0.86);
+      color: rgba(242, 237, 228, 0.88);
       text-decoration: underline;
       text-underline-offset: 6px;
       text-decoration-thickness: 1px;
@@ -332,7 +225,7 @@
     .text-cta:hover { color: var(--brass); text-decoration-color: var(--brass); }
 
     /* =====================================================================
-       FULL-SCREEN 100vw x 100svh 60FPS EDGE-TO-EDGE 3D CINEMA TRACK
+       5-ACT HERO STAGE (INSTANT STATIC LCP POSTER + ZERO-COPY CANVAS)
        ===================================================================== */
     .cinema-track {
       position: relative;
@@ -347,26 +240,39 @@
       overflow: hidden;
       background: var(--obsidian);
     }
+    .cinema-poster {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 45%;
+      z-index: 0;
+      transition: opacity 0.25s ease;
+    }
+    .cinema-poster.canvas-ready {
+      opacity: 0;
+      pointer-events: none;
+    }
     #cyclesCanvas {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
       display: block;
+      z-index: 1;
     }
 
-    /* Subtle directional dark cinema scrim keeping floating typography 100% legible without boxing the 3D */
     .cinema-scrim {
       position: absolute;
       inset: 0;
       pointer-events: none;
       z-index: 2;
       background:
-        radial-gradient(ellipse 60% 70% at 16% 62%, rgba(5, 5, 5, 0.62) 0%, rgba(5, 5, 5, 0.0) 70%),
-        linear-gradient(180deg, rgba(5, 5, 5, 0.32) 0%, rgba(5, 5, 5, 0.0) 22%, rgba(5, 5, 5, 0.0) 68%, rgba(5, 5, 5, 0.86) 100%);
+        radial-gradient(ellipse 60% 70% at 16% 62%, rgba(5, 5, 5, 0.68) 0%, rgba(5, 5, 5, 0.0) 70%),
+        linear-gradient(180deg, rgba(5, 5, 5, 0.36) 0%, rgba(5, 5, 5, 0.0) 22%, rgba(5, 5, 5, 0.0) 64%, rgba(5, 5, 5, 0.88) 100%);
     }
 
-    /* Ultra-Minimal Scroll-Driven Kinetic Typography Overlays (ZERO boxes, continuous 60fps glide!) */
     .overlay-layer {
       position: absolute;
       inset: 0;
@@ -385,40 +291,46 @@
     }
     .overlay-beat.interactive a, .overlay-beat.interactive button { pointer-events: auto; }
 
-    /* Beat 1: Ultra-Minimal Left Negative Space Entrance (Monumental quiet luxury) */
+    /* Act 01: Immediate Left Negative Space Entrance + Clear Value Prop & Direct CTAs */
     .beat-entrance {
-      left: clamp(22px, 4.5vw, 68px);
-      top: 46%;
+      left: clamp(22px, 4.2vw, 64px);
+      top: 48%;
       transform: translateY(calc(-50% + var(--beat-y, 0px)));
-      max-width: min(560px, 46vw);
-    }
-    html[data-cinema-acts="5"] .beat-entrance {
-      max-width: min(390px, 28vw);
-    }
-    html[data-cinema-acts="5"] .beat-entrance h1 {
-      font-size: clamp(2.45rem, 4.1vw, 4.15rem);
-    }
-    html[lang="lo"][data-cinema-acts="5"] .beat-entrance {
-      max-width: min(360px, 26vw);
-    }
-    html[lang="lo"][data-cinema-acts="5"] .beat-entrance h1 {
-      font-size: clamp(2.05rem, 3.3vw, 3.25rem);
+      max-width: min(385px, 29.5vw);
     }
     .beat-kicker {
       color: var(--brass);
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       letter-spacing: 0.22em;
       font-size: 0.66rem;
     }
     .beat-entrance h1 {
-      font-size: clamp(2.8rem, 6.2vw, 5.7rem);
-      line-height: 0.94;
+      font-size: clamp(2.1rem, 3.25vw, 3.45rem);
+      line-height: 1.0;
       color: var(--alabaster);
-      text-shadow: 0 8px 36px rgba(0, 0, 0, 0.65);
+      text-shadow: 0 8px 36px rgba(0, 0, 0, 0.72);
+    }
+    html[lang="lo"] .beat-entrance h1 {
+      font-size: clamp(1.85rem, 2.85vw, 2.85rem);
     }
     .beat-entrance h1 em { font-style: italic; color: var(--brass); }
+    .beat-entrance-sub {
+      margin-top: 12px;
+      font-size: 0.88rem;
+      line-height: 1.54;
+      color: rgba(242, 237, 228, 0.88);
+      max-width: 38ch;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.85);
+    }
+    .entrance-actions {
+      margin-top: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px 18px;
+    }
 
-    /* Beats 2, 3 & 4: Low-Profile Architectural Horizontal Subtitle Dock (zero hardware overlap!) */
+    /* Acts 02, 03 & 04: Low-Profile Horizontal Subtitle Dock */
     .beat-caption {
       left: clamp(22px, 4.5vw, 64px);
       right: clamp(22px, 4.5vw, 64px);
@@ -428,8 +340,8 @@
       grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
       align-items: center;
       gap: 4px 36px;
-      background: rgba(6, 5, 5, 0.92);
-      border: 1px solid rgba(242, 237, 228, 0.14);
+      background: rgba(6, 5, 5, 0.94);
+      border: 1px solid rgba(242, 237, 228, 0.16);
       border-left: 2px solid var(--brass);
       padding: 13px 22px;
     }
@@ -440,7 +352,7 @@
     .beat-caption h2 {
       grid-column: 1;
       font-size: clamp(1.55rem, 2.35vw, 2.2rem);
-      line-height: 1.06;
+      line-height: 1.08;
       color: var(--alabaster);
       text-wrap: balance;
     }
@@ -451,58 +363,41 @@
       align-self: center;
       margin-top: 0;
       font-size: 0.85rem;
-      color: rgba(242, 237, 228, 0.84);
+      color: rgba(242, 237, 228, 0.86);
       line-height: 1.48;
     }
 
-    /* Final Act: Centered Portal Finale (4-Act Sanctuary) or Left Negative-Space Close (5-Act Dark Hardware) */
+    /* Act 05: Left Negative-Space Close */
     .beat-finale {
-      left: 50%;
-      top: 52%;
-      width: min(640px, 90vw);
-      text-align: center;
-      transform: translate(-50%, calc(-50% + var(--beat-y, 0px))) scale(var(--beat-scale, 1));
-    }
-    html[data-cinema-acts="5"] .beat-finale {
       left: clamp(22px, 4.5vw, 68px);
-      top: clamp(185px, 34%, 315px);
+      top: clamp(185px, 38%, 340px);
       width: min(440px, 34vw);
       text-align: left;
       transform: translateY(calc(-50% + var(--beat-y, 0px))) scale(var(--beat-scale, 1));
     }
-    html[data-cinema-acts="5"] .beat-finale h2 {
-      font-size: clamp(2.1rem, 3.6vw, 3.45rem);
-    }
-    html[data-cinema-acts="5"] .beat-finale p {
-      margin-left: 0;
-      margin-right: 0;
-    }
-    html[data-cinema-acts="5"] .finale-actions {
-      justify-content: flex-start;
-    }
     .beat-finale h2 {
-      font-size: clamp(2.4rem, 5vw, 4.4rem);
-      line-height: 0.96;
+      font-size: clamp(2.1rem, 3.6vw, 3.45rem);
+      line-height: 0.98;
       color: var(--alabaster);
       text-shadow: 0 8px 36px rgba(0, 0, 0, 0.85);
     }
     .beat-finale h2 em { font-style: italic; color: var(--brass); }
     .beat-finale p {
-      margin: 12px auto 0;
-      max-width: 480px;
+      margin: 12px 0 0;
+      max-width: 440px;
       font-size: 0.9rem;
-      color: rgba(242, 237, 228, 0.84);
+      color: rgba(242, 237, 228, 0.86);
     }
     .finale-actions {
       margin-top: 24px;
-      display: inline-flex;
+      display: flex;
       flex-wrap: wrap;
       align-items: center;
-      justify-content: center;
+      justify-content: flex-start;
       gap: 18px;
     }
 
-    /* Architectural Bottom-Center Horizontal Chapter Bar (zero 3D iPhone overlap, high WCAG contrast) */
+    /* Architectural Bottom-Center Horizontal Chapter Bar */
     .chapter-rail {
       position: absolute;
       left: 50%;
@@ -514,15 +409,17 @@
       align-items: center;
       gap: 2px;
       padding: 0 10px;
-      background: rgba(5, 5, 5, 0.86);
-      border: 1px solid rgba(242, 237, 228, 0.14);
+      max-width: calc(100vw - 24px);
+      background: rgba(5, 5, 5, 0.90);
+      border: 1px solid rgba(242, 237, 228, 0.16);
     }
     .rail-track {
       position: relative;
-      width: 54px;
+      width: 48px;
       height: 1px;
       background: rgba(242, 237, 228, 0.24);
       margin: 0 6px 0 8px;
+      flex-shrink: 0;
     }
     .rail-fill {
       position: absolute;
@@ -539,7 +436,7 @@
       min-height: 44px;
       background: transparent;
       border: none;
-      color: rgba(242, 237, 228, 0.74);
+      color: rgba(242, 237, 228, 0.78);
       font-family: 'IBM Plex Mono', monospace;
       font-size: 0.68rem;
       letter-spacing: 0.12em;
@@ -558,12 +455,12 @@
       background: var(--brass);
     }
     .rail-label {
-      width: 215px;
-      flex: 0 0 215px;
+      min-width: 140px;
+      max-width: 280px;
       padding: 0 8px 0 4px;
-      color: rgba(242, 237, 228, 0.80);
+      color: rgba(242, 237, 228, 0.86);
       font-size: 0.62rem;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.12em;
       text-align: left;
       white-space: nowrap;
       overflow: hidden;
@@ -571,11 +468,8 @@
       pointer-events: none;
       transition: color 0.18s ease;
     }
-    .rail-label.preview {
-      color: var(--brass);
-    }
+    .rail-label.preview { color: var(--brass); }
 
-    /* Minimal Bottom-Center Breathing Scroll Cue (fades out at Act 02) */
     .scroll-cue {
       position: absolute;
       left: 50%;
@@ -587,7 +481,7 @@
       flex-direction: column;
       align-items: center;
       gap: 8px;
-      color: rgba(242, 237, 228, 0.74);
+      color: rgba(242, 237, 228, 0.78);
       transition: opacity 0.45s ease;
     }
     .scroll-cue.fade { opacity: 0; }
@@ -603,16 +497,7 @@
       100% { transform: scaleY(0.2); transform-origin: bottom; opacity: 0.15; }
     }
 
-    /* Subtle Bottom-Right Chapter & Live Film Timecode + Non-Blocking Loader + Razor 2px Timeline Scrubber */
-    .hud-chapter {
-      position: absolute;
-      right: clamp(22px, 4.5vw, 64px);
-      bottom: 24px;
-      z-index: 8;
-      pointer-events: none;
-      color: rgba(242, 237, 228, 0.76);
-      font-size: 0.64rem;
-    }
+    .hud-chapter { display: none; }
     .cinema-scrubber {
       position: absolute;
       left: 0;
@@ -627,12 +512,10 @@
       width: 100%;
       height: 100%;
       background: linear-gradient(90deg, rgba(216, 180, 116, 0.55) 0%, var(--brass) 100%);
-      box-shadow: 0 0 12px rgba(216, 180, 116, 0.45);
       transform-origin: left center;
       transform: scaleX(0);
       will-change: transform;
     }
-    body.gate-open .stage-load { display: none; }
     .stage-load {
       position: absolute;
       top: calc(var(--header-h) + 10px);
@@ -646,9 +529,9 @@
       gap: 5px;
       min-width: 158px;
       padding: 6px 14px;
-      background: rgba(5, 5, 5, 0.86);
-      border: 1px solid rgba(242, 237, 228, 0.14);
-      color: rgba(242, 237, 228, 0.82);
+      background: rgba(5, 5, 5, 0.90);
+      border: 1px solid rgba(242, 237, 228, 0.16);
+      color: rgba(242, 237, 228, 0.84);
     }
     .stage-load-bar { width: 100%; height: 1px; background: rgba(242, 237, 228, 0.18); }
     .stage-load-fill {
@@ -659,7 +542,7 @@
     }
 
     /* =====================================================================
-       ALL-DARK OBSIDIAN ATELIER BELOW THE 3D FILM (ZERO BEIGE WHIPLASH!)
+       ALL-DARK OBSIDIAN ATELIER BELOW THE HERO
        ===================================================================== */
     .atelier {
       position: relative;
@@ -684,7 +567,7 @@
     .brass-kicker { color: var(--brass); }
     .muted-txt { color: var(--muted); }
 
-    /* Interactive Live Studies — Dark 3-Column Architectural Gallery (pixel-equal column widths) */
+    /* Interactive Live Studies — Dark 3-Column Architectural Gallery */
     .studies-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -706,11 +589,24 @@
     }
     .study:hover { background: var(--charcoal); }
     .study-img {
+      position: relative;
       aspect-ratio: 16 / 10;
       overflow: hidden;
       background: var(--surface);
       border: 1px solid var(--hairline);
       transition: border-color 0.35s ease;
+    }
+    .study-img.is-img-fallback::after {
+      content: "LAVEN STUDY";
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      color: var(--brass);
+      background: linear-gradient(135deg, #11100E 0%, #1C1812 100%);
     }
     .study:hover .study-img { border-color: var(--brass); }
     .study-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.9s var(--ease); }
@@ -782,6 +678,48 @@
     .rate-ul li::before { content: "—"; position: absolute; left: 0; color: var(--brass); }
     .rate-action { justify-self: end; }
 
+    /* No-Surprises FAQ Accordion (Zero JS, Keyboard & Noscript Safe) */
+    .faq-list {
+      border-top: 1px solid var(--brass-dim);
+      border-bottom: 1px solid var(--hairline);
+      background: var(--charcoal);
+    }
+    .faq-item {
+      border-bottom: 1px solid var(--hairline);
+    }
+    .faq-item:last-child { border-bottom: none; }
+    .faq-item summary {
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      min-height: 62px;
+      padding: clamp(18px, 2.4vw, 24px) clamp(18px, 3vw, 34px);
+      cursor: pointer;
+      font-size: 1.02rem;
+      font-weight: 500;
+      color: var(--alabaster);
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary:hover { background: rgba(242, 237, 228, 0.03); color: var(--brass); }
+    .faq-item summary::after {
+      content: "+";
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 1.15rem;
+      color: var(--brass);
+      flex-shrink: 0;
+    }
+    .faq-item[open] summary::after { content: "−"; }
+    .faq-item p {
+      padding: 0 clamp(18px, 3vw, 34px) clamp(20px, 2.6vw, 26px);
+      max-width: 74ch;
+      font-size: 0.92rem;
+      line-height: 1.65;
+      color: var(--muted);
+    }
+
     /* Monumental Smoked Obsidian Footer */
     footer {
       background: #030303;
@@ -797,7 +735,8 @@
       border-bottom: 1px solid var(--hairline);
     }
     .foot-kicker { color: var(--brass); margin-bottom: 12px; }
-    footer h2 { font-size: clamp(2.2rem, 4.6vw, 3.8rem); line-height: 0.98; max-width: 520px; }
+    footer h2 { font-size: clamp(2.2rem, 4.6vw, 3.8rem); line-height: 0.98; max-width: 540px; }
+    .foot-sub { margin-top: 14px; font-size: 0.94rem; color: var(--muted); max-width: 48ch; }
     .foot-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 26px; }
 
     .foot-meta { display: grid; align-self: end; }
@@ -811,7 +750,7 @@
       border-top: 1px solid var(--hairline);
     }
     .meta-row:last-child { border-bottom: 1px solid var(--hairline); }
-    .meta-key { color: rgba(242, 237, 228, 0.52); }
+    .meta-key { color: #B2ACA4; }
     .meta-val { color: var(--alabaster); font-size: 0.9rem; overflow-wrap: anywhere; }
     a.meta-val {
       display: inline-flex;
@@ -835,7 +774,7 @@
       display: inline-flex;
       align-items: center;
       min-height: 44px;
-      color: rgba(242, 237, 228, 0.64);
+      color: rgba(242, 237, 228, 0.76);
       text-decoration: none;
     }
     .foot-links a:hover, .foot-top-link:hover { color: var(--brass); }
@@ -846,44 +785,47 @@
 
     @media (max-width: 960px) {
       header { grid-template-columns: 1fr auto; gap: 8px; padding: 0 14px; }
-      .primary-nav, .brand-loc, .hud-chapter { display: none; }
+      .primary-nav, .brand-loc, .hud-chapter, .scroll-cue { display: none; }
       .mobile-menu-btn { display: inline-grid; place-items: center; }
       .nav-r { gap: 4px; }
       .nav-r .btn { padding: 0 12px; }
-      .cinema-track { height: 100svh; }
+      .cinema-track { height: 100svh; min-height: 580px; }
 
-      /* Mobile Ultra-Minimal Bottom-Anchored Entrance (balanced optical spacing matching Act 05) */
       .beat-entrance {
-        left: 20px;
-        right: 20px;
+        left: 16px;
+        right: 16px;
         top: auto;
-        bottom: clamp(164px, 23vh, 206px);
+        bottom: 92px;
         max-width: none;
+        background: rgba(6, 5, 5, 0.90);
+        border: 1px solid rgba(242, 237, 228, 0.14);
+        border-left: 2px solid var(--brass);
+        padding: 16px 18px;
         transform: translateY(var(--beat-y, 0px));
       }
-      html[data-cinema-acts="5"] .beat-entrance,
-      html[lang="lo"][data-cinema-acts="5"] .beat-entrance { max-width: none; }
       .beat-entrance h1,
-      html[data-cinema-acts="5"] .beat-entrance h1,
-      html[lang="lo"][data-cinema-acts="5"] .beat-entrance h1 { font-size: clamp(2.15rem, 8.2vw, 2.95rem); }
+      html[lang="lo"] .beat-entrance h1 { font-size: clamp(1.78rem, 6.8vw, 2.45rem); }
+      .beat-entrance-sub { margin-top: 10px; font-size: 0.84rem; }
+      .entrance-actions { margin-top: 14px; gap: 10px 14px; }
+      .entrance-actions .btn { width: 100%; }
 
       .beat-caption {
         display: block;
         left: 16px;
         right: 16px;
-        bottom: clamp(106px, 16.5vh, 146px);
+        bottom: 92px;
         max-width: none;
         padding: 15px 16px;
       }
       .beat-caption .beat-kicker { margin-bottom: 6px; }
-      .beat-caption h2 { font-size: clamp(1.55rem, 6.4vw, 2.1rem); }
+      .beat-caption h2 { font-size: clamp(1.5rem, 6vw, 2.0rem); }
       .beat-caption p { margin-top: 8px; }
-      .beat-finale { top: 50%; bottom: auto; width: calc(100vw - 36px); }
-      html[data-cinema-acts="5"] .beat-finale {
+
+      .beat-finale {
         left: 16px;
         right: 16px;
         top: auto;
-        bottom: 72px;
+        bottom: 92px;
         width: auto;
         background: rgba(6, 5, 5, 0.92);
         border: 1px solid rgba(242, 237, 228, 0.14);
@@ -891,25 +833,28 @@
         padding: 16px 18px;
         transform: translateY(var(--beat-y, 0px));
       }
-      .rail-label { display: none; }
-      html[data-cinema-acts="5"] .beat-finale h2 { font-size: clamp(1.65rem, 6.6vw, 2.25rem); }
+      .beat-finale h2 { font-size: clamp(1.65rem, 6.4vw, 2.2rem); }
       .finale-actions { flex-direction: column; width: 100%; gap: 8px; }
       .finale-actions .btn { width: 100%; }
 
-      /* Mobile Horizontal Bottom Chapter Bar (zero overlap with 3D artwork!) */
       .chapter-rail {
-        top: auto;
         transform: none;
         left: 16px;
         right: 16px;
-        bottom: 14px;
-        flex-direction: row;
+        bottom: 12px;
+        flex-wrap: wrap;
         justify-content: space-between;
-        padding: 0 8px;
+        padding: 2px 8px 6px;
       }
       .rail-track { display: none; }
-      .scroll-cue { bottom: 82px; gap: 6px; }
-      .scroll-line { height: 22px; }
+      .rail-label {
+        width: 100%;
+        max-width: none;
+        min-width: 0;
+        text-align: center;
+        padding: 2px 4px 0;
+        border-top: 1px solid rgba(242, 237, 228, 0.10);
+      }
 
       .studies-grid { display: block; border-left: none; border-right: none; background: transparent; }
       .study { padding: 26px 0; border-bottom: 1px solid var(--hairline); }
@@ -931,29 +876,6 @@
   </style>
 </head>
 <body>
-  <div class="lang-gate" id="langGate" role="dialog" aria-modal="true" aria-labelledby="langGateTitle">
-    <div class="lang-gate-card">
-      <div class="lang-gate-brand" data-brand-name>LAVEN</div>
-      <div class="mono lang-gate-loc">VIENTIANE · LAOS</div>
-      <h2 class="serif lang-gate-title" id="langGateTitle">Select Language · ເລືອກພາສາ</h2>
-      <p class="lang-gate-sub">Choose your preferred language to enter · ເລືອກພາສາເພື່ອເຂົ້າຊົມ</p>
-      <div class="lang-gate-grid">
-        <button type="button" class="gate-choice" data-enter-lang="en">
-          <span class="gate-choice-main">English</span>
-          <span class="gate-choice-sub">Enter Studio</span>
-        </button>
-        <button type="button" class="gate-choice" data-enter-lang="lo">
-          <span class="gate-choice-main">ພາສາລາວ</span>
-          <span class="gate-choice-sub">ເຂົ້າຊົມເວັບ</span>
-        </button>
-      </div>
-      <div class="gate-progress-wrap" aria-live="polite">
-        <div class="gate-progress-bar"><div class="gate-progress-fill" id="gateProgressFill"></div></div>
-        <span class="mono gate-progress-txt" id="gateProgressTxt">PREPARING 3D · ກຳລັງກຽມ 3D · 0%</span>
-      </div>
-    </div>
-  </div>
-
   <header id="siteHeader">
     <a class="brand" href="#top">
       <strong data-brand-name>LAVEN</strong>
@@ -961,9 +883,10 @@
     </a>
 
     <nav class="primary-nav mono" id="primaryNav" aria-label="Primary navigation">
-      <a href="#studies" data-i18n="navStudies">Studies</a>
-      <a href="#method" data-i18n="navMethod">Process</a>
+      <a href="#studies" data-i18n="navStudies">Live Demos</a>
+      <a href="#method" data-i18n="navMethod">How It Works</a>
       <a href="#fees" data-i18n="navFees">Pricing</a>
+      <a href="#faq" data-i18n="navFaq">FAQ</a>
     </nav>
 
     <div class="nav-r">
@@ -972,86 +895,99 @@
         <button type="button" class="lang-btn" data-lang="lo" aria-pressed="false">ລາວ</button>
       </div>
       <button type="button" class="mobile-menu-btn mono" id="mobileMenuBtn" aria-expanded="false" aria-controls="mobileNav">Menu</button>
-      <a id="nav-wa" href="#" target="_blank" rel="noopener noreferrer" class="btn ghost" data-i18n="inquire">Inquire</a>
+      <a id="nav-wa" href="https://wa.me/8562057818437" target="_blank" rel="noopener noreferrer" class="btn ghost" data-i18n="inquire">Free Preview</a>
     </div>
   </header>
 
   <nav class="mobile-drawer mono" id="mobileNav" aria-label="Primary navigation" hidden>
-    <a href="#studies" data-i18n="navStudies">Studies</a>
-    <a href="#method" data-i18n="navMethod">Process</a>
+    <a href="#studies" data-i18n="navStudies">Live Demos</a>
+    <a href="#method" data-i18n="navMethod">How It Works</a>
     <a href="#fees" data-i18n="navFees">Pricing</a>
+    <a href="#faq" data-i18n="navFaq">FAQ</a>
   </nav>
+
+  <noscript>
+    <div class="noscript-bar">
+      LAVEN Studio, Vientiane — JavaScript is disabled. Browse live studies below or message us on
+      <a href="https://wa.me/8562057818437" target="_blank" rel="noopener noreferrer">WhatsApp (+856 20 5781 8437)</a>.
+    </div>
+  </noscript>
 
   <main>
     <section class="cinema-track" id="top">
       <div class="cinema-sticky">
-        <canvas id="cyclesCanvas" width="1344" height="756" role="img" aria-label="Interactive full-screen 3D film showcasing Laven business websites, 4-language cafe QR menu, and direct WhatsApp booking system"></canvas>
+        <img id="cinemaPoster" class="cinema-poster" src="assets/dark-hardware-5act/f001.webp" width="1920" height="1080" fetchpriority="high" decoding="async" alt="" aria-hidden="true" />
+        <canvas id="cyclesCanvas" width="1344" height="756" role="img" aria-label="Interactive 3D showcase of Laven business websites, 4-language cafe QR menu, and direct WhatsApp booking system"></canvas>
         <div class="cinema-scrim" aria-hidden="true"></div>
 
         <div class="overlay-layer">
-          <!-- ACT I: ULTRA-MINIMAL ENTRANCE -->
-          <div class="overlay-beat beat-entrance active">
-            <div class="mono beat-kicker" data-i18n="b1k">VIENTIANE · DIGITAL ARCHITECTURE</div>
-            <h1 class="serif" data-i18n-em="b1h">Websites crafted like <em>luxury</em> objects.</h1>
+          <!-- ACT I: IMMEDIATE ENTRANCE WITH PLAIN-LANGUAGE VALUE & ZERO-RISK CTA -->
+          <div class="overlay-beat beat-entrance active interactive">
+            <div class="mono beat-kicker" data-i18n="b1k">VIENTIANE · WEBSITES &amp; QR MENUS</div>
+            <h1 class="serif" data-i18n-em="b1h">Websites &amp; QR menus that bring <em>more guests</em>.</h1>
+            <p class="beat-entrance-sub" data-i18n="b1p">4-language cafe QR menus, 0%-commission hotel booking, and clinic websites — built in 48 hours. Test a free working preview before paying.</p>
+            <div class="entrance-actions">
+              <a id="act1-wa" href="https://wa.me/8562057818437" target="_blank" rel="noopener noreferrer" class="btn" data-i18n="cta1">Get Free 24h Preview ↗</a>
+              <a href="#studies" class="text-cta mono" data-i18n="cta2">Try Live Demos ↓</a>
+            </div>
           </div>
 
           <!-- ACT II: 4-LANGUAGE QR MENU -->
           <div class="overlay-beat beat-caption">
             <div class="mono beat-kicker" data-i18n="b2k">02 / 4-LANGUAGE QR MENU</div>
             <h2 class="serif" data-i18n-em="b2h">Four languages. <em>Zero</em> apps.</h2>
-            <p data-i18n="b2p">Update prices anytime without reprinting paper menus — guests scan once at the table to view photos and prices in EN, Lao, Thai, and Chinese.</p>
+            <p data-i18n="b2p">Update prices without reprinting paper menus — guests scan once at the table to view photos and prices in English, Lao, Thai, and Chinese.</p>
           </div>
 
           <!-- ACT III: HOTELS & VILLAS DIRECT BOOKING -->
           <div class="overlay-beat beat-caption">
             <div class="mono beat-kicker" data-i18n="b3k">03 / HOTELS &amp; VILLAS · 0% COMMISSION</div>
             <h2 class="serif" data-i18n-em="b3h">Keep the <em>15–20%</em> commission.</h2>
-            <p data-i18n="b3p">Guests browse rooms, dates, and transfers in their own language, then send a ready-to-confirm booking straight to your WhatsApp — no repetitive DMs, no Agoda fees.</p>
+            <p data-i18n="b3p">Guests check rooms, dates, and airport transfers in their own language, then send a ready-to-confirm booking straight to your WhatsApp — no Agoda fees.</p>
           </div>
 
-          <!-- ACT IV (5-Act Sequences): CLINICS, SPAS & BRANDS -->
-          <div class="overlay-beat beat-caption" data-act-extra="5" hidden>
-            <div class="mono beat-kicker" data-i18n="b4ClinicK">04 / CLINICS, SPAS &amp; BRANDS</div>
-            <h2 class="serif" data-i18n-em="b4ClinicH">Built for <em>every</em> flagship.</h2>
-            <p data-i18n="b4ClinicP">Clear treatment menus and upfront pricing that build instant trust — clients book directly via WhatsApp or check out with BCEL One.</p>
+          <!-- ACT IV: CLINICS, SPAS & LOCAL SHOPS -->
+          <div class="overlay-beat beat-caption">
+            <div class="mono beat-kicker" data-i18n="b4ClinicK">04 / CLINICS, SPAS &amp; LOCAL SHOPS</div>
+            <h2 class="serif" data-i18n-em="b4ClinicH">Turn Google Maps views into <em>booked slots</em>.</h2>
+            <p data-i18n="b4ClinicP">Show clear services and upfront prices in Lao, English, and Chinese — clients pick a time and confirm on your WhatsApp, then pay at your counter.</p>
           </div>
 
-          <!-- FINAL ACT: ZERO UPFRONT RISK FINALE -->
+          <!-- ACT V: ZERO UPFRONT RISK FINALE -->
           <div class="overlay-beat beat-finale">
             <div class="mono beat-kicker" data-i18n="b4k">ZERO UPFRONT RISK</div>
-            <h2 class="serif" data-i18n-em="b4h">Test your live site in <em>24 hours</em>.</h2>
-            <p data-i18n="b4p">Pay 50% via BCEL One, cash, or USDT only after approving your working mobile preview.</p>
+            <h2 class="serif" data-i18n-em="b4h">See your live site in <em>24 hours</em>.</h2>
+            <p data-i18n="b4p">Test your working preview on your own phone first. Pay 50% via BCEL One or cash only if you love it — otherwise 0 LAK.</p>
             <div class="finale-actions">
-              <a id="hero-wa" href="#" target="_blank" rel="noopener noreferrer" class="btn" data-i18n="cta1">Request 24h Preview ↗</a>
-              <a href="#studies" class="text-cta mono" data-i18n="cta2">Explore Live Studies ↓</a>
+              <a id="hero-wa" href="https://wa.me/8562057818437" target="_blank" rel="noopener noreferrer" class="btn" data-i18n="cta1">Get Free 24h Preview ↗</a>
+              <a href="#studies" class="text-cta mono" data-i18n="cta2">Try Live Demos ↓</a>
             </div>
           </div>
         </div>
 
         <!-- Architectural Bottom-Center Chapter Index Bar -->
-        <div class="chapter-rail" id="chapterGroup" role="group" aria-label="Jump to film chapter">
+        <div class="chapter-rail" id="chapterGroup" role="group" aria-label="Jump to preview slide">
           <button type="button" class="rail-step active" aria-current="step">01</button>
           <button type="button" class="rail-step" aria-current="false">02</button>
           <button type="button" class="rail-step" aria-current="false">03</button>
           <button type="button" class="rail-step" aria-current="false">04</button>
-          <button type="button" class="rail-step" aria-current="false" data-act-extra="5" hidden>05</button>
+          <button type="button" class="rail-step" aria-current="false">05</button>
           <div class="rail-track" aria-hidden="true"><div class="rail-fill" id="progRail"></div></div>
-          <span class="rail-label mono" id="railLabel" aria-hidden="true">01 · STUDIO HOOK</span>
+          <span class="rail-label mono" id="railLabel" aria-live="polite">01 · OVERVIEW</span>
         </div>
 
-        <!-- Subtle Scroll Cue (fades out once scrolling begins) -->
         <div class="scroll-cue mono" id="scrollCue" aria-hidden="true">
           <span data-i18n="scrollCue">SCROLL</span>
           <div class="scroll-line"></div>
         </div>
 
-        <span class="hud-chapter mono" id="hudChapter">01 · ARRIVAL · 00:00.0</span>
+        <span class="hud-chapter mono" id="hudChapter">00:00.0 / 00:04.8</span>
 
         <div class="cinema-scrubber" aria-hidden="true">
           <div class="cinema-scrubber-fill" id="scrubberFill"></div>
         </div>
 
-        <div class="stage-load mono" id="stageLoad" role="status" aria-live="polite">
+        <div class="stage-load mono" id="stageLoad" role="status" aria-live="polite" hidden>
           <span id="stageLoadText">LOADING FILM</span>
           <div class="stage-load-bar"><div class="stage-load-fill" id="stageLoadFill"></div></div>
         </div>
@@ -1059,44 +995,68 @@
     </section>
 
     <div class="atelier">
+      <section class="sec" id="why">
+        <div class="sec-head">
+          <div>
+            <div class="mono brass-kicker" data-i18n="whyKicker">WHY VIENTIANE OWNERS SWITCH</div>
+            <h2 class="serif" data-i18n="whyTitle">Built to pay for itself, not just look pretty.</h2>
+          </div>
+        </div>
+
+        <div class="method-grid">
+          <div class="method-step">
+            <h3 class="serif" data-i18n="w1t">01 · Win Tourists on Google Maps</h3>
+            <p data-i18n="w1p">Visitors search Google Maps, not Lao Facebook pages. A clean website link with real photos and clear prices turns map searches into walk-in customers.</p>
+          </div>
+          <div class="method-step">
+            <h3 class="serif" data-i18n="w2t">02 · Stop Reprinting Paper Menus</h3>
+            <p data-i18n="w2p">Avoid spending 300k–500k LAK every time prices change. Guests scan at the table and see dishes in English, Lao, Thai, and Chinese—so they order more than just a basic coffee.</p>
+          </div>
+          <div class="method-step">
+            <h3 class="serif" data-i18n="w3t">03 · Zero Monthly Fees or Commissions</h3>
+            <p data-i18n="w3p">Pay once with free fast hosting. Hotels keep the 15–20% Agoda commission, while cafes and clinics receive clean orders and bookings straight on WhatsApp.</p>
+          </div>
+        </div>
+      </section>
+
       <section class="sec" id="studies">
         <div class="sec-head">
           <div>
-            <div class="mono brass-kicker" data-i18n="stKicker">INTERACTIVE LIVE STUDIES</div>
-            <h2 class="serif" data-i18n="stTitle">Tap to experience on your phone.</h2>
+            <div class="mono brass-kicker" data-i18n="stKicker">TRY LIVE DEMOS ON YOUR PHONE</div>
+            <h2 class="serif" data-i18n="stTitle">Tap any sample to test how yours will work.</h2>
           </div>
-          <span class="mono muted-txt" data-i18n="zeroFees">ZERO MONTHLY HOSTING FEES</span>
+          <span class="mono muted-txt" data-i18n="zeroFees">INTERACTIVE DEMOS · CUSTOMIZED FOR YOUR SHOP</span>
         </div>
 
         <div class="studies-grid">
           <a class="study study-1" href="demos/cafe-menu.html" data-study-href="demos/cafe-menu.html">
             <div class="study-img">
-              <img src="assets/cafe/brew-lab-hero.webp" width="1200" height="675" loading="eager" decoding="async" alt="Mekong Roast Bolaven Brew Lab dark-studio mood-shifting drinks triptych" />
+              <img src="assets/cafe/brew-lab-hero.webp" width="1200" height="675" loading="lazy" decoding="async" alt="Mekong Roast 4-language specialty cafe QR menu preview" />
             </div>
-            <div class="study-meta mono"><span>01 · EN / ລາວ / ไทย / 中文</span><span data-i18n="s1Tag">QR MENU</span></div>
+            <div class="study-meta mono"><span>01 · EN / ລາວ / ไทย / 中文</span><span data-i18n="s1Tag">EDITION II · CAFE &amp; QR MENU</span></div>
             <h3 class="serif">Mekong Roast</h3>
-            <p data-i18n="s1p">Four-language specialty cafe menu with persistent order folio, staff-view summary modal, and one-tap Wi-Fi copy.</p>
-            <span class="study-go mono" data-i18n="openDemo">OPEN LIVE STUDY ↗</span>
+            <p data-i18n="s1p">Cafe homepage + 4-language table QR menu where guests tap to build an order, copy Wi-Fi in one tap, and show their screen to staff or send on WhatsApp.</p>
+            <span class="study-go mono" data-i18n="openDemo">TRY LIVE DEMO ↗</span>
           </a>
 
           <a class="study study-2" href="demos/boutique-stay.html" data-study-href="demos/boutique-stay.html">
             <div class="study-img">
-              <img src="assets/stay/villa-heritage-hero.webp" width="1200" height="675" loading="eager" decoding="async" alt="Chanthabouly Garden Villa Indochine lotus courtyard at dusk" />
+              <img src="assets/stay/villa-heritage-hero.webp" srcset="assets/stay/villa-heritage-hero-sm.webp 720w, assets/stay/villa-heritage-hero.webp 1200w" sizes="(max-width: 960px) 100vw, 33vw" width="1200" height="675" loading="lazy" decoding="async" alt="Chanthabouly Garden Villa Indochine lotus courtyard at dusk" />
             </div>
-            <div class="study-meta mono"><span>02 · EN / ລາວ / 中文</span><span data-i18n="s2Tag">DIRECT BOOKING</span></div>
+            <div class="study-meta mono"><span>02 · EN / ລາວ / 中文</span><span data-i18n="s2Tag">EDITION II · HOTEL BOOKING</span></div>
             <h3 class="serif">Chanthabouly Villa</h3>
-            <p data-i18n="s2p">Direct WhatsApp suite &amp; transfer reservations with automatic night and airport transfer totals in USD + LAK.</p>
-            <span class="study-go mono" data-i18n="openDemo">OPEN LIVE STUDY ↗</span>
+            <p data-i18n="s2p">Boutique hotel website with direct WhatsApp room &amp; airport/railway transfer booking — calculates nights and totals automatically in USD + LAK.</p>
+            <span class="study-go mono" data-i18n="openDemo">TRY LIVE DEMO ↗</span>
           </a>
 
           <a class="study study-3" href="demos/clinic-studio.html" data-study-href="demos/clinic-studio.html">
             <div class="study-img">
-              <img src="assets/clinic/aura-sculptural-hero.webp" width="1200" height="675" loading="eager" decoding="async" alt="Aura Atelier sculpted rose-quartz and clear glass beauty monolith" />
+              <img src="assets/clinic/aura-sculptural-hero.webp" width="1200" height="675" loading="lazy" decoding="async" alt="Aura Clinic sculptural glass beauty and dental flagship preview" />
             </div>
-            <div class="study-meta mono"><span>03 · EN / ລາວ / 中文</span><span data-i18n="s3Tag">BUSINESS LANDING</span></div>
+            <div class="study-meta mono"><span>03 · EN / ລາວ / 中文</span><span data-i18n="s3Tag">EDITION II · CLINIC &amp; SPA</span></div>
             <h3 class="serif">Aura Clinic</h3>
-            <p data-i18n="s3p">Sculptural beauty &amp; clinic flagship landing page with upfront service pricing, atelier showcase, and 1-tap WhatsApp slot booking.</p>
-            <span class="study-go mono" data-i18n="openDemo">OPEN LIVE STUDY ↗</span>
+            <p data-i18n="s3p">Clinic and spa website with clear treatment prices, photos of your space, and 1-tap WhatsApp appointment booking.</p>
+            <span class="study-go mono" data-i18n="openDemo">TRY LIVE DEMO ↗</span>
           </a>
         </div>
       </section>
@@ -1104,23 +1064,23 @@
       <section class="sec" id="method">
         <div class="sec-head">
           <div>
-            <div class="mono brass-kicker" data-i18n="mKicker">48-HOUR DELIVERY</div>
-            <h2 class="serif" data-i18n="mTitle">From WhatsApp brief to launch.</h2>
+            <div class="mono brass-kicker" data-i18n="mKicker">READY IN 48 HOURS · NO TECH SKILLS NEEDED</div>
+            <h2 class="serif" data-i18n="mTitle">Send your menu on WhatsApp. We do the rest.</h2>
           </div>
         </div>
 
         <div class="method-grid">
           <div class="method-step">
-            <h3 class="serif" data-i18n="m1t">01 · Send Photos &amp; Menu</h3>
-            <p data-i18n="m1p">Share your Google Maps pin, Facebook page, or paper menu photos on WhatsApp. Zero technical setup required.</p>
+            <h3 class="serif" data-i18n="m1t">01 · Send Photos or Meet in Vientiane</h3>
+            <p data-i18n="m1p">Message your Google Maps link, Facebook page, or phone photos of your paper menu — or I can stop by your shop in Vientiane for 10 minutes.</p>
           </div>
           <div class="method-step">
-            <h3 class="serif" data-i18n="m2t">02 · Approve 24h Preview</h3>
-            <p data-i18n="m2p">Test your working multilingual site on your own phone within 24 hours before paying a single kip.</p>
+            <h3 class="serif" data-i18n="m2t">02 · Test Your Free 24h Preview</h3>
+            <p data-i18n="m2p">Within 24 hours, test a live working preview with your own shop name and prices on your phone. If you do not want it, you pay 0 LAK.</p>
           </div>
           <div class="method-step">
-            <h3 class="serif" data-i18n="m3t">03 · Launch &amp; QR Table Kit</h3>
-            <p data-i18n="m3p">Settle via BCEL One, cash, or USDT. Receive your permanent zero-fee live URL and print-ready A6 QR table plaques.</p>
+            <h3 class="serif" data-i18n="m3t">03 · Go Live &amp; Print QR Table Cards</h3>
+            <p data-i18n="m3p">Pay 50% via BCEL One or cash only after you approve, and 50% on handoff. Receive your live website link and print-ready A6 QR table cards.</p>
           </div>
         </div>
       </section>
@@ -1128,63 +1088,91 @@
       <section class="sec" id="fees">
         <div class="sec-head">
           <div>
-            <div class="mono brass-kicker" data-i18n="feeKicker">TRANSPARENT RATE CARD</div>
-            <h2 class="serif" data-i18n="feeTitle">One-time fee. Permanent ownership.</h2>
+            <div class="mono brass-kicker" data-i18n="feeKicker">SIMPLE ONE-TIME PRICING</div>
+            <h2 class="serif" data-i18n="feeTitle">Pay once. No monthly bills.</h2>
           </div>
-          <span class="mono muted-txt" data-i18n="feeNote">50% ONLY AFTER PREVIEW APPROVAL · BCEL ONE / CASH / USDT</span>
+          <span class="mono muted-txt" data-i18n="feeNote">0 LAK UPFRONT · 50% ONLY AFTER PREVIEW APPROVAL · BCEL ONE OR CASH</span>
         </div>
 
         <div class="rate-ledger">
           <div class="rate-row">
             <div>
               <span class="mono rate-tier" data-i18n="ed1">EDITION I · FAST ENTRY</span>
-              <h3 class="serif" data-i18n="f1">QR Menu &amp; Brand Hub</h3>
+              <h3 class="serif" data-i18n="f1">2-Language QR Menu &amp; Shop Page</h3>
               <div class="rate-price" data-price-lak="qrMenuLak">1,200,000 LAK</div>
-              <div class="mono rate-sub" data-i18n="f1Sub">≈ $53 USD · 24H TURNAROUND</div>
+              <div class="mono rate-sub" data-i18n="f1Sub">≈ $53 USD · READY IN 24 HOURS</div>
             </div>
             <ul class="rate-ul">
-              <li data-i18n="f1a">Bilingual mobile menu or link-in-bio flagship</li>
-              <li data-i18n="f1b">WhatsApp, Call &amp; Google Maps one-tap actions</li>
-              <li data-i18n="f1c">Print-ready A6 QR table cards · Zero monthly fees</li>
+              <li data-i18n="f1a">Clean mobile menu (English + Lao) with your real photos &amp; prices</li>
+              <li data-i18n="f1b">One-tap WhatsApp, Call, Wi-Fi copy &amp; Google Maps directions</li>
+              <li data-i18n="f1c">Print-ready A6 QR table cards · Zero monthly hosting fees</li>
             </ul>
             <div class="rate-action">
-              <a class="btn ghost pkg-wa" data-pkg-tier="qrMenuLak" data-pkg-i18n="f1" href="#" target="_blank" rel="noopener noreferrer" data-i18n="fCta">Request Preview ↗</a>
+              <a class="btn ghost pkg-wa" data-pkg-tier="qrMenuLak" data-pkg-i18n="f1" href="https://wa.me/8562057818437" target="_blank" rel="noopener noreferrer" data-i18n="fCta">Get Free Preview ↗</a>
             </div>
           </div>
 
           <div class="rate-row featured">
             <div>
-              <span class="mono rate-tier" data-i18n="ed2">EDITION II · MOST POPULAR</span>
-              <h3 class="serif" data-i18n="f2">Business Flagship Site</h3>
+              <span class="mono rate-tier" data-i18n="ed2">EDITION II · MOST POPULAR · MATCHES ALL 3 DEMOS ABOVE</span>
+              <h3 class="serif" data-i18n="f2">Full Business Website &amp; 4-Lang System</h3>
               <div class="rate-price" data-price-lak="businessSiteLak">2,200,000 LAK</div>
-              <div class="mono rate-sub" data-i18n="f2Sub">≈ $98 USD · 48H TURNAROUND</div>
+              <div class="mono rate-sub" data-i18n="f2Sub">≈ $98 USD · READY IN 48 HOURS</div>
             </div>
             <ul class="rate-ul">
-              <li data-i18n="f2a">Up to 4 languages (EN · ລາວ · ไทย · 中文)</li>
-              <li data-i18n="f2b">Direct WhatsApp booking, cart or brand storefront</li>
-              <li data-i18n="f2c">Cafes, hotels, clinics, spas &amp; Gen Z brands + 30d updates</li>
+              <li data-i18n="f2a">Everything in the 3 live demos above (up to 4 languages: EN · ລາວ · ไทย · 中文)</li>
+              <li data-i18n="f2b">Interactive table order cart, hotel date/transfer calculator, or clinic booking</li>
+              <li data-i18n="f2c">30d free updates + 1st seasonal refresh free (NY / CNY / Pi Mai)</li>
             </ul>
             <div class="rate-action">
-              <a class="btn pkg-wa" data-pkg-tier="businessSiteLak" data-pkg-i18n="f2" href="#" target="_blank" rel="noopener noreferrer" data-i18n="fCta">Request Preview ↗</a>
+              <a class="btn pkg-wa" data-pkg-tier="businessSiteLak" data-pkg-i18n="f2" href="https://wa.me/8562057818437" target="_blank" rel="noopener noreferrer" data-i18n="fCta">Get Free Preview ↗</a>
             </div>
           </div>
 
           <div class="rate-row">
             <div>
-              <span class="mono rate-tier" data-i18n="ed3">EDITION III · 3D INTERACTIVE</span>
-              <h3 class="serif" data-i18n="f3">Signature 3D Flagship</h3>
+              <span class="mono rate-tier" data-i18n="ed3">EDITION III · BESPOKE BRAND LAUNCH</span>
+              <h3 class="serif" data-i18n="f3">Custom Flagship &amp; 3D Showcase</h3>
               <div class="rate-price" data-price-lak="flagship3dLak" data-price-plus="true">6,500,000+ LAK</div>
               <div class="mono rate-sub" data-i18n="f3Sub">≈ $289+ USD · 5–7 DAYS</div>
             </div>
             <ul class="rate-ul">
-              <li data-i18n="f3a">Bespoke Cycles 3D scroll-driven film &amp; interactive web</li>
-              <li data-i18n="f3b">Custom-coded speed (&lt;1s load, zero WordPress bloat)</li>
-              <li data-i18n="f3c">Built for flagship brands, real estate, clinics &amp; launches</li>
+              <li data-i18n="f3a">Custom 3D product animation and bespoke visual storytelling for major launches</li>
+              <li data-i18n="f3b">Hand-coded to open fast on Lao 4G — no heavy templates or paid monthly plugins</li>
+              <li data-i18n="f3c">Built for luxury hotels, real estate projects, flagship clinics &amp; regional brands</li>
             </ul>
             <div class="rate-action">
-              <a class="btn ghost pkg-wa" data-pkg-tier="flagship3dLak" data-pkg-plus="true" data-pkg-i18n="f3" href="#" target="_blank" rel="noopener noreferrer" data-i18n="fCta2">Discuss Project ↗</a>
+              <a class="btn ghost pkg-wa" data-pkg-tier="flagship3dLak" data-pkg-plus="true" data-pkg-i18n="f3" href="https://wa.me/8562057818437" target="_blank" rel="noopener noreferrer" data-i18n="fCta2">Discuss Project ↗</a>
             </div>
           </div>
+        </div>
+      </section>
+
+      <section class="sec" id="faq">
+        <div class="sec-head">
+          <div>
+            <div class="mono brass-kicker" data-i18n="faqKicker">NO-SURPRISES FAQ</div>
+            <h2 class="serif" data-i18n="faqTitle">Common questions before you spend a single kip.</h2>
+          </div>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary data-i18n="q1">How do I change prices or add new drinks after 30 days?</summary>
+            <p data-i18n="a1">During your first 30 days, message me on WhatsApp anytime and I update prices, photos, or items for free—usually the same day. After 30 days, small updates stay simple and affordable per edit (no monthly contract), or we can link a simple Google Sheet if you edit your menu daily.</p>
+          </details>
+          <details class="faq-item">
+            <summary data-i18n="q2">Are there really zero monthly fees? What about a .com web address?</summary>
+            <p data-i18n="a2">Yes—hosting is free forever on a fast, reliable link so your printed QR table cards keep working with zero monthly bills. If you also want your own custom .com address (like yourcafe.com), you register it in your own name (~$12–$15/year) and I connect it for free.</p>
+          </details>
+          <details class="faq-item">
+            <summary data-i18n="q3">What if I do not like the 24-hour preview?</summary>
+            <p data-i18n="a3">You pay 0 LAK—zero obligation and zero pressure. You only pay the 50% deposit after opening the working preview on your own phone and deciding you want to launch it.</p>
+          </details>
+          <details class="faq-item">
+            <summary data-i18n="q4">Do I need professional photography before starting?</summary>
+            <p data-i18n="a4">No. Clear phone photos of your drinks, dishes, rooms, or paper menu—or photos already on your Facebook page or Google Maps—are plenty to launch. If you are in Vientiane, I am also happy to visit your shop for 10 minutes to help collect details.</p>
+          </details>
         </div>
       </section>
     </div>
@@ -1194,9 +1182,10 @@
     <div class="foot-grid">
       <div>
         <div class="mono foot-kicker" id="footerColophon">LAVEN STUDIO · PHETMEEXAY · VIENTIANE, LAOS</div>
-        <h2 class="serif" data-i18n="footH2">See your business live in 24 hours.</h2>
+        <h2 class="serif" data-i18n="footH2">See your own shop live in 24 hours — free.</h2>
+        <p class="foot-sub" data-i18n="footSub">Based in Vientiane — happy to visit your shop in person or chat on WhatsApp.</p>
         <div class="foot-actions">
-          <a id="foot-wa" href="#" target="_blank" rel="noopener noreferrer" class="btn">WhatsApp · +856 20 5781 8437 ↗</a>
+          <a id="foot-wa" href="https://wa.me/8562057818437" target="_blank" rel="noopener noreferrer" class="btn">WhatsApp · +856 20 5781 8437 ↗</a>
           <a id="foot-fb" href="#" target="_blank" rel="noopener noreferrer" class="btn ghost" hidden data-i18n="footFb">Facebook ↗</a>
           <a id="foot-email" href="#" class="btn ghost" hidden></a>
         </div>
@@ -1204,35 +1193,36 @@
 
       <div class="foot-meta">
         <div class="meta-row">
-          <span class="mono meta-key" data-i18n="metaFounder">FOUNDER</span>
+          <span class="mono meta-key" data-i18n="metaFounder">DESIGNER</span>
           <span class="meta-val" id="metaFounderVal">Phetmeexay</span>
         </div>
         <div class="meta-row">
-          <span class="mono meta-key" data-i18n="metaStudio">STUDIO</span>
+          <span class="mono meta-key" data-i18n="metaStudio">LOCATION</span>
           <span class="meta-val" id="metaStudioVal">Vientiane, Laos</span>
         </div>
         <div class="meta-row">
           <span class="mono meta-key" data-i18n="metaWhatsapp">WHATSAPP</span>
-          <a class="meta-val" id="metaWaVal" href="#" target="_blank" rel="noopener noreferrer">+856 20 5781 8437</a>
+          <a class="meta-val" id="metaWaVal" href="https://wa.me/8562057818437" target="_blank" rel="noopener noreferrer">+856 20 5781 8437</a>
         </div>
         <div class="meta-row">
-          <span class="mono meta-key" data-i18n="metaPay">SETTLEMENT</span>
-          <span class="meta-val" data-i18n="metaPayVal">BCEL One · Cash · USDT</span>
+          <span class="mono meta-key" data-i18n="metaPay">PAYMENT</span>
+          <span class="meta-val" data-i18n="metaPayVal">BCEL One · Cash (USD / USDT for overseas)</span>
         </div>
       </div>
     </div>
 
     <div class="foot-bottom mono">
       <div class="foot-links">
-        <a href="#studies" data-i18n="navStudies">Studies</a>
-        <a href="#method" data-i18n="navMethod">Process</a>
+        <a href="#studies" data-i18n="navStudies">Live Demos</a>
+        <a href="#method" data-i18n="navMethod">How It Works</a>
         <a href="#fees" data-i18n="navFees">Pricing</a>
+        <a href="#faq" data-i18n="navFaq">FAQ</a>
       </div>
-      <a href="#top" class="foot-top-link" data-i18n="footTop">Replay 3D Film ↑</a>
+      <a href="#top" class="foot-top-link" data-i18n="footTop">Back to Top ↑</a>
     </div>
   </footer>
 
-  <script src="config.js?v=20261223c"></script>
-  <script type="module" src="assets/js/motion3d-page.js?v=20261223c"></script>
+  <script src="config.js?v=20261225a"></script>
+  <script type="module" src="assets/js/motion3d-page.js?v=20261225a"></script>
 </body>
 </html>
