@@ -1,5 +1,8 @@
-# Keep internal strategy, leads, scratch, render outputs, and secrets private
+# Keep internal strategy, leads, playbooks, security docs, scratch, render outputs, and secrets private
 PLAYBOOK.md
+CLIENT_PLAYBOOK.md
+SECURITY.md
+DESIGN_SYSTEM.md
 LEADS.md
 tools/
 25d-tasks/
