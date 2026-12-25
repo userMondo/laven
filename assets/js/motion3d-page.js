@@ -1,5 +1,5 @@
 // LAVEN Studio — Page Orchestrator (Config Hydration, Language Switcher, Drawer & Cinema Init)
-import { buildI18n } from './motion3d-i18n.js?v=20261225a';
+import { buildI18n } from './motion3d-i18n.js?v=20261226a';
 import { createCinemaController, loadSequenceManifest } from './cinema-controller.js?v=20261224a';
 import { attachImageFallback, readInitialLang, renderEmTuple, waLink } from './laven-utils.js?v=20261224a';
 
