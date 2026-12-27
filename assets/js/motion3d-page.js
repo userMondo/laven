@@ -55,6 +55,17 @@ if (footFb && fbUrl && fbUrl !== 'https://facebook.com/') {
   footFb.hidden = false;
 }
 
+const ttUrl = safeUrl(cfg.tiktokUrl);
+const footTt = document.getElementById('foot-tt');
+if (footTt) {
+  if (ttUrl) {
+    footTt.href = ttUrl;
+    footTt.hidden = false;
+  } else {
+    footTt.hidden = true;
+  }
+}
+
 const footEmail = document.getElementById('foot-email');
 if (footEmail && typeof cfg.email === 'string') {
   const cleanEmail = cfg.email.trim();

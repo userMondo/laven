@@ -8,6 +8,7 @@ window.STUDIO_CONFIG = {
   "whatsappNumber": "8562057818437",
   "phoneDisplay": "+856 20 5781 8437",
   "facebookUrl": "https://www.facebook.com/profile.php?id=61598371280056",
+  "tiktokUrl": "https://www.tiktok.com/@lavenstudio.la",
   "email": "lavenstudio.pro@gmail.com",
   "exchangeRateLakPerUsd": 22500,
   "pricing": {
