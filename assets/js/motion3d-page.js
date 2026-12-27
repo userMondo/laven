@@ -35,7 +35,10 @@ document.querySelectorAll('[data-price-lak]').forEach((el) => {
   }
 });
 const colophon = document.getElementById('footerColophon');
-if (colophon) colophon.textContent = `${brand} STUDIO · ${owner.toUpperCase()} · ${city.toUpperCase()}`;
+if (colophon) {
+  const studioLabel = brand.endsWith('STUDIO') ? brand : `${brand} STUDIO`;
+  colophon.textContent = `${studioLabel} · ${owner.toUpperCase()} · ${city.toUpperCase()}`;
+}
 const metaOwnerEl = document.getElementById('metaFounderVal');
 if (metaOwnerEl) metaOwnerEl.textContent = owner;
 const metaCityEl = document.getElementById('metaStudioVal');

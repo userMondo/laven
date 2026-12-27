@@ -2,13 +2,13 @@
 // LAVEN STUDIO CONFIG — SYNCED WITH studio.json (SINGLE SOURCE)
 // ============================================================
 window.STUDIO_CONFIG = {
-  "brandName": "Laven",
+  "brandName": "Laven Studio",
   "ownerName": "Phetmeexay",
   "city": "Vientiane, Laos",
   "whatsappNumber": "8562057818437",
   "phoneDisplay": "+856 20 5781 8437",
   "facebookUrl": "",
-  "email": "",
+  "email": "lavenstudio.pro@gmail.com",
   "exchangeRateLakPerUsd": 22500,
   "pricing": {
     "qrMenuLak": 1200000,
