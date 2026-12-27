@@ -7,7 +7,7 @@ window.STUDIO_CONFIG = {
   "city": "Vientiane, Laos",
   "whatsappNumber": "8562057818437",
   "phoneDisplay": "+856 20 5781 8437",
-  "facebookUrl": "",
+  "facebookUrl": "https://www.facebook.com/profile.php?id=61598371280056",
   "email": "lavenstudio.pro@gmail.com",
   "exchangeRateLakPerUsd": 22500,
   "pricing": {
