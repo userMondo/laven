@@ -8,11 +8,11 @@
   <title>AI Solutions | Laven Studio</title>
   <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
   <link rel="canonical" href="https://lavenstudio.pro/demos/ai-concierge.html" />
-  <meta name="description" content="Explore Laven Studio AI solutions: 24/7 messaging agents, live shop operations, document & menu scanning, managed cloud security, and custom deployments for Vientiane businesses." />
+  <meta name="description" content="Explore real-world AI automation built by Laven Studio in Vientiane: 24/7 quote and booking agents, BCEL transfer slip and receipt ledgers, instant PDF quotations, and managed Cloudflare security." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://lavenstudio.pro/demos/ai-concierge.html" />
   <meta property="og:title" content="AI Solutions | Laven Studio" />
-  <meta property="og:description" content="Explore real-world interactive AI solutions built and secured end to end for businesses in Vientiane." />
+  <meta property="og:description" content="Real-world AI automation built and secured end to end for businesses in Vientiane." />
   <meta property="og:image" content="https://lavenstudio.pro/assets/ai/ai-concierge-hero.webp" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -20,7 +20,7 @@
   <style>
     /* ==========================================================================
        LAVEN STUDIO AI SOLUTIONS: ARCHITECTURAL SILVER & OBSIDIAN HARDWARE STAGE
-       - Luminous light-theme real-world device screens floating inside dark stage
+       - Luminous light-theme real-world screens floating inside dark stage
        - 1 versatile sans family (+ Lao script pairing), tabular-nums for figures
        - Strict 3-size body scale below hero: --text-heading, --text-body, --text-sm
        - Explicit transition properties only, prefers-reduced-motion respected
@@ -42,6 +42,8 @@
       --warn-soft: #FEF3C7;
       --danger: #B91C1C;
       --danger-soft: #FEE2E2;
+      --bcel-red: #C8102E;
+      --sheets-green: #188038;
       --wa-green: #128C7E;
       --wa-bubble: #E7FFDB;
       --line: rgba(17, 17, 20, 0.11);
@@ -177,13 +179,12 @@
       text-wrap: balance;
     }
     .opening-head p {
-      max-width: 58ch;
+      max-width: 60ch;
       margin: 0 auto;
       font-size: var(--text-body);
       color: var(--muted);
     }
 
-    /* Connected Apple-Style Segmented Solution Selector */
     .variant-bar-wrap {
       max-width: 1240px;
       margin: 0 auto 20px;
@@ -235,7 +236,7 @@
     }
     .stage-panel {
       display: grid;
-      grid-template-columns: minmax(0, 0.76fr) minmax(0, 1.24fr);
+      grid-template-columns: minmax(0, 0.74fr) minmax(0, 1.26fr);
       gap: clamp(24px, 3.8vw, 48px);
       align-items: center;
     }
@@ -254,7 +255,6 @@
       margin-bottom: 22px;
     }
 
-    /* Scenario Selector inside obsidian left rail */
     .stage-chooser {
       display: flex;
       flex-direction: column;
@@ -290,7 +290,6 @@
       margin-bottom: 0;
     }
 
-    /* Primary Button */
     .btn-primary {
       display: inline-flex;
       align-items: center;
@@ -316,8 +315,6 @@
       gap: 14px;
       min-width: 0;
     }
-
-    /* Shared Luminous Light Screen Frame (macOS / iPadOS / iOS) */
     .light-device {
       background: var(--surface);
       color: var(--ink);
@@ -328,7 +325,6 @@
         0 24px 64px rgba(0, 0, 0, 0.56);
     }
 
-    /* Realistic iOS Status Bar + Safari Bar */
     .ios-topbar {
       display: grid;
       grid-template-columns: 1fr auto 1fr;
@@ -374,7 +370,6 @@
       width: 10px;
       height: 10px;
       border-radius: 50%;
-      background: #D4D4D8;
     }
     .window-dots span:nth-child(1) { background: #FF5F57; }
     .window-dots span:nth-child(2) { background: #FEBC2E; }
@@ -402,12 +397,7 @@
       white-space: nowrap;
     }
 
-    /* VARIANT 1: REAL LIGHT-MODE IPHONE + FLOATING IOS WHATSAPP BANNER */
-    .phone-workspace {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
+    /* VARIANT 1: REAL LIGHT-MODE IPHONE + FLOATING WHATSAPP ALERT */
     .ios-wa-push {
       background: rgba(255, 255, 255, 0.98);
       color: var(--ink);
@@ -455,7 +445,7 @@
     }
     .guest-msg {
       align-self: flex-end;
-      max-width: 84%;
+      max-width: 86%;
       padding: 11px 16px;
       border-radius: 18px 18px 4px 18px;
       background: var(--accent);
@@ -534,121 +524,23 @@
     }
     .light-composer button:hover { opacity: 0.88; }
 
-    /* VARIANT 2: REAL LIGHT-MODE STOREFRONT BROWSER WITH FOOD PHOTO CARDS */
-    .ops-body {
-      padding: 16px 18px 18px;
-      background: var(--surface);
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-    .ops-notice-bar {
-      padding: 10px 14px;
-      border-radius: var(--radius-sm);
-      background: var(--ok-soft);
-      color: var(--ok);
-      font-size: var(--text-sm);
-      font-weight: 600;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-    }
-    .ops-notice-bar.is-warn {
-      background: var(--warn-soft);
-      color: var(--warn);
-    }
-    .ops-photo-grid {
+    /* VARIANT 2: REAL BCEL TRANSFER SLIP / RECEIPT -> AUTO GOOGLE SHEET LEDGER */
+    .split-screens {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 12px;
-    }
-    .ops-item {
-      background: var(--surface-tint);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-    }
-    .ops-thumb {
-      position: relative;
-      aspect-ratio: 4 / 3;
-      overflow: hidden;
-      background: #E4E4E7;
-    }
-    .ops-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: filter 220ms var(--ease), opacity 220ms var(--ease);
-    }
-    .ops-item.sold-out .ops-thumb img {
-      filter: grayscale(100%);
-      opacity: 0.45;
-    }
-    .ops-sold-ribbon {
-      position: absolute;
-      inset: 0;
-      display: grid;
-      place-items: center;
-      padding: 8px;
-      text-align: center;
-      background: rgba(17, 17, 20, 0.56);
-      color: #FFFFFF;
-      font-size: var(--text-sm);
-      font-weight: 700;
-    }
-    .ops-item-meta {
-      padding: 10px 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-    .ops-item-meta strong {
-      font-size: var(--text-sm);
-      font-weight: 600;
-      color: var(--ink);
-    }
-    .ops-item-price {
-      font-size: var(--text-sm);
-      color: var(--muted);
-    }
-    .ops-item-state {
-      font-size: var(--text-sm);
-      font-weight: 600;
-      color: var(--ok);
-    }
-    .ops-item.sold-out .ops-item-state { color: var(--danger); }
-
-    .ops-post-preview {
-      background: var(--surface-tint);
-      border-left: 3px solid var(--accent);
-      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-      padding: 11px 14px;
-      font-size: var(--text-sm);
-      color: var(--ink);
-      white-space: pre-line;
-      line-height: 1.48;
-    }
-
-    /* VARIANT 3: REAL FIELD CAMERA SCAN -> LIVE DIGITAL MENU (OR LOCK SCREEN -> MORNING BRIEF) */
-    .doc-split-screens {
-      display: grid;
-      grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
+      grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
       gap: 14px;
       align-items: stretch;
     }
-    .doc-card-light {
+    .light-card-pane {
       background: var(--surface);
       color: var(--ink);
       border-radius: 20px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.48);
     }
-    .doc-card-bar {
+    .pane-topbar {
       padding: 10px 14px;
       background: var(--surface-tint);
       border-bottom: 1px solid var(--line);
@@ -660,41 +552,210 @@
       font-weight: 600;
       color: var(--ink);
     }
-    .doc-card-bar span {
+    .pane-topbar span { color: var(--muted); font-weight: 500; }
+    .pane-topbar.sheets-bar {
+      background: var(--sheets-green);
+      color: #FFFFFF;
+      border-bottom: none;
+    }
+    .pane-topbar.sheets-bar span { color: rgba(255, 255, 255, 0.88); }
+
+    /* Realistic BCEL One Transfer Slip Mockup */
+    .slip-stage {
+      padding: 14px;
+      background: #F4F4F6;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .bcel-slip {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(17, 17, 20, 0.08);
+    }
+    .bcel-head {
+      background: var(--bcel-red);
+      color: #FFFFFF;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: var(--text-sm);
+      font-weight: 700;
+    }
+    .bcel-head.is-supplier { background: #1E293B; }
+    .bcel-amount-box {
+      padding: 16px;
+      text-align: center;
+      border-bottom: 1px dashed rgba(17, 17, 20, 0.18);
+    }
+    .bcel-amount-label {
+      font-size: var(--text-sm);
       color: var(--muted);
-      font-weight: 500;
+      margin-bottom: 4px;
+    }
+    .bcel-amount-val {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .bcel-rows {
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: var(--text-sm);
+    }
+    .bcel-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .bcel-row span { color: var(--muted); }
+    .bcel-row strong { color: var(--ink); font-weight: 600; text-align: right; }
+    .bcel-alert {
+      margin: 0 14px 14px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      background: var(--ok-soft);
+      color: var(--ok);
+    }
+    .bcel-alert.is-dup {
+      background: var(--danger-soft);
+      color: var(--danger);
     }
 
-    .scan-photo-wrap {
-      position: relative;
+    /* Realistic Google Sheet Ledger Table */
+    .sheet-body {
+      padding: 14px;
+      background: var(--surface);
       flex: 1;
-      min-height: 290px;
-      background: #1C1917;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
     }
-    .scan-photo-wrap img {
+    .sheet-table {
       width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-    .scan-reticle {
-      position: absolute;
-      inset: 16px;
-      border: 2px solid rgba(255, 255, 255, 0.82);
-      border-radius: 12px;
-      pointer-events: none;
-    }
-    .scan-caption {
-      position: absolute;
-      left: 12px;
-      right: 12px;
-      bottom: 12px;
-      padding: 9px 12px;
-      border-radius: 10px;
-      background: rgba(17, 17, 20, 0.84);
-      color: #FFFFFF;
+      border-collapse: collapse;
       font-size: var(--text-sm);
-      line-height: 1.4;
     }
+    .sheet-table th {
+      text-align: left;
+      padding: 8px 6px;
+      background: var(--surface-tint);
+      border-bottom: 1px solid var(--line);
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .sheet-table td {
+      padding: 9px 6px;
+      border-bottom: 1px solid var(--line);
+      color: var(--ink);
+      vertical-align: middle;
+    }
+    .sheet-table tr.is-dup td {
+      background: #FEF2F2;
+      color: var(--danger);
+    }
+    .sheet-num { text-align: right; font-weight: 600; white-space: nowrap; }
+    .sheet-status-ok { color: var(--ok); font-weight: 700; white-space: nowrap; }
+    .sheet-status-dup { color: var(--danger); font-weight: 700; white-space: nowrap; }
+    .sheet-total-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--ok-soft);
+      color: var(--ok);
+      font-size: var(--text-sm);
+      font-weight: 700;
+    }
+
+    /* VARIANT 3: 1-LINE NOTE -> BRANDED PDF QUOTATION (AND MIDNIGHT LOCK SCREEN -> BRIEF) */
+    .note-input-box {
+      padding: 16px;
+      background: var(--surface);
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      justify-content: space-between;
+    }
+    .staff-chat-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .staff-bubble {
+      background: var(--wa-bubble);
+      color: var(--ink);
+      border-radius: 14px 14px 4px 14px;
+      padding: 12px 14px;
+      font-size: var(--text-sm);
+      line-height: 1.5;
+      border: 1px solid rgba(18, 140, 126, 0.18);
+    }
+    .staff-meta {
+      font-size: var(--text-sm);
+      color: var(--muted);
+    }
+
+    /* Branded PDF Quotation Paper Preview */
+    .pdf-paper {
+      padding: 16px 18px;
+      background: var(--surface);
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .pdf-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--ink);
+    }
+    .pdf-header strong { font-size: var(--text-body); font-weight: 700; color: var(--ink); }
+    .pdf-header span { font-size: var(--text-sm); color: var(--muted); }
+    .pdf-client {
+      font-size: var(--text-sm);
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .pdf-lines {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: var(--text-sm);
+    }
+    .pdf-lines td {
+      padding: 8px 0;
+      border-bottom: 1px solid var(--line);
+      color: var(--ink);
+    }
+    .pdf-lines td:last-child { text-align: right; font-weight: 600; white-space: nowrap; }
+    .pdf-totals {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-tint);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: var(--text-sm);
+    }
+    .pdf-totals-row {
+      display: flex;
+      justify-content: space-between;
+      color: var(--ink);
+    }
+    .pdf-totals-row.strong { font-weight: 700; color: var(--ok); }
 
     /* Midnight iOS Lock Screen for Scenario 2 */
     .lockscreen-feed {
@@ -729,34 +790,14 @@
     }
     .lock-notif-top span { color: var(--muted); font-weight: 500; }
 
-    /* Live Output Menu / Morning Brief inside bright white card */
-    .doc-lang-tabs {
-      display: inline-flex;
-      gap: 4px;
-      padding: 10px 14px 0;
-    }
-    .doc-lang-btn {
-      min-height: 32px;
-      padding: 0 11px;
-      border-radius: 999px;
-      background: var(--surface-tint);
-      color: var(--muted);
-      font-size: var(--text-sm);
-      font-weight: 600;
-      transition: background-color 160ms var(--ease), color 160ms var(--ease);
-    }
-    .doc-lang-btn[aria-pressed="true"] {
-      background: var(--ink);
-      color: #FFFFFF;
-    }
-    .doc-output-list {
-      padding: 12px 14px 16px;
+    .brief-list {
+      padding: 14px;
       display: flex;
       flex-direction: column;
       gap: 10px;
       flex: 1;
     }
-    .doc-out-row {
+    .brief-row {
       display: grid;
       grid-template-columns: 52px minmax(0, 1fr) auto;
       gap: 12px;
@@ -764,29 +805,16 @@
       padding-bottom: 10px;
       border-bottom: 1px solid var(--line);
     }
-    .doc-out-row:last-child { border-bottom: none; padding-bottom: 0; }
-    .doc-out-row img {
+    .brief-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .brief-row img {
       width: 52px;
       height: 52px;
       border-radius: 10px;
       object-fit: cover;
     }
-    .doc-out-title {
-      font-size: var(--text-sm);
-      font-weight: 700;
-      color: var(--ink);
-    }
-    .doc-out-sub {
-      font-size: var(--text-sm);
-      color: var(--muted);
-    }
-    .doc-out-price {
-      font-size: var(--text-sm);
-      font-weight: 700;
-      color: var(--ok);
-      text-align: right;
-      white-space: nowrap;
-    }
+    .brief-title { font-size: var(--text-sm); font-weight: 700; color: var(--ink); }
+    .brief-sub { font-size: var(--text-sm); color: var(--muted); }
+    .brief-val { font-size: var(--text-sm); font-weight: 700; color: var(--ok); text-align: right; white-space: nowrap; }
 
     /* VARIANT 4: LUMINOUS LIGHT-MODE CLOUDFLARE EDGE SHIELD MONITOR */
     .sec-body {
@@ -853,7 +881,7 @@
     .sec-log-status.warn { color: var(--warn); }
     .sec-log-status.blocked { color: var(--danger); }
 
-    /* VARIANT 5: LUMINOUS LIGHT-MODE CONFIGURATOR + REAL WHATSAPP BUBBLE */
+    /* VARIANT 5: LUMINOUS LIGHT-MODE CONFIGURATOR + REAL WHATSAPP COMPOSER */
     .scope-body {
       padding: 20px;
       background: var(--surface);
@@ -1050,11 +1078,10 @@
       .nav-links { display: none; }
       .stage-panel,
       .editorial-split,
-      .doc-split-screens { grid-template-columns: 1fr; }
+      .split-screens { grid-template-columns: 1fr; }
       .ai-reply-card { grid-template-columns: 1fr; }
       .ai-reply-card img { height: 170px; }
       .ai-reply-copy { padding: 0 14px 14px; }
-      .ops-photo-grid,
       .sec-diagram,
       .scope-grid { grid-template-columns: 1fr; }
     }
@@ -1098,43 +1125,43 @@
     <section class="opening" id="solutions">
       <div class="opening-head">
         <h1 id="heroTitle">AI built for real daily operations.</h1>
-        <p id="heroSub">Choose a solution below to see how automated messaging, live menu updates, menu scanning, and managed security appear on real screens.</p>
+        <p id="heroSub">Choose a workflow below to see how automated quotes, BCEL transfer slip logging, PDF quotations, and managed security work on real screens.</p>
       </div>
 
       <div class="variant-bar-wrap">
         <div class="variant-bar" role="tablist" aria-label="AI solution variants" id="variantBar">
-          <button type="button" class="variant-tab" role="tab" data-variant="messaging" aria-selected="true" id="tabMessaging">Messaging agent</button>
-          <button type="button" class="variant-tab" role="tab" data-variant="operations" aria-selected="false" id="tabOperations">Live operations</button>
-          <button type="button" class="variant-tab" role="tab" data-variant="documents" aria-selected="false" id="tabDocuments">Documents &amp; menus</button>
+          <button type="button" class="variant-tab" role="tab" data-variant="messaging" aria-selected="true" id="tabMessaging">Quote &amp; booking agent</button>
+          <button type="button" class="variant-tab" role="tab" data-variant="ledger" aria-selected="false" id="tabLedger">Slip &amp; receipt ledger</button>
+          <button type="button" class="variant-tab" role="tab" data-variant="quotes" aria-selected="false" id="tabQuotes">Quotes &amp; morning briefs</button>
           <button type="button" class="variant-tab" role="tab" data-variant="security" aria-selected="false" id="tabSecurity">Security &amp; backend</button>
           <button type="button" class="variant-tab" role="tab" data-variant="custom" aria-selected="false" id="tabCustom">Discuss your solution</button>
         </div>
       </div>
 
       <div class="stage-shell" id="stageShell">
-        <!-- VARIANT 1: REAL LIGHT-MODE IPHONE + FLOATING WHATSAPP PUSH NOTIFICATION -->
+        <!-- VARIANT 1: 24/7 QUOTE & BOOKING AGENT (ANY LANGUAGE NATIVELY, WEB + OFFICIAL FB MESSENGER) -->
         <div class="stage-panel" data-panel="messaging">
           <div class="stage-copy">
-            <h2 id="mTitle">Answer guests in Lao, English, and Chinese around the clock.</h2>
-            <p id="mBody">Visitors see real venue photos and verified rates instantly on your website while your staff receives a clean booking alert on WhatsApp.</p>
-            <div class="stage-chooser" role="radiogroup" aria-label="Messaging sample inquiries" id="msgChoices">
+            <h2 id="mTitle">Capture late-night inquiries with instant verified quotes.</h2>
+            <p id="mBody">Runs on your website or official Facebook Page Messenger, calculates exact rates in any language your customer uses, and sends a ready-to-confirm ticket to your team.</p>
+            <div class="stage-chooser" role="radiogroup" aria-label="Quote and booking scenarios" id="msgChoices">
               <button type="button" class="stage-choice" role="radio" aria-checked="true">
-                <span>Midnight Chinese hotel inquiry</span>
-                <span class="stage-choice-sub">2 nights + railway transfer</span>
+                <span>Late-night hotel + transfer quote</span>
+                <span class="stage-choice-sub">Exact 2-night math at 22:47 · 0% OTA fee</span>
               </button>
               <button type="button" class="stage-choice" role="radio" aria-checked="false">
-                <span>Dental clinic booking + guardrail</span>
-                <span class="stage-choice-sub">Refuses unsafe medical advice</span>
+                <span>Clinic slot + medical guardrail</span>
+                <span class="stage-choice-sub">Books slot &amp; escalates clinical questions to doctor</span>
               </button>
               <button type="button" class="stage-choice" role="radio" aria-checked="false">
-                <span>Cafe group pickup order</span>
-                <span class="stage-choice-sub">Parses custom sweetness &amp; milk</span>
+                <span>Car rental + driver itinerary quote</span>
+                <span class="stage-choice-sub">Calculates multi-day vehicle, driver &amp; transfer rate</span>
               </button>
             </div>
-            <p class="stage-disclosure" id="mNote">Interactive screen mockup grounded on sample Vientiane pricing. Production links directly to your live catalog.</p>
+            <p class="stage-disclosure" id="mNote">Interactive mockup grounded on real Vientiane pricing. Native multilingual handling works automatically across 50+ languages.</p>
           </div>
 
-          <div class="screen-stage phone-workspace">
+          <div class="screen-stage">
             <div class="ios-wa-push" aria-live="polite">
               <div class="wa-app-icon" aria-hidden="true">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
@@ -1144,8 +1171,8 @@
                   <strong id="waBannerTitle">WhatsApp Business · Owner Alert</strong>
                   <span id="waBannerTime">now</span>
                 </div>
-                <div class="wa-push-body" id="waBannerBody">Guest: Friday 2-night Courtyard Suite + Railway Pickup
-Verified total: 4,612,500 LAK ($205) · Ready to confirm</div>
+                <div class="wa-push-body" id="waBannerBody">Ready-to-confirm booking: Courtyard Suite (2 nights) + Railway Pickup
+Verified total: 4,612,500 LAK ($205) · 0% OTA fee</div>
               </div>
             </div>
 
@@ -1159,100 +1186,153 @@ Verified total: 4,612,500 LAK ($205) · Ready to confirm</div>
                 </div>
               </div>
               <div class="browser-bar">
-                <span class="url-pill" id="phoneUrl">mekongcourtyard.la</span>
-                <span class="browser-meta" id="phoneMeta">Lao · EN · 中文</span>
+                <span class="url-pill" id="phoneUrl">mekongcourtyard.la · Official Chat</span>
+                <span class="browser-meta" id="phoneMeta">Auto-language</span>
               </div>
               <div class="phone-body">
                 <div class="guest-msg" id="guestBubble">请问周五庭院套房住两晚，加万象高铁站接送一共多少钱？</div>
                 <div class="ai-reply-card">
                   <img id="aiCardImg" src="../assets/stay/villa-heritage-hero.webp" width="960" height="600" alt="Real venue room or service photo" />
                   <div class="ai-reply-copy">
-                    <strong id="aiCardTitle">Courtyard Suite · 2 Nights</strong>
-                    <p id="aiCardText">Replied in fluent Chinese with breakfast and private Lao-China Railway transfer included.</p>
-                    <div class="ai-reply-price" id="aiCardPrice">4,612,500 LAK ($205) · 0% OTA fee</div>
+                    <strong id="aiCardTitle">Courtyard Suite · 2 Nights + Transfer</strong>
+                    <p id="aiCardText">Calculated exact direct rate with breakfast and private Lao-China Railway transfer included.</p>
+                    <div class="ai-reply-price" id="aiCardPrice">4,612,500 LAK ($205) · Ready to confirm</div>
                   </div>
                 </div>
                 <form class="light-composer" id="msgForm">
-                  <input type="text" id="msgInput" maxlength="160" placeholder="Try asking in Lao, English, or Chinese..." aria-label="Ask the messaging agent" />
-                  <button type="submit" id="msgSendBtn">Ask</button>
+                  <input type="text" id="msgInput" maxlength="160" placeholder="Test any question (e.g. 3 nights suite or Fortuner 4 days)..." aria-label="Ask the quote agent" />
+                  <button type="submit" id="msgSendBtn">Quote</button>
                 </form>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- VARIANT 2: REAL LIGHT-MODE STOREFRONT BROWSER WITH PHOTO CARDS & SOLD-OUT STATE -->
-        <div class="stage-panel" data-panel="operations" hidden>
+        <!-- VARIANT 2: BCEL ONE SLIP & RECEIPT AUTO-LEDGER (DAILY LAO PAIN POINT) -->
+        <div class="stage-panel" data-panel="ledger" hidden>
           <div class="stage-copy">
-            <h2 id="oTitle">Send one message, update every menu photo live.</h2>
-            <p id="oBody">When an item sells out or holiday hours change, your customer website visibly marks the item out of stock and drafts your daily announcement together.</p>
-            <div class="stage-chooser" role="radiogroup" aria-label="Operations presets" id="opsChoices"></div>
-            <p class="stage-disclosure" id="oNote">Live visual storefront simulation. Eliminates outdated paper menus and counter cancellations.</p>
+            <h2 id="lTitle">Log daily BCEL transfer slips and receipts without typing.</h2>
+            <p id="lBody">Staff forward bank transfer screenshots or supplier bills to a private Telegram bot or desk uploader. AI reads the amount, time, and Ref ID, flags duplicate slips, and updates your Google Sheet.</p>
+            <div class="stage-chooser" role="radiogroup" aria-label="Slip ledger scenarios" id="ledgerChoices"></div>
+            <p class="stage-disclosure" id="lNote">Interactive accounting workflow. Runs via private staff Telegram bot or web desk with zero WhatsApp ban risk.</p>
           </div>
 
           <div class="screen-stage">
-            <div class="light-device">
-              <div class="browser-bar">
-                <div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-                <span class="url-pill">khoon.lavenstudio.pro/menu</span>
-                <span class="browser-meta" id="opsSyncState">Synced live</span>
-              </div>
-              <div class="ops-body">
-                <div class="ops-notice-bar" id="opsNoticeBar">
-                  <span id="opsNoticeText">Open today · 08:00 to 16:00</span>
-                  <span id="opsNoticeRight">All items available</span>
+            <div class="split-screens">
+              <!-- Left: Real BCEL One Transfer Slip / Supplier Bill Mockup -->
+              <div class="light-card-pane">
+                <div class="pane-topbar">
+                  <strong id="slipPaneHead">Forwarded payment slip</strong>
+                  <span id="slipPaneMeta">Staff Telegram</span>
                 </div>
-                <div class="ops-photo-grid" id="opsPhotoGrid"></div>
-                <form class="light-composer" id="opsForm">
-                  <input type="text" id="opsInput" maxlength="140" placeholder="Type an owner update, e.g. Matcha sold out until 15:00" aria-label="Custom shop update" />
-                  <button type="submit" id="opsApplyBtn">Sync</button>
-                </form>
-                <div class="ops-post-preview" id="opsDraft"></div>
+                <div class="slip-stage">
+                  <div class="bcel-slip">
+                    <div class="bcel-head" id="slipBankHead">
+                      <span id="slipBankName">BCEL One</span>
+                      <span id="slipBankTag">Transfer Successful</span>
+                    </div>
+                    <div class="bcel-amount-box">
+                      <div class="bcel-amount-label" id="slipAmtLabel">Transfer Amount</div>
+                      <div class="bcel-amount-val" id="slipAmtVal">4,612,500 LAK</div>
+                    </div>
+                    <div class="bcel-rows" id="slipMetaRows"></div>
+                    <div class="bcel-alert" id="slipAlertBox">Unique Ref ID verified · Logged to Sheet</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right: Live Google Sheet Daily Ledger -->
+              <div class="light-card-pane">
+                <div class="pane-topbar sheets-bar">
+                  <strong id="sheetPaneHead">Google Sheets · Daily Ledger</strong>
+                  <span id="sheetPaneMeta">Auto-synced</span>
+                </div>
+                <div class="sheet-body">
+                  <table class="sheet-table">
+                    <thead>
+                      <tr>
+                        <th id="thTime">Time</th>
+                        <th id="thRef">Ref ID</th>
+                        <th class="sheet-num" id="thAmt">Amount</th>
+                        <th id="thStatus">Check</th>
+                      </tr>
+                    </thead>
+                    <tbody id="ledgerRows"></tbody>
+                  </table>
+                  <div class="sheet-total-bar">
+                    <span id="ledgerTotalLabel">Verified daily total</span>
+                    <span id="ledgerTotalVal">6,962,500 LAK</span>
+                  </div>
+                  <form class="light-composer" id="ledgerForm">
+                    <input type="text" id="ledgerInput" maxlength="80" placeholder="Test Ref ID (REF-8841209) or amount (e.g. 750000)..." aria-label="Test logging a transfer slip" />
+                    <button type="submit" id="ledgerAddBtn">Log slip</button>
+                  </form>
+                </div>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- VARIANT 3: REAL FIELD PAPER MENU PHOTO SCAN -> LIVE 4-LANG DIGITAL MENU -->
-        <div class="stage-panel" data-panel="documents" hidden>
+        <!-- VARIANT 3: 1-LINE NOTE -> BRANDED PDF QUOTATION & 08:00 MORNING BRIEF -->
+        <div class="stage-panel" data-panel="quotes" hidden>
           <div class="stage-copy">
-            <h2 id="dTitle">Snap a paper menu photo, publish a 4-language storefront.</h2>
-            <p id="dBody">Turn creased paper menus with pen edits or chaotic midnight WhatsApp threads into verified digital catalogs and clean morning briefs in seconds.</p>
-            <div class="stage-chooser" role="radiogroup" aria-label="Document workflows" id="docChoices"></div>
-            <p class="stage-disclosure" id="dNote">Real-field camera photo and chat intake paired with structured digital output.</p>
+            <h2 id="qTitle">Turn messy notes and overnight chats into ready-to-send quotes.</h2>
+            <p id="qBody">Instead of editing Word or Excel templates by hand, staff drop one quick line or overnight message thread and get a clean, branded quotation or 08:00 owner brief in seconds.</p>
+            <div class="stage-chooser" role="radiogroup" aria-label="Quotation workflows" id="quoteChoices"></div>
+            <p class="stage-disclosure" id="qNote">Built for hotels, car rentals, tour agencies, clinics, and B2B suppliers sending daily quotes.</p>
           </div>
 
           <div class="screen-stage">
-            <div class="doc-split-screens">
-              <!-- Left real-field capture card -->
-              <div class="doc-card-light">
-                <div class="doc-card-bar">
-                  <strong id="docRawHead">Real paper menu photo</strong>
-                  <span id="docRawMeta">Phone capture</span>
+            <div class="split-screens">
+              <!-- Left: Staff 1-Line Note OR Midnight Lock Screen -->
+              <div class="light-card-pane">
+                <div class="pane-topbar">
+                  <strong id="qLeftHead">Staff quick note</strong>
+                  <span id="qLeftMeta">Internal input</span>
                 </div>
-                <div class="scan-photo-wrap" id="docScanView">
-                  <img src="../assets/ai/paper-menu-scan.webp" width="960" height="720" alt="Real photographed Vientiane cafe paper menu with handwritten blue pen price edits" />
-                  <div class="scan-reticle" aria-hidden="true"></div>
-                  <div class="scan-caption" id="docScanCaption">Detected 3 handwritten blue-pen price updates on Suliya Cafe menu.</div>
+                <div class="note-input-box" id="quoteNoteView">
+                  <div class="staff-chat-stack">
+                    <div class="staff-meta" id="staffNoteLabel">Sent by front desk · 10:12</div>
+                    <div class="staff-bubble" id="staffNoteBubble"></div>
+                  </div>
+                  <form class="light-composer" id="quoteForm">
+                    <input type="text" id="quoteInput" maxlength="140" placeholder="Try: Mr. Somchai, 4 nights suite + airport transfer" aria-label="Type a quick quote note" />
+                    <button type="submit" id="quoteGenBtn">Build PDF</button>
+                  </form>
                 </div>
-                <div class="lockscreen-feed" id="docLockView" hidden>
+                <div class="lockscreen-feed" id="quoteLockView" hidden>
                   <div class="lock-clock">01:05</div>
-                  <div id="docLockNotifs"></div>
+                  <div id="quoteLockNotifs"></div>
                 </div>
               </div>
 
-              <!-- Right bright live digital output card -->
-              <div class="doc-card-light">
-                <div class="doc-card-bar">
-                  <strong id="docCleanHead">Live digital catalog</strong>
-                  <span id="docCleanMeta">suliya.lavenstudio.pro</span>
+              <!-- Right: Branded PDF Quotation OR 08:00 Owner Brief -->
+              <div class="light-card-pane">
+                <div class="pane-topbar">
+                  <strong id="qRightHead">Branded PDF Quotation</strong>
+                  <span id="qRightMeta">QT-2027-041.pdf</span>
                 </div>
-                <div class="doc-lang-tabs" id="docLangTabs" role="group" aria-label="Catalog preview language">
-                  <button type="button" class="doc-lang-btn" data-dlang="en" aria-pressed="true">EN</button>
-                  <button type="button" class="doc-lang-btn" data-dlang="lo" aria-pressed="false">ລາວ</button>
-                  <button type="button" class="doc-lang-btn" data-dlang="zh" aria-pressed="false">中文</button>
+                <div class="pdf-paper" id="quotePdfView">
+                  <div class="pdf-header">
+                    <strong id="pdfBrand">Mekong Courtyard Hotel</strong>
+                    <span id="pdfCode">QT-2027-041</span>
+                  </div>
+                  <div class="pdf-client" id="pdfClient"></div>
+                  <table class="pdf-lines">
+                    <tbody id="pdfRows"></tbody>
+                  </table>
+                  <div class="pdf-totals">
+                    <div class="pdf-totals-row">
+                      <span id="pdfSubLabel">Total (LAK / USD)</span>
+                      <strong id="pdfTotalVal"></strong>
+                    </div>
+                    <div class="pdf-totals-row strong">
+                      <span id="pdfDepLabel">50% BCEL Deposit to confirm</span>
+                      <span id="pdfDepVal"></span>
+                    </div>
+                  </div>
                 </div>
-                <div class="doc-output-list" id="docOutputList"></div>
+                <div class="brief-list" id="quoteBriefView" hidden></div>
               </div>
             </div>
           </div>
@@ -1357,7 +1437,7 @@ Verified total: 4,612,500 LAK ($205) · Ready to confirm</div>
     <section class="closing">
       <div class="closing-inner">
         <h2 id="closeTitle">Ready to discuss a tailored setup for your business?</h2>
-        <p id="closeBody">Send your current menu, room sheet, or service list on WhatsApp. We will reply with a practical plan and timeline.</p>
+        <p id="closeBody">Send your current rate sheet, booking workflow, or daily admin bottleneck on WhatsApp. We will reply with a practical plan and timeline.</p>
         <a class="btn-primary" id="closeWaBtn" href="https://wa.me/8562057818437" target="_blank" rel="noopener noreferrer">Message Laven Studio on WhatsApp</a>
       </div>
       <footer class="foot-bar">
@@ -1367,7 +1447,7 @@ Verified total: 4,612,500 LAK ($205) · Ready to confirm</div>
     </section>
   </main>
 
-  <script src="../config.js?v=20270102d"></script>
-  <script type="module" src="../assets/js/ai-concierge-page.js?v=20270102d"></script>
+  <script src="../config.js?v=20270102e"></script>
+  <script type="module" src="../assets/js/ai-concierge-page.js?v=20270102e"></script>
 </body>
 </html>
