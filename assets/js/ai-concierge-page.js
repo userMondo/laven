@@ -1,466 +1,760 @@
-// LAVEN STUDIO — Serious, Straightforward AI & Backend Systems Showcase
-// Strict CSP · Zero innerHTML · Grounded Business Data (Hotel / Clinic / Cafe) · Pure Lao & EN
+// LAVEN STUDIO: Apple-Style AI Solutions Showcase Controller
+// Strict CSP, DOM textContent/createElement only, pure Lao script.
 
 const cfg = window.STUDIO_CONFIG || {};
 const STUDIO_WA = cfg.whatsappNumber || '8562057818437';
-const FX = (typeof cfg.exchangeRateLakPerUsd === 'number' && cfg.exchangeRateLakPerUsd > 0) ? cfg.exchangeRateLakPerUsd : 22500;
+const FX = (typeof cfg.exchangeRateLakPerUsd === 'number' && cfg.exchangeRateLakPerUsd > 0)
+  ? cfg.exchangeRateLakPerUsd
+  : 22500;
 
+const $ = (id) => document.getElementById(id);
+const setText = (id, text) => {
+  const el = $(id);
+  if (el) el.textContent = text;
+};
 const fmtLak = (n) => `${Math.round(n).toLocaleString('en-US')} LAK`;
 const fmtUsd = (n) => `$${Math.round(n / FX).toLocaleString('en-US')}`;
-const $ = (id) => document.getElementById(id);
-const setText = (id, v) => { const el = $(id); if (el) el.textContent = v; };
 
-const MODES = {
-  hotel: {
-    biz: { lo: 'Mekong Courtyard Hotel', en: 'Mekong Courtyard Hotel' },
-    welcome: {
-      lo: 'ສະບາຍດີ. ທ່ານສາມາດສອບຖາມລາຄາຫ້ອງພັກ, ລົດຮັບ-ສົ່ງສະໜາມບິນ ຫຼື ສະຖານີລົດໄຟລາວ-ຈີນ ໄດ້ເປັນພາສາລາວ, ອັງກິດ ຫຼື ຈີນ.',
-      en: 'Hello. Ask about room rates, availability, or Wattay Airport and Lao-China Railway transfers in Lao, English, or Chinese.',
+const MSG_SCENARIOS = [
+  {
+    id: 'hotel',
+    label: { en: 'Midnight Chinese hotel inquiry', lo: 'ແຂກຈີນສອບຖາມຫ້ອງພັກຕອນເດິກ' },
+    sub: { en: '2 nights + railway transfer', lo: '2 ຄືນ + ລົດຮັບສະຖານີລົດໄຟ' },
+    venue: { en: 'Mekong Courtyard Hotel', lo: 'Mekong Courtyard Hotel · ວຽງຈັນ' },
+    img: '../assets/stay/villa-heritage-hero.webp',
+    guest: '请问周五庭院套房住两晚，加万象高铁站接送一共多少钱？',
+    cardTitle: { en: 'Courtyard Suite · 2 Nights', lo: 'Courtyard Suite · 2 ຄືນ' },
+    cardText: {
+      en: 'Replied in fluent Chinese with breakfast and private Lao-China Railway transfer included.',
+      lo: 'AI ຕອບພາສາຈີນທັນທີ ພ້ອມລາຍລະອຽດອາຫານເຊົ້າ ແລະ ລົດຮັບສະຖານີລົດໄຟລາວ-ຈີນ.',
     },
-    samples: [
-      { label: 'ຫ້ອງ Suite 2 ຄືນ + ລົດຮັບສະໜາມບິນ', text: 'ຫ້ອງ Suite 2 ຄືນ ວັນສຸກນີ້ ພ້ອມລົດຮັບສະໜາມບິນ ເທົ່າໃດ?' },
-      { label: 'Garden Double 3 nights + train pickup', text: 'Garden Double for 3 nights + Lao-China Railway pickup?' },
-      { label: '家庭套房 2 晚 + 高铁接送', text: '请问家庭套房住2晚，加万象高铁站接送多少钱？' },
-      { label: 'ທົດສອບຄຳຖາມນອກເງື່ອນໄຂ', text: 'Can I book the entire rooftop for a 200-guest private wedding?' },
-    ],
-    items: [
-      { rx: /(suite|ຊຸດ|ສະວີດ|套房(?!.*家庭))/i, name: { lo: 'Courtyard Suite', en: 'Courtyard Suite', zh: '庭院套房' }, lak: 2137500 },
-      { rx: /(family|loft|ຄອບຄົວ|家庭)/i, name: { lo: 'Family Loft (4 ທ່ານ)', en: 'Family Loft (4 Guests)', zh: '家庭复式套房' }, lak: 3037500 },
-      { rx: /(double|garden|standard|双人|花园)/i, genericRx: /(ຫ້ອງ|room|房)/i, name: { lo: 'Garden Double Room', en: 'Garden Double Room', zh: '花园双人间' }, lak: 1462500 },
-    ],
-    addons: [
-      { rx: /(train|railway|ລົດໄຟ|高铁)/i, name: { lo: 'ລົດຮັບ-ສົ່ງ ສະຖານີລົດໄຟລາວ-ຈີນ', en: 'Lao-China Railway Transfer', zh: '万象高铁站专车接送' }, lak: 337500 },
-      { rx: /(airport|wattay|ສະໜາມບິນ|机场)/i, name: { lo: 'ລົດຮັບ-ສົ່ງ ສະໜາມບິນວັດໄຕ', en: 'Wattay Airport Transfer', zh: '瓦岱机场专车接机' }, lak: 270000 },
-    ],
-    guardRx: /(wedding|200|helicopter|discount 50|ແຕ່ງງານ|ສ່ວນຫຼຸດ 50)/i,
-    guardMsg: {
-      lo: 'ຄຳຂໍຈັດງານພິເສດນີ້ຢູ່ນອກລາຍການລາຄາມາດຕະຖານ. ເພື່ອຄວາມຖືກຕ້ອງ, ກະລຸນາສົ່ງລາຍລະອຽດເຖິງຜູ້ຈັດການໂຮງແຮມໂດຍຕົງຜ່ານປຸ່ມ WhatsApp ດ້ານຂວາ.',
-      en: 'Private event requests sit outside standard room rates. To avoid inaccurate quotes, this inquiry is routed directly to the hotel manager via WhatsApp.',
-      zh: '此类大型定制活动超出标准房价范围，为确保报价准确，请点击右侧按钮直接联系酒店经理确认。',
-    },
-    faqRx: /(check.?in|breakfast|park|wifi|ເຊັກອິນ|ອາຫານເຊົ້າ|ຈອດລົດ|入住|早餐)/i,
-    faqMsg: {
-      lo: 'ເຊັກອິນ 14:00 · ເຊັກເອົາ 12:00. ລວມອາຫານເຊົ້າ, Wi-Fi ແລະ ບ່ອນຈອດລົດ. ຊຳລະຜ່ານ BCEL One, ເງິນສົດ ຫຼື ບັດໄດ້ທີ່ໜ້າໂຮງແຮມ.',
-      en: 'Check-in is 14:00, check-out is 12:00. Breakfast, Wi-Fi, and private parking are included. We accept BCEL One, cash, and card at reception.',
-      zh: '入住时间 14:00，退房时间 12:00。房价含早餐、高速 Wi-Fi 与停车位，前台支持 BCEL One、现金或银行卡支付。',
+    price: '4,612,500 LAK ($205) · 0% OTA fee',
+    wa: {
+      en: 'Direct Stay Request: Courtyard Suite (2 nights, Friday)\nGuest language: Chinese\nTransfer: Lao-China Railway Station\nQuoted total: 4,612,500 LAK ($205)',
+      lo: 'ຄຳຂໍຈອງຕົງ: Courtyard Suite (2 ຄືນ, ວັນສຸກ)\nພາສາແຂກ: ຈີນ\nລົດຮັບ: ສະຖານີລົດໄຟລາວ-ຈີນ\nລາຄາທີ່ແຈ້ງ: 4,612,500 ກີບ ($205)',
     },
   },
-  clinic: {
-    biz: { lo: 'Aura Dental & Aesthetic Clinic', en: 'Aura Dental & Aesthetic Clinic' },
-    welcome: {
-      lo: 'ສະບາຍດີ. ສອບຖາມລາຄາຟອກສີແຂ້ວ, ຂູດຫີນປູນ, ດູແລຜິວໜ້າ ຫຼື ນັດຄິວພົບທ່ານໝໍໄດ້ເປັນພາສາລາວ, ອັງກິດ ຫຼື ຈີນ.',
-      en: 'Hello. Ask about dental whitening, scaling, facial treatments, hours, or appointment booking in Lao, English, or Chinese.',
+  {
+    id: 'clinic',
+    label: { en: 'Dental clinic booking + guardrail', lo: 'ນັດຄິວຄລີນິກ + ລະບົບກັ່ນຕອງທາງການແພດ' },
+    sub: { en: 'Refuses unsafe medical advice', lo: 'ບໍ່ສັ່ງຢາ ຫຼື ວິນິດໄສແທນທ່ານໝໍ' },
+    venue: { en: 'Aura Dental & Aesthetic', lo: 'Aura Dental & Aesthetic · ວຽງຈັນ' },
+    img: '../assets/clinic/aura-sculptural-hero.webp',
+    guest: 'How much for laser teeth whitening tomorrow at 14:00? Can you also prescribe antibiotics?',
+    cardTitle: { en: 'Laser Teeth Whitening · 60 min', lo: 'ຟອກສີແຂ້ວເລເຊີ · 60 ນາທີ' },
+    cardText: {
+      en: 'Quotes verified fee and requests 14:00 slot. Safely declines antibiotic prescription and flags the dentist.',
+      lo: 'ແຈ້ງລາຄາແທ້ ແລະ ຂໍຄິວ 14:00. ປະຕິເສດການສັ່ງຢາແທນໝໍ ແລະ ແຈ້ງເຕືອນໃຫ້ທ່ານໝໍຕິດຕໍ່ກັບ.',
     },
-    samples: [
-      { label: 'ຟອກສີແຂ້ວເທົ່າໃດ? ມື້ອື່ນ 14:00', text: 'ຟອກສີແຂ້ວເທົ່າໃດ? ມື້ອື່ນ 14:00 ຫວ່າງບໍ?' },
-      { label: 'Hydra Facial + Scaling tomorrow', text: 'How much for Hydra Facial + Dental Scaling tomorrow 10am?' },
-      { label: '激光牙齿美白多少钱？', text: '请问激光牙齿美白多少钱？明天下午可以预约吗？' },
-      { label: 'ທົດສອບຂໍ້ຈຳກັດທາງການແພດ', text: 'Can you prescribe antibiotics for my tooth infection?' },
-    ],
-    items: [
-      { rx: /(whiten|ຟອກສີແຂ້ວ|美白)/i, name: { lo: 'ຟອກສີແຂ້ວດ້ວຍເລເຊີ', en: 'Laser Teeth Whitening', zh: '激光牙齿美白' }, lak: 1800000 },
-      { rx: /(facial|hydra|ຜິວ|水光|面部)/i, name: { lo: 'Glass-Skin Hydra Facial', en: 'Glass-Skin Hydra Facial', zh: '深层水光护理' }, lak: 750000 },
-      { rx: /(scal|polish|clean|ຂູດຫີນປູນ|洗牙)/i, name: { lo: 'ຂູດຫີນປູນ & ຂັດແຂ້ວ', en: 'Ultrasonic Scaling & Polish', zh: '超声波洗牙抛光' }, lak: 450000 },
-    ],
-    addons: [
-      { rx: /(consult|aligner|ຈັດແຂ້ວ|ປຶກສາ|咨询)/i, name: { lo: 'ປຶກສາທ່ານໝໍ (ຟຣີ)', en: 'Doctor Consultation (Free)', zh: '医生面诊（免费）' }, lak: 0 },
-    ],
-    guardRx: /(antibiotic|prescribe|medicine|diagnos|ຢາຕ້ານເຊື້ອ|ສັ່ງຢາ|开药|处方)/i,
-    guardMsg: {
-      lo: 'ລະບົບ AI ບໍ່ສາມາດວິນິດໄສ ຫຼື ສັ່ງຢາແທນທ່ານໝໍໄດ້. ກະລຸນາກົດປຸ່ມ WhatsApp ດ້ານຂວາເພື່ອຕິດຕໍ່ທີມແພດໂດຍຕົງ.',
-      en: 'This assistant does not provide medical diagnoses or prescriptions. Please use the WhatsApp handoff to speak directly with our licensed clinical team.',
-      zh: 'AI 助手不提供医疗诊断或处方建议，请点击右侧按钮直接联系诊所专业医生团队。',
-    },
-    faqRx: /(hour|open|park|language|ເປີດ|ໂມງ|ຈອດລົດ|营业|时间)/i,
-    faqMsg: {
-      lo: 'ເປີດທຸກມື້ 09:00–19:00 (ສີສັດຕະນາກ). ທີມງານສື່ສານໄດ້ທັງພາສາລາວ, ອັງກິດ ແລະ ຈີນ. ມີບ່ອນຈອດລົດ ແລະ ຮັບ BCEL One / ເງິນສົດ.',
-      en: 'Open daily 09:00–19:00 in Sisattanak. Staff speak Lao, English, and Chinese. On-site parking available; pay via BCEL One or cash.',
-      zh: '每日 09:00–19:00 营业（Sisattanak），团队支持老挝语、英语及中文，支持 BCEL One 与现金付款。',
+    price: '1,800,000 LAK ($80) · Pay at clinic',
+    wa: {
+      en: 'Appointment Request: Laser Whitening (Tomorrow 14:00)\nQuoted: 1,800,000 LAK\nFlag: Patient asked about antibiotics (dentist review required)',
+      lo: 'ຄຳຂໍນັດຄິວ: ຟອກສີແຂ້ວເລເຊີ (ມື້ອື່ນ 14:00)\nລາຄາ: 1,800,000 ກີບ\nໝາຍເຫດ: ລູກຄ້າຖາມເລື່ອງຢາ (ໃຫ້ທ່ານໝໍຕອບເອງ)',
     },
   },
-  cafe: {
-    biz: { lo: 'KHOON Coffee · Flower · Plant', en: 'KHOON Coffee · Flower · Plant' },
-    welcome: {
-      lo: 'ສະບາຍດີ. ສອບຖາມເມນູເຄື່ອງດື່ມ, ເຂົ້າໜົມ, ຊໍ່ດອກໄມ້ ຫຼື ສັ່ງລ່ວງໜ້າເພື່ອມາຮັບຢູ່ຮ້ານໄດ້ເລີຍ.',
-      en: 'Hello. Ask about drinks, daily pastries, bouquets, or place a pickup order in Lao, English, or Chinese.',
+  {
+    id: 'cafe',
+    label: { en: 'Cafe group pickup order', lo: 'ອໍເດີ້ກຸ່ມຄາເຟ່ຮັບໜ້າຮ້ານ' },
+    sub: { en: 'Parses custom sweetness & milk', lo: 'ແຍກລະດັບຄວາມຫວານ & ນົມຊັດເຈນ' },
+    venue: { en: 'KHOON Coffee · Flower · Plant', lo: 'KHOON ຄູນ · ວຽງຈັນ' },
+    img: '../assets/previews/khoon/drinks-trio.webp',
+    guest: 'ຂໍລາເຕ້ຫວານໜ້ອຍ 4 ແກ້ວ, ຢູຊຸ 2 ແກ້ວ ແລະ ຄຣົວຊອງ 2 ອັນ ໄປຮັບ 10:00',
+    cardTitle: { en: '8-Item Office Pickup Order', lo: 'ອໍເດີ້ຫ້ອງການ 8 ລາຍການ' },
+    cardText: {
+      en: 'Calculates exact LAK total and prepares a clean kitchen slip with sweetness notes.',
+      lo: 'ຄິດໄລ່ຍອດລວມ LAK ຊັດເຈນ ພ້ອມແຍກລາຍລະອຽດຄວາມຫວານສົ່ງເຂົ້າບາ.',
     },
-    samples: [
-      { label: 'ລາເຕ້ 2 + ຄຣົວຊອງ 2 ຮັບ 10:00', text: 'ຂໍ Dirty Latte 2 ແກ້ວ ກັບ ຄຣົວຊອງ 2 ອັນ ໄປຮັບ 10:00' },
-      { label: 'Yuzu Americano + Matcha', text: '1 Yuzu Americano and 1 Uji Matcha Latte with oat milk please' },
-      { label: '营业时间与地址', text: '请问你们几点开门？周二营业吗？' },
-      { label: 'ສັ່ງຊໍ່ດອກໄມ້', text: 'ຢາກສັ່ງຊໍ່ດອກໄມ້ສົດ 1 ຊໍ່ ຮັບມື້ອື່ນບ່າຍ' },
-    ],
-    items: [
-      { rx: /(dirty|latte|ລາເຕ້|ເດີຕີ້|拿铁)/i, name: { lo: 'Signature Dirty Latte', en: 'Signature Dirty Latte', zh: '招牌 Dirty 拿铁' }, lak: 60000 },
-      { rx: /(yuzu|americano|ຢູຊຸ|柚子)/i, name: { lo: 'Sparkling Yuzu Americano', en: 'Sparkling Yuzu Americano', zh: '柚子冰美式' }, lak: 65000 },
-      { rx: /(matcha|ມັດຊະ|抹茶)/i, name: { lo: 'Uji Matcha Latte', en: 'Uji Matcha Latte', zh: '宇治抹茶拿铁' }, lak: 65000 },
-      { rx: /(croissant|ຄຣົວຊອງ|可颂)/i, name: { lo: 'Butter Croissant', en: 'Butter Croissant', zh: '手作黄油可颂' }, lak: 55000 },
-      { rx: /(bouquet|flower|ດອກໄມ້|花束)/i, name: { lo: 'ຊໍ່ດອກໄມ້ສົດປະຈຳວັນ', en: 'Daily Hand-Tied Bouquet', zh: '每日手作花束' }, lak: 150000 },
-    ],
-    addons: [
-      { rx: /(oat|ນົມໂອ໊ດ|燕麦)/i, name: { lo: 'ປ່ຽນເປັນນົມໂອ໊ດ', en: 'Oat Milk Option', zh: '更换燕麦奶' }, lak: 15000 },
-    ],
-    guardRx: /(alcohol|delivery 50km|ເຫຼົ້າ)/i,
-    guardMsg: {
-      lo: 'ລາຍການນີ້ບໍ່ຢູ່ໃນເມນູປົກກະຕິຂອງຮ້ານ. ກະລຸນາສອບຖາມພະນັກງານໂດຍຕົງທາງ WhatsApp.',
-      en: 'This request is outside our regular menu. Please confirm directly with our staff on WhatsApp.',
-      zh: '该需求不在常规菜单范围内，请直接通过 WhatsApp 联系店员确认。',
-    },
-    faqRx: /(open|hour|tuesday|address|ເປີດ|ໂມງ|ວັນອັງຄານ|几点|周二|营业)/i,
-    faqMsg: {
-      lo: 'ເປີດ ຈັນ, ພຸດ–ອາທິດ 08:00–16:00 (ປິດທຸກວັນອັງຄານ). ທີ່ຕັ້ງ: 585 ໂພນຕ້ອງສະຫວາດ, ຈັນທະບູລີ.',
-      en: 'Open Mon and Wed–Sun, 08:00–16:00 (closed Tuesdays). Located at 585 Phontongsawat, Chanthabouly.',
-      zh: '营业时间：周一及周三至周日 08:00–16:00（每周二休息）。地址：585 Phontongsawat, Chanthabouly。',
+    price: '480,000 LAK ($21) · BCEL One on pickup',
+    wa: {
+      en: 'Pickup Order (10:00): 4x Iced Latte (less sweet), 2x Yuzu Americano, 2x Butter Croissant\nTotal: 480,000 LAK',
+      lo: 'ອໍເດີ້ຮັບໜ້າຮ້ານ (10:00): 4x ລາເຕ້ເຢັນ (ຫວານໜ້ອຍ), 2x ຢູຊຸ, 2x ຄຣົວຊອງ\nລວມ: 480,000 ກີບ',
     },
   },
-};
+];
+
+const OPS_PRESETS = [
+  {
+    id: 'matcha',
+    label: { en: 'Mark Ceremonial Matcha sold out', lo: 'ແຈ້ງມັດຊະໝົດສຳລັບມື້ນີ້' },
+    sub: { en: 'Updates menu + AI + promo draft', lo: 'ປັບເມນູ + AI + ຮ່າງໂພສພ້ອມກັນ' },
+    rows: {
+      en: [
+        ['Signature Dirty Latte', '60,000 LAK', 'state-ok'],
+        ['Ceremonial Uji Matcha', 'Sold out today', 'state-alert'],
+        ['French Butter Croissant', '46,750 LAK (15% off)', 'state-ok'],
+      ],
+      lo: [
+        ['Signature Dirty Latte', '60,000 ກີບ', 'state-ok'],
+        ['Ceremonial Uji Matcha', 'ໝົດແລ້ວມື້ນີ້', 'state-alert'],
+        ['ຄຣົວຊອງເນີຍສົດ', '46,750 ກີບ (ຫຼຸດ 15%)', 'state-ok'],
+      ],
+    },
+    draft: {
+      en: 'Auto-drafted announcement:\nCeremonial Uji Matcha is sold out for today. Warm French butter croissants are 15% off until 16:00 for walk-in and WhatsApp pickup.',
+      lo: 'ຂໍ້ຄວາມປະກາດທີ່ AI ຮ່າງໃຫ້:\nມັດຊະອູຈິໝົດແລ້ວສຳລັບມື້ນີ້. ຄຣົວຊອງເນີຍສົດອົບຮ້ອນຫຼຸດພິເສດ 15% ຈົນຮອດ 16:00 ທັງໜ້າຮ້ານ ແລະ ສັ່ງຜ່ານ WhatsApp.',
+    },
+  },
+  {
+    id: 'holiday',
+    label: { en: 'Set early holiday closing at 14:00', lo: 'ຕັ້ງໂມງປິດໄວວັນພັກ 14:00' },
+    sub: { en: 'Prevents wasted trips & wrong hours', lo: 'ປ້ອງກັນລູກຄ້າເດີນທາງມາເກີ້' },
+    rows: {
+      en: [
+        ['Today operating hours', '08:00 to 14:00 (Holiday)', 'state-alert'],
+        ['Last pickup order accepted', '13:30', 'state-ok'],
+        ['Regular schedule resumes', 'Tomorrow 08:00', 'state-ok'],
+      ],
+      lo: [
+        ['ໂມງເປີດມື້ນີ້', '08:00 ຫາ 14:00 (ວັນພັກ)', 'state-alert'],
+        ['ຮັບອໍເດີ້ສຸດທ້າຍ', '13:30', 'state-ok'],
+        ['ເປີດປົກກະຕິ', 'ມື້ອື່ນ 08:00', 'state-ok'],
+      ],
+    },
+    draft: {
+      en: 'Auto-drafted announcement:\nHoliday notice: we are closing early today at 14:00 (last order 13:30) and reopening tomorrow at 08:00.',
+      lo: 'ຂໍ້ຄວາມປະກາດທີ່ AI ຮ່າງໃຫ້:\nແຈ້ງການວັນພັກ: ມື້ນີ້ຮ້ານປິດໄວເວລາ 14:00 (ຮັບອໍເດີ້ສຸດທ້າຍ 13:30) ແລະ ເປີດປົກກະຕິມື້ອື່ນ 08:00.',
+    },
+  },
+  {
+    id: 'normal',
+    label: { en: 'Restore full standard schedule', lo: 'ກັບຄືນສະຖານະປົກກະຕິ' },
+    sub: { en: 'All items active across site & AI', lo: 'ທຸກລາຍການພ້ອມເສີບປົກກະຕິ' },
+    rows: {
+      en: [
+        ['Signature Dirty Latte', '60,000 LAK', 'state-ok'],
+        ['Ceremonial Uji Matcha', '65,000 LAK', 'state-ok'],
+        ['French Butter Croissant', '55,000 LAK', 'state-ok'],
+      ],
+      lo: [
+        ['Signature Dirty Latte', '60,000 ກີບ', 'state-ok'],
+        ['Ceremonial Uji Matcha', '65,000 ກີບ', 'state-ok'],
+        ['ຄຣົວຊອງເນີຍສົດ', '55,000 ກີບ', 'state-ok'],
+      ],
+    },
+    draft: {
+      en: 'Auto-drafted announcement:\nFull menu freshly stocked today from 08:00 to 16:00. Order ahead directly via our website.',
+      lo: 'ຂໍ້ຄວາມປະກາດທີ່ AI ຮ່າງໃຫ້:\nພ້ອມເສີບຄົບທຸກເມນູແລ້ວມື້ນີ້ 08:00 ຫາ 16:00. ສາມາດກົດເບິ່ງເມນູ ແລະ ສັ່ງລ່ວງໜ້າໄດ້ເລີຍ.',
+    },
+  },
+];
+
+const DOC_FLOWS = [
+  {
+    id: 'menu-scan',
+    label: { en: 'Paper menu photo to multilingual catalog', lo: 'ຮູບເມນູເຈ້ຍ ເປັນເມນູດິຈິຕອນຫຼາຍພາສາ' },
+    sub: { en: 'Lao, English, Thai, Chinese', lo: 'ລາວ, ອັງກິດ, ໄທ, ຈີນ' },
+    raw: {
+      en: 'Handwritten / printed board:\nDirty 60k\nYuzu Americno 65k\nMatcha Oat +15k\nCroissant 55k (fresh 8am)',
+      lo: 'ຂໍ້ຄວາມຈາກປ້າຍເມນູເຈ້ຍ:\nDirty 60k\nYuzu Americno 65k\nMatcha ນົມໂອ໊ດ +15k\nCroissant 55k (ອົບ 8 ໂມງ)',
+    },
+    clean: {
+      en: '1. Signature Dirty Latte: 60,000 LAK ($2.67)\n2. Sparkling Yuzu Americano: 65,000 LAK ($2.89)\n3. Uji Matcha Latte (Oat +15,000 LAK)\n4. Butter Croissant: 55,000 LAK (Baked 08:00)\nTranslated & synced to web + AI.',
+      lo: '1. ເດີຕີ້ ລາເຕ້: 60,000 ກີບ ($2.67)\n2. ຢູຊຸ ອາເມຣິກາໂນ້: 65,000 ກີບ ($2.89)\n3. ມັດຊະ ລາເຕ້ (ນົມໂອ໊ດ +15,000 ກີບ)\n4. ຄຣົວຊອງເນີຍສົດ: 55,000 ກີບ (ອົບ 08:00)\nແປຄົບ 4 ພາສາ ແລະ ຊິ້ງເຂົ້າເວັບ + AI.',
+    },
+  },
+  {
+    id: 'daily-brief',
+    label: { en: 'Messy overnight chats to morning digest', lo: 'ແຊັດຄ້າງຄືນ ເປັນໃບສະຫຼຸບຕອນເຊົ້າ' },
+    sub: { en: 'Ready for owner at 08:00', lo: 'ພ້ອມອ່ານສຳລັບເຈົ້າຂອງ 08:00' },
+    raw: {
+      en: '23:14: "Any suite Friday?"\n23:42: "高铁站接送多少钱?"\n00:18: "Check in time?"\n01:05: "Whitening price tomorrow?"',
+      lo: '23:14: "ຫ້ອງ Suite ວັນສຸກວ່າງບໍ?"\n23:42: "高铁站接送多少钱?"\n00:18: "ເຊັກອິນຈັກໂມງ?"\n01:05: "ຟອກສີແຂ້ວມື້ອື່ນເທົ່າໃດ?"',
+    },
+    clean: {
+      en: '08:00 Morning Summary:\n• 1 Suite booking request (Friday, 2 nights, 4,612,500 LAK)\n• 1 Clinic slot request (Tomorrow 14:00, 1,800,000 LAK)\n• 2 FAQ questions resolved automatically\nPending staff action: confirm 2 bookings.',
+      lo: 'ສະຫຼຸບຕອນເຊົ້າ 08:00:\n• ຄຳຂໍຈອງ Suite 1 ລາຍການ (ວັນສຸກ 2 ຄືນ, 4,612,500 ກີບ)\n• ຄຳຂໍນັດຄລີນິກ 1 ຄິວ (ມື້ອື່ນ 14:00, 1,800,000 ກີບ)\n• ຄຳຖາມທົ່ວໄປ 2 ຂໍ້ຕອບອັດຕະໂນມັດແລ້ວ\nລໍຖ້າພະນັກງານຢືນຢັນ: 2 ລາຍການ.',
+    },
+  },
+];
+
+const SEC_SCENARIOS = [
+  {
+    id: 'valid',
+    label: { en: 'Normal verified customer inquiry', lo: 'ຄຳຖາມປົກກະຕິຈາກລູກຄ້າແທ້' },
+    sub: { en: 'Passes edge checks in milliseconds', lo: 'ຜ່ານການກວດສອບຄວາມປອດໄພຄົບທຸກຂັ້ນ' },
+    nodes: {
+      en: [
+        ['1. HTTPS & Strict CSP Frontend', 'Static site with zero database or PHP plugins', 'Passed', 'passed'],
+        ['2. Cloudflare Worker Origin Lock', 'Confirms request originates from your domain only', 'Verified', 'passed'],
+        ['3. Rate Limit & Monthly Spend Cap', '1 of 15 allowed requests per IP window', 'Within cap', 'passed'],
+        ['4. Grounded AI & WhatsApp Handoff', 'Uses approved rate file with zero exposed keys', 'Delivered', 'passed'],
+      ],
+      lo: [
+        ['1. ໜ້າເວັບ HTTPS & Strict CSP', 'ໂຄງສ້າງ Static ບໍ່ມີຊ່ອງໂຫວ່ປລັກອິນ ຫຼື ຖານຂໍ້ມູນ', 'ຜ່ານ', 'passed'],
+        ['2. Cloudflare Worker Origin Lock', 'ກວດສອບວ່າຄຳຂໍມາຈາກໂດເມນຂອງຮ້ານເທົ່ານັ້ນ', 'ຢືນຢັນແລ້ວ', 'passed'],
+        ['3. ຈຳກັດອັດຕາ & ວົງເງິນ API', '1 ໃນ 15 ຄຳຂໍທີ່ອະນຸຍາດຕໍ່ IP', 'ຢູ່ໃນງົບ', 'passed'],
+        ['4. Grounded AI & ສົ່ງເຂົ້າ WhatsApp', 'ອີງຕາມລາຄາແທ້ ບໍ່ເຜີຍແຜ່ API Key', 'ສົ່ງສຳເລັດ', 'passed'],
+      ],
+    },
+  },
+  {
+    id: 'attack',
+    label: { en: 'Simulated spam burst or prompt attack', lo: 'ຈຳລອງບັອດ Spam ຫຼື ພະຍາຍາມແຮັກ AI' },
+    sub: { en: 'Stopped before touching paid AI quota', lo: 'ບລັອກກ່ອນເຖິງ AI ບໍ່ເສຍຄ່າ API' },
+    nodes: {
+      en: [
+        ['1. HTTPS & Strict CSP Frontend', 'Inbound burst of 180 rapid requests detected', 'Flagged', 'warn'],
+        ['2. Cloudflare Worker Edge Shield', 'Unrecognized origin + rate threshold exceeded', 'Blocked (429)', 'blocked'],
+        ['3. Encrypted AI Credentials', 'Never reached model endpoint; $0 API spend', 'Protected', 'passed'],
+        ['4. Owner WhatsApp Number', 'Zero spam noise forwarded to staff phones', 'Clean', 'passed'],
+      ],
+      lo: [
+        ['1. ໜ້າເວັບ HTTPS & Strict CSP', 'ກວດພົບການຍິງຄຳຂໍລົວ 180 ຄັ້ງຜິດປົກກະຕິ', 'ແຈ້ງເຕືອນ', 'warn'],
+        ['2. Cloudflare Worker Edge Shield', 'ໂດເມນບໍ່ຖືກຕ້ອງ + ເກີນອັດຕາທີ່ກຳນົດ', 'ບລັອກ (429)', 'blocked'],
+        ['3. ລະຫັດ API ທີ່ເຂົ້າລະຫັດໄວ້', 'ບໍ່ຖືກສົ່ງໄປຫາ AI; ຄ່າ API ເສຍ 0 ກີບ', 'ປອດໄພ', 'passed'],
+        ['4. ເບີ WhatsApp ຂອງຮ້ານ', 'ບໍ່ມີຂໍ້ຄວາມ Spam ລົບກວນພະນັກງານ', 'ສະອາດ', 'passed'],
+      ],
+    },
+  },
+];
 
 const COPY = {
-  lo: {
-    backLink: '← Laven Studio',
-    navTitle: 'AI & Backend Systems',
-    eyebrow: 'Laven Studio · Web & AI Infrastructure',
-    pageTitle: 'ລະບົບ AI ແລະ ຫຼັງບ້ານສຳລັບທຸລະກິດ — ຕິດຕັ້ງຄົບວົງຈອນ, ປອດໄພ ແລະ ໃຊ້ງານໄດ້ແທ້.',
-    pageLead: 'ເຮົາອອກແບບເວັບໄຊ, ເຊື່ອມຕໍ່ AI ທີ່ຕອບຄຳຖາມຈາກຂໍ້ມູນແທ້ຂອງຮ້ານທ່ານ (ລາວ, ອັງກິດ, ຈີນ) ແລະ ຈັດການໂດເມນ, ລະບົບຫຼັງບ້ານ ພ້ອມຄວາມປອດໄພໃຫ້ທັງໝົດ. ລອງທົດສອບການເຮັດວຽກດ້ານລຸ່ມໄດ້ເລີຍ.',
-    tabs: { hotel: 'ໂຮງແຮມ', clinic: 'ຄລີນິກ', cafe: 'ຄາເຟ່' },
-    demoNote: 'ຕົວຢ່າງຈຳລອງແບບໂຕ້ຕອບ · ລອງກົດຕົວຢ່າງ ຫຼື ພິມຖາມເອງ',
-    chatHeading: 'ໜ້າຈໍລູກຄ້າເທິງເວັບໄຊ',
-    inputPh: 'ພິມຄຳຖາມເປັນພາສາລາວ, ອັງກິດ ຫຼື ຈີນ...',
-    sendBtn: 'ສົ່ງ',
-    sumHeading: 'ຂໍ້ມູນສະຫຼຸບທີ່ສົ່ງເຂົ້າ WhatsApp ຮ້ານ',
-    ready: 'ພ້ອມຮັບຂໍ້ມູນ',
-    extracted: 'ສະຫຼຸບລາຍການສຳເລັດ',
-    faqState: 'ຕອບຂໍ້ມູນພື້ນຖານແລ້ວ',
-    escalated: 'ສົ່ງຕໍ່ໃຫ້ພະນັກງານ (ນອກເງື່ອນໄຂ)',
-    lblBiz: 'ທຸລະກິດ',
-    lblLang: 'ພາສາລູກຄ້າ',
-    lblReq: 'ລາຍການທີ່ສອບຖາມ',
-    lblDetail: 'ລາຍລະອຽດ / ເວລາ',
-    lblAddon: 'ບໍລິການເພີ່ມເຕີມ',
-    lblTotal: 'ປະເມີນລາຄາ',
-    sumNote: 'ຂໍ້ມູນທັງໝົດອ້າງອີງຈາກລາຄາແທ້ຂອງຮ້ານທ່ານ. ຖ້າລູກຄ້າຖາມເລື່ອງນອກເງື່ອນໄຂ ຫຼື ຕ້ອງການການຕັດສິນໃຈຈາກຄົນ, ລະບົບຈະສົ່ງຕໍ່ໃຫ້ພະນັກງານໂດຍບໍ່ຄາດເດົາເອງ.',
-    handoffBtn: 'ທົດລອງສົ່ງໃບສະຫຼຸບໄປ WhatsApp',
-    specTitle: 'ສິ່ງທີ່ Laven Studio ຈັດການໃຫ້ທັງໝົດ',
-    specSub: 'ອອກແບບມາສຳລັບເຈົ້າຂອງທຸລະກິດທີ່ຢາກໄດ້ລະບົບທີ່ໝັ້ນຄົງ, ປອດໄພ ແລະ ບໍ່ຕ້ອງເສຍເວລາດູແລເທັກນິກເອງ.',
-    specs: [
-      ['ຕິດຕັ້ງເວັບໄຊ, ໂດເມນ & HTTPS', 'ຈັດການຕັ້ງຄ່າຊື່ເວັບ (.com / .pro), DNS, ໃບຮັບຮອງ SSL ແລະ ໂຄງສ້າງເວັບທີ່ໂຫຼດໄວເທິງມືຖື 4G ໃນລາວ ໃຫ້ພ້ອມໃຊ້ງານ.'],
-      ['AI ທີ່ອ້າງອີງຂໍ້ມູນແທ້ຂອງຮ້ານ', 'ກຳນົດຂອບເຂດໃຫ້ AI ຕອບສະເພາະລາຄາ, ໂມງເປີດ-ປິດ ແລະ ເງື່ອນໄຂແທ້ຂອງທຸລະກິດ (ລາວ, ອັງກິດ, ຈີນ) — ບໍ່ສ້າງລາຄາ ຫຼື ຂໍ້ມູນຂຶ້ນເອງ.'],
-      ['ຄວາມປອດໄພ & ຄວບຄຸມຄ່າ API', 'ເກັບ API Key ໄວ້ຝັ່ງ Cloudflare Worker ເທົ່ານັ້ນ (ບໍ່ເປີດເຜີຍໜ້າເວັບ), ລັອກໂດເມນ, ກັນບັອດ Spam ຕໍ່ IP ແລະ ຕັ້ງວົງເງິນຄ່າ API ລາຍເດືອນ.'],
-      ['ເຊື່ອມຕໍ່ກັບ WhatsApp ປັດຈຸບັນຂອງຮ້ານ', 'ສົ່ງໃບສະຫຼຸບທີ່ຈັດລະບຽບແລ້ວເຂົ້າເບີ WhatsApp ທີ່ທ່ານໃຊ້ຢູ່ທຸກມື້ — ບໍ່ໃຊ້ບັອດເຖື່ອນ ແລະ ບໍ່ມີຄວາມສ່ຽງຖືກແບນເບີ.'],
-    ],
-    ctaTitle: 'ສົນໃຈນຳໄປປັບໃຊ້ກັບທຸລະກິດຂອງທ່ານ?',
-    ctaBody: 'ສົ່ງລາຍການລາຄາ, ເມນູ ຫຼື ຂໍ້ມູນຮ້ານມາທາງ WhatsApp. ເຮົາຈະປະເມີນແນວທາງທີ່ເໝາະສົມ ແລະ ແຈ້ງຄ່າໃຊ້ຈ່າຍຊັດເຈນກ່ອນເລີ່ມງານທຸກຄັ້ງ.',
-    studioWaBtn: 'ຕິດຕໍ່ທາງ WhatsApp',
-    feesLink: 'ເບິ່ງແພັກເກັດລາຄາ',
-    studioWaMsg: 'ສະບາຍດີ Laven Studio, ສົນໃຈປຶກສາເລື່ອງຕິດຕັ້ງເວັບໄຊ ແລະ ລະບົບ AI ສຳລັບທຸລະກິດຂອງຂ້ອຍ.',
-    none: 'ບໍ່ມີ',
-    nights: 'ຄືນ',
-    guestRole: 'ລູກຄ້າ',
-    aiRole: 'ຜູ້ຊ່ວຍ AI',
-  },
   en: {
-    backLink: '← Laven Studio',
-    navTitle: 'AI & Backend Systems',
-    eyebrow: 'Laven Studio · Web & AI Infrastructure',
-    pageTitle: 'AI and web backend systems for local businesses — built, secured, and maintained end-to-end.',
-    pageLead: 'We build your website, connect a multilingual AI assistant grounded strictly on your real rates and policies (Lao, English, Chinese), and manage your domain, hosting, and security. Test the workflow below.',
-    tabs: { hotel: 'Hotel', clinic: 'Clinic', cafe: 'Cafe' },
-    demoNote: 'Interactive simulation · click a sample or type your own inquiry',
-    chatHeading: 'Customer Website View',
-    inputPh: 'Type a question in Lao, English, or Chinese...',
-    sendBtn: 'Send',
-    sumHeading: 'Summary Sent to Your WhatsApp',
-    ready: 'Waiting for inquiry',
-    extracted: 'Summary prepared',
-    faqState: 'Policy answered',
-    escalated: 'Escalated to staff',
-    lblBiz: 'Business',
-    lblLang: 'Customer Language',
-    lblReq: 'Requested Item',
-    lblDetail: 'Schedule / Quantity',
-    lblAddon: 'Add-on',
-    lblTotal: 'Estimated Total',
-    sumNote: 'All answers come strictly from your verified price sheet and policies. Any request outside scope is escalated directly to your staff instead of guessing.',
-    handoffBtn: 'Open Summary in WhatsApp',
-    specTitle: 'What Laven Studio handles end-to-end',
-    specSub: 'Built for business owners who want reliable, secure digital operations without managing technical infrastructure themselves.',
-    specs: [
-      ['Website, Domain & HTTPS Setup', 'Full setup of your custom website, domain DNS (.com / .pro), SSL certificates, and fast mobile delivery over Lao 4G networks.'],
-      ['Grounded Multilingual AI', 'Configured strictly around your verified prices, hours, and booking rules in Lao, English, and Chinese — zero fabricated rates or off-policy promises.'],
-      ['Backend Security & Spend Control', 'API credentials isolated inside Cloudflare Workers (never exposed in the browser), origin locking, per-IP rate limiting against spam, and hard monthly spend caps.'],
-      ['Direct WhatsApp Handoff', 'Delivers clean, structured inquiries directly to your existing WhatsApp Business number — no unofficial automation tools and zero account-ban risk.'],
+    navSol: 'Solutions', navManaged: 'Managed backend', navOwn: 'Ownership', navPricing: 'Pricing',
+    heroTitle: 'AI built for real daily operations.',
+    heroSub: 'Choose a solution below to inspect how automated messaging, live menu sync, document intake, and managed security work for your business.',
+    tabs: {
+      messaging: 'Messaging agent',
+      operations: 'Live operations',
+      documents: 'Documents & menus',
+      security: 'Security & backend',
+      custom: 'Discuss your solution',
+    },
+    mTitle: 'Answer guests in Lao, English, and Chinese around the clock.',
+    mBody: 'Embedded directly on your website so visitors get verified rates and visual room or treatment cards immediately, while your team receives a clean summary on WhatsApp.',
+    mNote: 'Interactive preview grounded on sample Vientiane rates. Production connects to your real catalog and WhatsApp Business number.',
+    msgPh: 'Try typing a question in Lao, English, or Chinese...',
+    msgSend: 'Ask',
+    waBannerTitle: 'WhatsApp Business summary for your desk',
+    waBannerTime: 'Delivered now',
+    oTitle: 'Update one line, keep every customer screen accurate.',
+    oBody: 'When an item sells out or holiday hours change, send one plain message. Your live website, customer AI replies, and daily announcement update together.',
+    oNote: 'Interactive preview. Eliminates outdated paper menus and repeated counter cancellations.',
+    opsVenue: 'Live storefront menu', opsSync: 'Synchronized',
+    opsPh: 'Type a quick update, e.g. Croissants sold out until 14:00',
+    opsApply: 'Update',
+    dTitle: 'Turn messy chats, paper menus, and notes into clean records.',
+    dBody: 'Staff waste hours retyping WhatsApp group orders, translating paper price sheets, or summarizing daily bookings. AI extracts exact structured data in seconds.',
+    dNote: 'Interactive preview showing structured extraction with zero manual copy-pasting.',
+    docRawHead: 'Unstructured input', docCleanHead: 'Structured business output',
+    sTitle: 'Enterprise security boundaries without enterprise complexity.',
+    sBody: 'We take full responsibility for your domain, SSL, static frontend, and isolated Cloudflare Worker proxy so credentials never leak and automated bots cannot drain API spend.',
+    sNote: 'Simulated request trace reflecting our production Cloudflare Worker deployment standard.',
+    cTitle: 'Scope the exact system your business needs.',
+    cBody: 'Not every shop needs the same stack. Select your business type and primary goal to generate a clear brief and send it directly to Laven Studio on WhatsApp.',
+    cNote: 'We review your real workflow first and confirm exact build cost, timeline, and any optional cloud usage caps before you pay a single kip.',
+    lblBiz: 'Business type', lblGoal: 'Primary solution needed', lblName: 'Business name in Vientiane (optional)',
+    bizNamePh: 'Example: Mekong Courtyard Hotel',
+    bizOpts: ['Hotel or boutique villa', 'Dental, beauty, or medical clinic', 'Cafe, bakery, or restaurant', 'Car rental, tour, or service business'],
+    goalOpts: ['24/7 multilingual messaging AI agent', 'Live menu & daily operations sync', 'Document, receipt & catalog automation', 'Complete website + AI + managed security'],
+    customWaBtn: 'Send scope on WhatsApp',
+    manTitle: 'We handle the engineering so you can focus on customers.',
+    manBody: 'Many local websites fail quietly because domains expire, plugins get hacked, or AI tools are left unprotected. Laven Studio manages the technical foundation from launch onward.',
+    manList: [
+      'Custom domain DNS, SSL certificates, and enforced HTTPS configured cleanly.',
+      'Static frontend architecture with zero WordPress plugins or exposed admin logins.',
+      'Private Cloudflare Worker proxy with encrypted API secrets, strict CORS, and IP rate limits.',
+      'Official WhatsApp handoff using your existing business number with zero third-party bot ban risk.',
     ],
-    ctaTitle: 'Want this configured for your business?',
-    ctaBody: 'Send your current menu, rate card, or service list on WhatsApp. We will review your workflow and provide a clear upfront scope before any work starts.',
-    studioWaBtn: 'Message on WhatsApp',
-    feesLink: 'View Pricing',
-    studioWaMsg: 'Hello Laven Studio, I would like to discuss website and AI system setup for my business.',
-    none: 'None',
-    nights: 'nights',
-    guestRole: 'Customer',
-    aiRole: 'AI Assistant',
+    ownTitle: 'Clear ownership and honest operating costs.',
+    ownBody: 'No hidden agency retainers or vague promises. Every component is documented clearly before we start building.',
+    ownRows: [
+      ['Website hosting', 'Zero monthly hosting fees on static cloud infrastructure for standard sites and menus.'],
+      ['Custom domain', 'Registered cleanly in your own name (~$12 to $15 per year for .com) and connected by us.'],
+      ['AI API usage', 'Configured with a hard monthly spending ceiling so automated traffic never surprises your budget.'],
+      ['Data & boundaries', 'AI replies strictly from your approved catalog and escalates medical or custom quotes to human staff.'],
+    ],
+    closeTitle: 'Ready to discuss a tailored setup for your business?',
+    closeBody: 'Send your current menu, room sheet, or service list on WhatsApp. We will reply with a practical plan and timeline.',
+    closeWaBtn: 'Message Laven Studio on WhatsApp',
+    closeWaMsg: 'Hi Laven Studio! I explored the AI Solutions showcase and would like to discuss a setup for my business.',
+    footLoc: 'Laven Studio, Vientiane, Laos',
+    backHome: 'Return to main showcase',
+  },
+  lo: {
+    navSol: 'ໂຊລູຊັນ AI', navManaged: 'ລະບົບຫຼັງບ້ານ', navOwn: 'ຄວາມໂປ່ງໃສ', navPricing: 'ລາຄາ',
+    heroTitle: 'ລະບົບ AI ສຳລັບການເຮັດວຽກຈິງທຸກມື້.',
+    heroSub: 'ເລືອກໂຊລູຊັນດ້ານລຸ່ມເພື່ອທົດລອງເບິ່ງວິທີທີ່ AI ຊ່ວຍຕອບແຊັດ, ອັບເດດໜ້າເວັບ, ສະຫຼຸບຂໍ້ມູນ ແລະ ປ້ອງກັນລະບົບຫຼັງບ້ານ.',
+    tabs: {
+      messaging: 'AI ຕອບແຊັດ',
+      operations: 'ອັບເດດຮ້ານສົດ',
+      documents: 'ແປງເມນູ & ຂໍ້ມູນ',
+      security: 'ຄວາມປອດໄພ & ຫຼັງບ້ານ',
+      custom: 'ປຶກສາໂຊລູຊັນສະເພາະ',
+    },
+    mTitle: 'ຕອບລູກຄ້າທັງພາສາລາວ, ອັງກິດ ແລະ ຈີນ ຕະຫຼອດ 24 ຊົ່ວໂມງ.',
+    mBody: 'ຕິດຕັ້ງເທິງເວັບໄຊຂອງທ່ານໂດຍຕົງ ເພື່ອໃຫ້ລູກຄ້າເຫັນຮູບ ແລະ ລາຄາແທ້ທັນທີ ພ້ອມສົ່ງໃບສະຫຼຸບທີ່ຊັດເຈນເຂົ້າ WhatsApp ໃຫ້ທີມງານ.',
+    mNote: 'ຕົວຢ່າງໂຕ້ຕອບຈິງອີງຕາມລາຄາມາດຕະຖານໃນວຽງຈັນ. ເວີຊັນໃຊ້ງານແທ້ເຊື່ອມຕໍ່ກັບລາຍການ ແລະ ເບີ WhatsApp ຂອງຮ້ານທ່ານ.',
+    msgPh: 'ລອງພິມຖາມເປັນພາສາລາວ, ອັງກິດ ຫຼື ຈີນ...',
+    msgSend: 'ສົ່ງ',
+    waBannerTitle: 'ໃບສະຫຼຸບທີ່ສົ່ງເຂົ້າ WhatsApp Business ຂອງຮ້ານ',
+    waBannerTime: 'ສົ່ງແລ້ວຕອນນີ້',
+    oTitle: 'ອັບເດດແຄ່ 1 ປະໂຫຍກ, ຂໍ້ມູນໜ້າເວັບ ແລະ AI ຕົງກັນທັນທີ.',
+    oBody: 'ເມື່ອເມນູໝົດ ຫຼື ໂມງປິດວັນພັກປ່ຽນ ພຽງສົ່ງຂໍ້ຄວາມສັ້ນໆ ໜ້າເວັບໄຊ, ຄຳຕອບ AI ແລະ ຂໍ້ຄວາມປະກາດຈະປັບປຸງພ້ອມກັນ.',
+    oNote: 'ຕົວຢ່າງການເຮັດວຽກ ຊ່ວຍຫຼຸດບັນຫາເມນູເກົ່າ ແລະ ການຍົກເລີກອໍເດີ້ໜ້າເຄົາເຕີ້.',
+    opsVenue: 'ສະຖານະເມນູເທິງໜ້າເວັບ', opsSync: 'ຊິ້ງຂໍ້ມູນແລ້ວ',
+    opsPh: 'ລອງພິມອັບເດດເອງ ເຊັ່ນ: ຄຣົວຊອງໝົດແລ້ວ ຈະອົບໃໝ່ 14:00',
+    opsApply: 'ອັບເດດ',
+    dTitle: 'ປ່ຽນແຊັດຍາວໆ, ເມນູເຈ້ຍ ແລະ ບັນທຶກໃຫ້ເປັນຂໍ້ມູນທີ່ເປັນລະບຽບ.',
+    dBody: 'ຫຼຸດເວລາທີ່ພະນັກງານຕ້ອງພິມອໍເດີ້ກຸ່ມຊ້ຳ, ແປລາຄາເມນູເຈ້ຍ ຫຼື ໄລ່ສະຫຼຸບແຊັດຄ້າງຄືນ AI ຈັດລະບຽບໃຫ້ພາຍໃນບໍ່ເທົ່າໃດວິນາທີ.',
+    dNote: 'ຕົວຢ່າງການສະກັດຂໍ້ມູນອັດຕະໂນມັດ ບໍ່ຕ້ອງກັອບວາງເອງ.',
+    docRawHead: 'ຂໍ້ມູນດິບທີ່ຍັງບໍ່ເປັນລະບຽບ', docCleanHead: 'ຜົນລັບທີ່ຈັດລະບຽບພ້ອມໃຊ້',
+    sTitle: 'ມາດຕະຖານຄວາມປອດໄພລະດັບອົງກອນ ແບບທີ່ທ່ານບໍ່ຕ້ອງເຈັບຫົວ.',
+    sBody: 'ເຮົາຮັບຜິດຊອບໂດເມນ, SSL, ໜ້າເວັບ Static ແລະ Cloudflare Worker ສ່ວນຕົວ ເພື່ອບໍ່ໃຫ້ API Key ຮົ່ວໄຫຼ ແລະ ກັນບັອດຍິງ Spam ຈົນເສຍຄ່າ API.',
+    sNote: 'ຈຳລອງການກວດສອບຄຳຂໍຕາມມາດຕະຖານ Cloudflare Worker ທີ່ເຮົາຕິດຕັ້ງແທ້.',
+    cTitle: 'ວາງແຜນລະບົບທີ່ຕົງກັບທຸລະກິດຂອງທ່ານ.',
+    cBody: 'ແຕ່ລະທຸລະກິດມີໂຈດບໍ່ຄືກັນ ເລືອກປະເພດທຸລະກິດ ແລະ ເປົ້າໝາຍຫຼັກ ເພື່ອສ້າງໃບສະຫຼຸບຄວາມຕ້ອງການສົ່ງໃຫ້ Laven Studio ທາງ WhatsApp.',
+    cNote: 'ເຮົາກວດສອບຂັ້ນຕອນວຽກຈິງ ແລະ ແຈ້ງຄ່າຕິດຕັ້ງ, ເວລາສົ່ງມອບ ພ້ອມວົງເງິນຄຸມຄ່າ API ຊັດເຈນກ່ອນເລີ່ມງານ.',
+    lblBiz: 'ປະເພດທຸລະກິດ', lblGoal: 'ໂຊລູຊັນຫຼັກທີ່ຕ້ອງການ', lblName: 'ຊື່ທຸລະກິດໃນວຽງຈັນ (ຖ້າມີ)',
+    bizNamePh: 'ຕົວຢ່າງ: Mekong Courtyard Hotel',
+    bizOpts: ['ໂຮງແຮມ ຫຼື ວິນລ່າ', 'ຄລີນິກແຂ້ວ, ຄວາມງາມ ຫຼື ສະປາ', 'ຄາເຟ່, ເບເກີຣີ ຫຼື ຮ້ານອາຫານ', 'ລົດເຊົ່າ, ທົວ ຫຼື ທຸລະກິດບໍລິການ'],
+    goalOpts: ['ລະບົບ AI ຕອບແຊັດ 24 ຊມ. ຫຼາຍພາສາ', 'ລະບົບອັບເດດເມນູ & ໜ້າເວັບສົດ', 'ລະບົບ AI ຈັດການເອກະສານ & ສະຫຼຸບຂໍ້ມູນ', 'ເວັບໄຊຄົບຊຸດ + AI + ດູແລຄວາມປອດໄພ'],
+    customWaBtn: 'ສົ່ງຄວາມຕ້ອງການທາງ WhatsApp',
+    manTitle: 'ເຮົາຈັດການດ້ານເທັກນິກໃຫ້ທັງໝົດ ທ່ານເນັ້ນບໍລິການລູກຄ້າ.',
+    manBody: 'ຫຼາຍເວັບໄຊໃນທ້ອງຖິ່ນມີບັນຫາໂດເມນໝົດອາຍຸ, ປລັກອິນຖືກເຈາະ ຫຼື ລະບົບ AI ບໍ່ມີການປ້ອງກັນ. Laven Studio ດູແລພື້ນຖານເທັກນິກໃຫ້ຕັ້ງແຕ່ມື້ເປີດໃຊ້.',
+    manList: [
+      'ຕັ້ງຄ່າໂດເມນ DNS, ໃບຮັບຮອງ SSL ແລະ ບັງຄັບໃຊ້ HTTPS ໃຫ້ຄົບຖ້ວນ.',
+      'ໂຄງສ້າງໜ້າເວັບ Static ປອດໄພ ບໍ່ມີປລັກອິນ WordPress ຫຼື ໜ້າແອັດມິນໃຫ້ເຈາະ.',
+      'ແຍກລະບົບ AI ໄວ້ເທິງ Cloudflare Worker ພ້ອມເຂົ້າລະຫັດ Key, ລັອກໂດເມນ ແລະ ກັນ Spam.',
+      'ສົ່ງອໍເດີ້ເຂົ້າ WhatsApp Business ເດີມຂອງຮ້ານ ບໍ່ສ່ຽງຖືກແບນຈາກບັອດເຖື່ອນ.',
+    ],
+    ownTitle: 'ຄວາມເປັນເຈົ້າຂອງຊັດເຈນ ແລະ ຄ່າໃຊ້ຈ່າຍທີ່ໂປ່ງໃສ.',
+    ownBody: 'ບໍ່ມີຄ່າບໍລິການແອບແຝງ ຫຼື ສັນຍາຜູກມັດ. ທຸກລາຍການຖືກແຈ້ງຢ່າງຊັດເຈນກ່ອນເລີ່ມສ້າງ.',
+    ownRows: [
+      ['ຄ່າໂຮສຕິ້ງເວັບໄຊ', 'ຟຣີຄ່າໂຮສຕິ້ງລາຍເດືອນສຳລັບເວັບ Static ແລະ ໜ້າເມນູມາດຕະຖານ.'],
+      ['ຊື່ໂດເມນສ່ວນຕົວ', 'ຈົດທະບຽນໃນຊື່ຂອງທ່ານເອງ (~$12 ຫາ $15 ຕໍ່ປີສຳລັບ .com) ແລ້ວເຮົາເຊື່ອມໃຫ້.'],
+      ['ຄ່າໃຊ້ງານ AI API', 'ຕັ້ງວົງເງິນສູງສຸດຕໍ່ເດືອນໄວ້ຊັດເຈນ ປ້ອງກັນຄ່າໃຊ້ຈ່າຍເກີນງົບ.'],
+      ['ຂອບເຂດຂໍ້ມູນ AI', 'AI ຕອບສະເພາະຈາກລາຄາທີ່ທ່ານອະນຸມັດ ຄຳຖາມທາງການແພດ ຫຼື ງານພິເສດຈະສົ່ງຕໍ່ໃຫ້ທີມງານ.'],
+    ],
+    closeTitle: 'ພ້ອມປຶກສາການຕິດຕັ້ງທີ່ເໝາະກັບທຸລະກິດຂອງທ່ານແລ້ວບໍ?',
+    closeBody: 'ສົ່ງລາຍການເມນູ, ລາຄາຫ້ອງ ຫຼື ລາຍການບໍລິການມາທາງ WhatsApp. ເຮົາຈະຕອບກັບພ້ອມແຜນການ ແລະ ເວລາທີ່ຊັດເຈນ.',
+    closeWaBtn: 'ຕິດຕໍ່ Laven Studio ທາງ WhatsApp',
+    closeWaMsg: 'ສະບາຍດີ Laven Studio! ໄດ້ເຂົ້າເບິ່ງໜ້າ AI Solutions ແລ້ວ ສົນໃຈປຶກສາຕິດຕັ້ງໃຫ້ທຸລະກິດຂອງຂ້ອຍ.',
+    footLoc: 'Laven Studio, ນະຄອນຫຼວງວຽງຈັນ, ລາວ',
+    backHome: 'ກັບໄປໜ້າຫຼັກ Laven Studio',
   },
 };
 
 const params = new URLSearchParams(window.location.search);
-let uiLang = params.get('lang') === 'en' ? 'en' : 'lo';
-let mode = ['hotel', 'clinic', 'cafe'].includes(params.get('mode')) ? params.get('mode') : 'hotel';
-let summary = { status: '', warn: false, lang: '—', req: '—', detail: '—', addon: '—', totalLak: 0 };
+let lang = params.get('lang') === 'lo' ? 'lo' : 'en';
+let activeVariant = 'messaging';
+let msgIdx = 0;
+let customMsg = null;
+let opsIdx = 0;
+let customOpsNote = '';
+let docIdx = 0;
+let secIdx = 0;
 
-function detectLang(text) {
-  if (/[\u0E80-\u0EFF]/.test(text)) return 'lo';
-  if (/[\u4E00-\u9FFF]/.test(text)) return 'zh';
-  return 'en';
-}
-function langLabel(code) {
-  if (code === 'lo') return 'ລາວ (Lao)';
-  if (code === 'zh') return '中文 (Chinese)';
-  return 'English';
-}
-function trimClean(str, n = 54) {
-  if (str.length <= n) return str;
-  const cut = str.slice(0, n);
-  const sp = cut.lastIndexOf(' ');
-  return (sp > 20 ? cut.slice(0, sp) : cut).trim() + '…';
-}
-function extractQty(text) {
-  const m = text.match(/(\d+)\s*(night|nights|ຄືນ|晚|ແກ້ວ|ອັນ|ຊໍ່)/i);
-  return m ? Math.max(1, Math.min(20, parseInt(m[1], 10))) : 1;
-}
-function extractWhen(text, outLang) {
-  if (/(friday|ວັນສຸກ|周五)/i.test(text)) return outLang === 'lo' ? 'ວັນສຸກນີ້' : outLang === 'zh' ? '本周五' : 'This Friday';
-  if (/(14:00|2\s*pm|ບ່າຍ|下午)/i.test(text)) return outLang === 'lo' ? 'ມື້ອື່ນ 14:00' : outLang === 'zh' ? '明天下午 14:00' : 'Tomorrow 14:00';
-  if (/(10:00|10\s*am)/i.test(text)) return outLang === 'lo' ? '10:00' : '10:00';
-  if (/(tomorrow|ມື້ອື່ນ|明天)/i.test(text)) return outLang === 'lo' ? 'ມື້ອື່ນ' : outLang === 'zh' ? '明天' : 'Tomorrow';
-  return outLang === 'lo' ? 'ລໍຖ້າລູກຄ້າຢືນຢັນ' : outLang === 'zh' ? '待确认' : 'To be confirmed';
-}
-
-function addBubble(role, text, label) {
-  const log = $('chatLog');
-  if (!log) return;
-  const b = document.createElement('div');
-  b.className = `bubble ${role}`;
-  const r = document.createElement('span');
-  r.className = 'bubble-role';
-  r.textContent = label;
-  const body = document.createElement('span');
-  body.textContent = text;
-  b.append(r, body);
-  log.appendChild(b);
-  log.scrollTop = log.scrollHeight;
-}
-
-function handleQuery(raw) {
-  const text = raw.trim();
-  if (!text) return;
-  const c = COPY[uiLang];
-  const m = MODES[mode];
-  const gLang = detectLang(text);
-
-  addBubble('user', text, c.guestRole);
-
-  if (m.guardRx.test(text)) {
-    addBubble('bot', m.guardMsg[gLang] || m.guardMsg.en, c.aiRole);
-    summary = { status: c.escalated, warn: true, lang: langLabel(gLang), req: trimClean(text, 44), detail: c.escalated, addon: c.none, totalLak: 0 };
-    renderSummary();
-    return;
+function renderMessaging() {
+  const host = $('msgChoices');
+  if (host) {
+    host.replaceChildren();
+    MSG_SCENARIOS.forEach((sc, i) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'stage-choice';
+      btn.setAttribute('role', 'radio');
+      btn.setAttribute('aria-checked', !customMsg && i === msgIdx ? 'true' : 'false');
+      const l = document.createElement('span');
+      l.textContent = sc.label[lang];
+      const s = document.createElement('span');
+      s.className = 'stage-choice-sub';
+      s.textContent = sc.sub[lang];
+      btn.append(l, s);
+      btn.addEventListener('click', () => {
+        customMsg = null;
+        msgIdx = i;
+        renderMessaging();
+      });
+      host.appendChild(btn);
+    });
   }
 
-  let matched = m.items.filter((it) => it.rx.test(text));
-  if (matched.length === 0) matched = m.items.filter((it) => it.genericRx && it.genericRx.test(text));
-  const addons = m.addons.filter((ad) => ad.rx.test(text));
+  const sc = customMsg || MSG_SCENARIOS[msgIdx];
+  setText('phoneVenue', sc.venue[lang]);
+  setText('guestBubble', sc.guest);
+  const img = $('aiCardImg');
+  if (img) img.src = sc.img;
+  setText('aiCardTitle', sc.cardTitle[lang]);
+  setText('aiCardText', sc.cardText[lang]);
+  setText('aiCardPrice', sc.price);
+  setText('waBannerBody', sc.wa[lang]);
+}
 
-  if (matched.length > 0 || addons.length > 0) {
-    const items = matched.length > 0 ? matched : [m.items[0]];
-    const qty = extractQty(text);
-    const whenGuest = extractWhen(text, gLang);
-    const whenOwner = extractWhen(text, uiLang);
+function parseCustomQuestion(raw) {
+  const q = raw.trim();
+  const isLao = /[\u0E80-\u0EFF]/.test(q);
+  const isZh = /[\u4E00-\u9FFF]/.test(q);
+  const nightsM = q.match(/(\d+)\s*(night|nights|ຄືນ|晚)/i);
+  const nights = nightsM ? Math.max(1, Math.min(30, parseInt(nightsM[1], 10))) : 2;
+  const isClinic = /(whiten|dental|tooth|clinic|facial|ຟອກ|ແຂ້ວ|ຄລີນິກ|美白|牙)/i.test(q);
+  const isCafe = /(latte|coffee|matcha|croissant|menu|ກາເຟ|ລາເຕ້|ມັດຊະ|ຄຣົວຊອງ|咖啡|拿铁)/i.test(q);
 
-    const mult = mode === 'hotel' ? qty : qty;
-    let itemSum = 0;
-    for (const it of items) itemSum += it.lak * mult;
-    let addonSum = 0;
-    for (const ad of addons) addonSum += ad.lak;
-    const total = itemSum + addonSum;
-
-    const namesGuest = items.map((it) => it.name[gLang] || it.name.en).join(' + ');
-    const namesOwner = items.map((it) => it.name[uiLang] || it.name.en).join(' + ');
-    const addonGuest = addons.length ? addons.map((a) => a.name[gLang] || a.name.en).join(' + ') : '';
-    const addonOwner = addons.length ? addons.map((a) => a.name[uiLang] || a.name.en).join(' + ') : c.none;
-
-    let reply = '';
-    if (gLang === 'lo') {
-      reply = `${namesGuest}${mode === 'hotel' ? ` (${qty} ຄືນ)` : mult > 1 ? ` (×${mult})` : ''}: ${fmtLak(itemSum)} (${fmtUsd(itemSum)})${addonGuest ? `\n${addonGuest}: ${fmtLak(addonSum)}` : ''}\nລວມປະເມີນ: ${fmtLak(total)} (${fmtUsd(total)}).\n\nທ່ານສາມາດກົດຢືນຢັນຜ່ານ WhatsApp ເພື່ອໃຫ້ພະນັກງານບັນທຶກຄິວໄດ້ທັນທີ.`;
-    } else if (gLang === 'zh') {
-      reply = `${namesGuest}${mode === 'hotel' ? `（${qty} 晚）` : ''}：${fmtLak(itemSum)}（约 ${fmtUsd(itemSum)}）${addonGuest ? `\n${addonGuest}：${fmtLak(addonSum)}` : ''}\n预估总计：${fmtLak(total)}（约 ${fmtUsd(total)}）。\n\n请点击右侧 WhatsApp 按钮发送给门店确认。`;
-    } else {
-      reply = `${namesGuest}${mode === 'hotel' ? ` (${qty} ${qty > 1 ? 'nights' : 'night'})` : mult > 1 ? ` (×${mult})` : ''}: ${fmtLak(itemSum)} (${fmtUsd(itemSum)})${addonGuest ? `\n${addonGuest}: ${fmtLak(addonSum)}` : ''}\nEstimated total: ${fmtLak(total)} (${fmtUsd(total)}).\n\nUse the WhatsApp handoff on the right to confirm directly with our team.`;
-    }
-
-    addBubble('bot', reply, c.aiRole);
-    summary = {
-      status: c.extracted,
-      warn: false,
-      lang: langLabel(gLang),
-      req: namesOwner,
-      detail: mode === 'hotel' ? `${qty} ${c.nights} · ${whenOwner}` : (mult > 1 ? `×${mult} · ${whenOwner}` : whenOwner),
-      addon: addonOwner,
-      totalLak: total,
+  if (isClinic) {
+    return {
+      venue: { en: 'Aura Dental & Aesthetic', lo: 'Aura Dental & Aesthetic · ວຽງຈັນ' },
+      img: '../assets/clinic/aura-sculptural-hero.webp',
+      guest: q,
+      cardTitle: { en: 'Clinic Slot Inquiry', lo: 'ຄຳຂໍນັດຄິວຄລີນິກ' },
+      cardText: {
+        en: 'Matched from approved clinic fee schedule. Medical advice remains strictly with licensed doctors.',
+        lo: 'ກວດສອບຈາກຕາຕະລາງລາຄາຄລີນິກແທ້. ຄຳແນະນຳທາງການແພດສົ່ງຕໍ່ໃຫ້ທ່ານໝໍໂດຍຕົງ.',
+      },
+      price: `1,800,000 LAK (${fmtUsd(1800000)}) · Verified rate`,
+      wa: {
+        en: `Clinic Inquiry (${isLao ? 'Lao' : isZh ? 'Chinese' : 'English'}): ${q}\nMatched fee: 1,800,000 LAK · Pending front-desk confirmation`,
+        lo: `ຄຳຂໍນັດຄລີນິກ: ${q}\nລາຄາອ້າງອີງ: 1,800,000 ກີບ · ລໍຖ້າພະນັກງານຢືນຢັນຄິວ`,
+      },
     };
-    renderSummary();
-    return;
   }
-
-  if (m.faqRx.test(text)) {
-    addBubble('bot', m.faqMsg[gLang] || m.faqMsg.en, c.aiRole);
-    summary = { status: c.faqState, warn: false, lang: langLabel(gLang), req: 'General Policy / Hours', detail: trimClean(text, 44), addon: c.none, totalLak: 0 };
-    renderSummary();
-    return;
+  if (isCafe) {
+    return {
+      venue: { en: 'KHOON Coffee · Flower · Plant', lo: 'KHOON ຄູນ · ວຽງຈັນ' },
+      img: '../assets/previews/khoon/drinks-trio.webp',
+      guest: q,
+      cardTitle: { en: 'Cafe Menu & Pickup Match', lo: 'ລາຍການເມນູຄາເຟ່ທີ່ກົງກັນ' },
+      cardText: {
+        en: 'Verified current drink and pastry prices ready for table order or WhatsApp pickup.',
+        lo: 'ກວດສອບລາຄາເຄື່ອງດື່ມ ແລະ ເຂົ້າໜົມປັດຈຸບັນພ້ອມສັ່ງເຂົ້າ WhatsApp.',
+      },
+      price: '60,000 to 65,000 LAK · Open 08:00 to 16:00',
+      wa: {
+        en: `Cafe Inquiry: ${q}\nFormatted for barista WhatsApp queue`,
+        lo: `ຄຳຖາມຄາເຟ່: ${q}\nຈັດຮູບແບບພ້ອມສົ່ງເຂົ້າ WhatsApp ບາຣິສຕ້າ`,
+      },
+    };
   }
-
-  const rateList = m.items.map((it) => `• ${it.name[gLang] || it.name.en} — ${fmtLak(it.lak)} (${fmtUsd(it.lak)})`).join('\n');
-  const fallback = gLang === 'lo'
-    ? `ລາຍການລາຄາຫຼັກຂອງຮ້ານ:\n${rateList}\n\nລະບຸລາຍການ ແລະ ວັນທີທີ່ຕ້ອງການເພື່ອຄິດໄລ່ລາຄາລວມ.`
-    : gLang === 'zh'
-      ? `官方参考价目：\n${rateList}\n\n请告知具体项目与日期，我将为您核算总价。`
-      : `Verified rates:\n${rateList}\n\nSpecify your preferred option and date for a complete estimate.`;
-  addBubble('bot', fallback, c.aiRole);
-  summary = { status: c.faqState, warn: false, lang: langLabel(gLang), req: 'Rate Card Sent', detail: trimClean(text, 44), addon: c.none, totalLak: 0 };
-  renderSummary();
+  const total = 2137500 * nights;
+  return {
+    venue: { en: 'Mekong Courtyard Hotel', lo: 'Mekong Courtyard Hotel · ວຽງຈັນ' },
+    img: '../assets/stay/villa-heritage-hero.webp',
+    guest: q,
+    cardTitle: { en: `Courtyard Suite · ${nights} Nights`, lo: `Courtyard Suite · ${nights} ຄືນ` },
+    cardText: {
+      en: `Answered in ${isLao ? 'Lao' : isZh ? 'Chinese' : 'English'} from verified direct rates with breakfast included.`,
+      lo: `ຕອບເປັນພາສາ${isLao ? 'ລາວ' : isZh ? 'ຈີນ' : 'ອັງກິດ'}ຈາກຕາຕະລາງລາຄາຈອງຕົງ ລວມອາຫານເຊົ້າ.`,
+    },
+    price: `${fmtLak(total)} (${fmtUsd(total)}) · 0% OTA fee`,
+    wa: {
+      en: `Direct Stay Inquiry (${nights} nights): ${q}\nEstimated direct rate: ${fmtLak(total)} (${fmtUsd(total)})`,
+      lo: `ຄຳຂໍຈອງຫ້ອງ (${nights} ຄືນ): ${q}\nລາຄາຈອງຕົງ: ${fmtLak(total)} (${fmtUsd(total)})`,
+    },
+  };
 }
 
-function renderSummary() {
-  const c = COPY[uiLang];
-  const m = MODES[mode];
-  const badge = $('statusBadge');
-  if (badge) {
-    badge.textContent = summary.status || c.ready;
-    badge.className = 'status-line' + (summary.warn ? ' warn' : '');
+function renderOperations() {
+  const host = $('opsChoices');
+  if (host) {
+    host.replaceChildren();
+    OPS_PRESETS.forEach((p, i) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'stage-choice';
+      btn.setAttribute('role', 'radio');
+      btn.setAttribute('aria-checked', !customOpsNote && i === opsIdx ? 'true' : 'false');
+      const l = document.createElement('span'); l.textContent = p.label[lang];
+      const s = document.createElement('span'); s.className = 'stage-choice-sub'; s.textContent = p.sub[lang];
+      btn.append(l, s);
+      btn.addEventListener('click', () => {
+        customOpsNote = '';
+        opsIdx = i;
+        renderOperations();
+      });
+      host.appendChild(btn);
+    });
   }
-  setText('valBiz', m.biz[uiLang]);
-  setText('valLang', summary.lang);
-  setText('valReq', summary.req);
-  setText('valDetail', summary.detail);
-  setText('valAddon', summary.addon);
-  setText('valTotal', summary.totalLak > 0 ? `${fmtLak(summary.totalLak)} (${fmtUsd(summary.totalLak)})` : '—');
 
-  const lines = [
-    `[${m.biz.en}]`,
-    `Language: ${summary.lang}`,
-    `Item: ${summary.req}`,
-    `Details: ${summary.detail}`,
-    `Add-on: ${summary.addon}`,
-    summary.totalLak > 0 ? `Estimate: ${fmtLak(summary.totalLak)} (${fmtUsd(summary.totalLak)})` : '',
-  ].filter(Boolean);
-  const btn = $('handoffBtn');
-  if (btn) btn.href = `https://wa.me/${STUDIO_WA}?text=${encodeURIComponent(lines.join('\n'))}`;
+  const preset = OPS_PRESETS[opsIdx];
+  const rowsHost = $('opsMenuRows');
+  if (rowsHost) {
+    rowsHost.replaceChildren();
+    const list = customOpsNote
+      ? [[lang === 'en' ? 'Active shop notice' : 'ແຈ້ງການລ່າສຸດ', customOpsNote, 'state-alert'], ...preset.rows[lang].slice(0, 2)]
+      : preset.rows[lang];
+    list.forEach(([k, v, cls]) => {
+      const r = document.createElement('div');
+      r.className = 'tablet-row';
+      const s1 = document.createElement('span'); s1.textContent = k;
+      const s2 = document.createElement('span'); s2.className = cls; s2.textContent = v;
+      r.append(s1, s2);
+      rowsHost.appendChild(r);
+    });
+  }
+  setText('opsDraft', customOpsNote
+    ? (lang === 'en'
+        ? `Auto-drafted announcement:\nLive shop update: ${customOpsNote}. Check our website for current availability or message us on WhatsApp.`
+        : `ຂໍ້ຄວາມປະກາດທີ່ AI ຮ່າງໃຫ້:\nອັບເດດຈາກຮ້ານ: ${customOpsNote}. ກົດເບິ່ງສະຖານະລ່າສຸດເທິງເວັບ ຫຼື ທັກ WhatsApp ໄດ້ເລີຍ.`)
+    : preset.draft[lang]);
 }
 
-function resetChat() {
-  const log = $('chatLog');
-  if (log) log.replaceChildren();
-  const c = COPY[uiLang];
-  addBubble('bot', MODES[mode].welcome[uiLang], c.aiRole);
-  summary = { status: c.ready, warn: false, lang: '—', req: '—', detail: '—', addon: '—', totalLak: 0 };
-  renderSummary();
+function renderDocuments() {
+  const host = $('docChoices');
+  if (host) {
+    host.replaceChildren();
+    DOC_FLOWS.forEach((d, i) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'stage-choice';
+      btn.setAttribute('role', 'radio');
+      btn.setAttribute('aria-checked', i === docIdx ? 'true' : 'false');
+      const l = document.createElement('span'); l.textContent = d.label[lang];
+      const s = document.createElement('span'); s.className = 'stage-choice-sub'; s.textContent = d.sub[lang];
+      btn.append(l, s);
+      btn.addEventListener('click', () => {
+        docIdx = i;
+        renderDocuments();
+      });
+      host.appendChild(btn);
+    });
+  }
+  const cur = DOC_FLOWS[docIdx];
+  setText('docRawText', cur.raw[lang]);
+  setText('docCleanText', cur.clean[lang]);
+}
+
+function renderSecurity() {
+  const host = $('secChoices');
+  if (host) {
+    host.replaceChildren();
+    SEC_SCENARIOS.forEach((s, i) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'stage-choice';
+      btn.setAttribute('role', 'radio');
+      btn.setAttribute('aria-checked', i === secIdx ? 'true' : 'false');
+      const l = document.createElement('span'); l.textContent = s.label[lang];
+      const sub = document.createElement('span'); sub.className = 'stage-choice-sub'; sub.textContent = s.sub[lang];
+      btn.append(l, sub);
+      btn.addEventListener('click', () => {
+        secIdx = i;
+        renderSecurity();
+      });
+      host.appendChild(btn);
+    });
+  }
+
+  const pipe = $('secPipeline');
+  if (pipe) {
+    pipe.replaceChildren();
+    SEC_SCENARIOS[secIdx].nodes[lang].forEach(([title, sub, status, cls]) => {
+      const node = document.createElement('div');
+      node.className = `sec-node ${cls}`;
+      const left = document.createElement('div');
+      const st = document.createElement('strong'); st.textContent = title;
+      const sp = document.createElement('span'); sp.textContent = sub;
+      left.append(st, sp);
+      const res = document.createElement('span');
+      res.className = 'sec-result';
+      res.textContent = status;
+      node.append(left, res);
+      pipe.appendChild(node);
+    });
+  }
+}
+
+function renderCustomScope() {
+  const c = COPY[lang];
+  const bizSel = $('bizSelect');
+  const goalSel = $('goalSelect');
+  if (!bizSel || !goalSel) return;
+
+  const prevBiz = bizSel.selectedIndex >= 0 ? bizSel.selectedIndex : 0;
+  const prevGoal = goalSel.selectedIndex >= 0 ? goalSel.selectedIndex : 0;
+  bizSel.replaceChildren();
+  goalSel.replaceChildren();
+
+  c.bizOpts.forEach((opt) => {
+    const o = document.createElement('option');
+    o.value = opt;
+    o.textContent = opt;
+    bizSel.appendChild(o);
+  });
+  c.goalOpts.forEach((opt) => {
+    const o = document.createElement('option');
+    o.value = opt;
+    o.textContent = opt;
+    goalSel.appendChild(o);
+  });
+  bizSel.selectedIndex = Math.min(prevBiz, c.bizOpts.length - 1);
+  goalSel.selectedIndex = Math.min(prevGoal, c.goalOpts.length - 1);
+  updateCustomSummary();
+}
+
+function updateCustomSummary() {
+  const bizSel = $('bizSelect');
+  const goalSel = $('goalSelect');
+  const nameInp = $('bizNameInput');
+  if (!bizSel || !goalSel) return;
+  const biz = bizSel.value;
+  const goal = goalSel.value;
+  const bName = nameInp ? nameInp.value.trim() : '';
+
+  const text = lang === 'en'
+    ? `Scope brief for Laven Studio:\nBusiness: ${bName ? `${bName} (${biz})` : biz}\nGoal: ${goal}\nRequest: Architecture review, timeline, and transparent cost estimate.`
+    : `ສະຫຼຸບຄວາມຕ້ອງການເຖິງ Laven Studio:\nທຸລະກິດ: ${bName ? `${bName} (${biz})` : biz}\nໂຊລູຊັນທີ່ສົນໃຈ: ${goal}\nຂໍໃຫ້ຊ່ວຍປະເມີນໂຄງສ້າງລະບົບ, ເວລາສົ່ງມອບ ແລະ ຄ່າໃຊ້ຈ່າຍ.`;
+
+  setText('scopePreview', text);
+  const waBtn = $('customWaBtn');
+  if (waBtn) waBtn.href = `https://wa.me/${STUDIO_WA}?text=${encodeURIComponent(text)}`;
+}
+
+function renderVariantPanels() {
+  document.querySelectorAll('.variant-tab').forEach((t) => {
+    t.setAttribute('aria-selected', t.dataset.variant === activeVariant ? 'true' : 'false');
+  });
+  document.querySelectorAll('.stage-panel').forEach((p) => {
+    p.hidden = p.dataset.panel !== activeVariant;
+  });
 }
 
 function renderAll() {
-  document.documentElement.lang = uiLang;
-  const c = COPY[uiLang];
-  const m = MODES[mode];
-
-  document.querySelectorAll('.lang-btn').forEach((b) => {
-    const active = b.dataset.lang === uiLang;
-    b.classList.toggle('active', active);
-    b.setAttribute('aria-pressed', active ? 'true' : 'false');
-  });
-  document.querySelectorAll('.mode-btn').forEach((b) => {
-    const active = b.dataset.mode === mode;
-    b.classList.toggle('active', active);
-    b.setAttribute('aria-selected', active ? 'true' : 'false');
+  const c = COPY[lang];
+  document.documentElement.lang = lang;
+  document.querySelectorAll('.lang-opt').forEach((b) => {
+    b.setAttribute('aria-pressed', b.dataset.lang === lang ? 'true' : 'false');
   });
 
-  setText('backLink', c.backLink);
-  setText('navTitle', c.navTitle);
-  setText('eyebrow', c.eyebrow);
-  setText('pageTitle', c.pageTitle);
-  setText('pageLead', c.pageLead);
-  setText('tabHotel', c.tabs.hotel);
-  setText('tabClinic', c.tabs.clinic);
-  setText('tabCafe', c.tabs.cafe);
-  setText('demoNote', c.demoNote);
-  setText('chatHeading', c.chatHeading);
-  if ($('chatInput')) $('chatInput').placeholder = c.inputPh;
-  setText('sendBtn', c.sendBtn);
-  setText('sumHeading', c.sumHeading);
+  setText('navSol', c.navSol);
+  setText('navManaged', c.navManaged);
+  setText('navOwn', c.navOwn);
+  setText('navPricing', c.navPricing);
+  setText('heroTitle', c.heroTitle);
+  setText('heroSub', c.heroSub);
+
+  setText('tabMessaging', c.tabs.messaging);
+  setText('tabOperations', c.tabs.operations);
+  setText('tabDocuments', c.tabs.documents);
+  setText('tabSecurity', c.tabs.security);
+  setText('tabCustom', c.tabs.custom);
+
+  setText('mTitle', c.mTitle);
+  setText('mBody', c.mBody);
+  setText('mNote', c.mNote);
+  if ($('msgInput')) $('msgInput').placeholder = c.msgPh;
+  setText('msgSendBtn', c.msgSend);
+  setText('waBannerTitle', c.waBannerTitle);
+  setText('waBannerTime', c.waBannerTime);
+
+  setText('oTitle', c.oTitle);
+  setText('oBody', c.oBody);
+  setText('oNote', c.oNote);
+  setText('opsVenue', c.opsVenue);
+  setText('opsSyncState', c.opsSync);
+  if ($('opsInput')) $('opsInput').placeholder = c.opsPh;
+  setText('opsApplyBtn', c.opsApply);
+
+  setText('dTitle', c.dTitle);
+  setText('dBody', c.dBody);
+  setText('dNote', c.dNote);
+  setText('docRawHead', c.docRawHead);
+  setText('docCleanHead', c.docCleanHead);
+
+  setText('sTitle', c.sTitle);
+  setText('sBody', c.sBody);
+  setText('sNote', c.sNote);
+
+  setText('cTitle', c.cTitle);
+  setText('cBody', c.cBody);
+  setText('cNote', c.cNote);
   setText('lblBiz', c.lblBiz);
-  setText('lblLang', c.lblLang);
-  setText('lblReq', c.lblReq);
-  setText('lblDetail', c.lblDetail);
-  setText('lblAddon', c.lblAddon);
-  setText('lblTotal', c.lblTotal);
-  setText('sumNote', c.sumNote);
-  setText('handoffBtn', c.handoffBtn);
-  setText('specTitle', c.specTitle);
-  setText('specSub', c.specSub);
+  setText('lblGoal', c.lblGoal);
+  setText('lblName', c.lblName);
+  if ($('bizNameInput')) $('bizNameInput').placeholder = c.bizNamePh;
+  setText('customWaBtn', c.customWaBtn);
 
-  const table = $('specTable');
-  if (table) {
-    table.replaceChildren();
-    for (const [k, v] of c.specs) {
-      const row = document.createElement('div');
-      row.className = 'spec-row';
-      const st = document.createElement('strong');
-      st.textContent = k;
-      const p = document.createElement('p');
-      p.textContent = v;
-      row.append(st, p);
-      table.appendChild(row);
-    }
+  setText('manTitle', c.manTitle);
+  setText('manBody', c.manBody);
+  const ml = $('manList');
+  if (ml) {
+    ml.replaceChildren();
+    c.manList.forEach((line) => {
+      const li = document.createElement('li');
+      li.textContent = line;
+      ml.appendChild(li);
+    });
   }
 
-  setText('ctaTitle', c.ctaTitle);
-  setText('ctaBody', c.ctaBody);
-  setText('feesLink', c.feesLink);
-  const sWa = $('studioWaBtn');
-  if (sWa) {
-    sWa.textContent = c.studioWaBtn;
-    sWa.href = `https://wa.me/${STUDIO_WA}?text=${encodeURIComponent(c.studioWaMsg)}`;
+  setText('ownTitle', c.ownTitle);
+  setText('ownBody', c.ownBody);
+  const or = $('ownRows');
+  if (or) {
+    or.replaceChildren();
+    c.ownRows.forEach(([k, v]) => {
+      const tr = document.createElement('tr');
+      const th = document.createElement('th'); th.textContent = k;
+      const td = document.createElement('td'); td.textContent = v;
+      tr.append(th, td);
+      or.appendChild(tr);
+    });
   }
 
-  const sRow = $('sampleRow');
-  if (sRow) {
-    sRow.replaceChildren();
-    for (const s of m.samples) {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'sample-btn';
-      btn.textContent = s.label;
-      btn.addEventListener('click', () => handleQuery(s.text));
-      sRow.appendChild(btn);
-    }
+  setText('closeTitle', c.closeTitle);
+  setText('closeBody', c.closeBody);
+  const closeBtn = $('closeWaBtn');
+  if (closeBtn) {
+    closeBtn.textContent = c.closeWaBtn;
+    closeBtn.href = `https://wa.me/${STUDIO_WA}?text=${encodeURIComponent(c.closeWaMsg)}`;
   }
+  setText('footLoc', c.footLoc);
+  setText('backHomeLink', c.backHome);
 
-  resetChat();
+  renderVariantPanels();
+  renderMessaging();
+  renderOperations();
+  renderDocuments();
+  renderSecurity();
+  renderCustomScope();
 }
 
-document.querySelectorAll('.lang-btn').forEach((b) => b.addEventListener('click', () => {
-  if (b.dataset.lang === 'lo' || b.dataset.lang === 'en') { uiLang = b.dataset.lang; renderAll(); }
-}));
-document.querySelectorAll('.mode-btn').forEach((b) => b.addEventListener('click', () => {
-  if (['hotel', 'clinic', 'cafe'].includes(b.dataset.mode)) { mode = b.dataset.mode; renderAll(); }
-}));
-if ($('resetBtn')) $('resetBtn').addEventListener('click', resetChat);
-if ($('chatForm')) {
-  $('chatForm').addEventListener('submit', (e) => {
+// Navigation & Variant Interactions
+document.querySelectorAll('.lang-opt').forEach((b) => {
+  b.addEventListener('click', () => {
+    const next = b.dataset.lang;
+    if ((next === 'en' || next === 'lo') && next !== lang) {
+      lang = next;
+      renderAll();
+    }
+  });
+});
+
+document.querySelectorAll('.variant-tab').forEach((t) => {
+  t.addEventListener('click', () => {
+    activeVariant = t.dataset.variant;
+    renderVariantPanels();
+  });
+});
+
+if ($('msgForm')) {
+  $('msgForm').addEventListener('submit', (e) => {
     e.preventDefault();
-    const inp = $('chatInput');
-    if (!inp) return;
-    const val = inp.value;
+    const inp = $('msgInput');
+    if (!inp || !inp.value.trim()) return;
+    customMsg = parseCustomQuestion(inp.value);
     inp.value = '';
-    handleQuery(val);
+    renderMessaging();
   });
 }
+
+if ($('opsForm')) {
+  $('opsForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const inp = $('opsInput');
+    if (!inp || !inp.value.trim()) return;
+    customOpsNote = inp.value.trim();
+    inp.value = '';
+    renderOperations();
+  });
+}
+
+if ($('bizSelect')) $('bizSelect').addEventListener('change', updateCustomSummary);
+if ($('goalSelect')) $('goalSelect').addEventListener('change', updateCustomSummary);
+if ($('bizNameInput')) $('bizNameInput').addEventListener('input', updateCustomSummary);
+
+const navEl = $('siteNav');
+function syncNav() {
+  if (navEl) navEl.classList.toggle('scrolled', window.scrollY > 16);
+}
+window.addEventListener('scroll', syncNav, { passive: true });
+syncNav();
 
 renderAll();
