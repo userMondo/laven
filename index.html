@@ -573,10 +573,10 @@
     .brass-kicker { color: var(--brass); }
     .muted-txt { color: var(--muted); }
 
-    /* Interactive Live Studies — Dark 3-Column Architectural Gallery */
+    /* Interactive Live Studies — Dark 2x2 Architectural Gallery (AI First) */
     .studies-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 1px;
       background: var(--hairline);
       border-top: 1px solid var(--brass-dim);
@@ -617,7 +617,8 @@
     .study:hover .study-img { border-color: var(--brass); }
     .study-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.9s var(--ease); }
     .study:hover .study-img img { transform: scale(1.045); }
-    .study-meta { display: flex; justify-content: space-between; gap: 10px; margin-top: 18px; color: var(--muted); font-size: 0.64rem; }
+    .study-meta { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 10px; margin-top: 18px; color: var(--muted); font-size: 0.64rem; }
+    .study-meta span { white-space: nowrap; }
     .study h3 { font-size: clamp(1.7rem, 2.2vw, 2.25rem); line-height: 1.06; margin-top: 8px; }
     .study p { font-size: 0.88rem; color: var(--muted); margin-top: 8px; line-height: 1.55; }
     .study-go {
@@ -875,6 +876,11 @@
       .foot-grid { grid-template-columns: 1fr; gap: 28px; }
     }
 
+    @media (max-width: 560px) {
+      #nav-wa { display: none; }
+      .brand strong { font-size: 1.05rem; letter-spacing: 0.08em; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       *, *::before, *::after { transition: none !important; animation: none !important; }
@@ -927,14 +933,14 @@
         <div class="cinema-scrim" aria-hidden="true"></div>
 
         <div class="overlay-layer">
-          <!-- ACT I: IMMEDIATE ENTRANCE WITH PLAIN-LANGUAGE VALUE & ZERO-RISK CTA -->
+          <!-- ACT I: IMMEDIATE ENTRANCE — AI INTEGRATION & END-TO-END WEB SYSTEMS FIRST -->
           <div class="overlay-beat beat-entrance active interactive">
-            <div class="mono beat-kicker" data-i18n="b1k">VIENTIANE · WEBSITES &amp; QR MENUS</div>
-            <h1 class="serif" data-i18n-em="b1h">Websites &amp; QR menus that bring <em>more guests</em>.</h1>
-            <p class="beat-entrance-sub" data-i18n="b1p">4-language cafe QR menus, 0%-commission hotel booking, and clinic websites — built in 48 hours. Test a free working preview before paying.</p>
+            <div class="mono beat-kicker" data-i18n="b1k">VIENTIANE · AI INTEGRATION &amp; WEB SYSTEMS</div>
+            <h1 class="serif" data-i18n-em="b1h">Websites &amp; <em>24/7 AI assistants</em> built end-to-end.</h1>
+            <p class="beat-entrance-sub" data-i18n="b1p">Multilingual AI receptionists (Lao · EN · ZH), booking systems, domain setup, backend &amp; security handled for you — test live before paying.</p>
             <div class="entrance-actions">
-              <a id="act1-wa" href="https://wa.me/8562057818437" target="_blank" rel="noopener noreferrer" class="btn" data-i18n="cta1">Get Free 24h Preview ↗</a>
-              <a href="#studies" class="text-cta mono" data-i18n="cta2">Try Live Demos ↓</a>
+              <a href="demos/ai-concierge.html" data-study-href="demos/ai-concierge.html" class="btn" data-i18n="ctaAi">Test Live AI Demo ↗</a>
+              <a id="act1-wa" href="https://wa.me/8562057818437" target="_blank" rel="noopener noreferrer" class="text-cta mono" data-i18n="cta1">Get Free 24h Preview ↗</a>
             </div>
           </div>
 
@@ -979,7 +985,7 @@
           <button type="button" class="rail-step" aria-current="false">04</button>
           <button type="button" class="rail-step" aria-current="false">05</button>
           <div class="rail-track" aria-hidden="true"><div class="rail-fill" id="progRail"></div></div>
-          <span class="rail-label mono" id="railLabel" aria-live="polite">01 · OVERVIEW</span>
+          <span class="rail-label mono" id="railLabel" aria-live="polite">01 · AI &amp; WEB SYSTEMS</span>
         </div>
 
         <div class="scroll-cue mono" id="scrollCue" aria-hidden="true">
@@ -1035,11 +1041,21 @@
         </div>
 
         <div class="studies-grid">
+          <a class="study study-0" href="demos/ai-concierge.html" data-study-href="demos/ai-concierge.html">
+            <div class="study-img">
+              <img src="assets/ai/ai-concierge-hero.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Laven AI Concierge multilingual 24/7 receptionist and booking ticket desk preview" />
+            </div>
+            <div class="study-meta mono"><span>01 · ລາວ / EN / 中文</span><span data-i18n="s0Tag">FEATURED · AI &amp; AUTOMATION</span></div>
+            <h3 class="serif">AI Concierge Desk</h3>
+            <p data-i18n="s0p">24/7 multilingual AI receptionist (Lao · EN · Chinese) that answers guests from your verified rates, extracts a structured booking ticket, and hands off cleanly to WhatsApp.</p>
+            <span class="study-go mono" data-i18n="openDemo">TRY LIVE DEMO ↗</span>
+          </a>
+
           <a class="study study-1" href="demos/cafe-menu.html" data-study-href="demos/cafe-menu.html">
             <div class="study-img">
               <img src="assets/cafe/brew-lab-hero.webp" width="1200" height="675" loading="lazy" decoding="async" alt="Mekong Roast 4-language specialty cafe QR menu preview" />
             </div>
-            <div class="study-meta mono"><span>01 · EN / ລາວ / ไทย / 中文</span><span data-i18n="s1Tag">EDITION II · CAFE &amp; QR MENU</span></div>
+            <div class="study-meta mono"><span>02 · EN / ລາວ / ไทย / 中文</span><span data-i18n="s1Tag">EDITION II · CAFE &amp; QR MENU</span></div>
             <h3 class="serif">Mekong Roast</h3>
             <p data-i18n="s1p">Cafe homepage + 4-language table QR menu where guests tap to build an order, copy Wi-Fi in one tap, and show their screen to staff or send on WhatsApp.</p>
             <span class="study-go mono" data-i18n="openDemo">TRY LIVE DEMO ↗</span>
@@ -1047,9 +1063,9 @@
 
           <a class="study study-2" href="demos/boutique-stay.html" data-study-href="demos/boutique-stay.html">
             <div class="study-img">
-              <img src="assets/stay/villa-heritage-hero.webp" srcset="assets/stay/villa-heritage-hero-sm.webp 720w, assets/stay/villa-heritage-hero.webp 1200w" sizes="(max-width: 960px) 100vw, 33vw" width="1200" height="675" loading="lazy" decoding="async" alt="Chanthabouly Garden Villa Indochine lotus courtyard at dusk" />
+              <img src="assets/stay/villa-heritage-hero.webp" srcset="assets/stay/villa-heritage-hero-sm.webp 720w, assets/stay/villa-heritage-hero.webp 1200w" sizes="(max-width: 960px) 100vw, 50vw" width="1200" height="675" loading="lazy" decoding="async" alt="Chanthabouly Garden Villa Indochine lotus courtyard at dusk" />
             </div>
-            <div class="study-meta mono"><span>02 · EN / ລາວ / 中文</span><span data-i18n="s2Tag">EDITION II · HOTEL BOOKING</span></div>
+            <div class="study-meta mono"><span>03 · EN / ລາວ / 中文</span><span data-i18n="s2Tag">EDITION II · HOTEL BOOKING</span></div>
             <h3 class="serif">Chanthabouly Villa</h3>
             <p data-i18n="s2p">Boutique hotel website with direct WhatsApp room &amp; airport/railway transfer booking — calculates nights and totals automatically in USD + LAK.</p>
             <span class="study-go mono" data-i18n="openDemo">TRY LIVE DEMO ↗</span>
@@ -1059,7 +1075,7 @@
             <div class="study-img">
               <img src="assets/clinic/aura-sculptural-hero.webp" width="1200" height="675" loading="lazy" decoding="async" alt="Aura Clinic sculptural glass beauty and dental flagship preview" />
             </div>
-            <div class="study-meta mono"><span>03 · EN / ລາວ / 中文</span><span data-i18n="s3Tag">EDITION II · CLINIC &amp; SPA</span></div>
+            <div class="study-meta mono"><span>04 · EN / ລາວ / 中文</span><span data-i18n="s3Tag">EDITION II · CLINIC &amp; SPA</span></div>
             <h3 class="serif">Aura Clinic</h3>
             <p data-i18n="s3p">Clinic and spa website with clear treatment prices, photos of your space, and 1-tap WhatsApp appointment booking.</p>
             <span class="study-go mono" data-i18n="openDemo">TRY LIVE DEMO ↗</span>
@@ -1229,7 +1245,7 @@
     </div>
   </footer>
 
-  <script src="config.js?v=20261227b"></script>
-  <script type="module" src="assets/js/motion3d-page.js?v=20261227b"></script>
+  <script src="config.js?v=20270101b"></script>
+  <script type="module" src="assets/js/motion3d-page.js?v=20270101b"></script>
 </body>
 </html>
