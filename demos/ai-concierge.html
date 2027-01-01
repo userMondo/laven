@@ -8,50 +8,51 @@
   <title>AI Solutions | Laven Studio</title>
   <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
   <link rel="canonical" href="https://lavenstudio.pro/demos/ai-concierge.html" />
-  <meta name="description" content="Explore Laven Studio AI solutions: 24/7 messaging agents, live shop operations, document automation, managed cloud security, and custom deployments for Vientiane businesses." />
+  <meta name="description" content="Explore Laven Studio AI solutions: 24/7 messaging agents, live shop operations, document & menu scanning, managed cloud security, and custom deployments for Vientiane businesses." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://lavenstudio.pro/demos/ai-concierge.html" />
   <meta property="og:title" content="AI Solutions | Laven Studio" />
-  <meta property="og:description" content="Explore interactive AI solutions built and secured end to end for businesses in Vientiane." />
+  <meta property="og:description" content="Explore real-world interactive AI solutions built and secured end to end for businesses in Vientiane." />
   <meta property="og:image" content="https://lavenstudio.pro/assets/ai/ai-concierge-hero.webp" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Lao:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     /* ==========================================================================
-       LAVEN STUDIO AI SOLUTIONS: ARCHITECTURAL SILVER & OBSIDIAN PRODUCT SYSTEM
-       Strict Design Tokens:
+       LAVEN STUDIO AI SOLUTIONS: ARCHITECTURAL SILVER & OBSIDIAN HARDWARE STAGE
+       - Luminous light-theme real-world device screens floating inside dark stage
        - 1 versatile sans family (+ Lao script pairing), tabular-nums for figures
        - Strict 3-size body scale below hero: --text-heading, --text-body, --text-sm
-       - Zero eyebrows, zero decorative chips/badges, zero nested card cages
        - Explicit transition properties only, prefers-reduced-motion respected
        ========================================================================== */
     :root {
       --bg: #F5F5F7;
       --surface: #FFFFFF;
+      --surface-tint: #F2F3F6;
       --stage: #0A0A0C;
-      --stage-elevated: #141418;
-      --stage-subtle: #1D1D22;
       --ink: #111114;
       --muted: #52525B;
       --stage-ink: #F5F5F7;
       --stage-muted: #A1A1AA;
       --accent: #0066CC;
       --accent-hover: #0052A3;
-      --ok: #198754;
-      --ok-on-dark: #4ADE80;
-      --warn-on-dark: #FBBF24;
-      --danger: #DC2626;
-      --danger-on-dark: #F87171;
+      --ok: #157347;
+      --ok-soft: #E9F7EF;
+      --warn: #B45309;
+      --warn-soft: #FEF3C7;
+      --danger: #B91C1C;
+      --danger-soft: #FEE2E2;
+      --wa-green: #128C7E;
+      --wa-bubble: #E7FFDB;
       --line: rgba(17, 17, 20, 0.11);
-      --stage-line: rgba(245, 245, 247, 0.13);
+      --stage-line: rgba(245, 245, 247, 0.14);
 
       /* Strict 3-size body typography scale */
-      --text-heading: clamp(1.75rem, 3.1vw, 2.5rem);
+      --text-heading: clamp(1.75rem, 3vw, 2.45rem);
       --text-body: 1.0625rem;
       --text-sm: 0.875rem;
 
-      --radius-lg: 24px;
+      --radius-lg: 26px;
       --radius-md: 16px;
       --radius-sm: 10px;
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -67,7 +68,7 @@
     body {
       font-family: 'Plus Jakarta Sans', 'Noto Sans Lao', -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: var(--text-body);
-      line-height: 1.58;
+      line-height: 1.56;
       background: var(--bg);
       color: var(--ink);
       overflow-x: hidden;
@@ -101,7 +102,7 @@
       transition: background-color 200ms var(--ease), border-color 200ms var(--ease);
     }
     .nav.scrolled {
-      background: rgba(245, 245, 247, 0.95);
+      background: rgba(245, 245, 247, 0.96);
       backdrop-filter: saturate(180%) blur(20px);
       -webkit-backdrop-filter: saturate(180%) blur(20px);
       border-bottom-color: var(--line);
@@ -153,26 +154,26 @@
     }
 
     /* ==========================================================================
-       OPENING: MONUMENTAL CENTERED HEADLINE + WIDE INTERACTIVE PRODUCT STAGE
+       OPENING: MONUMENTAL HEADLINE + VARIANT BAR + DARK OBSIDIAN PRODUCT STAGE
        ========================================================================== */
     .opening {
-      padding: clamp(74px, 8.2vh, 96px) clamp(16px, 4vw, 48px) clamp(48px, 6vw, 80px);
+      padding: clamp(72px, 8vh, 94px) clamp(14px, 3.6vw, 44px) clamp(44px, 6vw, 76px);
       background:
-        radial-gradient(ellipse 80% 50% at 50% 0%, rgba(0, 102, 204, 0.055), transparent 70%),
+        radial-gradient(ellipse 80% 50% at 50% 0%, rgba(0, 102, 204, 0.05), transparent 70%),
         var(--bg);
     }
     .opening-head {
       max-width: 960px;
-      margin: 0 auto clamp(20px, 2.5vw, 30px);
+      margin: 0 auto clamp(18px, 2.4vw, 28px);
       text-align: center;
     }
     .opening-head h1 {
-      font-size: clamp(2.65rem, 6vw, 5rem);
+      font-size: clamp(2.5rem, 5.6vw, 4.75rem);
       font-weight: 700;
       letter-spacing: -0.04em;
       line-height: 1.03;
       color: var(--ink);
-      margin-bottom: 16px;
+      margin-bottom: 12px;
       text-wrap: balance;
     }
     .opening-head p {
@@ -184,8 +185,8 @@
 
     /* Connected Apple-Style Segmented Solution Selector */
     .variant-bar-wrap {
-      max-width: 1180px;
-      margin: 0 auto 24px;
+      max-width: 1240px;
+      margin: 0 auto 20px;
       display: flex;
       justify-content: center;
     }
@@ -216,27 +217,27 @@
     }
 
     /* ==========================================================================
-       WIDE OBSIDIAN PRODUCT STAGE (Interactive Hardware Showcase)
+       DARK OBSIDIAN PRODUCT STAGE HOUSING BRIGHT LIGHT-THEME REAL SCREENS
        ========================================================================== */
     .stage-shell {
-      max-width: 1220px;
+      max-width: 1260px;
       margin: 0 auto;
-      background: var(--stage);
+      background:
+        radial-gradient(ellipse 65% 75% at 72% 45%, rgba(255, 255, 255, 0.065), transparent 72%),
+        var(--stage);
       color: var(--stage-ink);
       border-radius: var(--radius-lg);
-      padding: clamp(24px, 4vw, 52px);
-      box-shadow: 0 32px 80px rgba(17, 17, 20, 0.14);
+      padding: clamp(22px, 3.4vw, 44px);
+      box-shadow: 0 36px 90px rgba(17, 17, 20, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.08);
       position: relative;
       overflow: hidden;
     }
     .stage-panel {
       display: grid;
-      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-      gap: clamp(24px, 4vw, 56px);
+      grid-template-columns: minmax(0, 0.76fr) minmax(0, 1.24fr);
+      gap: clamp(24px, 3.8vw, 48px);
       align-items: center;
-      opacity: 1;
-      transform: translateY(0);
-      transition: opacity 220ms var(--ease), transform 220ms var(--ease);
     }
     .stage-copy h2 {
       font-size: var(--text-heading);
@@ -244,58 +245,57 @@
       letter-spacing: -0.03em;
       line-height: 1.12;
       color: var(--stage-ink);
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
     .stage-copy p {
       font-size: var(--text-body);
       color: var(--stage-muted);
-      max-width: 48ch;
-      margin-bottom: 24px;
+      max-width: 44ch;
+      margin-bottom: 22px;
     }
 
-    /* Radio / Segmented Scenario Chooser inside dark stage */
+    /* Scenario Selector inside obsidian left rail */
     .stage-chooser {
       display: flex;
       flex-direction: column;
       border-top: 1px solid var(--stage-line);
-      margin-bottom: 24px;
+      margin-bottom: 18px;
     }
     .stage-choice {
       text-align: left;
-      padding: 14px 0;
+      padding: 13px 0;
       border-bottom: 1px solid var(--stage-line);
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
+      flex-direction: column;
+      gap: 2px;
       font-size: var(--text-sm);
       color: var(--stage-muted);
-      transition: color 160ms var(--ease), padding-left 180ms var(--ease);
+      transition: color 160ms var(--ease), padding-left 180ms var(--ease), border-color 160ms var(--ease);
     }
     .stage-choice:hover { color: var(--stage-ink); }
     .stage-choice[aria-checked="true"] {
       color: var(--stage-ink);
       font-weight: 600;
-      padding-left: 12px;
-      border-left: 2px solid var(--accent);
+      padding-left: 14px;
+      border-left: 2px solid #3B82F6;
     }
     .stage-choice-sub {
       font-size: var(--text-sm);
       color: var(--stage-muted);
       font-weight: 400;
     }
-
     .stage-disclosure {
       font-size: var(--text-sm);
       color: var(--stage-muted);
+      margin-bottom: 0;
     }
 
-    /* Primary Button (at most one per section) */
+    /* Primary Button */
     .btn-primary {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-height: 48px;
+      min-height: 46px;
       padding: 0 26px;
       border-radius: 999px;
       background: var(--accent);
@@ -308,285 +308,625 @@
     .btn-primary:active { transform: scale(0.985); }
 
     /* ==========================================================================
-       PRODUCT HARDWARE FRAMES INSIDE STAGE (Apple Precision Devices)
+       LUMINOUS LIGHT-THEME REAL-WORLD HARDWARE SCREENS (INSIDE BLACK STAGE)
        ========================================================================== */
-    .device-canvas {
+    .screen-stage {
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 14px;
+      min-width: 0;
     }
 
-    /* 1. Messaging Agent: Sculptural Phone + Floating Owner Notification */
-    .phone-frame {
-      background: var(--stage-elevated);
-      border: 1px solid var(--stage-line);
-      border-radius: 28px;
-      padding: 20px;
+    /* Shared Luminous Light Screen Frame (macOS / iPadOS / iOS) */
+    .light-device {
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow:
+        0 0 0 6px rgba(255, 255, 255, 0.08),
+        0 24px 64px rgba(0, 0, 0, 0.56);
+    }
+
+    /* Realistic iOS Status Bar + Safari Bar */
+    .ios-topbar {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      padding: 10px 18px 8px;
+      background: var(--surface);
+      color: var(--ink);
+      font-size: var(--text-sm);
+      font-weight: 600;
+    }
+    .ios-island {
+      width: 78px;
+      height: 20px;
+      border-radius: 999px;
+      background: #111114;
+      justify-self: center;
+    }
+    .ios-signals {
+      justify-self: end;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: var(--text-sm);
+      color: var(--ink);
+    }
+
+    .browser-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 16px;
+      background: var(--surface-tint);
+      border-bottom: 1px solid var(--line);
+      font-size: var(--text-sm);
+    }
+    .window-dots {
+      display: inline-flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .window-dots span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #D4D4D8;
+    }
+    .window-dots span:nth-child(1) { background: #FF5F57; }
+    .window-dots span:nth-child(2) { background: #FEBC2E; }
+    .window-dots span:nth-child(3) { background: #28C840; }
+
+    .url-pill {
+      flex: 1;
+      max-width: 340px;
+      margin: 0 auto;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--ink);
+      font-size: var(--text-sm);
+      font-weight: 500;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .browser-meta {
+      color: var(--muted);
+      font-size: var(--text-sm);
+      white-space: nowrap;
+    }
+
+    /* VARIANT 1: REAL LIGHT-MODE IPHONE + FLOATING IOS WHATSAPP BANNER */
+    .phone-workspace {
       display: flex;
       flex-direction: column;
       gap: 14px;
     }
-    .phone-status {
+    .ios-wa-push {
+      background: rgba(255, 255, 255, 0.98);
+      color: var(--ink);
+      border-radius: 18px;
+      padding: 12px 16px;
+      display: grid;
+      grid-template-columns: 36px minmax(0, 1fr);
+      gap: 12px;
+      align-items: start;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42);
+    }
+    .wa-app-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: #25D366;
+      display: grid;
+      place-items: center;
+      color: #FFFFFF;
+      flex-shrink: 0;
+    }
+    .wa-push-head {
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--stage-line);
+      align-items: baseline;
+      gap: 10px;
       font-size: var(--text-sm);
+      margin-bottom: 2px;
     }
-    .phone-status strong { font-weight: 600; color: var(--stage-ink); }
-    .phone-status span { color: var(--stage-muted); }
+    .wa-push-head strong { font-weight: 700; color: var(--ink); }
+    .wa-push-head span { color: var(--muted); font-size: var(--text-sm); }
+    .wa-push-body {
+      font-size: var(--text-sm);
+      color: var(--muted);
+      white-space: pre-line;
+      line-height: 1.45;
+    }
 
-    .guest-bubble {
+    .phone-body {
+      padding: 16px 18px 18px;
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .guest-msg {
       align-self: flex-end;
-      max-width: 86%;
-      padding: 12px 16px;
+      max-width: 84%;
+      padding: 11px 16px;
       border-radius: 18px 18px 4px 18px;
       background: var(--accent);
       color: #FFFFFF;
       font-size: var(--text-sm);
-      line-height: 1.5;
+      line-height: 1.45;
     }
-    .ai-visual-card {
-      background: var(--stage-subtle);
+    .ai-reply-card {
+      background: var(--surface-tint);
+      border: 1px solid var(--line);
       border-radius: var(--radius-md);
       overflow: hidden;
       display: grid;
-      grid-template-columns: 150px minmax(0, 1fr);
-      gap: 16px;
-      align-items: center;
+      grid-template-columns: 168px minmax(0, 1fr);
+      gap: 14px;
+      align-items: stretch;
     }
-    .ai-visual-card img {
+    .ai-reply-card img {
       width: 100%;
       height: 100%;
-      min-height: 132px;
+      min-height: 136px;
       object-fit: cover;
     }
-    .ai-visual-body {
+    .ai-reply-copy {
       padding: 14px 16px 14px 0;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      justify-content: center;
+      gap: 5px;
     }
-    .ai-visual-body strong {
+    .ai-reply-copy strong {
       font-size: var(--text-body);
-      font-weight: 600;
-      color: var(--stage-ink);
+      font-weight: 700;
+      color: var(--ink);
     }
-    .ai-visual-body p {
+    .ai-reply-copy p {
       font-size: var(--text-sm);
-      color: var(--stage-muted);
+      color: var(--muted);
       margin: 0;
-      line-height: 1.5;
+      line-height: 1.45;
     }
-    .ai-price-line {
+    .ai-reply-price {
       font-size: var(--text-sm);
-      font-weight: 600;
-      color: var(--stage-ink);
+      font-weight: 700;
+      color: var(--ok);
       margin-top: 2px;
     }
 
-    .wa-banner {
-      background: #132219;
-      border: 1px solid rgba(74, 222, 128, 0.28);
-      border-radius: var(--radius-md);
-      padding: 14px 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-    .wa-banner-head {
-      display: flex;
-      justify-content: space-between;
-      font-size: var(--text-sm);
-      color: var(--ok-on-dark);
-      font-weight: 600;
-    }
-    .wa-banner p {
-      font-size: var(--text-sm);
-      color: var(--stage-ink);
-      margin: 0;
-      white-space: pre-line;
-    }
-
-    .mini-composer {
+    .light-composer {
       display: flex;
       gap: 8px;
       padding-top: 4px;
     }
-    .mini-composer input {
+    .light-composer input {
       flex: 1;
       min-width: 0;
       min-height: 44px;
       padding: 0 16px;
       border-radius: 999px;
-      border: 1px solid var(--stage-line);
-      background: var(--stage);
-      color: var(--stage-ink);
+      border: 1px solid var(--line);
+      background: var(--surface-tint);
+      color: var(--ink);
       font: inherit;
       font-size: var(--text-sm);
     }
-    .mini-composer button {
+    .light-composer button {
       min-height: 44px;
-      padding: 0 18px;
+      padding: 0 20px;
       border-radius: 999px;
-      background: var(--stage-ink);
-      color: var(--stage);
+      background: var(--ink);
+      color: #FFFFFF;
       font-size: var(--text-sm);
       font-weight: 600;
       white-space: nowrap;
       transition: opacity 160ms var(--ease);
     }
-    .mini-composer button:hover { opacity: 0.88; }
+    .light-composer button:hover { opacity: 0.88; }
 
-    /* 2. Live Operations Tablet Preview */
-    .tablet-frame {
-      background: var(--stage-elevated);
-      border: 1px solid var(--stage-line);
-      border-radius: 24px;
-      padding: 22px;
+    /* VARIANT 2: REAL LIGHT-MODE STOREFRONT BROWSER WITH FOOD PHOTO CARDS */
+    .ops-body {
+      padding: 16px 18px 18px;
+      background: var(--surface);
       display: flex;
       flex-direction: column;
-      gap: 18px;
-    }
-    .tablet-menu {
-      display: flex;
-      flex-direction: column;
-    }
-    .tablet-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 12px;
-      padding: 12px 0;
-      border-bottom: 1px solid var(--stage-line);
-      font-size: var(--text-sm);
-    }
-    .tablet-row:last-child { border-bottom: none; }
-    .state-ok { color: var(--ok-on-dark); font-weight: 600; }
-    .state-alert { color: var(--danger-on-dark); font-weight: 600; }
-    .draft-post {
-      background: var(--stage-subtle);
-      border-radius: var(--radius-sm);
-      padding: 14px 16px;
-      font-size: var(--text-sm);
-      color: var(--stage-ink);
-      line-height: 1.55;
-      white-space: pre-line;
-    }
-
-    /* 3. Document & Data Intake Split */
-    .doc-compare {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
       gap: 14px;
     }
-    .doc-pane {
-      background: var(--stage-elevated);
-      border: 1px solid var(--stage-line);
-      border-radius: var(--radius-md);
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .doc-pane h3 {
+    .ops-notice-bar {
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--ok-soft);
+      color: var(--ok);
       font-size: var(--text-sm);
       font-weight: 600;
-      color: var(--stage-muted);
-    }
-    .doc-pane pre {
-      font-family: inherit;
-      font-size: var(--text-sm);
-      color: var(--stage-ink);
-      white-space: pre-wrap;
-      line-height: 1.6;
-    }
-
-    /* 4. Security & Backend Pipeline */
-    .sec-pipeline {
-      background: var(--stage-elevated);
-      border: 1px solid var(--stage-line);
-      border-radius: 24px;
-      padding: 22px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-    .sec-node {
-      padding: 14px 16px;
-      border-radius: var(--radius-sm);
-      background: var(--stage-subtle);
-      border: 1px solid transparent;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 10px;
+    }
+    .ops-notice-bar.is-warn {
+      background: var(--warn-soft);
+      color: var(--warn);
+    }
+    .ops-photo-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 12px;
-      font-size: var(--text-sm);
-      transition: border-color 200ms var(--ease), background-color 200ms var(--ease);
     }
-    .sec-node.passed { border-color: rgba(74, 222, 128, 0.38); }
-    .sec-node.warn { border-color: rgba(251, 191, 36, 0.48); background: rgba(245, 158, 11, 0.11); }
-    .sec-node.blocked { border-color: rgba(248, 113, 113, 0.55); background: rgba(220, 38, 38, 0.14); }
-    .sec-node strong { display: block; color: var(--stage-ink); font-weight: 600; }
-    .sec-node span { color: var(--stage-muted); }
-    .sec-result {
-      font-size: var(--text-sm);
-      font-weight: 600;
-      white-space: nowrap;
-    }
-    .sec-node.passed .sec-result { color: var(--ok-on-dark); }
-    .sec-node.warn .sec-result { color: var(--warn-on-dark); }
-    .sec-node.blocked .sec-result { color: var(--danger-on-dark); }
-
-    /* 5. Custom Solution Configurator */
-    .scope-builder {
-      background: var(--stage-elevated);
-      border: 1px solid var(--stage-line);
-      border-radius: 24px;
-      padding: 24px;
+    .ops-item {
+      background: var(--surface-tint);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
-      gap: 18px;
     }
-    .field-group {
+    .ops-thumb {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: #E4E4E7;
+    }
+    .ops-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: filter 220ms var(--ease), opacity 220ms var(--ease);
+    }
+    .ops-item.sold-out .ops-thumb img {
+      filter: grayscale(100%);
+      opacity: 0.45;
+    }
+    .ops-sold-ribbon {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 8px;
+      text-align: center;
+      background: rgba(17, 17, 20, 0.56);
+      color: #FFFFFF;
+      font-size: var(--text-sm);
+      font-weight: 700;
+    }
+    .ops-item-meta {
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .ops-item-meta strong {
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .ops-item-price {
+      font-size: var(--text-sm);
+      color: var(--muted);
+    }
+    .ops-item-state {
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--ok);
+    }
+    .ops-item.sold-out .ops-item-state { color: var(--danger); }
+
+    .ops-post-preview {
+      background: var(--surface-tint);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      padding: 11px 14px;
+      font-size: var(--text-sm);
+      color: var(--ink);
+      white-space: pre-line;
+      line-height: 1.48;
+    }
+
+    /* VARIANT 3: REAL FIELD CAMERA SCAN -> LIVE DIGITAL MENU (OR LOCK SCREEN -> MORNING BRIEF) */
+    .doc-split-screens {
+      display: grid;
+      grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
+      gap: 14px;
+      align-items: stretch;
+    }
+    .doc-card-light {
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.45);
+    }
+    .doc-card-bar {
+      padding: 10px 14px;
+      background: var(--surface-tint);
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .doc-card-bar span {
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .scan-photo-wrap {
+      position: relative;
+      flex: 1;
+      min-height: 290px;
+      background: #1C1917;
+    }
+    .scan-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .scan-reticle {
+      position: absolute;
+      inset: 16px;
+      border: 2px solid rgba(255, 255, 255, 0.82);
+      border-radius: 12px;
+      pointer-events: none;
+    }
+    .scan-caption {
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: rgba(17, 17, 20, 0.84);
+      color: #FFFFFF;
+      font-size: var(--text-sm);
+      line-height: 1.4;
+    }
+
+    /* Midnight iOS Lock Screen for Scenario 2 */
+    .lockscreen-feed {
+      flex: 1;
+      padding: 14px;
+      background: linear-gradient(160deg, #1E293B 0%, #0F172A 100%);
+      color: #FFFFFF;
       display: flex;
       flex-direction: column;
       gap: 8px;
     }
+    .lock-clock {
+      text-align: center;
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin-bottom: 4px;
+    }
+    .lock-notif {
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--ink);
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: var(--text-sm);
+      line-height: 1.38;
+    }
+    .lock-notif-top {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+    .lock-notif-top span { color: var(--muted); font-weight: 500; }
+
+    /* Live Output Menu / Morning Brief inside bright white card */
+    .doc-lang-tabs {
+      display: inline-flex;
+      gap: 4px;
+      padding: 10px 14px 0;
+    }
+    .doc-lang-btn {
+      min-height: 32px;
+      padding: 0 11px;
+      border-radius: 999px;
+      background: var(--surface-tint);
+      color: var(--muted);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      transition: background-color 160ms var(--ease), color 160ms var(--ease);
+    }
+    .doc-lang-btn[aria-pressed="true"] {
+      background: var(--ink);
+      color: #FFFFFF;
+    }
+    .doc-output-list {
+      padding: 12px 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+    .doc-out-row {
+      display: grid;
+      grid-template-columns: 52px minmax(0, 1fr) auto;
+      gap: 12px;
+      align-items: center;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+    }
+    .doc-out-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .doc-out-row img {
+      width: 52px;
+      height: 52px;
+      border-radius: 10px;
+      object-fit: cover;
+    }
+    .doc-out-title {
+      font-size: var(--text-sm);
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .doc-out-sub {
+      font-size: var(--text-sm);
+      color: var(--muted);
+    }
+    .doc-out-price {
+      font-size: var(--text-sm);
+      font-weight: 700;
+      color: var(--ok);
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    /* VARIANT 4: LUMINOUS LIGHT-MODE CLOUDFLARE EDGE SHIELD MONITOR */
+    .sec-body {
+      padding: 18px;
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .sec-diagram {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .sec-pillar {
+      padding: 14px;
+      border-radius: 14px;
+      background: var(--surface-tint);
+      border: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .sec-pillar.state-ok { background: var(--ok-soft); border-color: rgba(21, 115, 71, 0.25); }
+    .sec-pillar.state-warn { background: var(--warn-soft); border-color: rgba(180, 83, 9, 0.28); }
+    .sec-pillar.state-blocked { background: var(--danger-soft); border-color: rgba(185, 28, 28, 0.28); }
+    .sec-pillar-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--surface);
+      display: grid;
+      place-items: center;
+      margin-bottom: 4px;
+      color: var(--ink);
+    }
+    .sec-pillar.state-ok .sec-pillar-icon { color: var(--ok); }
+    .sec-pillar.state-warn .sec-pillar-icon { color: var(--warn); }
+    .sec-pillar.state-blocked .sec-pillar-icon { color: var(--danger); }
+    .sec-pillar strong { font-size: var(--text-sm); font-weight: 700; color: var(--ink); }
+    .sec-pillar span { font-size: var(--text-sm); color: var(--muted); line-height: 1.38; }
+
+    .sec-log-table {
+      width: 100%;
+      border-collapse: collapse;
+      border-top: 1px solid var(--line);
+    }
+    .sec-log-table td {
+      padding: 11px 8px 11px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: var(--text-sm);
+      vertical-align: middle;
+    }
+    .sec-log-table tr:last-child td { border-bottom: none; }
+    .sec-log-step { font-weight: 600; color: var(--ink); display: block; }
+    .sec-log-detail { color: var(--muted); display: block; }
+    .sec-log-status {
+      text-align: right;
+      font-weight: 700;
+      white-space: nowrap;
+      padding-right: 0;
+    }
+    .sec-log-status.passed { color: var(--ok); }
+    .sec-log-status.warn { color: var(--warn); }
+    .sec-log-status.blocked { color: var(--danger); }
+
+    /* VARIANT 5: LUMINOUS LIGHT-MODE CONFIGURATOR + REAL WHATSAPP BUBBLE */
+    .scope-body {
+      padding: 20px;
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .scope-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .field-group.full { grid-column: 1 / -1; }
     .field-group label {
       font-size: var(--text-sm);
       font-weight: 600;
-      color: var(--stage-ink);
+      color: var(--ink);
     }
     .field-group select,
     .field-group input {
       min-height: 44px;
       padding: 0 14px;
       border-radius: var(--radius-sm);
-      border: 1px solid var(--stage-line);
-      background: var(--stage);
-      color: var(--stage-ink);
+      border: 1px solid var(--line);
+      background: var(--surface-tint);
+      color: var(--ink);
       font: inherit;
       font-size: var(--text-sm);
     }
-    .scope-preview {
-      padding: 14px 16px;
-      border-radius: var(--radius-sm);
-      background: var(--stage-subtle);
+    .wa-chat-mockup {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+    }
+    .wa-chat-head {
+      background: var(--wa-green);
+      color: #FFFFFF;
+      padding: 9px 14px;
       font-size: var(--text-sm);
-      color: var(--stage-ink);
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+    }
+    .wa-chat-canvas {
+      background: #ECE5DD;
+      padding: 14px;
+      display: flex;
+      justify-content: flex-end;
+    }
+    .wa-out-bubble {
+      background: var(--wa-bubble);
+      color: var(--ink);
+      padding: 11px 14px;
+      border-radius: 12px 12px 2px 12px;
+      font-size: var(--text-sm);
       white-space: pre-line;
-      line-height: 1.55;
+      line-height: 1.48;
+      max-width: 92%;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
     }
 
     /* ==========================================================================
        BELOW THE FOLD: SUSTAINED APPLE PRODUCT PRECISION ON LIGHT GALLERY SURFACE
        ========================================================================== */
     .section {
-      max-width: 1220px;
+      max-width: 1260px;
       margin: 0 auto;
-      padding: clamp(56px, 8vw, 104px) clamp(18px, 4vw, 48px);
+      padding: clamp(56px, 8vw, 100px) clamp(18px, 4vw, 48px);
     }
     .section + .section { border-top: 1px solid var(--line); }
 
@@ -645,7 +985,6 @@
       background: var(--accent);
     }
 
-    /* Clean Ownership & Deployment Table (Zero nested cards) */
     .spec-table {
       width: 100%;
       border-collapse: collapse;
@@ -666,7 +1005,6 @@
     }
     .spec-table td { color: var(--muted); }
 
-    /* Final Band */
     .closing {
       background: var(--surface);
       border-top: 1px solid var(--line);
@@ -691,7 +1029,7 @@
       max-width: 52ch;
     }
     .foot-bar {
-      max-width: 1220px;
+      max-width: 1260px;
       margin: 48px auto 0;
       padding-top: 24px;
       border-top: 1px solid var(--line);
@@ -708,26 +1046,30 @@
     /* ==========================================================================
        RESPONSIVE BREAKPOINTS
        ========================================================================== */
-    @media (max-width: 960px) {
+    @media (max-width: 1020px) {
       .nav-links { display: none; }
       .stage-panel,
       .editorial-split,
-      .doc-compare { grid-template-columns: 1fr; }
-      .ai-visual-card { grid-template-columns: 1fr; }
-      .ai-visual-card img { height: 180px; }
-      .ai-visual-body { padding: 0 16px 16px; }
+      .doc-split-screens { grid-template-columns: 1fr; }
+      .ai-reply-card { grid-template-columns: 1fr; }
+      .ai-reply-card img { height: 170px; }
+      .ai-reply-copy { padding: 0 14px 14px; }
+      .ops-photo-grid,
+      .sec-diagram,
+      .scope-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 640px) {
       .variant-bar { border-radius: var(--radius-md); width: 100%; }
       .variant-tab { flex: 1 1 calc(50% - 4px); text-align: center; padding: 0 12px; }
-      .stage-shell { padding: 20px; border-radius: 20px; }
+      .stage-shell { padding: 18px; border-radius: 20px; }
+      .browser-meta { display: none; }
       .spec-table, .spec-table tbody, .spec-table tr, .spec-table th, .spec-table td {
         display: block;
         width: 100%;
       }
       .spec-table th { border-bottom: none; padding-bottom: 4px; }
       .spec-table td { padding-top: 0; }
-      .mini-composer { flex-direction: column; }
+      .light-composer { flex-direction: column; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
@@ -756,7 +1098,7 @@
     <section class="opening" id="solutions">
       <div class="opening-head">
         <h1 id="heroTitle">AI built for real daily operations.</h1>
-        <p id="heroSub">Choose a solution below to inspect how automated messaging, live menu sync, document intake, and managed security work for your business.</p>
+        <p id="heroSub">Choose a solution below to see how automated messaging, live menu updates, menu scanning, and managed security appear on real screens.</p>
       </div>
 
       <div class="variant-bar-wrap">
@@ -770,132 +1112,221 @@
       </div>
 
       <div class="stage-shell" id="stageShell">
-        <!-- VARIANT 1: MESSAGING AI AGENT -->
+        <!-- VARIANT 1: REAL LIGHT-MODE IPHONE + FLOATING WHATSAPP PUSH NOTIFICATION -->
         <div class="stage-panel" data-panel="messaging">
           <div class="stage-copy">
             <h2 id="mTitle">Answer guests in Lao, English, and Chinese around the clock.</h2>
-            <p id="mBody">Embedded directly on your website so visitors get verified rates and visual room or treatment cards immediately, while your team receives a clean summary on WhatsApp.</p>
-            <div class="stage-chooser" role="radiogroup" aria-label="Messaging sample inquiries" id="msgChoices"></div>
-            <p class="stage-disclosure" id="mNote">Interactive preview grounded on sample Vientiane rates. Production connects to your real catalog and WhatsApp Business number.</p>
+            <p id="mBody">Visitors see real venue photos and verified rates instantly on your website while your staff receives a clean booking alert on WhatsApp.</p>
+            <div class="stage-chooser" role="radiogroup" aria-label="Messaging sample inquiries" id="msgChoices">
+              <button type="button" class="stage-choice" role="radio" aria-checked="true">
+                <span>Midnight Chinese hotel inquiry</span>
+                <span class="stage-choice-sub">2 nights + railway transfer</span>
+              </button>
+              <button type="button" class="stage-choice" role="radio" aria-checked="false">
+                <span>Dental clinic booking + guardrail</span>
+                <span class="stage-choice-sub">Refuses unsafe medical advice</span>
+              </button>
+              <button type="button" class="stage-choice" role="radio" aria-checked="false">
+                <span>Cafe group pickup order</span>
+                <span class="stage-choice-sub">Parses custom sweetness &amp; milk</span>
+              </button>
+            </div>
+            <p class="stage-disclosure" id="mNote">Interactive screen mockup grounded on sample Vientiane pricing. Production links directly to your live catalog.</p>
           </div>
 
-          <div class="device-canvas">
-            <div class="phone-frame">
-              <div class="phone-status">
-                <strong id="phoneVenue">Mekong Courtyard Hotel</strong>
-                <span id="phoneMeta">Lao · EN · 中文</span>
+          <div class="screen-stage phone-workspace">
+            <div class="ios-wa-push" aria-live="polite">
+              <div class="wa-app-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
               </div>
-              <div class="guest-bubble" id="guestBubble"></div>
-              <div class="ai-visual-card">
-                <img id="aiCardImg" src="../assets/stay/villa-heritage-hero.webp" width="960" height="600" alt="Matched business service preview" />
-                <div class="ai-visual-body">
-                  <strong id="aiCardTitle"></strong>
-                  <p id="aiCardText"></p>
-                  <div class="ai-price-line" id="aiCardPrice"></div>
+              <div>
+                <div class="wa-push-head">
+                  <strong id="waBannerTitle">WhatsApp Business · Owner Alert</strong>
+                  <span id="waBannerTime">now</span>
+                </div>
+                <div class="wa-push-body" id="waBannerBody">Guest: Friday 2-night Courtyard Suite + Railway Pickup
+Verified total: 4,612,500 LAK ($205) · Ready to confirm</div>
+              </div>
+            </div>
+
+            <div class="light-device">
+              <div class="ios-topbar" aria-hidden="true">
+                <span>22:47</span>
+                <div class="ios-island"></div>
+                <div class="ios-signals">
+                  <span>5G</span>
+                  <svg width="22" height="12" viewBox="0 0 24 12" fill="none"><rect x="1" y="1" width="19" height="10" rx="2.5" stroke="currentColor" stroke-width="1.5"/><rect x="3.5" y="3.5" width="13" height="5" rx="1" fill="currentColor"/><path d="M22 4v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
                 </div>
               </div>
-              <form class="mini-composer" id="msgForm">
-                <input type="text" id="msgInput" maxlength="160" placeholder="Try typing a question in Lao, English, or Chinese..." aria-label="Ask the messaging agent" />
-                <button type="submit" id="msgSendBtn">Ask</button>
-              </form>
-            </div>
-
-            <div class="wa-banner" aria-live="polite">
-              <div class="wa-banner-head">
-                <span id="waBannerTitle">WhatsApp Business summary for your desk</span>
-                <span id="waBannerTime">Delivered now</span>
+              <div class="browser-bar">
+                <span class="url-pill" id="phoneUrl">mekongcourtyard.la</span>
+                <span class="browser-meta" id="phoneMeta">Lao · EN · 中文</span>
               </div>
-              <p id="waBannerBody"></p>
+              <div class="phone-body">
+                <div class="guest-msg" id="guestBubble">请问周五庭院套房住两晚，加万象高铁站接送一共多少钱？</div>
+                <div class="ai-reply-card">
+                  <img id="aiCardImg" src="../assets/stay/villa-heritage-hero.webp" width="960" height="600" alt="Real venue room or service photo" />
+                  <div class="ai-reply-copy">
+                    <strong id="aiCardTitle">Courtyard Suite · 2 Nights</strong>
+                    <p id="aiCardText">Replied in fluent Chinese with breakfast and private Lao-China Railway transfer included.</p>
+                    <div class="ai-reply-price" id="aiCardPrice">4,612,500 LAK ($205) · 0% OTA fee</div>
+                  </div>
+                </div>
+                <form class="light-composer" id="msgForm">
+                  <input type="text" id="msgInput" maxlength="160" placeholder="Try asking in Lao, English, or Chinese..." aria-label="Ask the messaging agent" />
+                  <button type="submit" id="msgSendBtn">Ask</button>
+                </form>
+              </div>
             </div>
           </div>
         </div>
 
-        <!-- VARIANT 2: LIVE OPERATIONS AI -->
+        <!-- VARIANT 2: REAL LIGHT-MODE STOREFRONT BROWSER WITH PHOTO CARDS & SOLD-OUT STATE -->
         <div class="stage-panel" data-panel="operations" hidden>
           <div class="stage-copy">
-            <h2 id="oTitle">Update one line, keep every customer screen accurate.</h2>
-            <p id="oBody">When an item sells out or holiday hours change, send one plain message. Your live website, customer AI replies, and daily announcement update together.</p>
+            <h2 id="oTitle">Send one message, update every menu photo live.</h2>
+            <p id="oBody">When an item sells out or holiday hours change, your customer website visibly marks the item out of stock and drafts your daily announcement together.</p>
             <div class="stage-chooser" role="radiogroup" aria-label="Operations presets" id="opsChoices"></div>
-            <p class="stage-disclosure" id="oNote">Interactive preview. Eliminates outdated paper menus and repeated counter cancellations.</p>
+            <p class="stage-disclosure" id="oNote">Live visual storefront simulation. Eliminates outdated paper menus and counter cancellations.</p>
           </div>
 
-          <div class="device-canvas">
-            <div class="tablet-frame">
-              <div class="phone-status">
-                <strong id="opsVenue">Live storefront menu</strong>
-                <span id="opsSyncState">Synchronized</span>
+          <div class="screen-stage">
+            <div class="light-device">
+              <div class="browser-bar">
+                <div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                <span class="url-pill">khoon.lavenstudio.pro/menu</span>
+                <span class="browser-meta" id="opsSyncState">Synced live</span>
               </div>
-              <div class="tablet-menu" id="opsMenuRows"></div>
-              <form class="mini-composer" id="opsForm">
-                <input type="text" id="opsInput" maxlength="140" placeholder="Type a quick update, e.g. Croissants sold out until 14:00" aria-label="Custom shop update" />
-                <button type="submit" id="opsApplyBtn">Update</button>
-              </form>
-              <div class="draft-post" id="opsDraft"></div>
+              <div class="ops-body">
+                <div class="ops-notice-bar" id="opsNoticeBar">
+                  <span id="opsNoticeText">Open today · 08:00 to 16:00</span>
+                  <span id="opsNoticeRight">All items available</span>
+                </div>
+                <div class="ops-photo-grid" id="opsPhotoGrid"></div>
+                <form class="light-composer" id="opsForm">
+                  <input type="text" id="opsInput" maxlength="140" placeholder="Type an owner update, e.g. Matcha sold out until 15:00" aria-label="Custom shop update" />
+                  <button type="submit" id="opsApplyBtn">Sync</button>
+                </form>
+                <div class="ops-post-preview" id="opsDraft"></div>
+              </div>
             </div>
           </div>
         </div>
 
-        <!-- VARIANT 3: DOCUMENTS & MENUS AI -->
+        <!-- VARIANT 3: REAL FIELD PAPER MENU PHOTO SCAN -> LIVE 4-LANG DIGITAL MENU -->
         <div class="stage-panel" data-panel="documents" hidden>
           <div class="stage-copy">
-            <h2 id="dTitle">Turn messy chats, paper menus, and notes into clean records.</h2>
-            <p id="dBody">Staff waste hours retyping WhatsApp group orders, translating paper price sheets, or summarizing daily bookings. AI extracts exact structured data in seconds.</p>
+            <h2 id="dTitle">Snap a paper menu photo, publish a 4-language storefront.</h2>
+            <p id="dBody">Turn creased paper menus with pen edits or chaotic midnight WhatsApp threads into verified digital catalogs and clean morning briefs in seconds.</p>
             <div class="stage-chooser" role="radiogroup" aria-label="Document workflows" id="docChoices"></div>
-            <p class="stage-disclosure" id="dNote">Interactive preview showing structured extraction with zero manual copy-pasting.</p>
+            <p class="stage-disclosure" id="dNote">Real-field camera photo and chat intake paired with structured digital output.</p>
           </div>
 
-          <div class="device-canvas">
-            <div class="doc-compare">
-              <div class="doc-pane">
-                <h3 id="docRawHead">Unstructured input</h3>
-                <pre id="docRawText"></pre>
+          <div class="screen-stage">
+            <div class="doc-split-screens">
+              <!-- Left real-field capture card -->
+              <div class="doc-card-light">
+                <div class="doc-card-bar">
+                  <strong id="docRawHead">Real paper menu photo</strong>
+                  <span id="docRawMeta">Phone capture</span>
+                </div>
+                <div class="scan-photo-wrap" id="docScanView">
+                  <img src="../assets/ai/paper-menu-scan.webp" width="960" height="720" alt="Real photographed Vientiane cafe paper menu with handwritten blue pen price edits" />
+                  <div class="scan-reticle" aria-hidden="true"></div>
+                  <div class="scan-caption" id="docScanCaption">Detected 3 handwritten blue-pen price updates on Suliya Cafe menu.</div>
+                </div>
+                <div class="lockscreen-feed" id="docLockView" hidden>
+                  <div class="lock-clock">01:05</div>
+                  <div id="docLockNotifs"></div>
+                </div>
               </div>
-              <div class="doc-pane">
-                <h3 id="docCleanHead">Structured business output</h3>
-                <pre id="docCleanText"></pre>
+
+              <!-- Right bright live digital output card -->
+              <div class="doc-card-light">
+                <div class="doc-card-bar">
+                  <strong id="docCleanHead">Live digital catalog</strong>
+                  <span id="docCleanMeta">suliya.lavenstudio.pro</span>
+                </div>
+                <div class="doc-lang-tabs" id="docLangTabs" role="group" aria-label="Catalog preview language">
+                  <button type="button" class="doc-lang-btn" data-dlang="en" aria-pressed="true">EN</button>
+                  <button type="button" class="doc-lang-btn" data-dlang="lo" aria-pressed="false">ລາວ</button>
+                  <button type="button" class="doc-lang-btn" data-dlang="zh" aria-pressed="false">中文</button>
+                </div>
+                <div class="doc-output-list" id="docOutputList"></div>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- VARIANT 4: SECURITY & BACKEND -->
+        <!-- VARIANT 4: LUMINOUS LIGHT-MODE CLOUDFLARE EDGE SHIELD MONITOR -->
         <div class="stage-panel" data-panel="security" hidden>
           <div class="stage-copy">
             <h2 id="sTitle">Enterprise security boundaries without enterprise complexity.</h2>
-            <p id="sBody">We take full responsibility for your domain, SSL, static frontend, and isolated Cloudflare Worker proxy so credentials never leak and automated bots cannot drain API spend.</p>
+            <p id="sBody">We take full responsibility for your domain, SSL, static frontend, and isolated Cloudflare Worker proxy so credentials never leak and bots cannot drain API spend.</p>
             <div class="stage-chooser" role="radiogroup" aria-label="Security scenarios" id="secChoices"></div>
-            <p class="stage-disclosure" id="sNote">Simulated request trace reflecting our production Cloudflare Worker deployment standard.</p>
+            <p class="stage-disclosure" id="sNote">Simulated request monitor reflecting our production Cloudflare Worker deployment standard.</p>
           </div>
 
-          <div class="device-canvas">
-            <div class="sec-pipeline" id="secPipeline"></div>
+          <div class="screen-stage">
+            <div class="light-device">
+              <div class="browser-bar">
+                <div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                <span class="url-pill">edge-shield.lavenstudio.pro</span>
+                <span class="browser-meta" id="secTopMeta">Cloudflare Worker</span>
+              </div>
+              <div class="sec-body">
+                <div class="sec-diagram" id="secDiagram"></div>
+                <table class="sec-log-table">
+                  <tbody id="secLogRows"></tbody>
+                </table>
+              </div>
+            </div>
           </div>
         </div>
 
-        <!-- VARIANT 5: DISCUSS YOUR SOLUTION -->
+        <!-- VARIANT 5: LUMINOUS LIGHT-MODE CONFIGURATOR + REAL WHATSAPP COMPOSER -->
         <div class="stage-panel" data-panel="custom" hidden>
           <div class="stage-copy">
             <h2 id="cTitle">Scope the exact system your business needs.</h2>
-            <p id="cBody">Not every shop needs the same stack. Select your business type and primary goal to generate a clear brief and send it directly to Laven Studio on WhatsApp.</p>
-            <p class="stage-disclosure" id="cNote">We review your real workflow first and confirm exact build cost, timeline, and any optional cloud usage caps before you pay a single kip.</p>
+            <p id="cBody">Select your business type and primary goal to preview the exact brief and send it straight to Laven Studio on WhatsApp.</p>
+            <p class="stage-disclosure" id="cNote">We inspect your real workflow first and confirm exact build cost, timeline, and optional AI spend caps before you pay a single kip.</p>
           </div>
 
-          <div class="device-canvas">
-            <div class="scope-builder">
-              <div class="field-group">
-                <label for="bizSelect" id="lblBiz">Business type</label>
-                <select id="bizSelect"></select>
+          <div class="screen-stage">
+            <div class="light-device">
+              <div class="browser-bar">
+                <div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                <span class="url-pill">lavenstudio.pro/scope</span>
+                <span class="browser-meta">Vientiane</span>
               </div>
-              <div class="field-group">
-                <label for="goalSelect" id="lblGoal">Primary solution needed</label>
-                <select id="goalSelect"></select>
+              <div class="scope-body">
+                <div class="scope-grid">
+                  <div class="field-group">
+                    <label for="bizSelect" id="lblBiz">Business type</label>
+                    <select id="bizSelect"></select>
+                  </div>
+                  <div class="field-group">
+                    <label for="goalSelect" id="lblGoal">Primary solution needed</label>
+                    <select id="goalSelect"></select>
+                  </div>
+                  <div class="field-group full">
+                    <label for="bizNameInput" id="lblName">Business name in Vientiane (optional)</label>
+                    <input type="text" id="bizNameInput" maxlength="80" placeholder="Example: Mekong Courtyard Hotel" />
+                  </div>
+                </div>
+
+                <div class="wa-chat-mockup">
+                  <div class="wa-chat-head">
+                    <span>Laven Studio · WhatsApp Business</span>
+                    <span>+856 20 5781 8437</span>
+                  </div>
+                  <div class="wa-chat-canvas">
+                    <div class="wa-out-bubble" id="scopePreview"></div>
+                  </div>
+                </div>
+
+                <a class="btn-primary" id="customWaBtn" href="https://wa.me/8562057818437" target="_blank" rel="noopener noreferrer">Send scope on WhatsApp</a>
               </div>
-              <div class="field-group">
-                <label for="bizNameInput" id="lblName">Business name in Vientiane (optional)</label>
-                <input type="text" id="bizNameInput" maxlength="80" placeholder="Example: Mekong Courtyard Hotel" />
-              </div>
-              <div class="scope-preview" id="scopePreview"></div>
-              <a class="btn-primary" id="customWaBtn" href="https://wa.me/8562057818437" target="_blank" rel="noopener noreferrer">Send scope on WhatsApp</a>
             </div>
           </div>
         </div>
@@ -936,7 +1367,7 @@
     </section>
   </main>
 
-  <script src="../config.js?v=20270102b"></script>
-  <script type="module" src="../assets/js/ai-concierge-page.js?v=20270102b"></script>
+  <script src="../config.js?v=20270102d"></script>
+  <script type="module" src="../assets/js/ai-concierge-page.js?v=20270102d"></script>
 </body>
 </html>

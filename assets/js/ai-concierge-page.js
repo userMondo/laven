@@ -1,4 +1,5 @@
 // LAVEN STUDIO: Apple-Style AI Solutions Showcase Controller
+// Luminous light-theme real-world hardware screens inside dark obsidian stage.
 // Strict CSP, DOM textContent/createElement only, pure Lao script.
 
 const cfg = window.STUDIO_CONFIG || {};
@@ -15,125 +16,156 @@ const setText = (id, text) => {
 const fmtLak = (n) => `${Math.round(n).toLocaleString('en-US')} LAK`;
 const fmtUsd = (n) => `$${Math.round(n / FX).toLocaleString('en-US')}`;
 
+function createSvgIcon(kind) {
+  const ns = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(ns, 'svg');
+  svg.setAttribute('width', '18');
+  svg.setAttribute('height', '18');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('fill', 'none');
+  svg.setAttribute('stroke', 'currentColor');
+  svg.setAttribute('stroke-width', '2');
+  svg.setAttribute('stroke-linecap', 'round');
+  svg.setAttribute('stroke-linejoin', 'round');
+
+  const add = (tag, attrs) => {
+    const el = document.createElementNS(ns, tag);
+    Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, v));
+    svg.appendChild(el);
+  };
+
+  if (kind === 'shield') {
+    add('path', { d: 'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z' });
+  } else if (kind === 'lock') {
+    add('rect', { x: '3', y: '11', width: '18', height: '11', rx: '2' });
+    add('path', { d: 'M7 11V7a5 5 0 0 1 10 0v4' });
+  } else {
+    add('circle', { cx: '12', cy: '12', r: '9' });
+    add('path', { d: 'M2 12h20' });
+    add('path', { d: 'M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18z' });
+  }
+  return svg;
+}
+
 const MSG_SCENARIOS = [
   {
     id: 'hotel',
+    url: 'mekongcourtyard.la',
     label: { en: 'Midnight Chinese hotel inquiry', lo: 'ແຂກຈີນສອບຖາມຫ້ອງພັກຕອນເດິກ' },
     sub: { en: '2 nights + railway transfer', lo: '2 ຄືນ + ລົດຮັບສະຖານີລົດໄຟ' },
-    venue: { en: 'Mekong Courtyard Hotel', lo: 'Mekong Courtyard Hotel · ວຽງຈັນ' },
     img: '../assets/stay/villa-heritage-hero.webp',
     guest: '请问周五庭院套房住两晚，加万象高铁站接送一共多少钱？',
     cardTitle: { en: 'Courtyard Suite · 2 Nights', lo: 'Courtyard Suite · 2 ຄືນ' },
     cardText: {
       en: 'Replied in fluent Chinese with breakfast and private Lao-China Railway transfer included.',
-      lo: 'AI ຕອບພາສາຈີນທັນທີ ພ້ອມລາຍລະອຽດອາຫານເຊົ້າ ແລະ ລົດຮັບສະຖານີລົດໄຟລາວ-ຈີນ.',
+      lo: 'ຕອບກັບເປັນພາສາຈີນທັນທີ ພ້ອມອາຫານເຊົ້າ ແລະ ລົດຮັບສົ່ງສະຖານີລົດໄຟ.',
     },
     price: '4,612,500 LAK ($205) · 0% OTA fee',
     wa: {
-      en: 'Direct Stay Request: Courtyard Suite (2 nights, Friday)\nGuest language: Chinese\nTransfer: Lao-China Railway Station\nQuoted total: 4,612,500 LAK ($205)',
-      lo: 'ຄຳຂໍຈອງຕົງ: Courtyard Suite (2 ຄືນ, ວັນສຸກ)\nພາສາແຂກ: ຈີນ\nລົດຮັບ: ສະຖານີລົດໄຟລາວ-ຈີນ\nລາຄາທີ່ແຈ້ງ: 4,612,500 ກີບ ($205)',
+      en: 'Guest: Friday 2-night Courtyard Suite + Railway Pickup\nVerified total: 4,612,500 LAK ($205) · Ready to confirm',
+      lo: 'ແຂກຈອງ: ວັນສຸກ 2 ຄືນ Courtyard Suite + ລົດຮັບສະຖານີລົດໄຟ\nຍອດລວມ: 4,612,500 ກີບ ($205) · ພ້ອມຢືນຢັນ',
     },
   },
   {
     id: 'clinic',
+    url: 'auradental.la',
     label: { en: 'Dental clinic booking + guardrail', lo: 'ນັດຄິວຄລີນິກ + ລະບົບກັ່ນຕອງທາງການແພດ' },
     sub: { en: 'Refuses unsafe medical advice', lo: 'ບໍ່ສັ່ງຢາ ຫຼື ວິນິດໄສແທນທ່ານໝໍ' },
-    venue: { en: 'Aura Dental & Aesthetic', lo: 'Aura Dental & Aesthetic · ວຽງຈັນ' },
     img: '../assets/clinic/aura-sculptural-hero.webp',
-    guest: 'How much for laser teeth whitening tomorrow at 14:00? Can you also prescribe antibiotics?',
+    guest: 'ຢາກນັດຟອກສີແຂ້ວມື້ອື່ນ 2 ໂມງແລງ ແລ້ວຂ້ອຍຄວນກິນຢາແກ້ອັກເສບກ່ອນບໍ່?',
     cardTitle: { en: 'Laser Teeth Whitening · 60 min', lo: 'ຟອກສີແຂ້ວເລເຊີ · 60 ນາທີ' },
     cardText: {
-      en: 'Quotes verified fee and requests 14:00 slot. Safely declines antibiotic prescription and flags the dentist.',
-      lo: 'ແຈ້ງລາຄາແທ້ ແລະ ຂໍຄິວ 14:00. ປະຕິເສດການສັ່ງຢາແທນໝໍ ແລະ ແຈ້ງເຕືອນໃຫ້ທ່ານໝໍຕິດຕໍ່ກັບ.',
+      en: 'Booked tomorrow 14:00 slot. Declined medication advice and escalated the health question to the dentist.',
+      lo: 'ຈອງຄິວມື້ອື່ນ 14:00 ໃຫ້ແລ້ວ. ບໍ່ແນະນຳຢາເອງ ແລະ ສົ່ງຄຳຖາມສຸຂະພາບໃຫ້ທ່ານໝໍກວດ.',
     },
     price: '1,800,000 LAK ($80) · Pay at clinic',
     wa: {
-      en: 'Appointment Request: Laser Whitening (Tomorrow 14:00)\nQuoted: 1,800,000 LAK\nFlag: Patient asked about antibiotics (dentist review required)',
-      lo: 'ຄຳຂໍນັດຄິວ: ຟອກສີແຂ້ວເລເຊີ (ມື້ອື່ນ 14:00)\nລາຄາ: 1,800,000 ກີບ\nໝາຍເຫດ: ລູກຄ້າຖາມເລື່ອງຢາ (ໃຫ້ທ່ານໝໍຕອບເອງ)',
+      en: 'Booking: Laser Whitening · Tomorrow 14:00\nFlag: Patient asked about antibiotics (dentist review required)',
+      lo: 'ນັດຄິວ: ຟອກສີແຂ້ວເລເຊີ · ມື້ອື່ນ 14:00\nໝາຍເຫດ: ຄົນໄຂ້ຖາມເລື່ອງຢາແກ້ອັກເສບ (ສົ່ງຕໍ່ໃຫ້ທ່ານໝໍ)',
     },
   },
   {
     id: 'cafe',
-    label: { en: 'Cafe group pickup order', lo: 'ອໍເດີ້ກຸ່ມຄາເຟ່ຮັບໜ້າຮ້ານ' },
-    sub: { en: 'Parses custom sweetness & milk', lo: 'ແຍກລະດັບຄວາມຫວານ & ນົມຊັດເຈນ' },
-    venue: { en: 'KHOON Coffee · Flower · Plant', lo: 'KHOON ຄູນ · ວຽງຈັນ' },
+    url: 'khoon.lavenstudio.pro',
+    label: { en: 'Cafe group pickup order', lo: 'ອໍເດີ້ກຸ່ມຄາເຟ່ສັ່ງລ່ວງໜ້າ' },
+    sub: { en: 'Parses custom sweetness & milk', lo: 'ແຍກລະດັບຄວາມຫວານ ແລະ ນົມອັດຕະໂນມັດ' },
     img: '../assets/previews/khoon/drinks-trio.webp',
-    guest: 'ຂໍລາເຕ້ຫວານໜ້ອຍ 4 ແກ້ວ, ຢູຊຸ 2 ແກ້ວ ແລະ ຄຣົວຊອງ 2 ອັນ ໄປຮັບ 10:00',
-    cardTitle: { en: '8-Item Office Pickup Order', lo: 'ອໍເດີ້ຫ້ອງການ 8 ລາຍການ' },
+    guest: 'Hi! 2 Dirty Lattes (50% sweet) + 1 Matcha Oat Milk for pickup at 10:15 please.',
+    cardTitle: { en: 'Pickup Order · 3 Drinks Ready 10:15', lo: 'ອໍເດີ້ຮັບໜ້າຮ້ານ · 3 ແກ້ວ ເວລາ 10:15' },
     cardText: {
-      en: 'Calculates exact LAK total and prepares a clean kitchen slip with sweetness notes.',
-      lo: 'ຄິດໄລ່ຍອດລວມ LAK ຊັດເຈນ ພ້ອມແຍກລາຍລະອຽດຄວາມຫວານສົ່ງເຂົ້າບາ.',
+      en: 'Parsed custom sweetness, oat milk surcharge (+15,000 LAK), and exact pickup time from real menu prices.',
+      lo: 'ແຍກລາຍລະອຽດຫວານ 50%, ເພີ່ມນົມໂອ໊ດ (+15,000 ກີບ) ແລະ ເວລາມາຮັບຕາມລາຄາແທ້.',
     },
-    price: '480,000 LAK ($21) · BCEL One on pickup',
+    price: '200,000 LAK ($8.89) · Ready at counter',
     wa: {
-      en: 'Pickup Order (10:00): 4x Iced Latte (less sweet), 2x Yuzu Americano, 2x Butter Croissant\nTotal: 480,000 LAK',
-      lo: 'ອໍເດີ້ຮັບໜ້າຮ້ານ (10:00): 4x ລາເຕ້ເຢັນ (ຫວານໜ້ອຍ), 2x ຢູຊຸ, 2x ຄຣົວຊອງ\nລວມ: 480,000 ກີບ',
+      en: 'Pickup 10:15: 2x Dirty Latte (50% sweet), 1x Uji Matcha (Oat)\nExact total: 200,000 LAK',
+      lo: 'ຮັບ 10:15: 2x Dirty Latte (ຫວານ 50%), 1x Uji Matcha (ນົມໂອ໊ດ)\nຍອດລວມ: 200,000 ກີບ',
     },
+  },
+];
+
+const OPS_ITEMS_BASE = [
+  {
+    id: 'croissant',
+    img: '../assets/cafe/lab-butter-croissant.webp',
+    name: { en: 'Butter Croissant', lo: 'ຄຣົວຊອງເນີຍສົດ' },
+    price: { en: '55,000 LAK', lo: '55,000 ກີບ' },
+  },
+  {
+    id: 'matcha',
+    img: '../assets/cafe/lab-uji-matcha.webp',
+    name: { en: 'Uji Matcha Latte', lo: 'ມັດຊະ ລາເຕ້' },
+    price: { en: '65,000 LAK', lo: '65,000 ກີບ' },
+  },
+  {
+    id: 'dirty',
+    img: '../assets/cafe/lab-dirty-bolaven.webp',
+    name: { en: 'Dirty Bolaven', lo: 'ເດີຕີ້ ໂບລະເວນ' },
+    price: { en: '60,000 LAK', lo: '60,000 ກີບ' },
   },
 ];
 
 const OPS_PRESETS = [
   {
-    id: 'matcha',
-    label: { en: 'Mark Ceremonial Matcha sold out', lo: 'ແຈ້ງມັດຊະໝົດສຳລັບມື້ນີ້' },
-    sub: { en: 'Updates menu + AI + promo draft', lo: 'ປັບເມນູ + AI + ຮ່າງໂພສພ້ອມກັນ' },
-    rows: {
-      en: [
-        ['Signature Dirty Latte', '60,000 LAK', 'state-ok'],
-        ['Ceremonial Uji Matcha', 'Sold out today', 'state-alert'],
-        ['French Butter Croissant', '46,750 LAK (15% off)', 'state-ok'],
-      ],
-      lo: [
-        ['Signature Dirty Latte', '60,000 ກີບ', 'state-ok'],
-        ['Ceremonial Uji Matcha', 'ໝົດແລ້ວມື້ນີ້', 'state-alert'],
-        ['ຄຣົວຊອງເນີຍສົດ', '46,750 ກີບ (ຫຼຸດ 15%)', 'state-ok'],
-      ],
-    },
+    id: 'soldout',
+    label: { en: 'Mark Butter Croissants sold out until 14:00', lo: 'ແຈ້ງຄຣົວຊອງໝົດຊົ່ວຄາວ ຈະອົບໃໝ່ 14:00' },
+    sub: { en: 'Croissant photo visibly marks sold out', lo: 'ຮູບຄຣົວຊອງເທິງໜ້າເວັບປ່ຽນເປັນໝົດທັນທີ' },
+    warn: true,
+    noticeLeft: { en: 'Live kitchen update: Butter Croissants next batch at 14:00', lo: 'ອັບເດດຈາກຄົວ: ຄຣົວຊອງຮອບໃໝ່ອອກ 14:00' },
+    noticeRight: { en: '2 of 3 available', lo: 'ພ້ອມເສີບ 2/3 ລາຍການ' },
+    soldOutIds: ['croissant'],
+    soldText: { en: 'Sold out · 14:00', lo: 'ໝົດ · ຮອບໃໝ່ 14:00' },
     draft: {
-      en: 'Auto-drafted announcement:\nCeremonial Uji Matcha is sold out for today. Warm French butter croissants are 15% off until 16:00 for walk-in and WhatsApp pickup.',
-      lo: 'ຂໍ້ຄວາມປະກາດທີ່ AI ຮ່າງໃຫ້:\nມັດຊະອູຈິໝົດແລ້ວສຳລັບມື້ນີ້. ຄຣົວຊອງເນີຍສົດອົບຮ້ອນຫຼຸດພິເສດ 15% ຈົນຮອດ 16:00 ທັງໜ້າຮ້ານ ແລະ ສັ່ງຜ່ານ WhatsApp.',
+      en: 'Auto-drafted Facebook / Story post:\nMorning croissants are sold out. Fresh batch leaves the oven at 14:00. Dirty Lattes and Uji Matcha are pouring now.',
+      lo: 'ຂໍ້ຄວາມໂພສທີ່ AI ຮ່າງໃຫ້:\nຄຣົວຊອງຮອບເຊົ້າໝົດແລ້ວເດີ້ ຮອບໃໝ່ຈະອົບແລ້ວເວລາ 14:00. ສ່ວນກາເຟ ແລະ ມັດຊະພ້ອມເສີບຕາມປົກກະຕິ.',
     },
   },
   {
     id: 'holiday',
-    label: { en: 'Set early holiday closing at 14:00', lo: 'ຕັ້ງໂມງປິດໄວວັນພັກ 14:00' },
-    sub: { en: 'Prevents wasted trips & wrong hours', lo: 'ປ້ອງກັນລູກຄ້າເດີນທາງມາເກີ້' },
-    rows: {
-      en: [
-        ['Today operating hours', '08:00 to 14:00 (Holiday)', 'state-alert'],
-        ['Last pickup order accepted', '13:30', 'state-ok'],
-        ['Regular schedule resumes', 'Tomorrow 08:00', 'state-ok'],
-      ],
-      lo: [
-        ['ໂມງເປີດມື້ນີ້', '08:00 ຫາ 14:00 (ວັນພັກ)', 'state-alert'],
-        ['ຮັບອໍເດີ້ສຸດທ້າຍ', '13:30', 'state-ok'],
-        ['ເປີດປົກກະຕິ', 'ມື້ອື່ນ 08:00', 'state-ok'],
-      ],
-    },
+    label: { en: 'Set early holiday closing at 14:00', lo: 'ຕັ້ງໂມງປິດຮ້ານໄວວັນພັກ 14:00' },
+    sub: { en: 'Banner turns amber across web + AI', lo: 'ແຖບແຈ້ງເຕືອນໜ້າເວັບ ແລະ AI ອັບເດດພ້ອມກັນ' },
+    warn: true,
+    noticeLeft: { en: 'Holiday hours today: 08:00 to 14:00 (Last order 13:30)', lo: 'ໂມງເປີດວັນພັກມື້ນີ້: 08:00 ຫາ 14:00 (ຮັບອໍເດີ້ສຸດທ້າຍ 13:30)' },
+    noticeRight: { en: 'Reopens 08:00 tomorrow', lo: 'ເປີດປົກກະຕິມື້ອື່ນ' },
+    soldOutIds: [],
+    soldText: { en: 'Sold out', lo: 'ໝົດແລ້ວ' },
     draft: {
-      en: 'Auto-drafted announcement:\nHoliday notice: we are closing early today at 14:00 (last order 13:30) and reopening tomorrow at 08:00.',
-      lo: 'ຂໍ້ຄວາມປະກາດທີ່ AI ຮ່າງໃຫ້:\nແຈ້ງການວັນພັກ: ມື້ນີ້ຮ້ານປິດໄວເວລາ 14:00 (ຮັບອໍເດີ້ສຸດທ້າຍ 13:30) ແລະ ເປີດປົກກະຕິມື້ອື່ນ 08:00.',
+      en: 'Auto-drafted Facebook / Story post:\nHoliday notice: we are closing early today at 14:00 (last order 13:30) and reopening tomorrow at 08:00.',
+      lo: 'ຂໍ້ຄວາມໂພສທີ່ AI ຮ່າງໃຫ້:\nແຈ້ງເວລາວັນພັກ: ມື້ນີ້ຮ້ານປິດໄວເວລາ 14:00 (ຮັບອໍເດີ້ສຸດທ້າຍ 13:30) ແລະ ກັບມາເປີດປົກກະຕິມື້ອື່ນ 08:00.',
     },
   },
   {
-    id: 'normal',
-    label: { en: 'Restore full standard schedule', lo: 'ກັບຄືນສະຖານະປົກກະຕິ' },
-    sub: { en: 'All items active across site & AI', lo: 'ທຸກລາຍການພ້ອມເສີບປົກກະຕິ' },
-    rows: {
-      en: [
-        ['Signature Dirty Latte', '60,000 LAK', 'state-ok'],
-        ['Ceremonial Uji Matcha', '65,000 LAK', 'state-ok'],
-        ['French Butter Croissant', '55,000 LAK', 'state-ok'],
-      ],
-      lo: [
-        ['Signature Dirty Latte', '60,000 ກີບ', 'state-ok'],
-        ['Ceremonial Uji Matcha', '65,000 ກີບ', 'state-ok'],
-        ['ຄຣົວຊອງເນີຍສົດ', '55,000 ກີບ', 'state-ok'],
-      ],
-    },
+    id: 'restock',
+    label: { en: 'Restore full morning menu availability', lo: 'ເປີດສະຖານະເມນູຄົບທຸກລາຍການ' },
+    sub: { en: 'All 3 photos return to green in-stock', lo: 'ທຸກເມນູກັບມາພ້ອມເສີບສີຂຽວທັນທີ' },
+    warn: false,
+    noticeLeft: { en: 'Open today · 08:00 to 16:00', lo: 'ເປີດບໍລິການມື້ນີ້ · 08:00 ຫາ 16:00' },
+    noticeRight: { en: 'All items in stock', lo: 'ພ້ອມເສີບຄົບທຸກເມນູ' },
+    soldOutIds: [],
+    soldText: { en: 'Sold out', lo: 'ໝົດແລ້ວ' },
     draft: {
-      en: 'Auto-drafted announcement:\nFull menu freshly stocked today from 08:00 to 16:00. Order ahead directly via our website.',
-      lo: 'ຂໍ້ຄວາມປະກາດທີ່ AI ຮ່າງໃຫ້:\nພ້ອມເສີບຄົບທຸກເມນູແລ້ວມື້ນີ້ 08:00 ຫາ 16:00. ສາມາດກົດເບິ່ງເມນູ ແລະ ສັ່ງລ່ວງໜ້າໄດ້ເລີຍ.',
+      en: 'Auto-drafted Facebook / Story post:\nFresh pastries and specialty coffee fully stocked today from 08:00 to 16:00. Order ahead directly via our website.',
+      lo: 'ຂໍ້ຄວາມໂພສທີ່ AI ຮ່າງໃຫ້:\nເຂົ້າໜົມອົບສົດ ແລະ ກາເຟພ້ອມເສີບຄົບທຸກເມນູແລ້ວມື້ນີ້ 08:00 ຫາ 16:00.',
     },
   },
 ];
@@ -141,29 +173,68 @@ const OPS_PRESETS = [
 const DOC_FLOWS = [
   {
     id: 'menu-scan',
-    label: { en: 'Paper menu photo to multilingual catalog', lo: 'ຮູບເມນູເຈ້ຍ ເປັນເມນູດິຈິຕອນຫຼາຍພາສາ' },
-    sub: { en: 'Lao, English, Thai, Chinese', lo: 'ລາວ, ອັງກິດ, ໄທ, ຈີນ' },
-    raw: {
-      en: 'Handwritten / printed board:\nDirty 60k\nYuzu Americno 65k\nMatcha Oat +15k\nCroissant 55k (fresh 8am)',
-      lo: 'ຂໍ້ຄວາມຈາກປ້າຍເມນູເຈ້ຍ:\nDirty 60k\nYuzu Americno 65k\nMatcha ນົມໂອ໊ດ +15k\nCroissant 55k (ອົບ 8 ໂມງ)',
-    },
-    clean: {
-      en: '1. Signature Dirty Latte: 60,000 LAK ($2.67)\n2. Sparkling Yuzu Americano: 65,000 LAK ($2.89)\n3. Uji Matcha Latte (Oat +15,000 LAK)\n4. Butter Croissant: 55,000 LAK (Baked 08:00)\nTranslated & synced to web + AI.',
-      lo: '1. ເດີຕີ້ ລາເຕ້: 60,000 ກີບ ($2.67)\n2. ຢູຊຸ ອາເມຣິກາໂນ້: 65,000 ກີບ ($2.89)\n3. ມັດຊະ ລາເຕ້ (ນົມໂອ໊ດ +15,000 ກີບ)\n4. ຄຣົວຊອງເນີຍສົດ: 55,000 ກີບ (ອົບ 08:00)\nແປຄົບ 4 ພາສາ ແລະ ຊິ້ງເຂົ້າເວັບ + AI.',
-    },
+    label: { en: 'Real paper menu photo to live catalog', lo: 'ຮູບເມນູເຈ້ຍແທ້ ເປັນເມນູເວັບ 4 ພາສາ' },
+    sub: { en: 'Reads blue-pen price edits automatically', lo: 'ອ່ານລາຄາທີ່ຂີດແກ້ດ້ວຍບິກສີຟ້າອັດຕະໂນມັດ' },
   },
   {
     id: 'daily-brief',
-    label: { en: 'Messy overnight chats to morning digest', lo: 'ແຊັດຄ້າງຄືນ ເປັນໃບສະຫຼຸບຕອນເຊົ້າ' },
-    sub: { en: 'Ready for owner at 08:00', lo: 'ພ້ອມອ່ານສຳລັບເຈົ້າຂອງ 08:00' },
-    raw: {
-      en: '23:14: "Any suite Friday?"\n23:42: "高铁站接送多少钱?"\n00:18: "Check in time?"\n01:05: "Whitening price tomorrow?"',
-      lo: '23:14: "ຫ້ອງ Suite ວັນສຸກວ່າງບໍ?"\n23:42: "高铁站接送多少钱?"\n00:18: "ເຊັກອິນຈັກໂມງ?"\n01:05: "ຟອກສີແຂ້ວມື້ອື່ນເທົ່າໃດ?"',
-    },
-    clean: {
-      en: '08:00 Morning Summary:\n• 1 Suite booking request (Friday, 2 nights, 4,612,500 LAK)\n• 1 Clinic slot request (Tomorrow 14:00, 1,800,000 LAK)\n• 2 FAQ questions resolved automatically\nPending staff action: confirm 2 bookings.',
-      lo: 'ສະຫຼຸບຕອນເຊົ້າ 08:00:\n• ຄຳຂໍຈອງ Suite 1 ລາຍການ (ວັນສຸກ 2 ຄືນ, 4,612,500 ກີບ)\n• ຄຳຂໍນັດຄລີນິກ 1 ຄິວ (ມື້ອື່ນ 14:00, 1,800,000 ກີບ)\n• ຄຳຖາມທົ່ວໄປ 2 ຂໍ້ຕອບອັດຕະໂນມັດແລ້ວ\nລໍຖ້າພະນັກງານຢືນຢັນ: 2 ລາຍການ.',
-    },
+    label: { en: 'Midnight chat stack to 08:00 owner brief', lo: 'ແຊັດຄ້າງຄືນ ເປັນໃບສະຫຼຸບ 08:00' },
+    sub: { en: 'Separates real bookings from routine FAQs', lo: 'ແຍກອໍເດີ້ຈິງອອກຈາກຄຳຖາມທົ່ວໄປ' },
+  },
+];
+
+const SCANNED_MENU_ITEMS = [
+  {
+    img: '../assets/cafe/lab-dirty-bolaven.webp',
+    name: { en: 'Dirty Latte', lo: 'ເດີຕີ້ ລາເຕ້', zh: '脏脏拿铁' },
+    sub: { en: 'Double espresso over chilled milk', lo: 'ເອສເປຣສໂຊ້ເຂັ້ມຂຸ້ນເທິງນົມເຢັນ', zh: '双份浓缩配冰鲜奶' },
+    price: '60,000 LAK',
+  },
+  {
+    img: '../assets/cafe/lab-butter-croissant.webp',
+    name: { en: 'Butter Croissant', lo: 'ຄຣົວຊອງເນີຍສົດ', zh: '法式黄油可颂' },
+    sub: { en: 'Updated from handwritten 55k -> 60k edit', lo: 'ອັບເດດຕາມບິກແກ້ 55k -> 60k ອັດຕະໂນມັດ', zh: '已自动同步手写调价 55k -> 60k' },
+    price: '60,000 LAK',
+  },
+  {
+    img: '../assets/cafe/lab-uji-matcha.webp',
+    name: { en: 'Uji Matcha Latte', lo: 'ມັດຊະ ລາເຕ້', zh: '宇治抹茶拿铁' },
+    sub: { en: 'Ceremonial Kyoto matcha, oat milk option', lo: 'ມັດຊະແທ້ຈາກກຽວໂຕ ເລືອກນົມໂອ໊ດໄດ້', zh: '京都宇治抹茶 可换燕麦奶' },
+    price: '65,000 LAK',
+  },
+  {
+    img: '../assets/cafe/lab-passion-soda.webp',
+    name: { en: 'Yuzu Americano', lo: 'ຢູຊຸ ອາເມຣິກາໂນ້', zh: '柚子美式咖啡' },
+    sub: { en: 'Bolaven espresso with citrus yuzu', lo: 'ກາເຟໂບລະເວນປະສົມຢູຊຸສົດຊື່ນ', zh: '波罗芬浓缩配清香柚子' },
+    price: '65,000 LAK',
+  },
+];
+
+const OVERNIGHT_CHATS = [
+  { app: 'WhatsApp', time: '23:14', body: 'Any Courtyard Suite available Friday for 2 nights?' },
+  { app: 'WeChat / Web', time: '23:42', body: '万象高铁站接送多少钱？' },
+  { app: 'Website Chat', time: '00:18', body: 'Check-in time and late arrival policy?' },
+  { app: 'WhatsApp', time: '01:05', body: 'ຟອກສີແຂ້ວມື້ອື່ນ 14:00 ວ່າງບໍ?' },
+];
+
+const MORNING_BRIEF_ITEMS = [
+  {
+    img: '../assets/stay/villa-heritage-hero.webp',
+    name: { en: 'Courtyard Suite · Fri 2 nights', lo: 'ຈອງ Courtyard Suite · ວັນສຸກ 2 ຄືນ', zh: '庭院套房 · 周五两晚' },
+    sub: { en: 'Includes railway transfer quote · Ready to confirm', lo: 'ລວມລາຄາລົດຮັບສະຖານີລົດໄຟ · ພ້ອມຢືນຢັນ', zh: '含高铁站接送报价 · 待前台确认' },
+    price: '4,612,500 LAK',
+  },
+  {
+    img: '../assets/clinic/aura-sculptural-hero.webp',
+    name: { en: 'Laser Whitening · Tomorrow 14:00', lo: 'ຟອກສີແຂ້ວ · ມື້ອື່ນ 14:00', zh: '激光美白 · 明日 14:00' },
+    sub: { en: 'Patient slot held · Pay at clinic counter', lo: 'ຈອງຄິວໄວ້ແລ້ວ · ຊຳລະໜ້າຄລີນິກ', zh: '已预留时段 · 到院付款' },
+    price: '1,800,000 LAK',
+  },
+  {
+    img: '../assets/ai/ai-concierge-hero.webp',
+    name: { en: '2 Routine FAQs Auto-Resolved', lo: 'ຕອບຄຳຖາມທົ່ວໄປແລ້ວ 2 ຂໍ້', zh: '已自动解答 2 条常见问题' },
+    sub: { en: 'Check-in hours & transfer rate answered overnight', lo: 'ຕອບເວລາເຊັກອິນ ແລະ ຄ່າລົດຮັບສົ່ງໃຫ້ແລ້ວ', zh: '夜间已自动回复入住时间与接送费用' },
+    price: 'Resolved',
   },
 ];
 
@@ -172,37 +243,61 @@ const SEC_SCENARIOS = [
     id: 'valid',
     label: { en: 'Normal verified customer inquiry', lo: 'ຄຳຖາມປົກກະຕິຈາກລູກຄ້າແທ້' },
     sub: { en: 'Passes edge checks in milliseconds', lo: 'ຜ່ານການກວດສອບຄວາມປອດໄພຄົບທຸກຂັ້ນ' },
-    nodes: {
+    pillars: {
       en: [
-        ['1. HTTPS & Strict CSP Frontend', 'Static site with zero database or PHP plugins', 'Passed', 'passed'],
-        ['2. Cloudflare Worker Origin Lock', 'Confirms request originates from your domain only', 'Verified', 'passed'],
-        ['3. Rate Limit & Monthly Spend Cap', '1 of 15 allowed requests per IP window', 'Within cap', 'passed'],
-        ['4. Grounded AI & WhatsApp Handoff', 'Uses approved rate file with zero exposed keys', 'Delivered', 'passed'],
+        { icon: 'globe', title: '1. Verified Visitor', desc: '1 request from your live HTTPS domain', state: 'state-ok' },
+        { icon: 'shield', title: '2. Cloudflare Shield', desc: 'Origin verified · 1/15 rate window', state: 'state-ok' },
+        { icon: 'lock', title: '3. AI Key & WhatsApp', desc: 'Key encrypted · Clean handoff sent', state: 'state-ok' },
       ],
       lo: [
-        ['1. ໜ້າເວັບ HTTPS & Strict CSP', 'ໂຄງສ້າງ Static ບໍ່ມີຊ່ອງໂຫວ່ປລັກອິນ ຫຼື ຖານຂໍ້ມູນ', 'ຜ່ານ', 'passed'],
-        ['2. Cloudflare Worker Origin Lock', 'ກວດສອບວ່າຄຳຂໍມາຈາກໂດເມນຂອງຮ້ານເທົ່ານັ້ນ', 'ຢືນຢັນແລ້ວ', 'passed'],
-        ['3. ຈຳກັດອັດຕາ & ວົງເງິນ API', '1 ໃນ 15 ຄຳຂໍທີ່ອະນຸຍາດຕໍ່ IP', 'ຢູ່ໃນງົບ', 'passed'],
-        ['4. Grounded AI & ສົ່ງເຂົ້າ WhatsApp', 'ອີງຕາມລາຄາແທ້ ບໍ່ເຜີຍແຜ່ API Key', 'ສົ່ງສຳເລັດ', 'passed'],
+        { icon: 'globe', title: '1. ລູກຄ້າຕົວຈິງ', desc: '1 ຄຳຂໍຈາກໂດເມນ HTTPS ຂອງຮ້ານ', state: 'state-ok' },
+        { icon: 'shield', title: '2. Cloudflare Shield', desc: 'ຢືນຢັນໂດເມນແລ້ວ · 1/15 ຕໍ່ IP', state: 'state-ok' },
+        { icon: 'lock', title: '3. API Key & WhatsApp', desc: 'ເຂົ້າລະຫັດປອດໄພ · ສົ່ງສະຫຼຸບສຳເລັດ', state: 'state-ok' },
+      ],
+    },
+    logs: {
+      en: [
+        ['HTTPS & Strict CSP Frontend', 'Static site with zero WordPress plugins or exposed admin', 'Passed', 'passed'],
+        ['Cloudflare Worker Origin Lock', 'Confirms request originates from your domain only', 'Verified', 'passed'],
+        ['Rate Limit & Monthly Spend Cap', '1 of 15 allowed requests per IP window', 'Within cap', 'passed'],
+        ['Grounded AI & WhatsApp Handoff', 'Uses approved catalog with zero exposed API keys', 'Delivered', 'passed'],
+      ],
+      lo: [
+        ['ໜ້າເວັບ HTTPS & Strict CSP', 'ໂຄງສ້າງ Static ບໍ່ມີປລັກອິນ WordPress ຫຼື ໜ້າແອັດມິນ', 'ຜ່ານ', 'passed'],
+        ['Cloudflare Worker Origin Lock', 'ກວດສອບວ່າຄຳຂໍມາຈາກໂດເມນຂອງຮ້ານເທົ່ານັ້ນ', 'ຢືນຢັນແລ້ວ', 'passed'],
+        ['ຈຳກັດອັດຕາ & ວົງເງິນ API', '1 ໃນ 15 ຄຳຂໍທີ່ອະນຸຍາດຕໍ່ IP', 'ຢູ່ໃນງົບ', 'passed'],
+        ['Grounded AI & ສົ່ງເຂົ້າ WhatsApp', 'ອີງຕາມລາຄາແທ້ ບໍ່ເຜີຍແຜ່ API Key', 'ສົ່ງສຳເລັດ', 'passed'],
       ],
     },
   },
   {
     id: 'attack',
     label: { en: 'Simulated spam burst or prompt attack', lo: 'ຈຳລອງບັອດ Spam ຫຼື ພະຍາຍາມແຮັກ AI' },
-    sub: { en: 'Stopped before touching paid AI quota', lo: 'ບລັອກກ່ອນເຖິງ AI ບໍ່ເສຍຄ່າ API' },
-    nodes: {
+    sub: { en: 'Stopped at edge before touching AI quota', lo: 'ບລັອກກ່ອນເຖິງ AI ບໍ່ເສຍຄ່າ API' },
+    pillars: {
       en: [
-        ['1. HTTPS & Strict CSP Frontend', 'Inbound burst of 180 rapid requests detected', 'Flagged', 'warn'],
-        ['2. Cloudflare Worker Edge Shield', 'Unrecognized origin + rate threshold exceeded', 'Blocked (429)', 'blocked'],
-        ['3. Encrypted AI Credentials', 'Never reached model endpoint; $0 API spend', 'Protected', 'passed'],
-        ['4. Owner WhatsApp Number', 'Zero spam noise forwarded to staff phones', 'Clean', 'passed'],
+        { icon: 'globe', title: '1. Bot Burst Flagged', desc: '180 rapid requests from external host', state: 'state-warn' },
+        { icon: 'shield', title: '2. Blocked (HTTP 429)', desc: 'Dropped at Cloudflare Edge instantly', state: 'state-blocked' },
+        { icon: 'lock', title: '3. $0 AI Spend', desc: 'API key untouched · 0 spam to WhatsApp', state: 'state-ok' },
       ],
       lo: [
-        ['1. ໜ້າເວັບ HTTPS & Strict CSP', 'ກວດພົບການຍິງຄຳຂໍລົວ 180 ຄັ້ງຜິດປົກກະຕິ', 'ແຈ້ງເຕືອນ', 'warn'],
-        ['2. Cloudflare Worker Edge Shield', 'ໂດເມນບໍ່ຖືກຕ້ອງ + ເກີນອັດຕາທີ່ກຳນົດ', 'ບລັອກ (429)', 'blocked'],
-        ['3. ລະຫັດ API ທີ່ເຂົ້າລະຫັດໄວ້', 'ບໍ່ຖືກສົ່ງໄປຫາ AI; ຄ່າ API ເສຍ 0 ກີບ', 'ປອດໄພ', 'passed'],
-        ['4. ເບີ WhatsApp ຂອງຮ້ານ', 'ບໍ່ມີຂໍ້ຄວາມ Spam ລົບກວນພະນັກງານ', 'ສະອາດ', 'passed'],
+        { icon: 'globe', title: '1. ກວດພົບບັອດ Spam', desc: 'ຍິງຄຳຂໍລົວ 180 ຄັ້ງຈາກພາຍນອກ', state: 'state-warn' },
+        { icon: 'shield', title: '2. ບລັອກທັນທີ (429)', desc: 'ຕັດການເຊື່ອມຕໍ່ທີ່ Cloudflare Edge', state: 'state-blocked' },
+        { icon: 'lock', title: '3. ຄ່າ API ເສຍ 0 ກີບ', desc: 'API Key ປອດໄພ · ບໍ່ມີ Spam ເຂົ້າ WhatsApp', state: 'state-ok' },
+      ],
+    },
+    logs: {
+      en: [
+        ['HTTPS & Strict CSP Frontend', 'Inbound burst of 180 rapid requests detected', 'Flagged', 'warn'],
+        ['Cloudflare Worker Edge Shield', 'Unrecognized origin + rate threshold exceeded', 'Blocked (429)', 'blocked'],
+        ['Encrypted AI Credentials', 'Never reached model endpoint; $0 API spend', 'Protected', 'passed'],
+        ['Owner WhatsApp Number', 'Zero spam noise forwarded to staff phones', 'Clean', 'passed'],
+      ],
+      lo: [
+        ['ໜ້າເວັບ HTTPS & Strict CSP', 'ກວດພົບການຍິງຄຳຂໍລົວ 180 ຄັ້ງຜິດປົກກະຕິ', 'ແຈ້ງເຕືອນ', 'warn'],
+        ['Cloudflare Worker Edge Shield', 'ໂດເມນບໍ່ຖືກຕ້ອງ + ເກີນອັດຕາທີ່ກຳນົດ', 'ບລັອກ (429)', 'blocked'],
+        ['ລະຫັດ API ທີ່ເຂົ້າລະຫັດໄວ້', 'ບໍ່ຖືກສົ່ງໄປຫາ AI; ຄ່າ API ເສຍ 0 ກີບ', 'ປອດໄພ', 'passed'],
+        ['ເບີ WhatsApp ຂອງຮ້ານ', 'ບໍ່ມີຂໍ້ຄວາມ Spam ລົບກວນພະນັກງານ', 'ສະອາດ', 'passed'],
       ],
     },
   },
@@ -212,7 +307,7 @@ const COPY = {
   en: {
     navSol: 'Solutions', navManaged: 'Managed backend', navOwn: 'Ownership', navPricing: 'Pricing',
     heroTitle: 'AI built for real daily operations.',
-    heroSub: 'Choose a solution below to inspect how automated messaging, live menu sync, document intake, and managed security work for your business.',
+    heroSub: 'Choose a solution below to see how automated messaging, live menu updates, menu scanning, and managed security appear on real screens.',
     tabs: {
       messaging: 'Messaging agent',
       operations: 'Live operations',
@@ -221,28 +316,33 @@ const COPY = {
       custom: 'Discuss your solution',
     },
     mTitle: 'Answer guests in Lao, English, and Chinese around the clock.',
-    mBody: 'Embedded directly on your website so visitors get verified rates and visual room or treatment cards immediately, while your team receives a clean summary on WhatsApp.',
-    mNote: 'Interactive preview grounded on sample Vientiane rates. Production connects to your real catalog and WhatsApp Business number.',
-    msgPh: 'Try typing a question in Lao, English, or Chinese...',
+    mBody: 'Visitors see real venue photos and verified rates instantly on your website while your staff receives a clean booking alert on WhatsApp.',
+    mNote: 'Interactive screen mockup grounded on sample Vientiane pricing. Production links directly to your live catalog.',
+    msgPh: 'Try asking in Lao, English, or Chinese...',
     msgSend: 'Ask',
-    waBannerTitle: 'WhatsApp Business summary for your desk',
-    waBannerTime: 'Delivered now',
-    oTitle: 'Update one line, keep every customer screen accurate.',
-    oBody: 'When an item sells out or holiday hours change, send one plain message. Your live website, customer AI replies, and daily announcement update together.',
-    oNote: 'Interactive preview. Eliminates outdated paper menus and repeated counter cancellations.',
-    opsVenue: 'Live storefront menu', opsSync: 'Synchronized',
-    opsPh: 'Type a quick update, e.g. Croissants sold out until 14:00',
-    opsApply: 'Update',
-    dTitle: 'Turn messy chats, paper menus, and notes into clean records.',
-    dBody: 'Staff waste hours retyping WhatsApp group orders, translating paper price sheets, or summarizing daily bookings. AI extracts exact structured data in seconds.',
-    dNote: 'Interactive preview showing structured extraction with zero manual copy-pasting.',
-    docRawHead: 'Unstructured input', docCleanHead: 'Structured business output',
+    waBannerTitle: 'WhatsApp Business · Owner Alert',
+    waBannerTime: 'now',
+    oTitle: 'Send one message, update every menu photo live.',
+    oBody: 'When an item sells out or holiday hours change, your customer website visibly marks the item out of stock and drafts your daily announcement together.',
+    oNote: 'Live visual storefront simulation. Eliminates outdated paper menus and counter cancellations.',
+    opsSync: 'Synced live',
+    opsAvail: 'In stock',
+    opsPh: 'Type an owner update, e.g. Matcha sold out until 15:00',
+    opsApply: 'Sync',
+    dTitle: 'Snap a paper menu photo, publish a 4-language storefront.',
+    dBody: 'Turn creased paper menus with pen edits or chaotic midnight WhatsApp threads into verified digital catalogs and clean morning briefs in seconds.',
+    dNote: 'Real-field camera photo and chat intake paired with structured digital output.',
+    docScanHead: 'Real paper menu photo', docScanMeta: 'Phone capture',
+    docScanCap: 'Detected 3 handwritten blue-pen price edits on Suliya Cafe menu.',
+    docCleanMenuHead: 'Live digital menu', docCleanMenuMeta: 'suliya.lavenstudio.pro',
+    docLockHead: 'Midnight unread chats', docLockMeta: '4 messages',
+    docCleanBriefHead: '08:00 Owner brief', docCleanBriefMeta: '2 bookings ready',
     sTitle: 'Enterprise security boundaries without enterprise complexity.',
-    sBody: 'We take full responsibility for your domain, SSL, static frontend, and isolated Cloudflare Worker proxy so credentials never leak and automated bots cannot drain API spend.',
-    sNote: 'Simulated request trace reflecting our production Cloudflare Worker deployment standard.',
+    sBody: 'We take full responsibility for your domain, SSL, static frontend, and isolated Cloudflare Worker proxy so credentials never leak and bots cannot drain API spend.',
+    sNote: 'Simulated request monitor reflecting our production Cloudflare Worker deployment standard.',
     cTitle: 'Scope the exact system your business needs.',
-    cBody: 'Not every shop needs the same stack. Select your business type and primary goal to generate a clear brief and send it directly to Laven Studio on WhatsApp.',
-    cNote: 'We review your real workflow first and confirm exact build cost, timeline, and any optional cloud usage caps before you pay a single kip.',
+    cBody: 'Select your business type and primary goal to preview the exact brief and send it straight to Laven Studio on WhatsApp.',
+    cNote: 'We inspect your real workflow first and confirm exact build cost, timeline, and optional AI spend caps before you pay a single kip.',
     lblBiz: 'Business type', lblGoal: 'Primary solution needed', lblName: 'Business name in Vientiane (optional)',
     bizNamePh: 'Example: Mekong Courtyard Hotel',
     bizOpts: ['Hotel or boutique villa', 'Dental, beauty, or medical clinic', 'Cafe, bakery, or restaurant', 'Car rental, tour, or service business'],
@@ -274,7 +374,7 @@ const COPY = {
   lo: {
     navSol: 'ໂຊລູຊັນ AI', navManaged: 'ລະບົບຫຼັງບ້ານ', navOwn: 'ຄວາມໂປ່ງໃສ', navPricing: 'ລາຄາ',
     heroTitle: 'ລະບົບ AI ສຳລັບການເຮັດວຽກຈິງທຸກມື້.',
-    heroSub: 'ເລືອກໂຊລູຊັນດ້ານລຸ່ມເພື່ອທົດລອງເບິ່ງວິທີທີ່ AI ຊ່ວຍຕອບແຊັດ, ອັບເດດໜ້າເວັບ, ສະຫຼຸບຂໍ້ມູນ ແລະ ປ້ອງກັນລະບົບຫຼັງບ້ານ.',
+    heroSub: 'ເລືອກໂຊລູຊັນດ້ານລຸ່ມເພື່ອເບິ່ງໜ້າຈໍໃຊ້ງານຈິງຂອງ AI ຕອບແຊັດ, ອັບເດດເມນູສົດ, ສະແກນເມນູເຈ້ຍ ແລະ ລະບົບປ້ອງກັນຫຼັງບ້ານ.',
     tabs: {
       messaging: 'AI ຕອບແຊັດ',
       operations: 'ອັບເດດຮ້ານສົດ',
@@ -283,27 +383,32 @@ const COPY = {
       custom: 'ປຶກສາໂຊລູຊັນສະເພາະ',
     },
     mTitle: 'ຕອບລູກຄ້າທັງພາສາລາວ, ອັງກິດ ແລະ ຈີນ ຕະຫຼອດ 24 ຊົ່ວໂມງ.',
-    mBody: 'ຕິດຕັ້ງເທິງເວັບໄຊຂອງທ່ານໂດຍຕົງ ເພື່ອໃຫ້ລູກຄ້າເຫັນຮູບ ແລະ ລາຄາແທ້ທັນທີ ພ້ອມສົ່ງໃບສະຫຼຸບທີ່ຊັດເຈນເຂົ້າ WhatsApp ໃຫ້ທີມງານ.',
-    mNote: 'ຕົວຢ່າງໂຕ້ຕອບຈິງອີງຕາມລາຄາມາດຕະຖານໃນວຽງຈັນ. ເວີຊັນໃຊ້ງານແທ້ເຊື່ອມຕໍ່ກັບລາຍການ ແລະ ເບີ WhatsApp ຂອງຮ້ານທ່ານ.',
+    mBody: 'ລູກຄ້າເຫັນຮູບສະຖານທີ່ ແລະ ລາຄາແທ້ເທິງໜ້າເວັບທັນທີ ພ້ອມແຈ້ງເຕືອນໃບສະຫຼຸບທີ່ຊັດເຈນເຂົ້າ WhatsApp ໃຫ້ເຈົ້າຂອງຮ້ານ.',
+    mNote: 'ຈຳລອງໜ້າຈໍໃຊ້ງານຈິງອີງຕາມລາຄາມາດຕະຖານໃນວຽງຈັນ. ເວີຊັນແທ້ເຊື່ອມກັບຂໍ້ມູນຮ້ານທ່ານໂດຍຕົງ.',
     msgPh: 'ລອງພິມຖາມເປັນພາສາລາວ, ອັງກິດ ຫຼື ຈີນ...',
     msgSend: 'ສົ່ງ',
-    waBannerTitle: 'ໃບສະຫຼຸບທີ່ສົ່ງເຂົ້າ WhatsApp Business ຂອງຮ້ານ',
-    waBannerTime: 'ສົ່ງແລ້ວຕອນນີ້',
-    oTitle: 'ອັບເດດແຄ່ 1 ປະໂຫຍກ, ຂໍ້ມູນໜ້າເວັບ ແລະ AI ຕົງກັນທັນທີ.',
-    oBody: 'ເມື່ອເມນູໝົດ ຫຼື ໂມງປິດວັນພັກປ່ຽນ ພຽງສົ່ງຂໍ້ຄວາມສັ້ນໆ ໜ້າເວັບໄຊ, ຄຳຕອບ AI ແລະ ຂໍ້ຄວາມປະກາດຈະປັບປຸງພ້ອມກັນ.',
-    oNote: 'ຕົວຢ່າງການເຮັດວຽກ ຊ່ວຍຫຼຸດບັນຫາເມນູເກົ່າ ແລະ ການຍົກເລີກອໍເດີ້ໜ້າເຄົາເຕີ້.',
-    opsVenue: 'ສະຖານະເມນູເທິງໜ້າເວັບ', opsSync: 'ຊິ້ງຂໍ້ມູນແລ້ວ',
-    opsPh: 'ລອງພິມອັບເດດເອງ ເຊັ່ນ: ຄຣົວຊອງໝົດແລ້ວ ຈະອົບໃໝ່ 14:00',
+    waBannerTitle: 'WhatsApp Business · ແຈ້ງເຕືອນເຈົ້າຂອງຮ້ານ',
+    waBannerTime: 'ຕອນນີ້',
+    oTitle: 'ສົ່ງຂໍ້ຄວາມດຽວ, ຮູບເມນູເທິງໜ້າເວັບອັບເດດສົດທັນທີ.',
+    oBody: 'ເມື່ອເມນູໝົດ ຫຼື ໂມງປິດວັນພັກປ່ຽນ ໜ້າເວັບລູກຄ້າຈະສະແດງສະຖານະໝົດເທິງຮູບສິນຄ້າ ແລະ ຮ່າງໂພສປະກາດໃຫ້ພ້ອມກັນ.',
+    oNote: 'ຕົວຢ່າງໜ້າເວັບສົດ ຊ່ວຍຫຼຸດບັນຫາເມນູເກົ່າ ແລະ ການຍົກເລີກອໍເດີ້ໜ້າເຄົາເຕີ້.',
+    opsSync: 'ຊິ້ງສົດແລ້ວ',
+    opsAvail: 'ພ້ອມເສີບ',
+    opsPh: 'ລອງພິມອັບເດດ ເຊັ່ນ: ມັດຊະໝົດແລ້ວ ຈົນຮອດ 15:00',
     opsApply: 'ອັບເດດ',
-    dTitle: 'ປ່ຽນແຊັດຍາວໆ, ເມນູເຈ້ຍ ແລະ ບັນທຶກໃຫ້ເປັນຂໍ້ມູນທີ່ເປັນລະບຽບ.',
-    dBody: 'ຫຼຸດເວລາທີ່ພະນັກງານຕ້ອງພິມອໍເດີ້ກຸ່ມຊ້ຳ, ແປລາຄາເມນູເຈ້ຍ ຫຼື ໄລ່ສະຫຼຸບແຊັດຄ້າງຄືນ AI ຈັດລະບຽບໃຫ້ພາຍໃນບໍ່ເທົ່າໃດວິນາທີ.',
-    dNote: 'ຕົວຢ່າງການສະກັດຂໍ້ມູນອັດຕະໂນມັດ ບໍ່ຕ້ອງກັອບວາງເອງ.',
-    docRawHead: 'ຂໍ້ມູນດິບທີ່ຍັງບໍ່ເປັນລະບຽບ', docCleanHead: 'ຜົນລັບທີ່ຈັດລະບຽບພ້ອມໃຊ້',
+    dTitle: 'ຖ່າຍຮູບເມນູເຈ້ຍ, ປ່ຽນເປັນໜ້າເວັບ 4 ພາສາອັດຕະໂນມັດ.',
+    dBody: 'ປ່ຽນຮູບເມນູເຈ້ຍທີ່ມີຮອຍບິກແກ້ລາຄາ ຫຼື ແຊັດຄ້າງຄືນທີ່ສັບສົນ ໃຫ້ເປັນເມນູດິຈິຕອນ ແລະ ໃບສະຫຼຸບຕອນເຊົ້າພາຍໃນບໍ່ເທົ່າໃດວິນາທີ.',
+    dNote: 'ຮູບຖ່າຍເມນູເຈ້ຍຈິງຄູ່ກັບໜ້າເມນູດິຈິຕອນທີ່ AI ຈັດລະບຽບໃຫ້.',
+    docScanHead: 'ຮູບຖ່າຍເມນູເຈ້ຍແທ້', docScanMeta: 'ຖ່າຍຈາກມືຖື',
+    docScanCap: 'ກວດພົບການຂີດແກ້ລາຄາດ້ວຍບິກສີຟ້າ 3 ຈຸດ ໃນເມນູຮ້ານ ສຸລິຍາ.',
+    docCleanMenuHead: 'ໜ້າເມນູດິຈິຕອນສົດ', docCleanMenuMeta: 'suliya.lavenstudio.pro',
+    docLockHead: 'ແຊັດຄ້າງຄືນເທິງໜ້າຈໍ', docLockMeta: '4 ຂໍ້ຄວາມ',
+    docCleanBriefHead: 'ສະຫຼຸບຕອນເຊົ້າ 08:00', docCleanBriefMeta: 'ພ້ອມຢືນຢັນ 2 ລາຍການ',
     sTitle: 'ມາດຕະຖານຄວາມປອດໄພລະດັບອົງກອນ ແບບທີ່ທ່ານບໍ່ຕ້ອງເຈັບຫົວ.',
-    sBody: 'ເຮົາຮັບຜິດຊອບໂດເມນ, SSL, ໜ້າເວັບ Static ແລະ Cloudflare Worker ສ່ວນຕົວ ເພື່ອບໍ່ໃຫ້ API Key ຮົ່ວໄຫຼ ແລະ ກັນບັອດຍິງ Spam ຈົນເສຍຄ່າ API.',
-    sNote: 'ຈຳລອງການກວດສອບຄຳຂໍຕາມມາດຕະຖານ Cloudflare Worker ທີ່ເຮົາຕິດຕັ້ງແທ້.',
+    sBody: 'ເຮົາຮັບຜິດຊອບໂດເມນ, SSL, ໜ້າເວັບ Static ແລະ Cloudflare Worker ສ່ວນຕົວ ເພື່ອບໍ່ໃຫ້ API Key ຮົ່ວໄຫຼ ແລະ ກັນບັອດຍິງ Spam.',
+    sNote: 'ຈຳລອງໜ້າຈໍກວດສອບຄວາມປອດໄພຕາມມາດຕະຖານ Cloudflare Worker ທີ່ເຮົາຕິດຕັ້ງແທ້.',
     cTitle: 'ວາງແຜນລະບົບທີ່ຕົງກັບທຸລະກິດຂອງທ່ານ.',
-    cBody: 'ແຕ່ລະທຸລະກິດມີໂຈດບໍ່ຄືກັນ ເລືອກປະເພດທຸລະກິດ ແລະ ເປົ້າໝາຍຫຼັກ ເພື່ອສ້າງໃບສະຫຼຸບຄວາມຕ້ອງການສົ່ງໃຫ້ Laven Studio ທາງ WhatsApp.',
+    cBody: 'ເລືອກປະເພດທຸລະກິດ ແລະ ເປົ້າໝາຍຫຼັກ ເພື່ອເບິ່ງຂໍ້ຄວາມສະຫຼຸບ ແລະ ສົ່ງໃຫ້ Laven Studio ທາງ WhatsApp ໄດ້ເລີຍ.',
     cNote: 'ເຮົາກວດສອບຂັ້ນຕອນວຽກຈິງ ແລະ ແຈ້ງຄ່າຕິດຕັ້ງ, ເວລາສົ່ງມອບ ພ້ອມວົງເງິນຄຸມຄ່າ API ຊັດເຈນກ່ອນເລີ່ມງານ.',
     lblBiz: 'ປະເພດທຸລະກິດ', lblGoal: 'ໂຊລູຊັນຫຼັກທີ່ຕ້ອງການ', lblName: 'ຊື່ທຸລະກິດໃນວຽງຈັນ (ຖ້າມີ)',
     bizNamePh: 'ຕົວຢ່າງ: Mekong Courtyard Hotel',
@@ -343,6 +448,7 @@ let customMsg = null;
 let opsIdx = 0;
 let customOpsNote = '';
 let docIdx = 0;
+let docLang = lang;
 let secIdx = 0;
 
 function renderMessaging() {
@@ -371,7 +477,7 @@ function renderMessaging() {
   }
 
   const sc = customMsg || MSG_SCENARIOS[msgIdx];
-  setText('phoneVenue', sc.venue[lang]);
+  setText('phoneUrl', sc.url);
   setText('guestBubble', sc.guest);
   const img = $('aiCardImg');
   if (img) img.src = sc.img;
@@ -392,7 +498,7 @@ function parseCustomQuestion(raw) {
 
   if (isClinic) {
     return {
-      venue: { en: 'Aura Dental & Aesthetic', lo: 'Aura Dental & Aesthetic · ວຽງຈັນ' },
+      url: 'auradental.la',
       img: '../assets/clinic/aura-sculptural-hero.webp',
       guest: q,
       cardTitle: { en: 'Clinic Slot Inquiry', lo: 'ຄຳຂໍນັດຄິວຄລີນິກ' },
@@ -409,7 +515,7 @@ function parseCustomQuestion(raw) {
   }
   if (isCafe) {
     return {
-      venue: { en: 'KHOON Coffee · Flower · Plant', lo: 'KHOON ຄູນ · ວຽງຈັນ' },
+      url: 'khoon.lavenstudio.pro',
       img: '../assets/previews/khoon/drinks-trio.webp',
       guest: q,
       cardTitle: { en: 'Cafe Menu & Pickup Match', lo: 'ລາຍການເມນູຄາເຟ່ທີ່ກົງກັນ' },
@@ -426,7 +532,7 @@ function parseCustomQuestion(raw) {
   }
   const total = 2137500 * nights;
   return {
-    venue: { en: 'Mekong Courtyard Hotel', lo: 'Mekong Courtyard Hotel · ວຽງຈັນ' },
+    url: 'mekongcourtyard.la',
     img: '../assets/stay/villa-heritage-hero.webp',
     guest: q,
     cardTitle: { en: `Courtyard Suite · ${nights} Nights`, lo: `Courtyard Suite · ${nights} ຄືນ` },
@@ -465,25 +571,70 @@ function renderOperations() {
   }
 
   const preset = OPS_PRESETS[opsIdx];
-  const rowsHost = $('opsMenuRows');
-  if (rowsHost) {
-    rowsHost.replaceChildren();
-    const list = customOpsNote
-      ? [[lang === 'en' ? 'Active shop notice' : 'ແຈ້ງການລ່າສຸດ', customOpsNote, 'state-alert'], ...preset.rows[lang].slice(0, 2)]
-      : preset.rows[lang];
-    list.forEach(([k, v, cls]) => {
-      const r = document.createElement('div');
-      r.className = 'tablet-row';
-      const s1 = document.createElement('span'); s1.textContent = k;
-      const s2 = document.createElement('span'); s2.className = cls; s2.textContent = v;
-      r.append(s1, s2);
-      rowsHost.appendChild(r);
+  const soldIds = new Set(preset.soldOutIds);
+  let customNoticeLeft = preset.noticeLeft[lang];
+  let customNoticeRight = preset.noticeRight[lang];
+  let isWarn = preset.warn;
+
+  if (customOpsNote) {
+    isWarn = true;
+    customNoticeLeft = lang === 'en' ? `Live shop update: ${customOpsNote}` : `ອັບເດດຈາກຮ້ານ: ${customOpsNote}`;
+    customNoticeRight = lang === 'en' ? 'Updated now' : 'ອັບເດດແລ້ວ';
+    if (/(matcha|ມັດຊະ)/i.test(customOpsNote)) soldIds.add('matcha');
+    else if (/(dirty|latte|coffee|ກາເຟ|ເດີຕີ້)/i.test(customOpsNote)) soldIds.add('dirty');
+    else if (/(croissant|ຄຣົວຊອງ)/i.test(customOpsNote)) soldIds.add('croissant');
+  }
+
+  const bar = $('opsNoticeBar');
+  if (bar) bar.classList.toggle('is-warn', isWarn);
+  setText('opsNoticeText', customNoticeLeft);
+  setText('opsNoticeRight', customNoticeRight);
+
+  const grid = $('opsPhotoGrid');
+  if (grid) {
+    grid.replaceChildren();
+    OPS_ITEMS_BASE.forEach((item) => {
+      const isSold = soldIds.has(item.id);
+      const card = document.createElement('div');
+      card.className = `ops-item${isSold ? ' sold-out' : ''}`;
+
+      const thumb = document.createElement('div');
+      thumb.className = 'ops-thumb';
+      const img = document.createElement('img');
+      img.src = item.img;
+      img.alt = item.name[lang];
+      img.width = 400;
+      img.height = 300;
+      thumb.appendChild(img);
+
+      if (isSold) {
+        const rib = document.createElement('div');
+        rib.className = 'ops-sold-ribbon';
+        rib.textContent = preset.soldText[lang];
+        thumb.appendChild(rib);
+      }
+
+      const meta = document.createElement('div');
+      meta.className = 'ops-item-meta';
+      const title = document.createElement('strong');
+      title.textContent = item.name[lang];
+      const price = document.createElement('span');
+      price.className = 'ops-item-price';
+      price.textContent = item.price[lang];
+      const st = document.createElement('span');
+      st.className = 'ops-item-state';
+      st.textContent = isSold ? preset.soldText[lang] : COPY[lang].opsAvail;
+      meta.append(title, price, st);
+
+      card.append(thumb, meta);
+      grid.appendChild(card);
     });
   }
+
   setText('opsDraft', customOpsNote
     ? (lang === 'en'
-        ? `Auto-drafted announcement:\nLive shop update: ${customOpsNote}. Check our website for current availability or message us on WhatsApp.`
-        : `ຂໍ້ຄວາມປະກາດທີ່ AI ຮ່າງໃຫ້:\nອັບເດດຈາກຮ້ານ: ${customOpsNote}. ກົດເບິ່ງສະຖານະລ່າສຸດເທິງເວັບ ຫຼື ທັກ WhatsApp ໄດ້ເລີຍ.`)
+        ? `Auto-drafted Facebook / Story post:\nShop notice: ${customOpsNote}. Check our live menu on the website or message us on WhatsApp.`
+        : `ຂໍ້ຄວາມໂພສທີ່ AI ຮ່າງໃຫ້:\nແຈ້ງການຈາກຮ້ານ: ${customOpsNote}. ເບິ່ງສະຖານະເມນູສົດເທິງເວັບ ຫຼື ທັກ WhatsApp ໄດ້ເລີຍ.`)
     : preset.draft[lang]);
 }
 
@@ -507,9 +658,68 @@ function renderDocuments() {
       host.appendChild(btn);
     });
   }
-  const cur = DOC_FLOWS[docIdx];
-  setText('docRawText', cur.raw[lang]);
-  setText('docCleanText', cur.clean[lang]);
+
+  const c = COPY[lang];
+  const isMenuScan = docIdx === 0;
+  if ($('docScanView')) $('docScanView').hidden = !isMenuScan;
+  if ($('docLockView')) $('docLockView').hidden = isMenuScan;
+
+  setText('docRawHead', isMenuScan ? c.docScanHead : c.docLockHead);
+  setText('docRawMeta', isMenuScan ? c.docScanMeta : c.docLockMeta);
+  setText('docScanCaption', c.docScanCap);
+  setText('docCleanHead', isMenuScan ? c.docCleanMenuHead : c.docCleanBriefHead);
+  setText('docCleanMeta', isMenuScan ? c.docCleanMenuMeta : c.docCleanBriefMeta);
+
+  document.querySelectorAll('.doc-lang-btn').forEach((b) => {
+    b.setAttribute('aria-pressed', b.dataset.dlang === docLang ? 'true' : 'false');
+  });
+
+  if (!isMenuScan) {
+    const lockHost = $('docLockNotifs');
+    if (lockHost) {
+      lockHost.replaceChildren();
+      OVERNIGHT_CHATS.forEach((n) => {
+        const box = document.createElement('div');
+        box.className = 'lock-notif';
+        const top = document.createElement('div');
+        top.className = 'lock-notif-top';
+        const app = document.createElement('strong'); app.textContent = n.app;
+        const tm = document.createElement('span'); tm.textContent = n.time;
+        top.append(app, tm);
+        const body = document.createElement('div'); body.textContent = n.body;
+        box.append(top, body);
+        lockHost.appendChild(box);
+      });
+    }
+  }
+
+  const outHost = $('docOutputList');
+  if (outHost) {
+    outHost.replaceChildren();
+    const list = isMenuScan ? SCANNED_MENU_ITEMS : MORNING_BRIEF_ITEMS;
+    list.forEach((item) => {
+      const row = document.createElement('div');
+      row.className = 'doc-out-row';
+      const img = document.createElement('img');
+      img.src = item.img;
+      img.alt = item.name[docLang];
+      img.width = 104;
+      img.height = 104;
+      const mid = document.createElement('div');
+      const t = document.createElement('div');
+      t.className = 'doc-out-title';
+      t.textContent = item.name[docLang];
+      const sub = document.createElement('div');
+      sub.className = 'doc-out-sub';
+      sub.textContent = item.sub[docLang];
+      mid.append(t, sub);
+      const pr = document.createElement('div');
+      pr.className = 'doc-out-price';
+      pr.textContent = item.price;
+      row.append(img, mid, pr);
+      outHost.appendChild(row);
+    });
+  }
 }
 
 function renderSecurity() {
@@ -533,21 +743,38 @@ function renderSecurity() {
     });
   }
 
-  const pipe = $('secPipeline');
-  if (pipe) {
-    pipe.replaceChildren();
-    SEC_SCENARIOS[secIdx].nodes[lang].forEach(([title, sub, status, cls]) => {
-      const node = document.createElement('div');
-      node.className = `sec-node ${cls}`;
-      const left = document.createElement('div');
-      const st = document.createElement('strong'); st.textContent = title;
-      const sp = document.createElement('span'); sp.textContent = sub;
-      left.append(st, sp);
-      const res = document.createElement('span');
-      res.className = 'sec-result';
-      res.textContent = status;
-      node.append(left, res);
-      pipe.appendChild(node);
+  const cur = SEC_SCENARIOS[secIdx];
+  const diag = $('secDiagram');
+  if (diag) {
+    diag.replaceChildren();
+    cur.pillars[lang].forEach((p) => {
+      const box = document.createElement('div');
+      box.className = `sec-pillar ${p.state}`;
+      const ico = document.createElement('div');
+      ico.className = 'sec-pillar-icon';
+      ico.setAttribute('aria-hidden', 'true');
+      ico.appendChild(createSvgIcon(p.icon));
+      const st = document.createElement('strong'); st.textContent = p.title;
+      const sp = document.createElement('span'); sp.textContent = p.desc;
+      box.append(ico, st, sp);
+      diag.appendChild(box);
+    });
+  }
+
+  const tbody = $('secLogRows');
+  if (tbody) {
+    tbody.replaceChildren();
+    cur.logs[lang].forEach(([title, sub, status, cls]) => {
+      const tr = document.createElement('tr');
+      const td1 = document.createElement('td');
+      const s1 = document.createElement('span'); s1.className = 'sec-log-step'; s1.textContent = title;
+      const s2 = document.createElement('span'); s2.className = 'sec-log-detail'; s2.textContent = sub;
+      td1.append(s1, s2);
+      const td2 = document.createElement('td');
+      td2.className = `sec-log-status ${cls}`;
+      td2.textContent = status;
+      tr.append(td1, td2);
+      tbody.appendChild(tr);
     });
   }
 }
@@ -638,7 +865,6 @@ function renderAll() {
   setText('oTitle', c.oTitle);
   setText('oBody', c.oBody);
   setText('oNote', c.oNote);
-  setText('opsVenue', c.opsVenue);
   setText('opsSyncState', c.opsSync);
   if ($('opsInput')) $('opsInput').placeholder = c.opsPh;
   setText('opsApplyBtn', c.opsApply);
@@ -646,8 +872,6 @@ function renderAll() {
   setText('dTitle', c.dTitle);
   setText('dBody', c.dBody);
   setText('dNote', c.dNote);
-  setText('docRawHead', c.docRawHead);
-  setText('docCleanHead', c.docCleanHead);
 
   setText('sTitle', c.sTitle);
   setText('sBody', c.sBody);
@@ -706,12 +930,13 @@ function renderAll() {
   renderCustomScope();
 }
 
-// Navigation & Variant Interactions
+// Event bindings
 document.querySelectorAll('.lang-opt').forEach((b) => {
   b.addEventListener('click', () => {
     const next = b.dataset.lang;
     if ((next === 'en' || next === 'lo') && next !== lang) {
       lang = next;
+      docLang = next;
       renderAll();
     }
   });
@@ -721,6 +946,13 @@ document.querySelectorAll('.variant-tab').forEach((t) => {
   t.addEventListener('click', () => {
     activeVariant = t.dataset.variant;
     renderVariantPanels();
+  });
+});
+
+document.querySelectorAll('.doc-lang-btn').forEach((b) => {
+  b.addEventListener('click', () => {
+    docLang = b.dataset.dlang;
+    renderDocuments();
   });
 });
 
