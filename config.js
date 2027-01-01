@@ -12,9 +12,9 @@ window.STUDIO_CONFIG = {
   "email": "lavenstudio.pro@gmail.com",
   "exchangeRateLakPerUsd": 22500,
   "pricing": {
-    "qrMenuLak": 1200000,
-    "businessSiteLak": 2200000,
-    "flagship3dLak": 6500000
+    "qrMenuLak": 1800000,
+    "businessSiteLak": 3500000,
+    "flagship3dLak": 7500000
   },
   "activeSequence": "dark-hardware-5act"
 };
